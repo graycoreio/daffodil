@@ -1,45 +1,31 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit,
-  ViewChild,
 } from '@angular/core';
 import {
-  FormArray,
-  FormControl,
   ReactiveFormsModule,
+  UntypedFormControl,
+  UntypedFormGroup,
+  Validators,
 } from '@angular/forms';
 
 import { DaffButtonComponent } from '@daffodil/design/button';
-import {
-  DaffCheckboxSetComponent,
-  DaffCheckboxModule,
-} from '@daffodil/design/checkbox';
+import { DAFF_CHECKBOX_COMPONENTS } from '@daffodil/design/checkbox';
 
 @Component({
   selector: 'checkbox-set-example',
   templateUrl: './checkbox-set.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DaffCheckboxModule,
     ReactiveFormsModule,
     DaffButtonComponent,
+    DAFF_CHECKBOX_COMPONENTS,
   ],
 })
-export class CheckboxSetExampleComponent implements OnInit {
-
-  @ViewChild(DaffCheckboxSetComponent)
-  private checkboxSet: DaffCheckboxSetComponent;
-  checkboxArray = new FormArray([new FormControl(), new FormControl(), new FormControl()]);
-  selectedValues = [];
-
-  /**
-   * @docs-private
-   */
-  ngOnInit() {
-    this.checkboxArray.setValue([false, false, false]);
-  }
-  displayList() {
-    this.selectedValues = this.checkboxSet.getValues();
-  }
+export class CheckboxSetExampleComponent {
+  choices = new UntypedFormGroup({
+    choiceOne: new UntypedFormControl('', Validators.required),
+    choiceTwo: new UntypedFormControl('', Validators.required),
+    choiceThree: new UntypedFormControl('', Validators.required),
+  });
 }
