@@ -2,11 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import {
-  UntypedFormGroup,
-  UntypedFormControl,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 
 import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
 
@@ -20,9 +16,9 @@ import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
   ],
 })
 export class BasicRadioExampleComponent {
-  radioGroup = new UntypedFormGroup({
-    race: new UntypedFormControl('Zerg'),
-  });
+  value: any;
 
-  constructor() {}
+  update(val: any) {
+    this.value = val;
+  }
 }
