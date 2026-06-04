@@ -128,6 +128,7 @@ describe('@daffodil/cart/driver/magento | CartShippingInformationService', () =>
         __typename: 'Cart',
         shipping_addresses: [{
           __typename: 'CartShippingAddresses',
+          street: ['street'],
           selected_shipping_method: mockMagentoShippingMethod,
         }],
       },
