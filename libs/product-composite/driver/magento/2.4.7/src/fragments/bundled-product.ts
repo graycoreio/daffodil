@@ -25,6 +25,7 @@ fragment magentoBundledProduct on BundleProduct {
 			quantity
       position
 			product {
+				uid
 				stock_status
 				price_range {
 					maximum_price {

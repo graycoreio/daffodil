@@ -12,10 +12,14 @@ export class MockMagentoConfigurableCartItem extends MockMagentoCartItem impleme
   __typename = MagentoCartItemTypeEnum.Configurable;
   configurable_options = [
     {
+      configurable_product_option_uid: 'MQ==',
+      configurable_product_option_value_uid: 'Mg==',
       option_label: 'Color',
       value_label: 'Red',
     },
     {
+      configurable_product_option_uid: 'Mw==',
+      configurable_product_option_value_uid: 'NA==',
       option_label: 'Size',
       value_label: 'M',
     },

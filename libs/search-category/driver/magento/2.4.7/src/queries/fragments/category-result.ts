@@ -9,6 +9,7 @@ export const magentoSearchCategoryResultFragment = gql`
 		description
 		products {
 			items {
+				uid
 				sku
 			}
 		}
