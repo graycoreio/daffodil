@@ -28,7 +28,8 @@
   "homepage": "https://github.com/graycoreio/daffodil",
   "devDependencies": {
     "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
+    "@daffodil/driver": "0.0.0-PLACEHOLDER",
+    "@daffodil/jasmine": "0.0.0-PLACEHOLDER"
   },
   "description": "Platform-agnostic models, state management, and drivers for newsletter subscription features. Part of the Daffodil ecommerce framework."
 }
