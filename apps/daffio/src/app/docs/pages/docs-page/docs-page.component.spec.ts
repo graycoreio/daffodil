@@ -1,7 +1,6 @@
 import {
   Component,
   input,
-  ChangeDetectionStrategy,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -12,14 +11,11 @@ import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { provideMockStore } from '@ngrx/store/testing';
-import { cold } from 'jasmine-marbles';
 import { BehaviorSubject } from 'rxjs';
 
 import { DaffDocFactory } from '@daffodil/docs/testing';
-import {
-  DaffArticleDoc,
-  DaffDocType,
-} from '@daffodil/docs-compiler/contract';
+import { DaffDoc } from '@daffodil/docs-utils';
+import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffioDocsPageComponent } from './docs-page.component';
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
@@ -27,18 +23,17 @@ import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.
 
 @Component({
   selector: 'daffio-mock-content',
-  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-class MockContentComponent implements DaffioDocsDynamicContent<DaffArticleDoc> {
-  doc = input.required<DaffArticleDoc>();
+class MockContentComponent implements DaffioDocsDynamicContent {
+  doc = input<DaffDoc>();
 }
 
 describe('DaffioDocsPageComponent', () => {
   let component: DaffioDocsPageComponent;
   let fixture: ComponentFixture<DaffioDocsPageComponent>;
   let docFactory: DaffDocFactory;
-  let doc: DaffArticleDoc;
+  let doc: DaffDoc;
   const stubActivatedRoute = {
     data: new BehaviorSubject({}),
   };
@@ -79,7 +74,7 @@ describe('DaffioDocsPageComponent', () => {
 
     docFactory = TestBed.inject(DaffDocFactory);
 
-    doc = { ...docFactory.create(), type: DaffDocType.ARTICLE };
+    doc = docFactory.create();
 
     componentServiceSpy.getComponent.and.returnValue(MockContentComponent);
     fixture = TestBed.createComponent(DaffioDocsPageComponent);
@@ -93,8 +88,9 @@ describe('DaffioDocsPageComponent', () => {
   });
 
   it('should initialize `doc$` to the resolved doc from the activated route', () => {
-    const expected = cold('a', { a: doc });
-    expect(component.doc$).toBeObservable(expected);
+    runMarbles(({ expectObservable }) => {
+      expectObservable(component.doc$).toBe('a', { a: doc });
+    });
   });
 
   it('should render the dynamic component with the doc', () => {

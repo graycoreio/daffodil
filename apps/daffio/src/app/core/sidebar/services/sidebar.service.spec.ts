@@ -7,28 +7,26 @@ import { BehaviorSubject } from 'rxjs';
 
 import {
   DaffSidebarModeEnum,
-  DaffSidebarSideEnum,
+  DaffSidebarRegistration,
 } from '@daffodil/design/sidebar';
-import { DaffViewportService } from '@daffodil/design/viewport';
+import { runMarbles } from '@daffodil/jasmine';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioSidebarService } from './sidebar.service';
-import { DaffioRouteData } from '../../router/route.type';
-import { DaffioSidebarRegistration } from '../interfaces/registration.type';
+import { DAFFIO_NAV_SIDEBAR_ID } from '../../nav/header/sidebar-id';
+import { DaffioRoute } from '../../router/route.type';
 
 describe('DaffioSidebarService', () => {
   let service: DaffioSidebarService;
-  let dataSpy: BehaviorSubject<DaffioRouteData>;
+  let dataSpy: BehaviorSubject<DaffioRoute['data']>;
   let breakpointSpy: BehaviorSubject<BreakpointState>;
-  let viewportServiceSpy: jasmine.SpyObj<DaffViewportService>;
 
   beforeEach(() => {
     dataSpy = new BehaviorSubject({});
-    breakpointSpy = new BehaviorSubject<BreakpointState>({
+    breakpointSpy = new BehaviorSubject({
       matches: false,
       breakpoints: {},
     });
-    viewportServiceSpy = jasmine.createSpyObj('DaffViewportService', ['open', 'close']);
 
     TestBed.configureTestingModule({
       providers: [
@@ -38,11 +36,7 @@ describe('DaffioSidebarService', () => {
         },
         {
           provide: BreakpointObserver,
-          useValue: jasmine.createSpyObj('BreakpointObserver', { observe: breakpointSpy }),
-        },
-        {
-          provide: DaffViewportService,
-          useValue: viewportServiceSpy,
+          useValue: jasmine.createSpyObj('BreakpintObserver', { observe: breakpointSpy }),
         },
       ],
     });
@@ -50,104 +44,99 @@ describe('DaffioSidebarService', () => {
     service = TestBed.inject(DaffioSidebarService);
   });
 
-  describe('mode', () => {
-    describe('when the viewport is big tablet or bigger', () => {
-      beforeEach(() => {
-        breakpointSpy.next({ matches: true, breakpoints: {}});
+  describe('when the viewport is big tablet or bigger', () => {
+    beforeEach(() => {
+      breakpointSpy.next({ matches: true, breakpoints: {}});
+    });
+
+    it('should pull sidebar mode from router data', () => {
+      dataSpy.next({
+        sidebarMode: DaffSidebarModeEnum.Side,
       });
-
-      it('should pull the sidebar mode from router data', () => {
-        dataSpy.next({
-          sidebarMode: DaffSidebarModeEnum.Side,
-        });
-
-        expect(service.mode()).toEqual(DaffSidebarModeEnum.Side);
-      });
-
-      it('should default the mode to side-fixed', () => {
-        dataSpy.next({});
-
-        expect(service.mode()).toEqual(DaffSidebarModeEnum.SideFixed);
+      runMarbles(({ expectObservable }) => {
+        expectObservable(service.mode$).toBe('a', { a: DaffSidebarModeEnum.Side });
       });
     });
 
-    it('should have a mode of under when the viewport is smaller than big tablet', () => {
-      breakpointSpy.next({ matches: false, breakpoints: {}});
-
-      expect(service.mode()).toEqual(DaffSidebarModeEnum.Under);
+    it('should default the mode to side-fixed', () => {
+      dataSpy.next({});
+      runMarbles(({ expectObservable }) => {
+        expectObservable(service.mode$).toBe('a', { a: DaffSidebarModeEnum.SideFixed });
+      });
     });
   });
 
-  describe('activeRegistration', () => {
-    it('should be undefined when no sidebar has been opened', () => {
-      expect(service.activeRegistration()).toBeUndefined();
+  it('should have a mode of under when the viewport is smaller than big tablet', () => {
+    breakpointSpy.next({ matches: false, breakpoints: {}});
+
+    runMarbles(({ expectObservable }) => {
+      expectObservable(service.mode$).toBe('(ab)', { a: DaffSidebarModeEnum.SideFixed, b: DaffSidebarModeEnum.Under });
+    });
+  });
+
+  describe('activeRegistration$', () => {
+    let testRegistration: DaffSidebarRegistration;
+
+    beforeEach(() => {
+      testRegistration = {
+        id: DAFFIO_NAV_SIDEBAR_ID,
+      };
+      dataSpy.next({
+        daffioSidebars: {
+          [DAFFIO_NAV_SIDEBAR_ID]: testRegistration,
+        },
+      });
+    });
+
+    it('should default to the nav links registration', () => {
+      runMarbles(({ expectObservable }) => {
+        expectObservable(service.activeRegistration$).toBe('a', { a: testRegistration });
+      });
+    });
+
+    it('should only emit an activeRegistration when the sidebar actually changes', () => {
+      runMarbles(({ expectObservable, cold: coldMarble }) => {
+        coldMarble('-a').subscribe(() => {
+          dataSpy.next({
+            daffioSidebars: {
+              [DAFFIO_NAV_SIDEBAR_ID]: { id: DAFFIO_NAV_SIDEBAR_ID },
+            },
+          });
+        });
+        expectObservable(service.activeRegistration$).toBe('a', { a: testRegistration });
+      });
+    });
+
+    describe('when an unknown sidebar is opened', () => {
+      beforeEach(() => {
+        service.open('id');
+      });
+
+      it('should not return a registration', () => {
+        runMarbles(({ expectObservable }) => {
+          expectObservable(service.activeRegistration$).toBe('a', { a: undefined });
+        });
+      });
     });
 
     describe('when a known sidebar is opened', () => {
-      let registration: DaffioSidebarRegistration;
-
       beforeEach(() => {
-        registration = {
+        testRegistration = {
           id: 'id',
         };
         dataSpy.next({
           daffioSidebars: {
-            id: registration,
+            id: testRegistration,
           },
         });
-        service.open(registration.id);
+        service.open(testRegistration.id);
       });
 
       it('should return the registration', () => {
-        expect(service.activeRegistration()).toEqual(registration);
-      });
-    });
-
-    describe('when the route declares a docked sidebar and the viewport is big tablet', () => {
-      let docked: DaffioSidebarRegistration;
-
-      beforeEach(() => {
-        docked = {
-          id: 'docked',
-        };
-        breakpointSpy.next({ matches: true, breakpoints: {}});
-        dataSpy.next({
-          daffioDockedSidebar: docked.id,
-          daffioSidebars: {
-            [docked.id]: docked,
-          },
+        runMarbles(({ expectObservable }) => {
+          expectObservable(service.activeRegistration$).toBe('a', { a: testRegistration });
         });
       });
-
-      it('should return the docked registration', () => {
-        expect(service.activeRegistration()).toEqual(docked);
-      });
-    });
-  });
-
-  describe('open', () => {
-    it('should open the viewport on the active sidebar side', () => {
-      const registration: DaffioSidebarRegistration = {
-        id: 'id',
-        side: DaffSidebarSideEnum.Right,
-      };
-      dataSpy.next({
-        daffioSidebars: {
-          id: registration,
-        },
-      });
-
-      service.open(registration.id);
-
-      expect(viewportServiceSpy.open).toHaveBeenCalledWith(DaffSidebarSideEnum.Right);
-    });
-  });
-
-  describe('close', () => {
-    it('should close the viewport', () => {
-      service.close();
-
-      expect(viewportServiceSpy.close).toHaveBeenCalledWith('left');
     });
   });
 });

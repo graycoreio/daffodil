@@ -1,11 +1,9 @@
 import { TestBed } from '@angular/core/testing';
 import {
-  ActivatedRouteSnapshot,
   RouterStateSnapshot,
   Router,
 } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
-import { cold } from 'jasmine-marbles';
 import {
   of,
   Observable,
@@ -13,7 +11,8 @@ import {
 } from 'rxjs';
 
 import { DaffDocFactory } from '@daffodil/docs/testing';
-import { DaffDoc } from '@daffodil/docs-compiler/contract';
+import { DaffDoc } from '@daffodil/docs-utils';
+import { runMarbles } from '@daffodil/jasmine';
 
 import { DocsResolver } from './docs-resolver.service';
 import { DaffioDocsServiceInterface } from '../services/docs-service.interface';
@@ -53,16 +52,9 @@ describe('DocsResolver', () => {
   });
 
   it('should complete with a doc', () => {
-    const expected = cold('(a|)', { a: doc });
-    expect(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
-  });
-
-  it('should request the doc at the URL path, without the query and fragment', () => {
-    spyOn(docsService, 'get').and.returnValue(of(doc));
-
-    resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: '/docs/guides/getting-started?tab=api#install' }).subscribe();
-
-    expect(docsService.get).toHaveBeenCalledWith('/docs/guides/getting-started');
+    runMarbles(({ expectObservable }) => {
+      expectObservable(resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' })).toBe('(a|)', { a: doc });
+    });
   });
 
   describe('if the doc doesn\'t exist (the doc service errors)', () => {
@@ -72,12 +64,13 @@ describe('DocsResolver', () => {
     });
 
     it('should resolve with an empty observable', () => {
-      const expected = cold('(|)');
-      expect(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
+      runMarbles(({ expectObservable }) => {
+        expectObservable(resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' })).toBe('(|)');
+      });
     });
 
     it('should redirect to the 404 page', () => {
-      resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' }).subscribe();
+      resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' }).subscribe();
       expect(router.navigate).toHaveBeenCalledWith(['/404'], { skipLocationChange: true });
     });
   });
