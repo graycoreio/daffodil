@@ -637,6 +637,47 @@
         }
       }
     },
+		"cross-sell-products": {
+      "root": "libs/cross-sell-products",
+      "sourceRoot": "libs/cross-sell-products",
+      "projectType": "library",
+      "prefix": "@daffodil",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:ng-packagr",
+          "options": {
+            "tsConfig": "libs/cross-sell-products/tsconfig.lib.json",
+            "project": "libs/cross-sell-products/ng-package.json"
+          },
+          "configurations": {
+            "production": {
+              "project": "libs/cross-sell-products/ng-package.prod.json",
+              "tsConfig": "libs/cross-sell-products/tsconfig.lib.prod.json"
+            }
+          }
+        },
+        "test": {
+          "builder": "@angular/build:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "codeCoverage": true,
+            "tsConfig": "libs/cross-sell-products/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "libs/cross-sell-products/**/*.ts",
+              "libs/cross-sell-products/**/*.html"
+            ]
+          }
+        }
+      }
+    },
     "product-configurable": {
       "root": "libs/product-configurable",
       "sourceRoot": "libs/product-configurable",

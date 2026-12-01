@@ -1,0 +1,39 @@
+{
+  "extends": "../../tsconfig.json",
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@daffodil/*": [
+        "../../dist/*"
+      ],
+      "@daffodil/cross-sell-products": [
+        "./src"
+      ],
+      "@daffodil/cross-sell-products/state": [
+        "./state/src"
+      ],
+      "@daffodil/cross-sell-products/state/testing": [
+        "./state/testing/src"
+      ],
+      "@daffodil/cross-sell-products/driver": [
+        "./driver/src"
+      ],
+      "@daffodil/cross-sell-products/driver/magento/2.4.7": [
+        "./driver/magento/2.4.7/src"
+      ],
+      "@daffodil/cross-sell-products/driver/in-memory": [
+        "./driver/in-memory/src"
+      ],
+      "@daffodil/cross-sell-products/testing": [
+        "./testing/src"
+      ],
+    }
+  }
+}
