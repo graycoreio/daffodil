@@ -40,7 +40,8 @@
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
     "@ngrx/entity": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
+    "rxjs": "0.0.0-PLACEHOLDER",
+    "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
   "optionalDependencies": {
     "@apollo/client": "0.0.0-PLACEHOLDER",
@@ -54,5 +55,17 @@
     "@daffodil/cart": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@daffodil/product": "0.0.0-PLACEHOLDER"
+  },
+  "exports": {
+    "./driver/magento/auto": {
+      "cross-sell-products-magento-2.4.7": {
+        "types": "./types/daffodil-cross-sell-products-driver-magento-2.4.7.d.ts",
+        "default": "./fesm2022/daffodil-cross-sell-products-driver-magento-2.4.7.mjs"
+      },
+      "default": {
+        "types": "./types/daffodil-cross-sell-products-driver-magento-2.4.7.d.ts",
+        "default": "./fesm2022/daffodil-cross-sell-products-driver-magento-2.4.7.mjs"
+      }
+    }
   }
 }

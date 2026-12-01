@@ -657,12 +657,14 @@
           }
         },
         "test": {
-          "builder": "@angular-devkit/build-angular:karma",
+          "builder": "@angular/build:karma",
           "options": {
-            "main": "libs/cross-sell-products/test.ts",
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
             "codeCoverage": true,
-            "tsConfig": "libs/cross-sell-products/tsconfig.spec.json",
-            "karmaConfig": "libs/cross-sell-products/karma.conf.js"
+            "tsConfig": "libs/cross-sell-products/tsconfig.spec.json"
           }
         },
         "lint": {

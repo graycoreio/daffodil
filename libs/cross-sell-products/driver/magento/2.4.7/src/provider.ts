@@ -7,7 +7,7 @@ import { DaffCart } from '@daffodil/cart';
 import {
   provideDaffCartMagentoExtraCartFragmentFactories,
   provideDaffCartMagentoCartTransformFactories,
-} from '@daffodil/cart/driver/magento';
+} from '@daffodil/cart/driver/magento/2.4.7';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProduct } from '@daffodil/product';
 import {
@@ -15,7 +15,7 @@ import {
   DAFF_PRODUCT_MAGENTO_EXTRA_PRODUCT_PREVIEW_FRAGMENTS,
   DaffMagentoProductsTransformer,
   MAGENTO_PRODUCT_CONFIG_TOKEN,
-} from '@daffodil/product/driver/magento';
+} from '@daffodil/product/driver/magento/2.4.7';
 
 import { MagentoCartWithCrossSell } from './models/public_api';
 import { magentoCrossSellProductsFragment } from './queries/fragments/cross-sell-products';
