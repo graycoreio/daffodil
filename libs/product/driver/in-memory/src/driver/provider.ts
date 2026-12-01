@@ -4,6 +4,7 @@ import {
 } from '@angular/core';
 
 import {
+  DaffInMemoryBackendInterface,
   provideDaffInMemoryBackends,
   provideDaffInMemoryRoutableObjects,
 } from '@daffodil/driver/in-memory';
@@ -27,7 +28,7 @@ export const provideDaffProductInMemoryDriver = (): Array<Provider | Environment
   provideDaffProductTesting(),
   DaffInMemoryProductService,
   provideDaffProductDriver(DaffInMemoryProductService),
-  provideDaffInMemoryBackends(
+  provideDaffInMemoryBackends<DaffInMemoryBackendInterface>(
     DaffInMemoryBackendProductService,
     DaffInMemoryBackendProductCustomAttributeService,
   ),
