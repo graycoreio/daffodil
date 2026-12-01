@@ -7,11 +7,16 @@ import {
   provideDaffInMemoryBackends,
   provideDaffInMemoryRoutableObjects,
 } from '@daffodil/driver/in-memory';
-import { provideDaffProductDriver } from '@daffodil/product/driver';
+import {
+  provideDaffProductDriver,
+  provideDaffProductCustomAttributeDriver,
+} from '@daffodil/product/driver';
 import { provideDaffProductTesting } from '@daffodil/product/testing';
 
+import { DaffInMemoryProductCustomAttributeService } from './custom-attribute.service';
 import { DaffInMemoryProductService } from './product.service';
 import { daffProductInMemoryRoutableObjects } from './routable-objects.token';
+import { DaffInMemoryBackendProductCustomAttributeService } from '../backend/custom-attribute.service';
 import { DaffInMemoryBackendProductService } from '../backend/product.service';
 
 /**
@@ -22,6 +27,11 @@ export const provideDaffProductInMemoryDriver = (): Array<Provider | Environment
   provideDaffProductTesting(),
   DaffInMemoryProductService,
   provideDaffProductDriver(DaffInMemoryProductService),
-  provideDaffInMemoryBackends(DaffInMemoryBackendProductService),
+  provideDaffInMemoryBackends(
+    DaffInMemoryBackendProductService,
+    DaffInMemoryBackendProductCustomAttributeService,
+  ),
   provideDaffInMemoryRoutableObjects('PRODUCT', daffProductInMemoryRoutableObjects),
+  DaffInMemoryProductCustomAttributeService,
+  provideDaffProductCustomAttributeDriver(DaffInMemoryProductCustomAttributeService),
 ];
