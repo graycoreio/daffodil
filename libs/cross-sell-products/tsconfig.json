@@ -25,8 +25,8 @@
       "@daffodil/cross-sell-products/driver": [
         "./driver/src"
       ],
-      "@daffodil/cross-sell-products/driver/magento": [
-        "./driver/magento/src"
+      "@daffodil/cross-sell-products/driver/magento/2.4.7": [
+        "./driver/magento/2.4.7/src"
       ],
       "@daffodil/cross-sell-products/driver/in-memory": [
         "./driver/in-memory/src"
