@@ -8,15 +8,17 @@ import {
 import { DaffTestingCartDriverModule } from '@daffodil/cart/driver/testing';
 import {
   DAFF_CART_STORE_FEATURE_KEY ,
+  DaffCartStateModule,
   DaffResolveCartSuccess,
 } from '@daffodil/cart/state';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import {
-  DaffCrossSellProductStateModule,
+  provideDaffCrossSellState,
   DaffCrossSellProductStateRootSlice,
 } from '@daffodil/cross-sell-products/state';
 import { DaffCartWithCrossSellProductsFactory } from '@daffodil/cross-sell-products/testing';
 import { DaffProductTestingDriverModule } from '@daffodil/product/driver/testing';
+import { DaffProductStateModule } from '@daffodil/product/state';
 
 describe('@daffodil/cross-sell-products/state | Deduping CrossSell Products Only from Product Reducers', () => {
   let store: Store<DaffCrossSellProductStateRootSlice>;
@@ -28,9 +30,13 @@ describe('@daffodil/cross-sell-products/state | Deduping CrossSell Products Only
       imports: [
         StoreModule.forRoot({}),
         EffectsModule.forRoot(),
-        DaffCrossSellProductStateModule,
         DaffProductTestingDriverModule.forRoot(),
         DaffTestingCartDriverModule.forRoot(),
+        DaffCartStateModule,
+        DaffProductStateModule,
+      ],
+      providers: [
+        provideDaffCrossSellState(),
       ],
     });
 

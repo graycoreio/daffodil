@@ -8,15 +8,21 @@ import {
 import { cold } from 'jasmine-marbles';
 
 import { DaffTestingCartDriverModule } from '@daffodil/cart/driver/testing';
-import { DaffResolveCartSuccess } from '@daffodil/cart/state';
+import {
+  DaffCartStateModule,
+  DaffResolveCartSuccess,
+} from '@daffodil/cart/state';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import {
-  DaffCrossSellProductStateModule,
+  provideDaffCrossSellState,
   DaffCrossSellProductStateRootSlice,
 } from '@daffodil/cross-sell-products/state';
 import { DaffCartWithCrossSellProductsFactory } from '@daffodil/cross-sell-products/testing';
 import { DaffProductTestingDriverModule } from '@daffodil/product/driver/testing';
-import { DAFF_PRODUCT_STORE_FEATURE_KEY } from '@daffodil/product/state';
+import {
+  DAFF_PRODUCT_STORE_FEATURE_KEY,
+  DaffProductStateModule,
+} from '@daffodil/product/state';
 
 import { getDaffCrossSellProductsPageSelectors } from './selectors';
 
@@ -34,9 +40,13 @@ describe('selectCrossSellProductsState', () => {
       imports: [
         StoreModule.forRoot({}),
         EffectsModule.forRoot(),
-        DaffCrossSellProductStateModule,
         DaffProductTestingDriverModule.forRoot(),
         DaffTestingCartDriverModule.forRoot(),
+        DaffCartStateModule,
+        DaffProductStateModule,
+      ],
+      providers: [
+        provideDaffCrossSellState(),
       ],
     });
 
