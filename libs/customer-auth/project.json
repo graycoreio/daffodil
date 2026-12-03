@@ -6,7 +6,7 @@
   "prefix": "@daffodil",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "executor": "@angular/build:ng-packagr",
       "options": {
         "tsConfig": "libs/customer-auth/tsconfig.lib.json",
         "project": "libs/customer-auth/ng-package.json"

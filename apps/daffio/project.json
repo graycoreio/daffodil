@@ -153,7 +153,7 @@
       "defaultConfiguration": "production"
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "options": {
         "allowedHosts": [
           ".githubpreview.dev"
@@ -173,7 +173,7 @@
       "defaultConfiguration": "development"
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "@daffodil/daffio:build-app"
       }
@@ -229,19 +229,6 @@
           "target": "build"
         }
       ]
-    },
-    "serve-ssr": {
-      "executor": "@angular-devkit/build-angular:ssr-dev-server",
-      "options": {
-        "browserTarget": "@daffodil/daffio:build-app",
-        "serverTarget": "@daffodil/daffio:server"
-      },
-      "configurations": {
-        "production": {
-          "browserTarget": "@daffodil/daffio:build-app:production",
-          "serverTarget": "@daffodil/daffio:server:production"
-        }
-      }
     },
     "generateSitemap": {
       "executor": "./dist/builders:generateSitemap",

@@ -6,7 +6,7 @@
   "prefix": "@daffodil",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "executor": "@angular/build:ng-packagr",
       "options": {
         "tsConfig": "libs/contact/tsconfig.lib.json",
         "project": "libs/contact/ng-package.json"

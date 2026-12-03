@@ -6,7 +6,7 @@
   "prefix": "@daffodil",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "executor": "@angular/build:ng-packagr",
       "options": {
         "tsConfig": "libs/customer-payment-authorizenet/tsconfig.lib.json",
         "project": "libs/customer-payment-authorizenet/ng-package.json"

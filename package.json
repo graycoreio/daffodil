@@ -51,7 +51,6 @@
   },
   "devDependencies": {
     "@angular-devkit/architect": "^0.2202.5",
-    "@angular-devkit/build-angular": "^22",
     "@angular-devkit/core": "^22",
     "@angular-devkit/schematics": "^22",
     "@angular-eslint/builder": "^22",

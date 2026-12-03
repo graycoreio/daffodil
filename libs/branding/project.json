@@ -6,7 +6,7 @@
   "prefix": "daff-branding",
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "executor": "@angular/build:ng-packagr",
       "options": {
         "tsConfig": "libs/branding/tsconfig.lib.json",
         "project": "libs/branding/ng-package.json"
