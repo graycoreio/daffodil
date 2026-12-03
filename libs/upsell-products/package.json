@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/upsell-products",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/upsell-products"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for upsell products, extending @daffodil/product. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/upsell-products"
-  },
-  "scripts": {
-    "build": "ng build upsell-products --configuration production",
-    "lint": "cd ../.. && ng lint upsell-products",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test upsell-products --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/upsell-products && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

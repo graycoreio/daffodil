@@ -1,0 +1,61 @@
+{
+  "name": "@daffodil/payment",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/payment",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/payment/tsconfig.lib.json",
+        "project": "libs/payment/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "project": "libs/payment/ng-package.prod.json",
+          "tsConfig": "libs/payment/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/payment"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "libs/payment/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/payment/package.json",
+          "libs/payment/**/*.ts",
+          "libs/payment/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/payment:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/payment && npm publish --access=public",
+        "cwd": "libs/payment"
+      }
+    }
+  }
+}

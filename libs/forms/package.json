@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/forms",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/forms"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Reusable form utilities and validators for Angular forms. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -19,13 +10,6 @@
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/graycoreio/daffodil/issues"
-  },
-  "scripts": {
-    "build": "ng build forms --configuration production",
-    "lint": "cd ../.. && ng lint forms",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test forms --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/forms && npm publish --access=public"
   },
   "peerDependencies": {
     "@angular/common": "0.0.0-PLACEHOLDER",

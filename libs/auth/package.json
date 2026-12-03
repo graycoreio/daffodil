@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/auth",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/auth"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for user authentication and access token management. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/auth"
-  },
-  "scripts": {
-    "build": "ng build auth --configuration production",
-    "lint": "cd ../.. && ng lint auth",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test auth --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/auth && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

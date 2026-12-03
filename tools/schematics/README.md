@@ -90,7 +90,7 @@ If you choose custom backend, you'll need to implement the necessary driver serv
 To build this schematic package:
 
 ```bash
-npm run build:schematics
+npx nx run @daffodil/commerce:build
 ```
 
 To test locally:

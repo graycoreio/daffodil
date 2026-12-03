@@ -84,7 +84,7 @@ export const appConfig: ApplicationConfig = {
     provideDaffRouterDataServiceConfig(daffioRouterDataServiceConfig),
     provideDaffioSidebarFeature(),
     provideScrollOffset(),
-    // Font Awesome's styles are loaded globally from angular.json instead of
+    // Font Awesome's styles are loaded globally from project.json instead of
     // being inlined into every prerendered page.
     provideAppInitializer(() => {
       inject(FaConfig).autoAddCss = false;

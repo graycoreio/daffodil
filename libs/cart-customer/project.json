@@ -1,0 +1,62 @@
+{
+  "name": "@daffodil/cart-customer",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/cart-customer",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/cart-customer/tsconfig.lib.json",
+        "project": "libs/cart-customer/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "project": "libs/cart-customer/ng-package.prod.json",
+          "tsConfig": "libs/cart-customer/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/cart-customer"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "codeCoverage": true,
+        "tsConfig": "libs/cart-customer/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/cart-customer/package.json",
+          "libs/cart-customer/**/*.ts",
+          "libs/cart-customer/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/cart-customer:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/cart-customer && npm publish --access=public",
+        "cwd": "libs/cart-customer"
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "eslint-plugin-daff-packages",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/eslint/daff-packages",
+  "projectType": "library",
+  "targets": {
+    "build:copy-package": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "shx cp package.json ../../../dist/eslint/daff-packages/package.json",
+        "cwd": "tools/eslint/daff-packages"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/eslint/daff-packages"
+      ],
+      "options": {
+        "commands": [
+          "tsc -p tsconfig.build.json",
+          "shx cp package.json ../../../dist/eslint/daff-packages/package.json"
+        ],
+        "parallel": false,
+        "cwd": "tools/eslint/daff-packages"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run",
+        "cwd": "tools/eslint/daff-packages"
+      }
+    }
+  }
+}

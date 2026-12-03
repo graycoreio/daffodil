@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/newsletter",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/newsletter"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "peerDependencies": {
     "@angular/common": "0.0.0-PLACEHOLDER",
@@ -38,13 +29,6 @@
   "devDependencies": {
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
-  },
-  "scripts": {
-    "build": "ng build newsletter --configuration production",
-    "lint": "cd ../.. && ng lint newsletter",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test newsletter --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/newsletter && npm publish --access=public"
   },
   "description": "Platform-agnostic models, state management, and drivers for newsletter subscription features. Part of the Daffodil ecommerce framework."
 }

@@ -1,0 +1,240 @@
+{
+  "name": "@daffodil/demo",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/demo/src",
+  "projectType": "application",
+  "targets": {
+    "generateFragmentTypes": {
+      "executor": "@daffodil/builders:generateFragmentTypes",
+      "options": {
+        "url": "",
+        "path": ""
+      },
+      "configurations": {
+        "magento-local": {
+          "url": "https://magento2.test/graphql",
+          "path": "apps/demo/src/app/drivers/magento/fragmentTypes.json"
+        }
+      }
+    },
+    "build": {
+      "executor": "@angular/build:application",
+      "options": {
+        "outputPath": "dist/apps/demo",
+        "index": "apps/demo/src/index.html",
+        "browser": "apps/demo/src/main.ts",
+        "server": "apps/demo/src/main.server.ts",
+        "ssr": {
+          "entry": "apps/demo/server/server.ts"
+        },
+        "outputMode": "server",
+        "polyfills": [
+          "zone.js"
+        ],
+        "tsConfig": "apps/demo/tsconfig.app.json",
+        "assets": [
+          "apps/demo/src/assets",
+          "apps/demo/src/favicon.ico",
+          {
+            "glob": "**/*",
+            "input": "libs/product/assets/",
+            "output": "/assets/"
+          }
+        ],
+        "styles": [
+          "apps/demo/src/scss/styles.scss"
+        ],
+        "stylePreprocessorOptions": {
+          "includePaths": [
+            "apps/demo/src/scss"
+          ]
+        },
+        "scripts": []
+      },
+      "configurations": {
+        "libs": {
+          "tsConfig": "apps/demo/tsconfig.dev.json"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "fileReplacements": [
+            {
+              "replace": "apps/demo/src/app/drivers/driver.providers.ts",
+              "with": "apps/demo/src/app/drivers/in-memory.providers.ts"
+            }
+          ]
+        },
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "outputHashing": "all",
+          "fileReplacements": [
+            {
+              "replace": "apps/demo/src/environments/environment.ts",
+              "with": "apps/demo/src/environments/environment.prod.ts"
+            },
+            {
+              "replace": "apps/demo/src/app/drivers/driver.providers.ts",
+              "with": "apps/demo/src/app/drivers/in-memory.providers.ts"
+            }
+          ]
+        },
+        "magento": {
+          "fileReplacements": [
+            {
+              "replace": "apps/demo/src/environments/environment.ts",
+              "with": "apps/demo/src/environments/environment.magento.ts"
+            },
+            {
+              "replace": "apps/demo/src/app/drivers/driver.providers.ts",
+              "with": "apps/demo/src/app/drivers/magento.providers.ts"
+            }
+          ]
+        },
+        "venia": {
+          "fileReplacements": [
+            {
+              "replace": "apps/demo/src/environments/environment.ts",
+              "with": "apps/demo/src/environments/environment.venia.ts"
+            },
+            {
+              "replace": "apps/demo/src/app/drivers/driver.providers.ts",
+              "with": "apps/demo/src/app/drivers/magento.providers.ts"
+            }
+          ]
+        },
+        "shopify": {
+          "fileReplacements": [
+            {
+              "replace": "apps/demo/src/environments/environment.ts",
+              "with": "apps/demo/src/environments/environment.shopify.ts"
+            },
+            {
+              "replace": "apps/demo/src/app/drivers/driver.providers.ts",
+              "with": "apps/demo/src/app/drivers/shopify.providers.ts"
+            }
+          ]
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/apps/demo"
+      ]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "allowedHosts": [
+          ".githubpreview.dev"
+        ]
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "@daffodil/demo:build:production"
+        },
+        "development": {
+          "buildTarget": "@daffodil/demo:build:development"
+        },
+        "dev-libs": {
+          "buildTarget": "@daffodil/demo:build:development,libs"
+        },
+        "magento": {
+          "buildTarget": "@daffodil/demo:build:magento"
+        },
+        "venia": {
+          "buildTarget": "@daffodil/demo:build:venia"
+        },
+        "shopify": {
+          "buildTarget": "@daffodil/demo:build:development,shopify"
+        }
+      }
+    },
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "buildTarget": "@daffodil/demo:build"
+      }
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "codeCoverage": true,
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "apps/demo/tsconfig.spec.json",
+        "scripts": [],
+        "styles": [
+          "apps/demo/src/scss/styles.scss"
+        ],
+        "stylePreprocessorOptions": {
+          "includePaths": [
+            "apps/demo/src/scss"
+          ]
+        },
+        "assets": [
+          "apps/demo/src/assets",
+          "apps/demo/src/favicon.ico"
+        ],
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/demo/**/*.ts",
+          "apps/demo/**/*.html"
+        ],
+        "eslintConfig": "apps/demo/eslint.config.mts"
+      },
+      "dependsOn": [
+        "lint:scss",
+        {
+          "projects": [
+            "@daffodil/eslint-config"
+          ],
+          "target": "build"
+        }
+      ]
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/demo:lint --fix"
+      }
+    },
+    "serve:ssr": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build"
+      ],
+      "options": {
+        "command": "NG_ALLOWED_HOSTS=localhost node ../../dist/apps/demo/server/server.mjs",
+        "cwd": "apps/demo"
+      }
+    },
+    "lint:scss": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "stylelint **/*.scss",
+        "cwd": "apps/demo"
+      }
+    }
+  }
+}

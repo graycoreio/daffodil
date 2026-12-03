@@ -1,0 +1,63 @@
+{
+  "name": "@daffodil/router-store",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/router-store/src",
+  "projectType": "library",
+  "prefix": "daff",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "project": "libs/router-store/ng-package.json",
+        "tsConfig": "libs/router-store/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/router-store/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/router-store/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/router-store"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "tsConfig": "libs/router-store/tsconfig.spec.json",
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "browsers": "ChromeHeadless",
+        "watch": false
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/router-store/package.json",
+          "libs/router-store/**/*.ts",
+          "libs/router-store/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/router-store:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/router-store && npm publish --access=public",
+        "cwd": "libs/router-store"
+      }
+    }
+  }
+}

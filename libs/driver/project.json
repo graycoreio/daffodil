@@ -1,0 +1,77 @@
+{
+  "name": "@daffodil/driver",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/driver",
+  "projectType": "library",
+  "prefix": "daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/driver/tsconfig.lib.json",
+        "project": "libs/driver/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "project": "libs/driver/ng-package.prod.json",
+          "tsConfig": "libs/driver/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/driver"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "codeCoverage": true,
+        "tsConfig": "libs/driver/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/driver/package.json",
+          "libs/driver/**/*.ts",
+          "libs/driver/**/*.html"
+        ],
+        "eslintConfig": "libs/driver/eslint.config.mts"
+      }
+    },
+    "generateFragmentTypes": {
+      "executor": "@daffodil/builders:generateFragmentTypes",
+      "options": {
+        "url": "https://demo.mage-os.org/graphql",
+        "path": "libs/driver/magento/2.4.7/src/schema/introspection.json"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/driver:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/driver && npm publish --access=public",
+        "cwd": "libs/driver"
+      }
+    },
+    "shopify:codegen:generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "graphql-codegen -c shopify-codegen.config.ts",
+        "cwd": "libs/driver"
+      }
+    }
+  }
+}

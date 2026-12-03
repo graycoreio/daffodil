@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/category",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/category"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for retrieving and interacting with ecommerce categories. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/category"
-  },
-  "scripts": {
-    "build": "ng build category --configuration production",
-    "lint": "cd ../.. && ng lint category",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test category --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/category && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

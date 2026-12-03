@@ -1,0 +1,58 @@
+{
+  "name": "@daffodil/docs",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/docs",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/docs/tsconfig.lib.json",
+        "project": "libs/docs/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/docs/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/docs"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "libs/docs/tsconfig.spec.json",
+        "stylePreprocessorOptions": {
+          "includePaths": [
+            "dist/design/scss"
+          ]
+        },
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/docs/package.json",
+          "libs/docs/**/*.ts",
+          "libs/docs/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/docs:lint --fix"
+      }
+    }
+  }
+}

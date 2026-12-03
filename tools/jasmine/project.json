@@ -1,0 +1,39 @@
+{
+  "name": "@daffodil/jasmine",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/jasmine",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/jasmine"
+      ],
+      "options": {
+        "command": "tsc",
+        "cwd": "tools/jasmine"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint",
+        "cwd": "tools/jasmine"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint --fix",
+        "cwd": "tools/jasmine"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "NODE_OPTIONS=\"--no-experimental-strip-types\" ts-node --project tsconfig.spec.json -r tsconfig-paths/register ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json",
+        "cwd": "tools/jasmine"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "@daffodil/core",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/core",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/core/tsconfig.lib.json",
+        "project": "libs/core/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "project": "libs/core/ng-package.prod.json",
+          "tsConfig": "libs/core/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/core"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "main": "libs/core/test.ts",
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "codeCoverage": true,
+        "tsConfig": "libs/core/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/core/package.json",
+          "libs/core/**/*.ts",
+          "libs/core/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/core:lint --fix"
+      }
+    },
+    "reportcoverage": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "(../../cc-test-reporter format-coverage -t lcov -o ../../coverage/cc.core.json ../../coverage/libs/core/lcov.info)",
+        "cwd": "libs/core"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/core && npm publish --access=public",
+        "cwd": "libs/core"
+      }
+    }
+  }
+}

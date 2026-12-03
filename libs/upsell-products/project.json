@@ -1,0 +1,62 @@
+{
+  "name": "@daffodil/upsell-products",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/upsell-products",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/upsell-products/tsconfig.lib.json",
+        "project": "libs/upsell-products/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "project": "libs/upsell-products/ng-package.prod.json",
+          "tsConfig": "libs/upsell-products/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/upsell-products"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "codeCoverage": true,
+        "tsConfig": "libs/upsell-products/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/upsell-products/package.json",
+          "libs/upsell-products/**/*.ts",
+          "libs/upsell-products/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/upsell-products:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/upsell-products && npm publish --access=public",
+        "cwd": "libs/upsell-products"
+      }
+    }
+  }
+}

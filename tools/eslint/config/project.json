@@ -1,0 +1,37 @@
+{
+  "name": "@daffodil/eslint-config",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/eslint/config",
+  "projectType": "library",
+  "targets": {
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../../dist/eslint-config && npm publish --access=public",
+        "cwd": "tools/eslint/config"
+      }
+    },
+    "build:copy-package": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "shx cp package.json ../../../dist/eslint-config/package.json",
+        "cwd": "tools/eslint/config"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/eslint-config"
+      ],
+      "options": {
+        "commands": [
+          "rm -rf ../../../dist/eslint-config",
+          "tsc -p tsconfig.json",
+          "shx cp package.json ../../../dist/eslint-config/package.json"
+        ],
+        "parallel": false,
+        "cwd": "tools/eslint/config"
+      }
+    }
+  }
+}

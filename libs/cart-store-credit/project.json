@@ -1,0 +1,60 @@
+{
+  "name": "@daffodil/cart-store-credit",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/cart-store-credit",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/cart-store-credit/tsconfig.lib.json",
+        "project": "libs/cart-store-credit/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/cart-store-credit/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/cart-store-credit"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "libs/cart-store-credit/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/cart-store-credit/package.json",
+          "libs/cart-store-credit/**/*.ts",
+          "libs/cart-store-credit/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/cart-store-credit:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/cart-store-credit && npm publish --access=public",
+        "cwd": "libs/cart-store-credit"
+      }
+    }
+  }
+}

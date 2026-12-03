@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/driver",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/driver"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Base driver interfaces and utilities for connecting Daffodil to ecommerce platforms. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -19,15 +10,6 @@
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/graycoreio/daffodil/issues"
-  },
-  "scripts": {
-    "build": "ng build driver --configuration production",
-    "test": "ng test driver --watch=false --browsers=ChromeHeadless",
-    "lint": "cd ../.. && ng lint driver",
-    "lint:fix": "npm run lint -- --fix",
-    "publish": "cd ../../dist/driver && npm publish --access=public",
-    "generateFragmentTypes": "ng run driver:generateFragmentTypes",
-    "shopify:codegen:generate": "graphql-codegen -c shopify-codegen.config.ts"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "optionalDependencies": {

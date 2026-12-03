@@ -1,0 +1,44 @@
+{
+  "name": "@daffodil/design-examples",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design-examples",
+  "projectType": "library",
+  "prefix": "lib",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "project": "libs/design-examples/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/design-examples/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/design-examples/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/design-examples"
+      ]
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/design-examples/package.json",
+          "libs/design-examples/**/*.ts",
+          "libs/design-examples/**/*.html"
+        ],
+        "eslintConfig": "libs/design-examples/eslint.config.mts"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/design-examples:lint --fix"
+      }
+    }
+  }
+}

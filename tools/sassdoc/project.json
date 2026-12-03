@@ -1,0 +1,54 @@
+{
+  "name": "@daffodil/tools-sassdoc",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/sassdoc",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "inputs": [
+        "default",
+        "^default",
+        "notSpec",
+        "^notSpec",
+        "sharedGlobals",
+        "{workspaceRoot}/libs/design/scss/**/*.scss"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/docs-assets/sassdoc/*"
+      ],
+      "options": {
+        "command": "tsx run.ts",
+        "cwd": "tools/sassdoc"
+      }
+    },
+    "watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nodemon --watch '../../libs/design/**/*.scss' --exec 'tsx run.ts'",
+        "cwd": "tools/sassdoc"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint .",
+        "cwd": "tools/sassdoc"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint . --fix",
+        "cwd": "tools/sassdoc"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx src/value-parser.spec.ts",
+        "cwd": "tools/sassdoc"
+      }
+    }
+  }
+}

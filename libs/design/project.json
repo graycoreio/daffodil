@@ -1,0 +1,101 @@
+{
+  "name": "@daffodil/design",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/design",
+  "projectType": "library",
+  "prefix": "daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/design/tsconfig.lib.json",
+        "project": "libs/design/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/design/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/design"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "codeCoverage": true,
+        "tsConfig": "libs/design/tsconfig.spec.json",
+        "stylePreprocessorOptions": {
+          "includePaths": [
+            "libs/design/scss"
+          ]
+        },
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      },
+      "dependsOn": [
+        "build",
+        "test:scss"
+      ]
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/design/package.json",
+          "libs/design/**/*.ts",
+          "libs/design/**/*.html"
+        ],
+        "eslintConfig": "libs/design/eslint.config.mts"
+      },
+      "dependsOn": [
+        "lint:scss",
+        {
+          "projects": [
+            "@daffodil/eslint-config"
+          ],
+          "target": "build"
+        }
+      ]
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/design:lint --fix"
+      }
+    },
+    "lint:scss": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "stylelint '**/*.scss' '!**/examples/**'",
+        "cwd": "libs/design"
+      }
+    },
+    "lint:scss:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "stylelint '**/*.scss' '!**/examples/**' --fix",
+        "cwd": "libs/design"
+      }
+    },
+    "test:scss": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "jasmine scss/test_scss.js",
+        "cwd": "libs/design"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/design && npm publish --access=public",
+        "cwd": "libs/design"
+      }
+    }
+  }
+}

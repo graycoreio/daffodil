@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/product-configurable",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/product-configurable"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for configurable product types, extending @daffodil/product. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/product-configurable"
-  },
-  "scripts": {
-    "build": "ng build product-configurable --configuration production",
-    "lint": "cd ../.. && ng lint product-configurable",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test product-configurable --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/product-configurable && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/related-products",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/related-products"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for related products, extending @daffodil/product. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/related-products"
-  },
-  "scripts": {
-    "build": "ng build related-products --configuration production",
-    "lint": "cd ../.. && ng lint related-products",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test related-products --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/related-products && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

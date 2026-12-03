@@ -64,7 +64,7 @@ npx nx @graycore/nx-remote-cache
 To turn the remote cache off, set `NX_REMOTE_CACHE=off` (e.g. in a git-ignored `.env` at the repository root), then run `npx nx daemon --stop`.
 
 ## Running unit tests
-Much like builds, we utilize Lerna and the Angular CLI to run our tests.
+Much like builds, we use Nx to run our tests.
 
 ### Full Test Suite
 To run the full suite
@@ -77,7 +77,7 @@ npx nx run-many -t test
 If you want to run a single project or library's test suite
 
 ```bash
-npx ng test [libName/appName]
+npx nx test @daffodil/[libName/appName]
 ```
 
 ## Reference

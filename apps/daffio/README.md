@@ -11,12 +11,12 @@ npx nx run @daffodil/daffio:build
 ```
 3. Serve app:
 ```bash 
-npx ng serve daffio
+npx nx serve @daffodil/daffio
 ```
 
 If you're using a dev container, you'll need to run:
 ```bash
-npx ng serve daffio --host 0.0.0.0
+npx nx serve @daffodil/daffio --host 0.0.0.0
 ```
 
 4. Navigate to `localhost:4200` in your browser of choice
@@ -27,12 +27,12 @@ Daff.io is the web application that explains the features of `@daffodil` and hou
 ### Contributing to daff.io
 Generally speaking, you don't want to depend directly on the source of a dependency when developing, as that can cause unexpected issues at build and deployment time, as well as downstream effects for the developers that depend on your libraries. Yet, there are instances when quick development cycles that don't require a full rebuild can drastically improve development efficiency. E.g. changing styles in a component library.
 
-For this reason, we have opted to create a secondary project `daffio-dev` which depends directly on the `@daffodil` libraries source. This can be utilized for rapid feature prototyping, but should be used sparingly.
+For this reason, the `serve` target has a `dev-libs` configuration which depends directly on the `@daffodil` libraries source. This can be utilized for rapid feature prototyping, but should be used sparingly.
 
-> daffio-dev does not support `lint`ing or `build`ing, it only serves the purposes of the internal `@daffodil` development team.
+> `dev-libs` does not support `lint`ing or `build`ing, it only serves the purposes of the internal `@daffodil` development team.
 
 You can run this project via:
 
 ```bash
-ng serve --project=daffio-dev
+npx nx run @daffodil/daffio:serve:dev-libs
 ```

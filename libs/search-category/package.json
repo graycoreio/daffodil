@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/search-category",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/search-category"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for category search, extending @daffodil/search. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/search-category"
-  },
-  "scripts": {
-    "build": "ng build search-category --configuration production",
-    "lint": "cd ../.. && ng lint search-category",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test search-category --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/search-category && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

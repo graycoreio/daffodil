@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/search-product-configurable",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/search-product-configurable"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Configurable product search functionality, extending @daffodil/search. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/search-product-configurable"
-  },
-  "scripts": {
-    "build": "ng build search-product-configurable --configuration production",
-    "lint": "cd ../.. && ng lint search-product-configurable",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test search-product-configurable --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/search-product-configurable && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

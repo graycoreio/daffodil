@@ -1,0 +1,70 @@
+{
+  "name": "@daffodil/dev-tools",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/dev-tools/src",
+  "projectType": "library",
+  "prefix": "daff",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "project": "libs/dev-tools/ng-package.json",
+        "tsConfig": "libs/dev-tools/tsconfig.lib.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/dev-tools/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/dev-tools/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/dev-tools"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "libs/dev-tools/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/dev-tools/package.json",
+          "libs/dev-tools/**/*.ts",
+          "libs/dev-tools/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/dev-tools:lint --fix"
+      }
+    },
+    "pack": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/dev-tools && rm -f *.tgz && npm pack",
+        "cwd": "libs/dev-tools"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/dev-tools && npm publish --access=public",
+        "cwd": "libs/dev-tools"
+      }
+    }
+  }
+}

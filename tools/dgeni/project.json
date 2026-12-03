@@ -1,0 +1,61 @@
+{
+  "name": "@daffodil/tools-dgeni",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/dgeni",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "inputs": [
+        "default",
+        "^default",
+        "notSpec",
+        "^notSpec",
+        "sharedGlobals",
+        "docs"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/docs-assets/docs"
+      ],
+      "options": {
+        "command": "ts-node -r tsconfig-paths/register build",
+        "cwd": "tools/dgeni"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint .",
+        "cwd": "tools/dgeni"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint . --fix",
+        "cwd": "tools/dgeni"
+      }
+    },
+    "watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node-dev --watch='../../libs/**/*' --respawn --debounce 100 -r tsconfig-paths/register build",
+        "cwd": "tools/dgeni"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "NODE_OPTIONS=\"--no-experimental-strip-types\" ts-node -r tsconfig-paths/register ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json",
+        "cwd": "tools/dgeni"
+      }
+    },
+    "test:watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node-dev --respawn --debounce 100 -r tsconfig-paths/register ../../node_modules/.bin/jasmine --config=jasmine.json",
+        "cwd": "tools/dgeni"
+      }
+    }
+  }
+}

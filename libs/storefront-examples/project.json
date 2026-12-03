@@ -1,0 +1,44 @@
+{
+  "name": "@daffodil/storefront-examples",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/storefront-examples",
+  "projectType": "library",
+  "prefix": "lib",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "project": "libs/storefront-examples/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/storefront-examples/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/storefront-examples/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/storefront-examples"
+      ]
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/storefront-examples/package.json",
+          "libs/storefront-examples/**/*.ts",
+          "libs/storefront-examples/**/*.html"
+        ],
+        "eslintConfig": "libs/storefront-examples/eslint.config.mts"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/storefront-examples:lint --fix"
+      }
+    }
+  }
+}

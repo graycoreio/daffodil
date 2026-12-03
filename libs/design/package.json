@@ -1,30 +1,10 @@
 {
   "name": "@daffodil/design",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/design"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "author": "Graycore LLC",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/graycoreio/daffodil/issues"
-  },
-  "scripts": {
-    "build": "ng build design --configuration production",
-    "lint": "npm run lint:scss && cd ../.. && ng lint design",
-    "lint:scss": "stylelint '**/*.scss' '!**/examples/**'",
-    "lint:scss:fix": "npm run lint:scss -- --fix",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "npm run test:scss && npm run test:angular",
-    "test:scss": "jasmine scss/test_scss.js",
-    "test:angular": "ng test design --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/design && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "description": "An Angular component library built to support ecommerce applications with accessible UI components and theming. Part of the Daffodil ecommerce framework.",

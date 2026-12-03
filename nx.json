@@ -9,7 +9,6 @@
 		"notSpec": ["!{projectRoot}/**/*.spec.{ts,tsx}"],
 		"notIndex": ["!{projectRoot}/**/index.json"],
 		"sharedGlobals": [
-			"{workspaceRoot}/angular.json",
 			"{workspaceRoot}/tsconfig.json",
 			"{workspaceRoot}/lerna.json",
 			"{workspaceRoot}/package-lock.json",

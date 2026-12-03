@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/search-product",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/search-product"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for product search, extending @daffodil/search. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/search-product"
-  },
-  "scripts": {
-    "build": "ng build search-product --configuration production",
-    "lint": "cd ../.. && ng lint search-product",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test search-product --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/search-product && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

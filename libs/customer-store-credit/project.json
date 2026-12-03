@@ -1,0 +1,60 @@
+{
+  "name": "@daffodil/customer-store-credit",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/customer-store-credit",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/customer-store-credit/tsconfig.lib.json",
+        "project": "libs/customer-store-credit/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/customer-store-credit/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/customer-store-credit"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "libs/customer-store-credit/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/customer-store-credit/package.json",
+          "libs/customer-store-credit/**/*.ts",
+          "libs/customer-store-credit/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/customer-store-credit:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/customer-store-credit && npm publish --access=public",
+        "cwd": "libs/customer-store-credit"
+      }
+    }
+  }
+}

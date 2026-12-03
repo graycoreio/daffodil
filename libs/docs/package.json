@@ -1,15 +1,6 @@
 {
   "name": "@daffodil/docs",
   "private": true,
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/docs"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Utilities for generating Daffodil documentation pages. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -20,12 +11,6 @@
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/graycoreio/daffodil/issues"
-  },
-  "scripts": {
-    "build": "ng build docs --configuration production",
-    "lint": "cd ../.. && ng lint docs",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test docs --watch=false --browsers=ChromeHeadless"
   },
   "peerDependencies": {
     "@angular/common": "0.0.0-PLACEHOLDER",

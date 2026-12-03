@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/navigation",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/navigation"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for ecommerce navigation trees and breadcrumbs. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/navigation"
-  },
-  "scripts": {
-    "build": "ng build navigation --configuration production",
-    "lint": "cd ../.. && ng lint navigation",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test navigation --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/navigation && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

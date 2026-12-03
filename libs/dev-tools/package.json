@@ -11,14 +11,6 @@
   "bugs": {
     "url": "https://github.com/graycoreio/daffodil/issues"
   },
-  "scripts": {
-    "build": "ng build dev-tools --configuration production",
-    "lint": "cd ../.. && ng lint dev-tools",
-    "lint:fix": "npm run lint -- --fix",
-    "pack": "cd ../../dist/dev-tools && rm -f *.tgz && npm pack",
-    "publish": "cd ../../dist/dev-tools && npm publish --access=public",
-    "test": "ng test dev-tools --watch=false --browsers=ChromeHeadless"
-  },
   "publishConfig": {
     "directory": "../../dist/libs/dev-tools"
   },
@@ -27,14 +19,5 @@
     "@angular/common": "0.0.0-PLACEHOLDER",
     "@angular/core": "0.0.0-PLACEHOLDER"
   },
-  "sideEffects": false,
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/dev-tools"
-        ]
-      }
-    }
-  }
+  "sideEffects": false
 }

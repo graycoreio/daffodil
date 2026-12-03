@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/core",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/core"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Foundational interfaces, utilities, and helpers shared across all Daffodil packages. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -19,14 +10,6 @@
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/graycoreio/daffodil/issues"
-  },
-  "scripts": {
-    "build": "ng build core --configuration production",
-    "lint": "cd ../.. && ng lint core",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test core --watch=false --browsers=ChromeHeadless",
-    "reportcoverage": "(../../cc-test-reporter format-coverage -t lcov -o ../../coverage/cc.core.json ../../coverage/libs/core/lcov.info)",
-    "publish": "cd ../../dist/core && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

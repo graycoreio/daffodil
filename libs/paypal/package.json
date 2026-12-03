@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/paypal",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/paypal"
-        ]
-      }
-    }
-  },
   "version": "0.0.0-PLACEHOLDER",
   "description": "Platform-agnostic models, state management, and drivers for PayPal Express payment token generation. Part of the Daffodil ecommerce framework.",
   "repository": {
@@ -22,13 +13,6 @@
   },
   "publishConfig": {
     "directory": "../../dist/paypal"
-  },
-  "scripts": {
-    "build": "ng build paypal --configuration production",
-    "lint": "cd ../.. && ng lint paypal",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test paypal --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/paypal && npm publish --access=public"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {

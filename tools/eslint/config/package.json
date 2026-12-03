@@ -28,18 +28,6 @@
     "type": "git",
     "url": "https://github.com/graycoreio/daffodil"
   },
-  "scripts": {
-    "publish": "cd ../../../dist/eslint-config && npm publish --access=public",
-    "build:copy-package": "shx cp package.json ../../../dist/eslint-config/package.json",
-    "build": "rm -rf ../../../dist/eslint-config && tsc -p tsconfig.json && npm run build:copy-package"
-  },
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": ["{workspaceRoot}/dist/eslint-config"]
-      }
-    }
-  },
   "keywords": [
     "code checker",
     "code linter",

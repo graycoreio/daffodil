@@ -1,0 +1,60 @@
+{
+  "name": "@daffodil/customer-payment-authorizenet",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/customer-payment-authorizenet",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/customer-payment-authorizenet/tsconfig.lib.json",
+        "project": "libs/customer-payment-authorizenet/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/customer-payment-authorizenet/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/customer-payment-authorizenet"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "libs/customer-payment-authorizenet/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/customer-payment-authorizenet/package.json",
+          "libs/customer-payment-authorizenet/**/*.ts",
+          "libs/customer-payment-authorizenet/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/customer-payment-authorizenet:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/customer-payment-authorizenet && npm publish --access=public",
+        "cwd": "libs/customer-payment-authorizenet"
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "name": "@daffodil/builders",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/builders",
+  "projectType": "library",
+  "targets": {
+    "build:copy-schema": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "shx cp src/generate-fragment-types/schema.json ../../dist/builders/generate-fragment-types/schema.json && shx cp src/generate-sitemap/schema.json ../../dist/builders/generate-sitemap/schema.json",
+        "cwd": "tools/builders"
+      }
+    },
+    "build:copy-builders": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "shx cp builders.json ../../dist/builders/builders.json",
+        "cwd": "tools/builders"
+      }
+    },
+    "build:copy-package": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "shx cp package.json ../../dist/builders/package.json",
+        "cwd": "tools/builders"
+      }
+    },
+    "build:copy-static": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "shx cp src/generate-fragment-types/schema.json ../../dist/builders/generate-fragment-types/schema.json && shx cp src/generate-sitemap/schema.json ../../dist/builders/generate-sitemap/schema.json",
+          "shx cp builders.json ../../dist/builders/builders.json",
+          "shx cp package.json ../../dist/builders/package.json"
+        ],
+        "parallel": false,
+        "cwd": "tools/builders"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/builders"
+      ],
+      "options": {
+        "commands": [
+          "tsc",
+          "shx cp src/generate-fragment-types/schema.json ../../dist/builders/generate-fragment-types/schema.json && shx cp src/generate-sitemap/schema.json ../../dist/builders/generate-sitemap/schema.json",
+          "shx cp builders.json ../../dist/builders/builders.json",
+          "shx cp package.json ../../dist/builders/package.json",
+          "shx mkdir -p ../../node_modules/@daffodil/builders && shx cp -r ../../dist/builders/* ../../node_modules/@daffodil/builders"
+        ],
+        "parallel": false,
+        "cwd": "tools/builders"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json",
+        "cwd": "tools/builders"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/builders && npm publish --access=public",
+        "cwd": "tools/builders"
+      }
+    }
+  }
+}

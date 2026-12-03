@@ -1,14 +1,5 @@
 {
   "name": "@daffodil/contact",
-  "nx": {
-    "targets": {
-      "build": {
-        "outputs": [
-          "{workspaceRoot}/dist/contact"
-        ]
-      }
-    }
-  },
   "version": "0.0.1",
   "repository": {
     "type": "git",
@@ -17,13 +8,6 @@
   "author": "Graycore LLC",
   "license": "MIT",
   "homepage": "https://github.com/graycoreio/daffodil",
-  "scripts": {
-    "build": "ng build contact --configuration production",
-    "lint": "cd ../.. && ng lint contact",
-    "lint:fix": "npm run lint -- --fix",
-    "test": "ng test contact --watch=false --browsers=ChromeHeadless",
-    "publish": "cd ../../dist/contact && npm publish --access=public"
-  },
   "devDependencies": {
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER"

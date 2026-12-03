@@ -1,0 +1,80 @@
+{
+  "name": "@daffodil/docs-utils",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/docs-utils",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/docs-utils"
+      ],
+      "options": {
+        "commands": [
+          "rimraf ../../dist/docs-utils",
+          "esbuild --outfile=../../dist/docs-utils/index.js --platform=node --bundle src/index.ts",
+          "npx tsc --emitDeclarationOnly --declaration --project tsconfig.json",
+          "shx cp package.json README.md ../../dist/docs-utils && shx cp -R ../../dist/docs-utils/src/* ../../dist/docs-utils"
+        ],
+        "parallel": false,
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "build:types": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "npx tsc --emitDeclarationOnly --declaration --project tsconfig.json",
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "build:bundle": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "esbuild --outfile=../../dist/docs-utils/index.js --platform=node --bundle src/index.ts",
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "build:copy-static": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "shx cp package.json README.md ../../dist/docs-utils && shx cp -R ../../dist/docs-utils/src/* ../../dist/docs-utils",
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "rimraf ../../dist/docs-utils",
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint .",
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint . --fix",
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "NODE_OPTIONS=\"--no-experimental-strip-types\" ts-node -r tsconfig-paths/register ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json",
+        "cwd": "libs/docs-utils"
+      }
+    },
+    "test:watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "ts-node-dev --respawn --debounce 100 -r tsconfig-paths/register ../../node_modules/.bin/jasmine --config=jasmine.json",
+        "cwd": "libs/docs-utils"
+      }
+    }
+  }
+}

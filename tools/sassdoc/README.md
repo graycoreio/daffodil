@@ -13,10 +13,10 @@ cd tools/sassdoc
 npm install
 ```
 
-To extract Sass documentation as JSON:
+To extract Sass documentation as JSON, run this from the repository root:
 
 ```bash
-npm run build
+npx nx run @daffodil/tools-sassdoc:build
 ```
 
 This will:

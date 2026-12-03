@@ -4,18 +4,6 @@
   "main": "index.js",
   "types": "index.d.ts",
   "private": true,
-  "scripts": {
-    "build:copy-package": "shx cp package.json ../../../dist/eslint/daff-packages/package.json",
-    "build": "tsc -p tsconfig.build.json && npm run build:copy-package",
-    "test": "vitest run"
-  },
-	"nx": {
-    "targets": {
-      "build": {
-        "outputs": ["{workspaceRoot}/dist/eslint/daff-packages"]
-      }
-    }
-  },
   "peerDependencies": {
     "eslint": "*",
     "jsonc-eslint-parser": "*"

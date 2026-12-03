@@ -1,0 +1,93 @@
+{
+  "name": "@daffodil/storefront",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/storefront",
+  "projectType": "library",
+  "prefix": "lib",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "project": "libs/storefront/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/storefront/tsconfig.lib.prod.json"
+        },
+        "development": {
+          "tsConfig": "libs/storefront/tsconfig.lib.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/storefront"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "tsConfig": "libs/storefront/tsconfig.spec.json",
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/storefront/package.json",
+          "libs/storefront/**/*.ts",
+          "libs/storefront/**/*.html"
+        ],
+        "eslintConfig": "libs/storefront/eslint.config.mts"
+      },
+      "dependsOn": [
+        "lint:scss",
+        {
+          "projects": [
+            "@daffodil/eslint-config"
+          ],
+          "target": "build"
+        }
+      ]
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/storefront:lint --fix"
+      }
+    },
+    "lint:scss": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "stylelint '**/*.scss' '!**/examples/**'",
+        "cwd": "libs/storefront"
+      }
+    },
+    "lint:scss:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "stylelint '**/*.scss' '!**/examples/**' --fix",
+        "cwd": "libs/storefront"
+      }
+    },
+    "test:scss": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "jasmine scss/test_scss.js",
+        "cwd": "libs/storefront"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/storefront && npm publish --access=public",
+        "cwd": "libs/storefront"
+      }
+    }
+  }
+}

@@ -6,6 +6,11 @@
     "entryFile": "src/index.ts"
   },
   "assets": [
-    "**/!(*.component)*.scss"
+    "**/!(*.component)*.scss",
+    {
+      "glob": "**/*",
+      "input": "src/assets",
+      "output": "assets"
+    }
   ]
 }

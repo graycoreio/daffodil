@@ -1,0 +1,55 @@
+{
+  "name": "@daffodil/branding",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/branding",
+  "projectType": "library",
+  "prefix": "daff-branding",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:ng-packagr",
+      "options": {
+        "tsConfig": "libs/branding/tsconfig.lib.json",
+        "project": "libs/branding/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/branding/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/branding"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "codeCoverage": true,
+        "tsConfig": "libs/branding/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/branding/package.json",
+          "libs/branding/**/*.ts",
+          "libs/branding/**/*.html"
+        ],
+        "eslintConfig": "libs/branding/eslint.config.mts"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/branding:lint --fix"
+      }
+    }
+  }
+}
