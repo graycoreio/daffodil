@@ -19,6 +19,7 @@ import {
   daffVersioningApplyConditions,
   daffVersioningResolveConditions,
 } from './resolve-conditions';
+import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions';
 
 /**
  * @deprecated use {@link daffVersioningCreateBuildTargetContext}.
@@ -53,11 +54,14 @@ const builder: Builder<any> = createBuilder(async function* (options: DevServerB
 
   const buildOptions = <DaffVersioningProject & json.JsonObject><unknown>(await context.getTargetOptions(buildTarget));
   const conditions = await daffVersioningResolveConditions(buildOptions, context);
-  context.logger.info(`Running dev server with the following conditions: ${conditions}`);
+  context.logger.debug(`Running dev server with the following conditions: ${conditions}`);
+  await daffVersioningCheckProjectTsConfig(context, project, typeof buildOptions.tsConfig === 'string' ? buildOptions.tsConfig : undefined, conditions);
 
   yield* executeDevServerBuilder(
     {
       ...options,
+      // TODO: stop disabling prebundling once the minimum supported @angular/build passes conditions to it
+      // (https://github.com/angular/angular-cli/issues/34834, https://github.com/angular/angular-cli/pull/34839).
       prebundle: false,
     },
     daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions)),

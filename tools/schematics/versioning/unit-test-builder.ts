@@ -19,7 +19,14 @@ import {
   daffVersioningApplyConditions,
   daffVersioningResolveConditions,
 } from './resolve-conditions';
+import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions';
+import {
+  daffVersioningFindVitestConfig,
+  daffVersioningWriteVitestConfig,
+} from './vitest-runner-config';
 
+// TODO: allow the karma runner once the minimum supported @angular/build passes conditions to it
+// (https://github.com/angular/angular-cli/issues/34836, https://github.com/angular/angular-cli/pull/34843).
 /**
  * Returns an error message if the requested test runner cannot be used with driver auto versioning.
  *
@@ -38,6 +45,8 @@ export const daffVersioningValidateUnitTestRunner = (runner: string | undefined)
  * build conditions needed to support the driver auto versioning feature.
  *
  * Only the `vitest` runner is supported; see {@link daffVersioningValidateUnitTestRunner}.
+ * The driver conditions are applied to the test build and, through a generated `runnerConfig` that extends
+ * the configured one, to Vite's `resolve.conditions`, which resolves packages when the tests run.
  *
  * The `buildTarget` should use the `@daffodil/commerce:application` builder;
  * driver versions are read from that target's options.
@@ -65,10 +74,24 @@ const builder: Builder<any> = createBuilder(async function* (options: UnitTestBu
 
   const buildOptions = <DaffVersioningProject & json.JsonObject><unknown>(await context.getTargetOptions(buildTarget));
   const conditions = await daffVersioningResolveConditions(buildOptions, context);
-  context.logger.info(`Running unit tests with the following conditions: ${conditions}`);
+  context.logger.debug(`Running unit tests with the following conditions: ${conditions}`);
+  await daffVersioningCheckProjectTsConfig(context, project, typeof buildOptions.tsConfig === 'string' ? buildOptions.tsConfig : undefined, conditions);
+
+  // TODO: remove the generated runnerConfig once the minimum supported @angular/build passes conditions to Vitest
+  // (https://github.com/angular/angular-cli/issues/34835, https://github.com/angular/angular-cli/pull/34842).
+  const projectRoot = String((await context.getProjectMetadata(project)).root ?? '');
+  const runnerConfig = daffVersioningWriteVitestConfig(
+    context.workspaceRoot,
+    project,
+    conditions,
+    daffVersioningFindVitestConfig(options.runnerConfig, context.workspaceRoot, projectRoot),
+  );
 
   yield* executeUnitTestBuilder(
-    options,
+    {
+      ...options,
+      runnerConfig,
+    },
     daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions)),
   );
 });

@@ -14,11 +14,20 @@ import {
   writeFile,
   glob,
 } from 'fs/promises';
-import { join } from 'path';
+import {
+  dirname,
+  join,
+  relative,
+} from 'path';
 
 import { collectPlatformVersions } from './collect-platform-versions';
+import { daffVersioningGetConditions } from './get-conditions';
 import { DaffVersioningProject } from './project.type';
 import { syncProjects } from './sync-projects';
+import {
+  daffVersioningFindTsConfigs,
+  daffVersioningSyncTsConfig,
+} from './tsconfig-conditions';
 
 interface Options extends DaffVersioningProject {}
 
@@ -50,7 +59,19 @@ const ngJson = (path: string) => {
 };
 
 /**
- * A builder that adds build conditions to the project for the specified driver versions.
+ * Writes the driver conditions to the project's tsconfig files as `customConditions`, see {@link daffVersioningFindTsConfigs}.
+ */
+const syncTsConfig = (context: BuilderContext, conditions: Array<string>, projectRoot: string, buildTsConfig: unknown) => {
+  for (const path of daffVersioningFindTsConfigs(context.workspaceRoot, projectRoot, typeof buildTsConfig === 'string' ? buildTsConfig : undefined)) {
+    if (daffVersioningSyncTsConfig(path, conditions) === 'unsupported') {
+      context.logger.warn(`${relative(context.workspaceRoot, path)} does not use moduleResolution bundler, node16 or nodenext, so its customConditions were not updated.`);
+    }
+  }
+};
+
+/**
+ * A builder that adds build conditions to the project for the specified driver versions,
+ * and writes the driver conditions to the project's tsconfig as `customConditions`.
  */
 export const createSyncBuilder = (): Builder<any> => createBuilder(async (options: Options, context: BuilderContext): Promise<Extract<BuilderOutput, {success: boolean}>> => {
   let workspaceOrProject: ReturnType<typeof ngJson | typeof nxProjects> | undefined;
@@ -86,6 +107,7 @@ export const createSyncBuilder = (): Builder<any> => createBuilder(async (option
             packages,
           ).angular,
         );
+        syncTsConfig(context, daffVersioningGetConditions(options, packages), project.root, project.targets.get('build')?.options?.tsConfig);
       } catch (error: any) {
         context.logger.warn(`Failed to update project config for ${projectName}, skipping.`, error.message);
       }
@@ -107,11 +129,12 @@ export const createSyncBuilder = (): Builder<any> => createBuilder(async (option
                 name: project.name || path,
               },
               packages,
-            ),
+            ).nx,
             null,
             2,
-          ),
+          ) + '\n',
         );
+        syncTsConfig(context, daffVersioningGetConditions(options, packages), relative(context.workspaceRoot, dirname(path)), project.targets?.build?.options?.tsConfig);
       } catch (error: any) {
         context.logger.warn(`Failed to update project config for ${project.name}, skipping.`, error.message);
       }
