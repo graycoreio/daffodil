@@ -1,5 +1,29 @@
 # Changelog
 
+## [0.96.0](https://github.com/graycoreio/daffodil/compare/v0.95.1...v0.96.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **commerce:** `@daffodil/commerce/ts-plugin` is removed. Remove it from the `plugins` in your tsconfig, add a target that uses `@daffodil/commerce:sync` and run this target. Sorry about this, we probably took the iron out of the fire a little too early!
+* **design:** `undefined` passed to the `elevated` input will now be treated as `false` on cards.
+
+### Features
+
+* **commerce:** read sync drivers from the build target ([#5215](https://github.com/graycoreio/daffodil/issues/5215)) ([169eb91](https://github.com/graycoreio/daffodil/commit/169eb915c48df1d1985f84011823ad034d46b2a5))
+* **commerce:** remove the TypeScript plugin ([#5216](https://github.com/graycoreio/daffodil/issues/5216)) ([6404757](https://github.com/graycoreio/daffodil/commit/6404757bdb6ed819a3456f0f067f53756d3454a7))
+* **design:** add boolean and number transforms to button inputs ([#5212](https://github.com/graycoreio/daffodil/issues/5212)) ([08472b8](https://github.com/graycoreio/daffodil/commit/08472b88c84e0bf9c53ff18a6e2c5a6a38ac26ac))
+* **design:** add boolean transform to card input ([#5213](https://github.com/graycoreio/daffodil/issues/5213)) ([9629d19](https://github.com/graycoreio/daffodil/commit/9629d1925f734cd663e38738c8302deeb84822d6))
+* **design:** add boolean transform to navbar input ([#5220](https://github.com/graycoreio/daffodil/issues/5220)) ([55db12b](https://github.com/graycoreio/daffodil/commit/55db12b190a5bca2224fb96cb7999017be5f6767))
+
+
+### Bug Fixes
+
+* **commerce:** apply driver conditions across the Angular toolchain ([#5214](https://github.com/graycoreio/daffodil/issues/5214)) ([4f42b62](https://github.com/graycoreio/daffodil/commit/4f42b62a99e98dbb2abd8d56b4929b6c7e298926))
+* **design:** close select when it becomes disabled while open ([#5193](https://github.com/graycoreio/daffodil/issues/5193)) ([0519b83](https://github.com/graycoreio/daffodil/commit/0519b830aef202f6968845ad9e68e0529ca3572f))
+* **dgeni:** replace dashes with spaces in navigation folder titles ([#5217](https://github.com/graycoreio/daffodil/issues/5217)) ([b166130](https://github.com/graycoreio/daffodil/commit/b166130a1cb97e59b987d0fc1aed7343d0b77cd0))
+* **plugins/magento/cms-ai-builder:** allow php 8.5 ([#5201](https://github.com/graycoreio/daffodil/issues/5201)) ([3d80c33](https://github.com/graycoreio/daffodil/commit/3d80c33a62f5df8ba3305c3e1c68cc08435eaae7))
+
 ## [0.95.1](https://github.com/graycoreio/daffodil/compare/v0.95.0...v0.95.1) (2026-11-20)
 
 
