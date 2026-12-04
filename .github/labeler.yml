@@ -48,6 +48,10 @@
   - changed-files:
       - any-glob-to-any-file: libs/checkout/**
 
+'package: commerce':
+  - changed-files:
+      - any-glob-to-any-file: tools/schematics/**
+
 'package: contact':
   - changed-files:
       - any-glob-to-any-file: libs/contact/**
