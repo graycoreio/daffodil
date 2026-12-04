@@ -112,7 +112,8 @@ export class NavigationTrie<T extends DaffNavDoc = DaffNavDoc> {
       child = new NavigationTrie({
         ...doc,
         id,
-        title: capitalize(id),
+        // Folders have no title of their own, so derive one from the folder name, e.g. `developer-tools` becomes `Developer tools`.
+        title: capitalize(id.replace(/-/g, ' ')),
       });
       this.appendChild(child);
     } else if (child && child.children.length === 0) {
