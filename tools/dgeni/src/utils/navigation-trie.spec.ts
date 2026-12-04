@@ -142,6 +142,27 @@ describe('NavigationTrie', () => {
       const result = generateNavigationTrieFromDocuments(documents, root);
       assertTriesAreEqual(result, expected);
     });
+
+    it('replaces dashes in folder names with spaces in the titles', () => {
+      const documents: DaffNavDoc[] = [
+        { id: 'developer-tools/workspace-configuration', title: 'Workspace configuration', path: '/developer-tools/workspace-configuration' },
+      ];
+
+      const expected = {
+        id: '',
+        title: '',
+        children: [
+          {
+            id: 'developer-tools',
+            title: 'Developer tools',
+            children: [
+              { id: 'workspace-configuration', title: 'Workspace configuration', path: '/developer-tools/workspace-configuration', children: []},
+            ],
+          },
+        ],
+      };
+      assertTriesAreEqual(generateNavigationTrieFromDocuments(documents, root), expected);
+    });
   });
 
   it('should throw an exception if two documents with the same path are inserted', () => {
