@@ -2,6 +2,7 @@ import {
   Directive,
   ContentChild,
   input,
+  numberAttribute,
 } from '@angular/core';
 
 import {
@@ -74,7 +75,7 @@ export class DaffButtonBaseDirective implements DaffDisableable {
   /**
    * Sets the tabindex.
    */
-  tabindex = input(0);
+  tabindex = input(0, { transform: numberAttribute });
 
   /**
    * The disabled state of the button.

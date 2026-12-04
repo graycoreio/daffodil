@@ -3,6 +3,7 @@ import {
   ViewEncapsulation,
   ChangeDetectionStrategy,
   input,
+  booleanAttribute,
 } from '@angular/core';
 
 import { DaffSpinnerComponent } from '@daffodil/design/spinner';
@@ -27,14 +28,13 @@ import { DaffButtonBaseDirective } from '../button-base.directive';
  * </a>
  * ```
  */
-/* eslint-disable quote-props */
 @Component({
 
   selector: 'button[daff-stroked-button]' + ',' + 'a[daff-stroked-button]',
   templateUrl: '../button-base.component.html',
   styleUrl: './stroked.component.scss',
   host: {
-    'class': 'daff-stroked-button',
+    class: 'daff-stroked-button',
     '[class.elevated]': 'elevated()',
   },
   encapsulation: ViewEncapsulation.None,
@@ -47,5 +47,5 @@ export class DaffStrokedButtonComponent extends DaffButtonBaseDirective {
   /**
    * Whether or not the button displays a shadow.
    */
-  elevated = input(false);
+  elevated = input(false, { transform: booleanAttribute });
 }

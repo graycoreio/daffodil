@@ -22,14 +22,12 @@ import { DaffButtonBaseDirective } from '../button-base.directive';
  * </a>
  * ```
  */
-/* eslint-disable quote-props */
 @Component({
-
   selector: 'button[daff-icon-button]' + ',' + 'a[daff-icon-button]',
   templateUrl: '../button-base.component.html',
   styleUrl: './icon.component.scss',
   host: {
-    'class': 'daff-icon-button',
+    class: 'daff-icon-button',
   },
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
