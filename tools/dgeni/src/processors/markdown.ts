@@ -33,6 +33,10 @@ export class MarkdownCodeProcessor implements FilterableProcessor {
    * Needed so that `slugify` can generate unique slugs.
    */
   private headingList: Array<string> = [];
+  /**
+   * The path of the document being parsed, used to resolve anchors on the same page.
+   */
+  private docPath: string | undefined;
   private marked = new Marked(
     markedHighlight({
       highlight: (code, lang, info) => {
@@ -46,9 +50,7 @@ export class MarkdownCodeProcessor implements FilterableProcessor {
       walkTokens: (token) => {
         switch (token.type) {
           case 'link':
-            const [link, anchor] = token.href.split('#');
-            const alias = this.aliasMap.getDocs(link)[0];
-            token.href = `${alias?.path || daffDocsGetLinkUrl(token.href)}${anchor ? `#${anchor}` : ''}`;
+            token.href = this.resolveHref(token.href);
             break;
 
           default:
@@ -78,8 +80,9 @@ export class MarkdownCodeProcessor implements FilterableProcessor {
   ) {}
 
   $process(docs: Document[]) {
-    return docs.map((doc) => {
+    const processed = docs.map((doc) => {
       if (this.docTypes.includes(doc.docType)) {
+        this.docPath = doc.path;
         doc[this.contentKey] = this.parse(typeof doc.description === 'undefined' ? doc.content : doc.description);
         if (doc.examples) {
           doc.examples = (<Array<DaffDocExample>>doc.examples).map((example) => ({
@@ -97,6 +100,24 @@ export class MarkdownCodeProcessor implements FilterableProcessor {
       };
       return doc;
     });
+    this.docPath = undefined;
+    return processed;
+  }
+
+  /**
+   * Resolves a link to the URL of the document it references, keeping its anchor.
+   * An anchor on the same page is resolved against the current document's path,
+   * since the app's base href would otherwise point it at the root.
+   */
+  private resolveHref(href: string): string {
+    const hashIndex = href.indexOf('#');
+    const link = hashIndex < 0 ? href : href.slice(0, hashIndex);
+    const anchor = hashIndex < 0 ? '' : href.slice(hashIndex);
+    if (!link) {
+      return this.docPath ? `${this.docPath}${anchor}` : href;
+    }
+    const alias = this.aliasMap.getDocs(link)[0];
+    return `${alias?.path || daffDocsGetLinkUrl(link)}${anchor}`;
   }
 
   parse(text: string): string {
