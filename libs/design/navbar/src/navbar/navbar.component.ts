@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   input,
+  booleanAttribute,
 } from '@angular/core';
 
 import { DaffManageContainerLayoutDirective } from '@daffodil/design';
@@ -28,10 +29,10 @@ export class DaffNavbarComponent {
   /**
    * Whether the navbar should have an elevated appearance with a shadow effect.
    */
-  elevated = input(false);
+  elevated = input(false, { transform: booleanAttribute });
 
   /**
    * Whether the navbar should have a blurred background effect.
    */
-  blurred = input(false);
+  blurred = input(false, { transform: booleanAttribute });
 }
