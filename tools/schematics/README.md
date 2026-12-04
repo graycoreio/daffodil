@@ -102,13 +102,14 @@ cd test-app
 ng add @daffodil/ecommerce
 ```
 
-## Driver Auto Versioning
+## Driver auto versioning
 
-This package also exports builders which [enable Angular applications to automatically select Daffodil driver versions for the requested platform version](/docs/guides/essentials/drivers.md#automatically-versioned-drivers):
+This package also exports builders that [let Angular applications automatically select Daffodil driver versions for the requested platform version](/docs/guides/essentials/drivers.md#automatically-versioned-drivers):
 
-- [`@daffodil/commerce:application`](/docs/guides/essentials/drivers.md#application-builder)
-- [`@daffodil/commerce:dev-server`](/docs/guides/essentials/drivers.md#dev-server-builder)
-- [`@daffodil/commerce:unit-test`](/docs/guides/essentials/drivers.md#unit-test-builder) (Vitest only; see [Karma](/docs/guides/essentials/drivers.md#karma))
-- [`@daffodil/commerce:sync`](/docs/guides/essentials/drivers.md#sync-builder)
+- [`@daffodil/commerce:application`](/docs/guides/developer-tools/workspace-configuration.md#application-builder)
+- [`@daffodil/commerce:dev-server`](/docs/guides/developer-tools/workspace-configuration.md#dev-server-builder)
+- [`@daffodil/commerce:unit-test`](/docs/guides/developer-tools/workspace-configuration.md#unit-test-builder) (Vitest only; see [Karma](/docs/guides/developer-tools/workspace-configuration.md#karma))
+- [`@daffodil/commerce:extract-i18n`](/docs/guides/developer-tools/workspace-configuration.md#i18n-extraction-builder)
+- [`@daffodil/commerce:sync`](/docs/guides/developer-tools/workspace-configuration.md#sync-builder)
 
-It also exports a TypeScript plugin, [`@daffodil/commerce/ts-plugin`](/docs/guides/essentials/drivers.md#editor-support), that applies the same driver selection in your editor.
+For Jest and other Vitest setups, it exports [`daffCommerceConditions`](/docs/guides/developer-tools/workspace-configuration.md#tests-outside-the-builders).

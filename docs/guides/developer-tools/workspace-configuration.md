@@ -1,0 +1,242 @@
+# Workspace configuration
+
+Your workspace configuration, either [`angular.json`](https://angular.dev/reference/configs/workspace-config) for the Angular CLI or [`project.json`](https://nx.dev/docs/reference/project-configuration) files for Nx, defines the targets that build, serve, and test your app, and the builder each target runs. 
+
+This guide covers the builders that `@daffodil/commerce` adds. They extend Angular's builders so that Daffodil features which need build-time configuration, such as [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers), work across building, serving, testing, and type checking your app.
+
+## Builders
+
+| Builder                                                         | Wraps                         | Use for                                                                                   |
+| --------------------------------------------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------- |
+| [`@daffodil/commerce:application`](#application-builder)        | `@angular/build:application`  | Your `build` target. This is where you set `drivers`.                                     |
+| [`@daffodil/commerce:dev-server`](#dev-server-builder)          | `@angular/build:dev-server`   | Your `serve` target.                                                                      |
+| [`@daffodil/commerce:unit-test`](#unit-test-builder)            | `@angular/build:unit-test`    | Your `test` target.                                                                       |
+| [`@daffodil/commerce:extract-i18n`](#i18n-extraction-builder)   | `@angular/build:extract-i18n` | Your `extract-i18n` target.                                                               |
+| [`@daffodil/commerce:sync`](#sync-builder)                      | None                          | Writing the driver conditions into your tsconfig files and, if needed, your build target. |
+
+## Application builder
+
+`@daffodil/commerce:application` replaces [`@angular/build:application`](https://angular.dev/reference/configs/workspace-config#alternate-build-configurations). It takes all of the same options, plus:
+
+| Option     | Description                                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `drivers`  | The platform versions your app targets, for example `{ "magento": "2.4.7-p11" }`.                                              |
+| `packages` | Globs, relative to the workspace root, for third-party driver packages that support auto versioning. Daffodil packages are always included. |
+
+See the [`@angular/build:application` schema](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/builders/application/schema.json) and the [`@daffodil/commerce:application` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/daff.schema.json).
+
+```json
+{
+	"build": {
+		"builder": "@daffodil/commerce:application",
+		"options": {
+			"drivers": {
+				"magento": "2.4.7-p11"
+			}
+		}
+	}
+}
+```
+
+The builder computes the driver conditions each time it runs and adds them to the build's `conditions`.
+
+> **Warning:** Only list specific packages that you trust in `packages`. Never use a broad glob such as `**` or `@*/**` that covers all of `node_modules`. Every package that matches can add build conditions, and those conditions change which files the bundler resolves for imports across your whole application. A broad glob lets any installed dependency, including transitive dependencies you have never reviewed, decide what code ends up in your production bundle.
+
+## Dev server builder
+
+`@daffodil/commerce:dev-server` wraps [`@angular/build:dev-server`](https://angular.dev/tools/cli/serve), takes all of its options, and reads `drivers` and `packages` from the build target.
+
+It uses the [`@angular/build:dev-server` schema](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/builders/dev-server/schema.json). `drivers` and `packages` are set in the [`@daffodil/commerce:application` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/daff.schema.json) of the build target.
+
+```json
+{
+	"serve": {
+		"builder": "@daffodil/commerce:dev-server",
+		"configurations": {
+			"development": {
+				"buildTarget": "my-app:build:development"
+			}
+		}
+	}
+}
+```
+
+## Unit test builder
+
+`@daffodil/commerce:unit-test` wraps `@angular/build:unit-test`, takes all of its options, and reads `drivers` and `packages` from the build target.
+
+It uses the [`@angular/build:unit-test` schema](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/builders/unit-test/schema.json). `drivers` and `packages` are set in the [`@daffodil/commerce:application` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/daff.schema.json) of the build target.
+
+```json
+{
+	"test": {
+		"builder": "@daffodil/commerce:unit-test",
+		"options": {
+			"buildTarget": "my-app:build:development"
+		}
+	}
+}
+```
+
+The builder applies the driver conditions to the test build and to Vitest, which resolves packages when your tests run. If you set `runnerConfig`, your Vitest configuration is still used.
+
+The builder only supports the `vitest` runner, which is Angular's default. If `runner` is `karma`, the builder fails with an error. See [Karma](#karma).
+
+### Karma
+
+<!-- TODO: once the minimum supported Angular version includes https://github.com/angular/angular-cli/pull/34843, document the karma runner of @daffodil/commerce:unit-test as supported -->
+Karma can't be used with automatically versioned drivers. Angular's Karma test builds, from `@angular/build:karma`, `@angular-devkit/build-angular:karma`, or the `karma` runner of `@angular/build:unit-test`, don't pass `conditions` to the build. As a result, every `driver/<platform>/auto` import in your tests resolves to the default entrypoint, which exports nothing, and the build fails with errors such as `Module has no exported member`.
+
+We recommend moving your tests to Vitest. However, if you need to stay on Karma, map each `auto` import to the files of its selected driver version with `paths` in the tsconfig your tests use. List two extensionless paths: the type declarations first, then the bundled code. TypeScript adds `.d.ts` and matches the first path, while the bundler adds `.mjs` and falls through to the second:
+
+```json
+{
+	"compilerOptions": {
+		"paths": {
+			"@daffodil/customer-order/driver/magento/auto": [
+				"node_modules/@daffodil/customer-order/types/daffodil-customer-order-driver-magento-2.4.6",
+				"node_modules/@daffodil/customer-order/fesm2022/daffodil-customer-order-driver-magento-2.4.6"
+			]
+		}
+	}
+}
+```
+
+Keep the following in mind with this workaround:
+
+- You need one entry per `auto` entrypoint you import, including `auto/testing` entrypoints.
+- `paths` replaces the `paths` of any tsconfig it extends, so copy over any mappings you still need.
+- The entries point at specific files inside the packages, and they take precedence over `drivers`. Update them whenever you change your platform version or upgrade Daffodil.
+
+## i18n extraction builder
+
+`@daffodil/commerce:extract-i18n` wraps `@angular/build:extract-i18n`, takes all of its options, and reads `drivers` and `packages` from the build target.
+
+It uses the [`@angular/build:extract-i18n` schema](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/builders/extract-i18n/schema.json). `drivers` and `packages` are set in the [`@daffodil/commerce:application` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/daff.schema.json) of the build target.
+
+```json
+{
+	"extract-i18n": {
+		"builder": "@daffodil/commerce:extract-i18n",
+		"options": {
+			"buildTarget": "my-app:build"
+		}
+	}
+}
+```
+
+If the build target doesn't use `@daffodil/commerce:application`, the builder logs a warning and extracts messages without driver conditions.
+
+## Sync builder
+
+`@daffodil/commerce:sync` writes the driver conditions into your workspace files. It takes the following options:
+
+| Option        | Description                                                                                                                                       |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `buildTarget` | The build target to sync, in the format `project:target[:configuration]`. Defaults to the `build` target of the sync target's project.            |
+| `drivers`     | The platform versions your app targets. Defaults to the `drivers` of the build target, if it uses `@daffodil/commerce:application`.               |
+| `packages`    | Globs, relative to the workspace root, for third-party driver packages that support auto versioning. Only used together with `drivers`.           |
+
+See the [`@daffodil/commerce:sync` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/sync.schema.json).
+
+If your build target uses `@daffodil/commerce:application`, the sync builder reads `drivers` and `packages` from it, so the target needs no options:
+
+```json
+{
+	"sync-drivers": {
+		"builder": "@daffodil/commerce:sync"
+	}
+}
+```
+
+With any other build target builder, set `drivers` and `packages` on the sync target. See [other build target builders](#other-build-target-builders).
+
+Run it after you add it, and again whenever you change your platform version or upgrade Daffodil:
+
+```bash
+ng run my-app:sync-drivers
+```
+
+### TypeScript tools
+
+TypeScript tools outside the build, such as `tsc`, your editor, the Angular Language Service, and type-aware lint rules, read your tsconfig files instead of running the builders. Without the driver conditions, they resolve `driver/<platform>/auto` imports to the default types, which export nothing, and report errors such as `Module has no exported member`.
+
+The sync builder writes the driver conditions to `compilerOptions.customConditions`:
+
+- If all of the project's tsconfig files extend one file inside the project's root, it writes to that file. In a new Angular CLI app, this is `tsconfig.json`.
+- Otherwise, it writes to each of the project's tsconfig files, for example `tsconfig.app.json` and `tsconfig.spec.json`. It doesn't write to a `tsconfig.json` shared by other projects in the workspace.
+
+It replaces driver conditions from an earlier run and keeps any other conditions. `customConditions` requires `moduleResolution` set to `bundler`, `node16`, or `nodenext`. The sync builder skips a tsconfig with any other setting and logs a warning.
+
+The other builders don't change these files. They log a warning when the `customConditions` don't match `drivers`, so you know to run the sync builder again.
+
+### Other build target builders
+
+If you can't use `@daffodil/commerce:application`, for example because you use another builder, set `drivers` on the sync target, and `packages` if you use third-party drivers:
+
+```json
+{
+	"sync-drivers": {
+		"builder": "@daffodil/commerce:sync",
+		"options": {
+			"drivers": {
+				"magento": "2.4.7-p11"
+			}
+		}
+	}
+}
+```
+
+> **Warning:** Only list specific packages that you trust in `packages`. Never use a broad glob such as `**` or `@*/**` that covers all of `node_modules`. Every package that matches can add build conditions, and those conditions change which files the bundler resolves for imports across your whole application. A broad glob lets any installed dependency, including transitive dependencies you have never reviewed, decide what code ends up in your production bundle.
+
+The sync builder then also writes the driver conditions into the `conditions` option of the build target, followed by Angular's default conditions. It replaces the existing `conditions`.
+
+<!-- TODO: remove once the minimum supported Angular version includes https://github.com/angular/angular-cli/pull/34839 -->
+With `@angular/build:dev-server`, also set `prebundle` to `false` on your `serve` target for now. Angular [doesn't currently pass the build conditions to the dev server's dependency prebundling](https://github.com/angular/angular-cli/issues/34834), so `ng serve` would otherwise resolve the default driver:
+
+```json
+{
+	"serve": {
+		"builder": "@angular/build:dev-server",
+		"options": {
+			"prebundle": false
+		}
+	}
+}
+```
+
+<!-- TODO: remove once the minimum supported Angular version includes https://github.com/angular/angular-cli/pull/34842 -->
+`ng test` doesn't work with `auto` drivers in this setup yet. `@angular/build:unit-test` [doesn't currently pass the build conditions to Vitest](https://github.com/angular/angular-cli/issues/34835), and `@daffodil/commerce:unit-test` requires a `@daffodil/commerce:application` build target.
+
+When the build target uses `@daffodil/commerce:application`, the sync builder doesn't write `conditions`, because the builder computes them each time it runs. It removes driver conditions that an earlier run wrote there.
+
+## Tests outside the builders
+
+Jest, and Vitest configurations that Angular's builder doesn't run, resolve packages without the builders. Pass them the driver conditions with `daffCommerceConditions` from `@daffodil/commerce/conditions`. It reads `drivers` and `packages` from the `build` target of the nearest project above the directory you pass.
+
+If your build target doesn't use `@daffodil/commerce:application`, the `drivers` are on your sync target instead. Pass its name as `target`, for example `daffCommerceConditions(__dirname, { target: 'sync-drivers' })`.
+
+For Jest, in `jest.config.js`:
+
+```js
+const { daffCommerceConditions } = require('@daffodil/commerce/conditions');
+
+module.exports = {
+	testEnvironmentOptions: {
+		customExportConditions: [...daffCommerceConditions(__dirname), 'browser'],
+	},
+};
+```
+
+For Vitest, in `vitest.config.mts`:
+
+```ts
+import { daffCommerceConditions } from '@daffodil/commerce/conditions';
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+	resolve: {
+		conditions: daffCommerceConditions(import.meta.dirname),
+	},
+});
+```
