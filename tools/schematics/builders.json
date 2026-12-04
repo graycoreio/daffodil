@@ -22,8 +22,8 @@
     },
     "sync": {
       "implementation": "./versioning/sync-builder",
-      "schema": "./versioning/daff.schema.json",
-      "description": "Modifies application build conditions for the specified driver versions."
+      "schema": "./versioning/sync.schema.json",
+      "description": "Writes the driver conditions for the specified driver versions, or those of the @daffodil/commerce:application build target, to the project's tsconfig files and, for other build target builders, to the build target."
     }
   }
 }
