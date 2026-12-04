@@ -1,6 +1,7 @@
 import {
   Directive,
   input,
+  booleanAttribute,
 } from '@angular/core';
 
 import {
@@ -30,7 +31,7 @@ export class DaffCardBaseDirective {
   /**
    * Whether or not a card displays a shadow.
    */
-  elevated = input(false);
+  elevated = input(false, { transform: booleanAttribute });
 
   constructor(private orientation: DaffOrientableDirective) {
     this.orientation.defaultOrientation = 'vertical';
