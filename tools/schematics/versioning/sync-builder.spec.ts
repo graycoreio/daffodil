@@ -4,6 +4,7 @@ import {
 } from '@angular-devkit/architect';
 import { TestingArchitectHost } from '@angular-devkit/architect/testing';
 import {
+  json,
   logging,
   schema,
 } from '@angular-devkit/core';
@@ -20,6 +21,7 @@ import { tmpdir } from 'os';
 import { join } from 'path';
 
 import { createSyncBuilder } from './sync-builder';
+import syncSchema from './sync.schema.json';
 
 const BUILDER_NAME = 'test:sync';
 
@@ -47,7 +49,7 @@ const scheduleSync = async (workspaceRoot: string, options: any, target?: Target
   registry.addPostTransform(schema.transforms.addUndefinedDefaults);
   const architectHost = new TestingArchitectHost(workspaceRoot);
   const architect = new Architect(architectHost, registry);
-  architectHost.addBuilder(BUILDER_NAME, builder);
+  architectHost.addBuilder(BUILDER_NAME, builder, '', <json.schema.JsonSchema>syncSchema);
 
   const logger = new logging.Logger('test');
   const warnings: Array<string> = [];
@@ -150,9 +152,113 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       const { output, warnings } = await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
 
       expect(output.success).toBe(true);
-      expect(warnings).toEqual(['Failed to update project config for app-broken, skipping.']);
+      expect(warnings).toEqual(["Failed to update project config for app-broken, skipping. Build target 'build' not found in 'app-broken'"]);
       const angularJson = JSON.parse(await readFile(join(workspaceRoot, 'angular.json'), 'utf-8'));
       expect(angularJson.projects['app-a'].architect.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
+    });
+
+    it('reads drivers and packages from a @daffodil/commerce:application build target when drivers are not set', async () => {
+      await writeAngularJson({
+        'app-a': {
+          root: 'apps/app-a',
+          projectType: 'application',
+          architect: { build: { builder: '@daffodil/commerce:application', options: { drivers: { magento: '2.4.1' }}}},
+        },
+      });
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), '{\n  "compilerOptions": {\n    "module": "preserve"\n  }\n}\n');
+
+      const { output, warnings } = await scheduleSync(workspaceRoot, {});
+
+      expect(output.success).toBe(true);
+      expect(warnings).toEqual([]);
+      const tsconfig = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), 'utf-8'));
+      expect(tsconfig.compilerOptions.customConditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      const angularJson = JSON.parse(await readFile(join(workspaceRoot, 'angular.json'), 'utf-8'));
+      expect(angularJson.projects['app-a'].architect.build.options.conditions).toBeUndefined();
+    });
+
+    it('uses the drivers of the sync target over those of the build target', async () => {
+      await writeAngularJson({
+        'app-a': {
+          root: 'apps/app-a',
+          projectType: 'application',
+          architect: { build: { builder: '@daffodil/commerce:application', options: { drivers: { magento: '2.4.0' }}}},
+        },
+      });
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), '{\n  "compilerOptions": {\n    "module": "preserve"\n  }\n}\n');
+
+      await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      const tsconfig = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), 'utf-8'));
+      expect(tsconfig.compilerOptions.customConditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+    });
+
+    it('syncs the project and target named by buildTarget', async () => {
+      await writeAngularJson({
+        'app-a': {
+          root: 'apps/app-a',
+          projectType: 'application',
+          architect: {
+            build: { builder: '@angular/build:application', options: {}},
+            'build-store': { builder: '@angular/build:application', options: {}},
+          },
+        },
+        'app-b': {
+          root: 'apps/app-b',
+          projectType: 'application',
+          architect: { build: { builder: '@angular/build:application', options: {}}},
+        },
+      });
+
+      const { output } = await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }, buildTarget: 'app-a:build-store' });
+
+      expect(output.success).toBe(true);
+      const angularJson = JSON.parse(await readFile(join(workspaceRoot, 'angular.json'), 'utf-8'));
+      expect(angularJson.projects['app-a'].architect['build-store'].options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
+      expect(angularJson.projects['app-a'].architect.build.options.conditions).toBeUndefined();
+      expect(angularJson.projects['app-b'].architect.build.options.conditions).toBeUndefined();
+    });
+
+    it('reads drivers from the configuration named by buildTarget', async () => {
+      await writeAngularJson({
+        'app-a': {
+          root: 'apps/app-a',
+          projectType: 'application',
+          architect: {
+            build: {
+              builder: '@daffodil/commerce:application',
+              options: { drivers: { magento: '2.4.0' }},
+              configurations: { store: { drivers: { magento: '2.4.1' }}},
+            },
+          },
+        },
+      });
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), '{\n  "compilerOptions": {\n    "module": "preserve"\n  }\n}\n');
+
+      await scheduleSync(workspaceRoot, { buildTarget: 'app-a:build:store' });
+
+      const tsconfig = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), 'utf-8'));
+      expect(tsconfig.compilerOptions.customConditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+    });
+
+    it('warns and skips a project when drivers are not set and the build target does not use @daffodil/commerce:application', async () => {
+      await writeAngularJson({
+        'app-a': {
+          root: 'apps/app-a',
+          projectType: 'application',
+          architect: { build: { builder: '@angular/build:application', options: {}}},
+        },
+      });
+
+      const { output, warnings } = await scheduleSync(workspaceRoot, {});
+
+      expect(output.success).toBe(true);
+      expect(warnings).toEqual(['Failed to update project config for app-a, skipping. Set drivers on the sync target, or use @daffodil/commerce:application with drivers for the build target.']);
+      const angularJson = JSON.parse(await readFile(join(workspaceRoot, 'angular.json'), 'utf-8'));
+      expect(angularJson.projects['app-a'].architect.build.options.conditions).toBeUndefined();
     });
 
     it('writes the driver conditions to the customConditions of the project tsconfig', async () => {
@@ -229,6 +335,24 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       expect(tsconfig.compilerOptions.customConditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
     });
 
+    it('reads drivers and packages from a @daffodil/commerce:application build target when drivers are not set', async () => {
+      await writeNxProject('apps/app-a', {
+        name: 'app-a',
+        projectType: 'application',
+        targets: { build: { executor: '@daffodil/commerce:application', options: { drivers: { magento: '2.4.1' }}}},
+      });
+      await writeFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), '{\n  "compilerOptions": {\n    "module": "preserve"\n  }\n}\n');
+
+      const { output, warnings } = await scheduleSync(workspaceRoot, {});
+
+      expect(output.success).toBe(true);
+      expect(warnings).toEqual([]);
+      const tsconfig = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), 'utf-8'));
+      expect(tsconfig.compilerOptions.customConditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      const appA = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8'));
+      expect(appA.targets.build.options.conditions).toBeUndefined();
+    });
+
     it('only syncs the project scoped by the target', async () => {
       await writeNxProject('apps/app-a', {
         name: 'app-a',
@@ -264,7 +388,7 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       const { output, warnings } = await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
 
       expect(output.success).toBe(true);
-      expect(warnings).toEqual(['Failed to update project config for app-broken, skipping.']);
+      expect(warnings).toEqual(["Failed to update project config for app-broken, skipping. Nx build target 'build' not found for 'app-broken'. Ensure that the project.json exists and has the name field defined."]);
       const appA = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8'));
       expect(appA.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
     });

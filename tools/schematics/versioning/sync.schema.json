@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "type": "object",
+  "properties": {
+    "buildTarget": {
+      "type": "string",
+      "description": "The build target to sync, in the format project:target[:configuration]. Defaults to the build target of each application project, or of the sync target's project.",
+      "pattern": "^[^:\\s]*:[^:\\s]*(:[^\\s]+)?$"
+    },
+    "drivers": {
+      "type": "object",
+      "properties": {
+        "magento": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "description": "The version of drivers that the application targets. When omitted, the drivers are read from the build target, which must use @daffodil/commerce:application."
+    },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Globs, relative to the workspace root, pointing to node modules that contain auto versioned daffodil driver packages. First party daffodil drivers are automatically included; only include third party drivers that need to be auto versioned. Ignored when drivers is omitted; the build target's packages are used instead."
+    },
+    "$schema": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

@@ -4,6 +4,7 @@ import {
   BuilderContext,
   BuilderOutput,
   createBuilder,
+  targetFromTargetString,
 } from '@angular-devkit/architect';
 import { workspaces } from '@angular-devkit/core';
 import { NodeJsSyncHost } from '@angular-devkit/core/node';
@@ -20,8 +21,10 @@ import {
   relative,
 } from 'path';
 
+import { DAFF_APPLICATION_BUILDER } from './build-target-context';
 import { collectPlatformVersions } from './collect-platform-versions';
 import { daffVersioningGetConditions } from './get-conditions';
+import { DaffPackagePlatformVersions } from './packages.type';
 import { DaffVersioningProject } from './project.type';
 import { syncProjects } from './sync-projects';
 import {
@@ -29,7 +32,49 @@ import {
   daffVersioningSyncTsConfig,
 } from './tsconfig-conditions';
 
-interface Options extends DaffVersioningProject {}
+interface Options extends Partial<DaffVersioningProject> {
+  /**
+   * The build target to sync, in the format `project:target[:configuration]`.
+   * Defaults to the `build` target of each application project.
+   */
+  buildTarget?: string;
+}
+
+/**
+ * The parts of a build target, from `angular.json` or `project.json`, that the sync builder reads.
+ */
+interface BuildTarget {
+  builder?: string;
+  executor?: string;
+  options?: Record<string, any>;
+  configurations?: Record<string, Record<string, any> | undefined>;
+}
+
+/**
+ * Returns the options of a build target, with those of the configuration applied.
+ */
+const buildTargetOptions = (target: BuildTarget | undefined, configuration?: string): Record<string, any> | undefined =>
+  target && {
+    ...target.options,
+    ...configuration?.split(',').reduce((acc, c) => ({ ...acc, ...target.configurations?.[c.trim()] }), {}),
+  };
+
+/**
+ * Returns the driver options to sync a project with.
+ * These are the sync target's own `drivers` and `packages` when it sets at least one driver,
+ * or else those of the project's build target when it uses `@daffodil/commerce:application`.
+ */
+export const daffVersioningResolveSyncOptions = (options: Options, buildTarget: BuildTarget | undefined, configuration?: string): DaffVersioningProject => {
+  // Architect fills in an omitted `drivers` option with an undefined version for each platform.
+  if (Object.values(options.drivers ?? {}).some((version) => version !== undefined)) {
+    return { drivers: options.drivers, packages: options.packages };
+  }
+  const buildOptions = buildTargetOptions(buildTarget, configuration);
+  if ((buildTarget?.builder ?? buildTarget?.executor) === DAFF_APPLICATION_BUILDER && buildOptions?.drivers) {
+    return { drivers: buildOptions.drivers, packages: buildOptions.packages };
+  }
+  throw new Error(`Set drivers on the sync target, or use ${DAFF_APPLICATION_BUILDER} with drivers for the build target.`);
+};
 
 const nxProjects = async (dir: string) => {
   const ret: Record<string, ProjectConfiguration> = {};
@@ -72,10 +117,24 @@ const syncTsConfig = (context: BuilderContext, conditions: Array<string>, projec
 /**
  * A builder that adds build conditions to the project for the specified driver versions,
  * and writes the driver conditions to the project's tsconfig as `customConditions`.
+ *
+ * It syncs the `buildTarget`, or else the `build` target of each application project.
+ * Without `drivers`, it uses the `drivers` and `packages` of that target when it uses `@daffodil/commerce:application`,
+ * see {@link daffVersioningResolveSyncOptions}.
  */
 export const createSyncBuilder = (): Builder<any> => createBuilder(async (options: Options, context: BuilderContext): Promise<Extract<BuilderOutput, {success: boolean}>> => {
   let workspaceOrProject: ReturnType<typeof ngJson | typeof nxProjects> | undefined;
-  const packages = await collectPlatformVersions([`${context.workspaceRoot}/node_modules/@daffodil/**`, ...options?.packages?.map((p) => `${context.workspaceRoot}/${p}`) || []]);
+  const buildTarget = options.buildTarget
+    ? targetFromTargetString(options.buildTarget, context.target?.project, 'build')
+    : { project: context.target?.project, target: 'build', configuration: undefined };
+  const collected = new Map<string, Promise<DaffPackagePlatformVersions>>();
+  const collectPackages = (packages: Array<string> = []) => {
+    const key = JSON.stringify(packages);
+    if (!collected.has(key)) {
+      collected.set(key, collectPlatformVersions([`${context.workspaceRoot}/node_modules/@daffodil/**`, ...packages.map((p) => `${context.workspaceRoot}/${p}`)]));
+    }
+    return collected.get(key)!;
+  };
 
   if (existsSync(join(context.workspaceRoot, 'angular.json'))) {
     workspaceOrProject = ngJson(join(context.workspaceRoot, 'angular.json'));
@@ -94,22 +153,26 @@ export const createSyncBuilder = (): Builder<any> => createBuilder(async (option
     const {
       angular,
     } = await workspaceOrProject.read();
-    for (const [projectName, project] of [...angular.projects.entries()].filter(([pName, p]) => (!context.target?.project || context.target.project === pName) && p.extensions.projectType === 'application')) {
+    for (const [projectName, project] of [...angular.projects.entries()].filter(([pName, p]) => (!buildTarget.project || buildTarget.project === pName) && p.extensions.projectType === 'application')) {
       try {
+        const target = project.targets.get(buildTarget.target);
+        const daff = daffVersioningResolveSyncOptions(options, target, buildTarget.configuration);
+        const packages = await collectPackages(daff.packages);
         angular.projects.set(
           projectName,
           syncProjects(
-            options,
+            daff,
             {
               angular: project,
               name: projectName,
             },
             packages,
+            buildTarget.target,
           ).angular,
         );
-        syncTsConfig(context, daffVersioningGetConditions(options, packages), project.root, project.targets.get('build')?.options?.tsConfig);
+        syncTsConfig(context, daffVersioningGetConditions(daff, packages), project.root, buildTargetOptions(target, buildTarget.configuration)?.tsConfig);
       } catch (error: any) {
-        context.logger.warn(`Failed to update project config for ${projectName}, skipping.`, error.message);
+        context.logger.warn(`Failed to update project config for ${projectName}, skipping. ${error.message}`);
       }
     }
     await workspaceOrProject.write(angular);
@@ -117,26 +180,30 @@ export const createSyncBuilder = (): Builder<any> => createBuilder(async (option
     const {
       nx,
     } = await workspaceOrProject;
-    for (const [path, project] of Object.entries(nx).filter(([_, p]) => (!context.target?.project || (p.name && context.target.project === p.name)) && p.projectType === 'application')) {
+    for (const [path, project] of Object.entries(nx).filter(([_, p]) => (!buildTarget.project || (p.name && buildTarget.project === p.name)) && p.projectType === 'application')) {
       try {
+        const target = project.targets?.[buildTarget.target];
+        const daff = daffVersioningResolveSyncOptions(options, target, buildTarget.configuration);
+        const packages = await collectPackages(daff.packages);
         await writeFile(
           path,
           JSON.stringify(
             syncProjects(
-              options,
+              daff,
               {
                 nx: project,
                 name: project.name || path,
               },
               packages,
+              buildTarget.target,
             ).nx,
             null,
             2,
           ) + '\n',
         );
-        syncTsConfig(context, daffVersioningGetConditions(options, packages), relative(context.workspaceRoot, dirname(path)), project.targets?.build?.options?.tsConfig);
+        syncTsConfig(context, daffVersioningGetConditions(daff, packages), relative(context.workspaceRoot, dirname(path)), buildTargetOptions(target, buildTarget.configuration)?.tsConfig);
       } catch (error: any) {
-        context.logger.warn(`Failed to update project config for ${project.name}, skipping.`, error.message);
+        context.logger.warn(`Failed to update project config for ${project.name}, skipping. ${error.message}`);
       }
     }
   }

@@ -40,7 +40,7 @@ const removeDriverConditions = (options: Record<string, any>, defaults: Array<st
 };
 
 /**
- * Adds build conditions to the specified project for the specified driver versions.
+ * Adds build conditions to the specified project's build target for the specified driver versions.
  *
  * A build target that uses `@daffodil/commerce:application` computes the driver conditions when it runs,
  * so they are not written. Driver conditions that an earlier sync wrote to it are removed instead.
@@ -50,20 +50,20 @@ const removeDriverConditions = (options: Record<string, any>, defaults: Array<st
  * A configuration gets its own `conditions` when it already sets them, or when its `optimization` setting
  * selects different default conditions than the target's options (e.g. `development`).
  */
-export const syncProjects = <T extends AngularWorkspace | NxProject = AngularWorkspace | NxProject>(daff: DaffVersioningProject, project: T, packages: DaffPackagePlatformVersions): T => {
+export const syncProjects = <T extends AngularWorkspace | NxProject = AngularWorkspace | NxProject>(daff: DaffVersioningProject, project: T, packages: DaffPackagePlatformVersions, buildTargetName = 'build'): T => {
   if (daff.drivers) {
     let target: workspaces.TargetDefinition | TargetConfiguration;
     if ('angular' in project) {
-      const t = project.angular.targets.get('build');
+      const t = project.angular.targets.get(buildTargetName);
       if (!t) {
-        throw new Error(`Build configuration not found in '${project.name}'`);
+        throw new Error(`Build target '${buildTargetName}' not found in '${project.name}'`);
       }
       target = t;
     } else {
       // allow project names to omit the scope
-      const t = project.nx?.targets?.build;
+      const t = project.nx?.targets?.[buildTargetName];
       if (!t) {
-        throw new Error(`Nx build configuration not found for '${project.name}'. Ensure that the project.json exists and has the name field defined.`);
+        throw new Error(`Nx build target '${buildTargetName}' not found for '${project.name}'. Ensure that the project.json exists and has the name field defined.`);
       }
       target = t;
     }

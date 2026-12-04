@@ -85,7 +85,7 @@ describe('@daffodil/commerce/versioning | syncProjects', () => {
     const angular = <any>{ projects };
     const daff: DaffVersioningProject = { drivers: { magento: '2.4.5' }};
 
-    expect(() => syncProjects(daff, { name: 'name', angular: angular.projects.get(projectName) }, mockPackages)).toThrowError(/Build configuration not found/);
+    expect(() => syncProjects(daff, { name: 'name', angular: angular.projects.get(projectName) }, mockPackages)).toThrowError(/Build target 'build' not found/);
   });
 
   describe('when the build target uses @daffodil/commerce:application', () => {
