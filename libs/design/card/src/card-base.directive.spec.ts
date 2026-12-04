@@ -27,7 +27,7 @@ import { DaffCardBaseDirective } from './card-base.directive';
 class WrapperComponent {
   color = signal<DaffColor>(undefined);
   orientation = signal<string>(undefined);
-  elevated = signal<boolean>(undefined);
+  elevated = signal(false);
 }
 
 describe('@daffodil/design/card | DaffCardBaseDirective', () => {
