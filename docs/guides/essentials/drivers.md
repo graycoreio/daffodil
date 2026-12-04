@@ -139,7 +139,7 @@ Drivers talk to platforms through their APIs, and those APIs change over time. A
 
 Any given driver version supports its own platform version and every later version, up to the next driver version. In the example above, `2.4.5` covers Magento `2.4.5` up to (but not including) `2.4.6`, and `2.4.6` covers Magento `2.4.6` and everything after it.
 
-Not every package needs a new driver for every platform release, so the set of driver versions is different from package to package. A package with only one driver doesn't use a version subpackage at all.
+Not every package needs a new driver for every platform release, so the set of driver versions is different from package to package. A package with only one driver for a platform (like [Shopify](https://github.com/graycoreio/daffodil/tree/develop/libs/navigation/driver/shopify)) doesn't use a version subpackage at all.
 
 ### Pinning a driver version
 
@@ -149,24 +149,34 @@ You can import a specific driver version directly:
 import { provideDaffCustomerOrderMagentoDriver } from '@daffodil/customer-order/driver/magento/2.4.6';
 ```
 
-This works, but it makes upgrades your responsibility. Say your Magento store moves from `2.4.7-p10` to `2.4.7-p11` and that release breaks an API Daffodil uses. Before you upgrade, you would need to work out:
+However, this makes upgrades your responsibility. Say your Magento store moves from `2.4.7-p10` to `2.4.7-p11` and that release breaks an API that Daffodil uses. When you go to upgrade your frontend in lock-step with Magento, you would need to work out:
 
-1. Which Daffodil packages have a driver that targets the new platform version.
-2. Which version subpackage each of those imports should now point to.
+1. Where you use Daffodil drivers in your platform
+2. Whether or not the Daffodil packages you use have a driver that targets the new platform version.
+3. Which "driver version subpackage" of those Daffodil packages each of those imports should now point to.
 
-Updating the imports is just a find and replace. Working out which imports to change means checking every driver package you use, every time you upgrade the platform.
+Needless to say, this process is tedious, annoying, and will likely lead to errors when upgrading platform versions. That's why we created Automatically versioned drivers.
 
 ### Automatically versioned drivers
 
-Auto versioned drivers handle this for you. You tell Daffodil which platform version your app targets, and at build time we pick the matching driver version for every package.
+Automatically versioned drivers handle this for you. With this feature, you tell Daffodil which platform version your app targets, and at build time we pick the matching driver version for every package.
 
-Import from the `auto` subpackage instead of a specific version:
+To do this, in existing codebases, import from the `auto` subpackage instead of a specific version:
+
+If you already use a driver in your codebase, you can replace like:
+
+```diff
+- import { provideDaffCustomerOrderMagentoDriver } from '@daffodil/customer-order/driver/magento/2.4.7';
++ import { provideDaffCustomerOrderMagentoDriver } from '@daffodil/customer-order/driver/magento/auto';
+```
+
+If you're starting fresh, you should import like:
 
 ```ts
 import { provideDaffCustomerOrderMagentoDriver } from '@daffodil/customer-order/driver/magento/auto';
 ```
 
-Daffodil looks at the driver versions in your installed packages, chooses one per package for your platform version, and passes the matching conditions to the Angular application builder. The bundler then resolves each `auto` import to that driver version. Only the selected versions end up in your bundle.
+An `auto` import doesn't point at any driver on its own. You also set your platform version in your build configuration, as shown in the [builders](/docs/guides/essentials/drivers.md#builders) section. At build time, Daffodil reads the driver versions in each installed package, selects one for the platform version you chose, and resolves every `auto` import for it. Only the selected versions end up in your bundle.
 
 #### How a version is selected
 
@@ -175,7 +185,8 @@ For each package, Daffodil picks:
 1. The driver version that exactly matches your platform version, if there is one.
 2. Otherwise, the closest driver version that is older than your platform version.
 
-If every driver version in a package is newer than your platform version, the build logs a warning and adds no condition for that package.
+> **Warning:** If every driver version in a package is newer than your platform version, the build logs a warning and adds no condition for that package. For example, with Magento `2.4.4`:
+
 
 For example, if a package ships `2.4.5` and `2.4.6` drivers:
 
@@ -186,175 +197,32 @@ For example, if a package ships `2.4.5` and `2.4.6` drivers:
 | `2.4.7-p11`      | `2.4.6`         |
 | `2.4.4`          | none (warning)  |
 
-#### Application builder
-
-Daffodil performs this automatic selection via the `@daffodil/commerce:application` builder. It wraps `@angular/build:application`, takes all of its options, and adds a `drivers` option for your platform versions:
-
-```json
-{
-	"architect": {
-		"build": {
-			"builder": "@daffodil/commerce:application",
-			"options": {
-				"drivers": {
-					"magento": "2.4.7-p11"
-				}
-			}
-		}
-	}
-}
-```
-
-The builder works out the driver conditions on every build and merges them with any `conditions` you have already configured. When you upgrade your platform, the only change you need to make is the version in `drivers` in your `angular.json` for the Angular CLI or `project.json` for Nx.
-
-#### Dev server builder
-
-`@angular/build:dev-server` does not run your build target's builder; it reads the build target's options and builds the application itself. When your `build` target uses `@daffodil/commerce:application`, use `@daffodil/commerce:dev-server` for your `serve` target. It wraps `@angular/build:dev-server`, takes all of its options, and reads `drivers` and `packages` from the build target:
-
-```json
-{
-	"architect": {
-		"build": {
-			"builder": "@daffodil/commerce:application",
-			"options": {
-				"drivers": {
-					"magento": "2.4.7-p11"
-				}
-			}
-		},
-		"serve": {
-			"builder": "@daffodil/commerce:dev-server",
-			"configurations": {
-				"development": {
-					"buildTarget": "my-app:build:development"
-				}
-			}
-		}
-	}
-}
-```
-
-Angular does not pass build conditions to the dev server's dependency prebundling, so prebundled packages would resolve the wrong driver. The builder therefore always disables `prebundle`. This makes the dev server slower to start and rebuild; production builds are unaffected.
-
-#### Unit test builder
-
-Like the dev server, `@angular/build:unit-test` reads the build target's options instead of running its builder. When your `build` target uses `@daffodil/commerce:application`, use `@daffodil/commerce:unit-test` for your `test` target. It wraps `@angular/build:unit-test`, takes all of its options, and reads `drivers` and `packages` from the build target:
-
-```json
-{
-	"architect": {
-		"build": {
-			"builder": "@daffodil/commerce:application",
-			"options": {
-				"drivers": {
-					"magento": "2.4.7-p11"
-				}
-			}
-		},
-		"test": {
-			"builder": "@daffodil/commerce:unit-test",
-			"options": {
-				"buildTarget": "my-app:build:development",
-				"runner": "vitest"
-			}
-		}
-	}
-}
-```
-
-The builder only supports the `vitest` runner, which is also Angular's default. If `runner` is set to `karma`, the builder fails with an error.
-
-##### Karma
-
-Karma can't be used with automatically versioned drivers. Angular's Karma test builds, whether they come from `@angular/build:karma`, `@angular-devkit/build-angular:karma` or the `karma` runner of `@angular/build:unit-test`, use a fixed set of build options that doesn't include `conditions`. They also offer no hook to add them. As a result, every `driver/<platform>/auto` import in your tests resolves to the default entrypoint, which exports nothing, and the build fails with errors such as `Module has no exported member`. This applies to the sync builder too, because the conditions it writes to the build target never reach the Karma build.
-
-We recommend moving your tests to Vitest. If you need to stay on Karma, you can map each `auto` import to the files of its selected driver version with `paths` in the `tsconfig` your tests use. List two extensionless paths: the type declarations first, then the bundled code. TypeScript adds `.d.ts` and matches the first path, while the bundler adds `.mjs` and falls through to the second:
-
-```json
-{
-	"compilerOptions": {
-		"paths": {
-			"@daffodil/customer-order/driver/magento/auto": [
-				"node_modules/@daffodil/customer-order/types/daffodil-customer-order-driver-magento-2.4.6",
-				"node_modules/@daffodil/customer-order/fesm2022/daffodil-customer-order-driver-magento-2.4.6"
-			]
-		}
-	}
-}
-```
-
-Keep the following in mind with this workaround:
-
-- You need one entry per `auto` entrypoint you import, including `auto/testing` entrypoints.
-- `paths` replaces the `paths` of any `tsconfig` it extends, so copy over any mappings you still need.
-- The entries point at specific files inside the packages. Update them whenever you change your platform version or upgrade Daffodil.
-
-#### Sync builder
-
-If you can't replace your build target's builder (for example, because you use a custom builder), use `@daffodil/commerce:sync` instead. It writes the computed conditions directly into the `conditions` option of that application's `build` target, in `angular.json` or in Nx `project.json` files:
-
-```json
-{
-	"architect": {
-		"sync-drivers": {
-			"builder": "@daffodil/commerce:sync",
-			"options": {
-				"drivers": {
-					"magento": "2.4.7-p11"
-				}
-			}
-		},
-		"build": {
-			"builder": "@angular/build:application",
-			"options": {
-				"conditions": ["customer-order-magento-2.4.6"]  <-- Autogenerated by the builder
-			}
-		}
-	}
-}
-```
-
-The sync builder replaces the existing `conditions` of the build target. You need to run it again each time you change your platform version or upgrade Daffodil:
+In the last row, both drivers are newer than Magento `2.4.4`, so no driver is selected for the package and you will see a warning like:
 
 ```bash
-ng run my-app:sync-drivers
+# No supported magento version found for @daffodil/customer-order. Supported versions are 2.4.5,2.4.6
 ```
 
-Angular does not pass build conditions to the dev server's dependency prebundling, so disable `prebundle` on your `serve` target. Otherwise `ng serve` resolves the default driver instead of the synced versions. This only affects the dev server; production builds are unaffected:
+#### Builders
+
+Daffodil performs this selection in a set of Angular builders from `@daffodil/commerce`. Use `@daffodil/commerce:application` for your `build` target and set your platform version in its `drivers` option:
 
 ```json
 {
 	"architect": {
-		"serve": {
-			"builder": "@angular/build:dev-server",
+		"build": {
+			"builder": "@daffodil/commerce:application",
 			"options": {
-				"prebundle": false
+				"drivers": {
+					"magento": "2.4.7-p11"
+				}
 			}
 		}
 	}
 }
 ```
 
-#### Editor support
-
-Editors don't run the builders, so by default they resolve `driver/<platform>/auto` imports to the default types, which export nothing. Imports from those entrypoints then show errors such as `Module has no exported member`. The `@daffodil/commerce/ts-plugin` TypeScript plugin computes the same conditions as the builders and applies them in your editor. Add it to the `tsconfig.json` your application extends:
-
-```json
-{
-	"compilerOptions": {
-		"moduleResolution": "bundler",
-		"plugins": [
-			{ "name": "@daffodil/commerce/ts-plugin", "project": "apps/my-app" }
-		]
-	}
-}
-```
-
-The plugin reads `drivers` and `packages` from the `build` target of `project`, which is the project's root (or, in an `angular.json` workspace, its name). Without `project`, it uses the nearest project above the tsconfig whose `build` target sets `drivers`. Set `project` when libraries extend the same tsconfig, because their own projects don't set `drivers`. Use `target` to read a target other than `build`, or set `drivers` and `packages` on the plugin directly.
-
-- Editors only load plugins from your workspace when they use the workspace's TypeScript version. In VS Code, run **TypeScript: Select TypeScript Version** and choose **Use Workspace Version**.
-- The plugin computes the conditions when the TypeScript server starts. Restart it (**TypeScript: Restart TS Server** in VS Code) after you change `drivers` or upgrade Daffodil.
-- Only editors load TypeScript plugins. `tsc` and type-aware lint rules still resolve the default types.
+Your `serve`, `test`, and `extract-i18n` targets need the matching Daffodil builders, and TypeScript tools such as `tsc` and your editor need the sync builder. See [workspace configuration](/docs/guides/developer-tools/workspace-configuration.md) for how to set up each one.
 
 ### Custom drivers
 
