@@ -15,7 +15,12 @@
       "schema": "./versioning/unit-test.schema.json",
       "description": "Wraps the angular unit test builder with driver conditions from a @daffodil/commerce:application build target. Only the vitest runner is supported."
     },
-		"sync": {
+    "extract-i18n": {
+      "implementation": "./versioning/extract-i18n-builder",
+      "schema": "./versioning/extract-i18n.schema.json",
+      "description": "Wraps the angular extract-i18n builder with driver conditions from a @daffodil/commerce:application build target."
+    },
+    "sync": {
       "implementation": "./versioning/sync-builder",
       "schema": "./versioning/daff.schema.json",
       "description": "Modifies application build conditions for the specified driver versions."

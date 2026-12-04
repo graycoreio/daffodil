@@ -5,6 +5,9 @@ import type {
   TargetConfiguration,
 } from '@nx/devkit';
 
+import { daffVersioningAngularDefaultConditions } from './angular-conditions';
+import { DAFF_APPLICATION_BUILDER } from './build-target-context';
+import { daffVersioningIsDriverCondition } from './driver-condition';
 import { daffVersioningGetConditions } from './get-conditions';
 import { DaffPackagePlatformVersions } from './packages.type';
 import { DaffVersioningProject } from './project.type';
@@ -19,8 +22,33 @@ export interface NxProject {
   nx: ProjectConfiguration;
 }
 
+const sameConditions = (a: Array<string>, b: Array<string>) => a.length === b.length && a.every((c, i) => c === b[i]);
+
+/**
+ * Removes the driver conditions from a `conditions` option, and removes the option when only the default conditions are left.
+ */
+const removeDriverConditions = (options: Record<string, any>, defaults: Array<string>) => {
+  if (!options.conditions) {
+    return;
+  }
+  const conditions = options.conditions.filter((condition: string) => !daffVersioningIsDriverCondition(condition));
+  if (sameConditions(conditions, defaults)) {
+    delete options.conditions;
+  } else {
+    options.conditions = conditions;
+  }
+};
+
 /**
  * Adds build conditions to the specified project for the specified driver versions.
+ *
+ * A build target that uses `@daffodil/commerce:application` computes the driver conditions when it runs,
+ * so they are not written. Driver conditions that an earlier sync wrote to it are removed instead.
+ *
+ * The build target's `conditions` option is replaced with the driver conditions followed by Angular's default conditions,
+ * which Angular stops adding once `conditions` is set (see {@link daffVersioningAngularDefaultConditions}).
+ * A configuration gets its own `conditions` when it already sets them, or when its `optimization` setting
+ * selects different default conditions than the target's options (e.g. `development`).
  */
 export const syncProjects = <T extends AngularWorkspace | NxProject = AngularWorkspace | NxProject>(daff: DaffVersioningProject, project: T, packages: DaffPackagePlatformVersions): T => {
   if (daff.drivers) {
@@ -40,7 +68,25 @@ export const syncProjects = <T extends AngularWorkspace | NxProject = AngularWor
       target = t;
     }
     target.options ??= {};
-    target.options.conditions = daffVersioningGetConditions(daff, packages);
+    const baseDefaults = daffVersioningAngularDefaultConditions(target.options.optimization);
+
+    if (('builder' in target ? target.builder : target.executor) === DAFF_APPLICATION_BUILDER) {
+      removeDriverConditions(target.options, baseDefaults);
+      for (const configuration of Object.values(target.configurations ?? {})) {
+        removeDriverConditions(configuration, daffVersioningAngularDefaultConditions(configuration.optimization ?? target.options.optimization));
+      }
+      return project;
+    }
+
+    const driverConditions = daffVersioningGetConditions(daff, packages);
+    target.options.conditions = driverConditions.concat(baseDefaults);
+
+    for (const configuration of Object.values(target.configurations ?? {})) {
+      const defaults = daffVersioningAngularDefaultConditions(configuration.optimization ?? target.options.optimization);
+      if (configuration.conditions || !sameConditions(defaults, baseDefaults)) {
+        configuration.conditions = driverConditions.concat(defaults);
+      }
+    }
   }
 
   return project;

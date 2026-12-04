@@ -1,6 +1,8 @@
 import { BuilderContext } from '@angular-devkit/architect';
 
+import { daffVersioningAngularDefaultConditions } from './angular-conditions';
 import { daffVersioningComputeConditions } from './compute-conditions';
+import { daffVersioningIsDriverCondition } from './driver-condition';
 import { DaffVersioningProject } from './project.type';
 
 /**
@@ -15,14 +17,21 @@ export const daffVersioningResolveConditions = async (options: DaffVersioningPro
 /**
  * Converts options for a daffodil versioning builder into options for the wrapped angular builder.
  * Removes the daffodil specific options and merges the computed conditions with any existing ones.
+ *
+ * When the options do not set `conditions`, Angular's default conditions are added, see {@link daffVersioningAngularDefaultConditions}.
+ * Driver conditions already in the options, e.g. written by an earlier `sync`, are dropped so that an outdated driver version
+ * cannot be selected alongside the computed one.
  */
-export const daffVersioningApplyConditions = <T extends { conditions?: Array<string> }>(
+export const daffVersioningApplyConditions = <T extends { conditions?: Array<string>; optimization?: unknown }>(
   options: T & Partial<DaffVersioningProject>,
   conditions: Array<string>,
 ): T => {
   const { drivers, packages, ...rest } = options;
   return <T>{
     ...rest,
-    conditions: conditions.concat(options.conditions ?? []),
+    conditions: conditions.concat(
+      options.conditions?.filter((condition) => !daffVersioningIsDriverCondition(condition))
+        ?? daffVersioningAngularDefaultConditions(options.optimization),
+    ),
   };
 };

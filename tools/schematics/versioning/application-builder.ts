@@ -17,6 +17,7 @@ import {
   daffVersioningApplyConditions,
   daffVersioningResolveConditions,
 } from './resolve-conditions';
+import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions';
 
 interface Options extends DaffVersioningProject, ApplicationBuilderOptions {}
 
@@ -27,8 +28,11 @@ interface Options extends DaffVersioningProject, ApplicationBuilderOptions {}
  * See {@link DaffVersioningProject} for configuration options.
  */
 const builder: Builder<any> = createBuilder((options: Options, context: BuilderContext): Observable<BuilderOutput> => {
-  const b = daffVersioningResolveConditions(options, context).then((conditions) => {
-    context.logger.info(`Running application builder with the following conditions: ${conditions}`);
+  const b = daffVersioningResolveConditions(options, context).then(async (conditions) => {
+    context.logger.debug(`Running application builder with the following conditions: ${conditions}`);
+    if (context.target?.project) {
+      await daffVersioningCheckProjectTsConfig(context, context.target.project, options.tsConfig, conditions);
+    }
     return context.scheduleBuilder('@angular/build:application', <json.JsonObject><unknown>daffVersioningApplyConditions(options, conditions), {
       target: context.target,
     });

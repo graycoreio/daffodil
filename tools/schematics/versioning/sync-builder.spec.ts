@@ -108,7 +108,7 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
 
       expect(output.success).toBe(true);
       const angularJson = JSON.parse(await readFile(join(workspaceRoot, 'angular.json'), 'utf-8'));
-      expect(angularJson.projects['app-a'].architect.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      expect(angularJson.projects['app-a'].architect.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
       expect(angularJson.projects['lib-a'].architect.build.options.conditions).toBeUndefined();
     });
 
@@ -129,7 +129,7 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }}, { project: 'app-a', target: 'sync' });
 
       const angularJson = JSON.parse(await readFile(join(workspaceRoot, 'angular.json'), 'utf-8'));
-      expect(angularJson.projects['app-a'].architect.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      expect(angularJson.projects['app-a'].architect.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
       expect(angularJson.projects['app-b'].architect.build.options.conditions).toBeUndefined();
     });
 
@@ -152,7 +152,24 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       expect(output.success).toBe(true);
       expect(warnings).toEqual(['Failed to update project config for app-broken, skipping.']);
       const angularJson = JSON.parse(await readFile(join(workspaceRoot, 'angular.json'), 'utf-8'));
-      expect(angularJson.projects['app-a'].architect.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      expect(angularJson.projects['app-a'].architect.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
+    });
+
+    it('writes the driver conditions to the customConditions of the project tsconfig', async () => {
+      await writeAngularJson({
+        'app-a': {
+          root: 'apps/app-a',
+          projectType: 'application',
+          architect: { build: { builder: '@angular/build:application', options: {}}},
+        },
+      });
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), '{\n  "compilerOptions": {\n    "module": "preserve"\n  }\n}\n');
+
+      await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      const tsconfig = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), 'utf-8'));
+      expect(tsconfig.compilerOptions.customConditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
     });
   });
 
@@ -180,9 +197,36 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
 
       expect(output.success).toBe(true);
       const appA = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8'));
-      expect(appA.nx.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      expect(appA.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
       const libA = JSON.parse(await readFile(join(workspaceRoot, 'libs/lib-a/project.json'), 'utf-8'));
       expect(libA.targets.build.options.conditions).toBeUndefined();
+    });
+
+    it('writes the project configuration itself to project.json', async () => {
+      await writeNxProject('apps/app-a', {
+        name: 'app-a',
+        projectType: 'application',
+        targets: { build: { executor: '@angular/build:application', options: {}}},
+      });
+
+      await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      const appA = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8'));
+      expect(Object.keys(appA)).toEqual(['name', 'projectType', 'targets']);
+    });
+
+    it('writes the driver conditions to the customConditions of the project tsconfig', async () => {
+      await writeNxProject('apps/app-a', {
+        name: 'app-a',
+        projectType: 'application',
+        targets: { build: { executor: '@angular/build:application', options: {}}},
+      });
+      await writeFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), '{\n  "compilerOptions": {\n    "module": "preserve"\n  }\n}\n');
+
+      await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      const tsconfig = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/tsconfig.json'), 'utf-8'));
+      expect(tsconfig.compilerOptions.customConditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
     });
 
     it('only syncs the project scoped by the target', async () => {
@@ -200,7 +244,7 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }}, { project: 'app-a', target: 'sync' });
 
       const appA = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8'));
-      expect(appA.nx.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      expect(appA.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
       const appB = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-b/project.json'), 'utf-8'));
       expect(appB.targets.build.options.conditions).toBeUndefined();
     });
@@ -222,7 +266,7 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       expect(output.success).toBe(true);
       expect(warnings).toEqual(['Failed to update project config for app-broken, skipping.']);
       const appA = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8'));
-      expect(appA.nx.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1']);
+      expect(appA.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
     });
   });
 });
