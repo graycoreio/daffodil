@@ -22,7 +22,7 @@ If you're starting a new storefront, you'll most likely want to create a local p
 Create a new Angular project with your desired project name:
 
 ```bash
-npx @angular/cli@22 new my-project --style=scss --routing=true
+npx @angular/cli@22 new my-project --ssr --style=scss --routing=true
 ```
 
 If you don't have any preferences, press Enter to take the default options and continue with the setup.
