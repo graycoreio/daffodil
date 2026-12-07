@@ -174,4 +174,19 @@ describe('ng-add schematic - standalone apps', () => {
     expect(appConfigContent).toMatch(/providers:\s*\[/); // providers array properly opened
     expect(appConfigContent).toMatch(/\]\s*};$/m); // providers array and config properly closed
   });
+
+  it('should add a health check route before the Angular request handler of an SSR app', async () => {
+    const ssrAppTree = await runner.runExternalSchematic('@schematics/angular', 'ssr', { project: 'test-app' }, standaloneAppTree);
+    const tree = await runner.runSchematic('ng-add', defaultOptions, ssrAppTree);
+    const serverContent = tree.readContent('/projects/test-app/src/server.ts');
+
+    expect(serverContent).toContain(`app.get('/healthz', (_req, res) => {
+  res.set('Cache-Control', 'no-store').send('ok');
+});
+
+/**
+ * Handle all other requests by rendering the Angular application.
+ */
+app.use(`);
+  });
 });

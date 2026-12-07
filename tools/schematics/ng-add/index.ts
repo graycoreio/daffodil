@@ -9,6 +9,7 @@ import { getWorkspace } from '@schematics/angular/utility/workspace';
 import chalk from 'chalk';
 
 import { addDependenciesToPackageJson } from './generators/dependencies';
+import { addHealthCheckRoute } from './generators/health-check';
 import { initAppProviders } from './generators/providers/init';
 import { initAppRouting } from './generators/routing/init';
 import { addTemplateFiles } from './generators/template-setup';
@@ -52,6 +53,9 @@ export function ngAdd(options: NgAddOptions): Rule {
 
     // Add template files for demo components
     rules.push(addTemplateFiles(options, project));
+
+    // Add a health check route to the SSR server
+    rules.push(addHealthCheckRoute(project));
 
     // Schedule package installation
     if (!options.skipPackageJson) {
