@@ -8,12 +8,18 @@ import { DAFFIO_DOCS_LIST_SIDEBAR_REGISTRATION } from '../containers/docs-list/s
 import { daffioDocsIndexResolver } from '../index/resolver';
 import { DaffioDocsPageComponent } from '../pages/docs-page/docs-page.component';
 import { DocsResolver } from '../resolvers/docs-resolver.service';
+import { provideDaffioDriverSupportExampleContent } from './driver-support/provider';
+import { provideDaffioGuidesExampleService } from './services/example.service';
 
 export const DAFFIO_DOCS_GUIDE_DEFAULT = 'introduction';
 
 export const daffioDocsGuidesRoutes = <Routes> [
   <DaffioRoute>{
     path: '',
+    providers: [
+      provideDaffioGuidesExampleService(),
+      provideDaffioDriverSupportExampleContent(),
+    ],
     data: {
       docKind: DaffDocKind.GUIDE,
     },
