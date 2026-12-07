@@ -1,0 +1,102 @@
+<div class="daff-docs-driver-support__toolbar">
+	<div class="daff-docs-driver-support__chips" role="group" aria-labelledby="daff-docs-driver-support-compare">
+		<span class="daff-docs-driver-support__label" id="daff-docs-driver-support-compare">Compare</span>
+		@for (platform of matrix().platforms; track platform.id) {
+			<button type="button" class="daff-docs-driver-support__chip"
+				[attr.aria-pressed]="selectedPlatforms().has(platform.id)"
+				(click)="togglePlatform(platform.id)">
+				{{ platform.label }}
+			</button>
+		}
+	</div>
+
+	<div class="daff-docs-driver-support__row">
+		<daff-form-field class="daff-docs-driver-support__search">
+			<fa-icon [icon]="faMagnifyingGlass" daffPrefix></fa-icon>
+			<input daff-input type="text" placeholder="Filter packages" aria-label="Filter packages by name"
+				autocomplete="off" spellcheck="false"
+				[formControl]="queryControl"
+				(keydown.escape)="queryControl.setValue('')" />
+			@if (query()) {
+				<button type="button" class="daff-docs-driver-support__clear" daffSuffix aria-label="Clear name filter" (click)="queryControl.setValue('')">
+					<fa-icon [icon]="faXmark"></fa-icon>
+				</button>
+			}
+		</daff-form-field>
+	</div>
+</div>
+
+<div class="daff-docs-driver-support__table-wrap">
+	<div class="daff-docs-driver-support__scroller" tabindex="0" role="region"
+		aria-labelledby="daff-docs-driver-support-caption"
+		[class.scrolled]="scrolled()"
+		(scroll)="scrolled.set($any($event.target).scrollLeft > 2)">
+		<table class="daff-docs-driver-support__table">
+			<caption class="daff-docs-driver-support__sr-only" id="daff-docs-driver-support-caption">{{ caption() }}</caption>
+			<thead>
+				<tr>
+					<th scope="col" class="daff-docs-driver-support__name">
+						Package<span class="daff-docs-driver-support__scope" aria-hidden="true">{{ scope }}…</span>
+					</th>
+					@for (platform of columns(); track platform.id) {
+						<th scope="col" class="daff-docs-driver-support__platform" [attr.data-label]="platform.label">
+							{{ platform.label }}
+						</th>
+					}
+				</tr>
+			</thead>
+			@for (area of rows(); track area.label) {
+				<tbody>
+					<tr class="daff-docs-driver-support__area">
+						<th scope="rowgroup" class="daff-docs-driver-support__name">{{ area.label }}</th>
+						@for (platform of columns(); track platform.id) {
+							<td [class.full]="coverage(area.packages, platform.id) === area.packages.length">
+								<span class="daff-docs-driver-support__sr-only">{{ platform.label }}: </span>{{ coverage(area.packages, platform.id) }}/{{ area.packages.length }}
+							</td>
+						}
+					</tr>
+					@for (pkg of area.packages; track pkg.name) {
+						<tr class="daff-docs-driver-support__package">
+							<th scope="row" class="daff-docs-driver-support__name">
+								@let parts = nameParts(pkg.name);
+								<a class="daff-docs-driver-support__package-name" [routerLink]="pkg.path" [attr.title]="pkg.name"><span class="daff-docs-driver-support__sr-only">{{ scope }}</span>{{ parts.before }}@if (parts.match) {<mark>{{ parts.match }}</mark>}{{ parts.after }}</a>
+							</th>
+							@for (platform of columns(); track platform.id) {
+								@if (pkg.platforms.includes(platform.id)) {
+									<td class="daff-docs-driver-support__cell yes">
+										<fa-icon class="daff-docs-driver-support__yes" [icon]="faCircleCheck" aria-hidden="true"></fa-icon>
+										<span class="daff-docs-driver-support__sr-only">Supported</span>
+									</td>
+								} @else {
+									<td class="daff-docs-driver-support__cell">
+										<fa-icon class="daff-docs-driver-support__no" [icon]="faMinus" aria-hidden="true"></fa-icon>
+										<span class="daff-docs-driver-support__sr-only">Not supported</span>
+									</td>
+								}
+							}
+						</tr>
+					}
+				</tbody>
+			}
+			@if (!columns().length || !shownCount()) {
+				<tbody class="daff-docs-driver-support__empty">
+					<tr>
+						<td [attr.colspan]="columns().length + 1">
+							@if (!columns().length) {
+								Select at least one platform to compare.
+							} @else {
+								No packages match the filter.
+								<button type="button" class="daff-docs-driver-support__link" (click)="clearFilters()">Clear filters</button>
+							}
+						</td>
+					</tr>
+				</tbody>
+			}
+		</table>
+	</div>
+</div>
+
+<div class="daff-docs-driver-support__foot" aria-hidden="true">
+	<span><fa-icon class="daff-docs-driver-support__yes" [icon]="faCircleCheck"></fa-icon>Driver available</span>
+	<span><fa-icon class="daff-docs-driver-support__no" [icon]="faMinus"></fa-icon>No driver</span>
+</div>
