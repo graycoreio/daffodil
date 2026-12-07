@@ -1,6 +1,5 @@
 import {
   provideHttpClient,
-  withFetch,
   withInterceptorsFromDi,
 } from '@angular/common/http';
 import {
@@ -54,7 +53,7 @@ export const appConfig: ApplicationConfig = {
     ),
     provideExternalRouter(),
     provideRouterStore(),
-    provideHttpClient(withFetch(), withInterceptorsFromDi()),
+    provideHttpClient(withInterceptorsFromDi()),
     provideDemoDrivers(),
     daffCartProvideRetrievalActions(
       { type: DemoCheckoutStepActionTypes.CompleteAddressStepSuccessAction },
