@@ -1,7 +1,6 @@
 import {
   provideHttpClient,
   withInterceptorsFromDi,
-  withXhr,
 } from '@angular/common/http';
 import {
   HttpTestingController,
@@ -42,7 +41,7 @@ describe('@daffodil/cart/driver/in-memory | CartPaymentMethodsService', () => {
             apiBase: 'api',
           },
         },
-        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+        provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
       ],
     });

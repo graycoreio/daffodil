@@ -1,7 +1,6 @@
 import {
   provideHttpClient,
   withInterceptorsFromDi,
-  withXhr,
 } from '@angular/common/http';
 import {
   HttpTestingController,
@@ -29,7 +28,7 @@ describe('@daffodil/newsletter/driver/in-memory | NewsletterService', () => {
             apiBase: 'api',
           },
         },
-        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+        provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
       ],
     });
