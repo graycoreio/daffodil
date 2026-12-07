@@ -1,7 +1,6 @@
 import {
   provideHttpClient,
   withInterceptorsFromDi,
-  withXhr,
 } from '@angular/common/http';
 import {
   HttpTestingController,
@@ -28,7 +27,7 @@ describe('DaffioAssetFetchBrowserService', () => {
       imports: [],
       providers: [
         DaffioAssetFetchBrowserService,
-        provideHttpClient(withXhr(), withInterceptorsFromDi()),
+        provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
         {
           provide: TransferState,
