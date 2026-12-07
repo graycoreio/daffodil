@@ -9,6 +9,7 @@ export * from './item.type';
 export * from './api/public_api';
 export * from './breadcrumb/public_api';
 export * from './doc/public_api';
+export * from './driver-support/public_api';
 export * from './example/public_api';
 export * from './kind/public_api';
 export * from './nav/public_api';
