@@ -59,8 +59,8 @@ const daffCustomerPaymentAuthorizeNetPaymentProviders = () => [
  * ```
  */
 export const withDaffCustomerPaymentAuthorizeNetPayment = (): DaffPaymentStateFeature => makeDaffPaymentStateFeature([
-  ...daffCustomerPaymentAuthorizeNetPaymentProviders(),
   daffRequireProviders('withDaffCustomerPaymentAuthorizeNetPayment()', 'injector', DAFF_AUTHORIZENET_STATE_MARKER),
+  ...daffCustomerPaymentAuthorizeNetPaymentProviders(),
 ]);
 
 /**

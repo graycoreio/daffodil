@@ -91,8 +91,8 @@ export const provideDaffSearchProductStateCore = (): EnvironmentProviders => mak
  * ```
  */
 export const withDaffSearchProduct = (...features: Array<DaffSearchProductStateFeature>): DaffSearchStateFeature => makeDaffSearchStateFeature([
-  ...daffSearchProductProviders(),
   daffRequireProviders('withDaffSearchProduct()', 'injector', DAFF_PRODUCT_STATE_MARKER),
+  ...daffSearchProductProviders(),
   ...daffProviderFeatureProviders(features),
 ]);
 
@@ -126,8 +126,8 @@ export const withDaffSearchProduct = (...features: Array<DaffSearchProductStateF
  * ```
  */
 export const withDaffSearchProductPage = (): DaffSearchProductStateFeature => makeDaffSearchProductStateFeature([
-  provideEffects(DaffSearchProductCollectionEffects),
   daffRequireProviders('withDaffSearchProductPage()', 'ancestors', DAFF_SEARCH_PAGE_STATE_MARKER),
+  provideEffects(DaffSearchProductCollectionEffects),
 ]);
 
 /**
