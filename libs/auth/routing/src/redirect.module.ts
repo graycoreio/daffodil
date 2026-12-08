@@ -16,7 +16,7 @@ import { daffAuthRoutingRedirectUnauthenticatedHookFactory } from './helpers/pub
 
 
 /**
- * @deprecated in favor of {@link provideDaffAuthRoutingRedirect} Deprecated in version 0.95.0. Will be removed in version 0.98.0.
+ * @deprecated in favor of {@link withDaffAuthRoutingRedirect}, passed to {@link provideDaffAuthState}: `provideDaffAuthState(withDaffAuthRoutingRedirect())`. Deprecated in version 0.95.0. Will be removed in version 0.98.0.
  */
 @NgModule({
   imports: [

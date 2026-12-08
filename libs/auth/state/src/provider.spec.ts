@@ -1,5 +1,9 @@
 import { provideHttpClient } from '@angular/common/http';
-import { importProvidersFrom } from '@angular/core';
+import {
+  importProvidersFrom,
+  InjectionToken,
+  EnvironmentProviders,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideEffects } from '@ngrx/effects';
 import {
@@ -14,8 +18,10 @@ import {
   DAFF_AUTH_UNAUTHENTICATED_HOOKS,
   daffAuthProvideExtraReducers,
   DaffAuthFeatureState,
+  daffAuthStateDefaultConfig,
 } from '@daffodil/auth/state';
 
+import { makeDaffAuthStateFeature } from './feature';
 import { provideDaffAuthState } from './provider';
 
 describe('@daffodil/auth/state | provideDaffAuthState', () => {
@@ -56,6 +62,36 @@ describe('@daffodil/auth/state | provideDaffAuthState', () => {
   });
 
   it('should merge the passed config with the default', () => {
+    expect(TestBed.inject(DAFF_AUTH_STATE_CONFIG).checkInterval).toEqual(5);
+  });
+});
+
+describe('@daffodil/auth/state | provideDaffAuthState with features', () => {
+  const TEST_TOKEN = new InjectionToken<Array<string>>('TEST_TOKEN');
+  const first = makeDaffAuthStateFeature([{ provide: TEST_TOKEN, useValue: 'first', multi: true }]);
+  const second = makeDaffAuthStateFeature([{ provide: TEST_TOKEN, useValue: 'second', multi: true }]);
+
+  const setup = (authState: EnvironmentProviders) => TestBed.configureTestingModule({
+    providers: [
+      provideHttpClient(),
+      provideStore(),
+      provideEffects(),
+      importProvidersFrom(DaffAuthTestingDriverModule.forRoot()),
+      authState,
+    ],
+  });
+
+  it('should include the providers of every feature, in order, when only features are passed', () => {
+    setup(provideDaffAuthState(first, second));
+
+    expect(TestBed.inject(TEST_TOKEN)).toEqual(['first', 'second']);
+    expect(TestBed.inject(DAFF_AUTH_STATE_CONFIG)).toEqual(daffAuthStateDefaultConfig);
+  });
+
+  it('should apply the config and include the features when both are passed', () => {
+    setup(provideDaffAuthState({ checkInterval: 5 }, first, second));
+
+    expect(TestBed.inject(TEST_TOKEN)).toEqual(['first', 'second']);
     expect(TestBed.inject(DAFF_AUTH_STATE_CONFIG).checkInterval).toEqual(5);
   });
 });

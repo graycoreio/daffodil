@@ -7,4 +7,6 @@ export * from './redirect.module';
 export {
   provideDaffAuthRouting,
   provideDaffAuthRoutingRedirect,
+  withDaffAuthRoutingRedirect,
 } from './provider';
+export { DAFF_AUTH_ROUTING_MARKER } from './marker';

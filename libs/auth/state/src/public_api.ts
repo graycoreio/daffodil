@@ -7,4 +7,4 @@ export * from './injection-tokens/public_api';
 
 export { DaffAuthStateModule } from './auth-state.module';
 export { provideDaffAuthState } from './provider';
-
+export * from './feature';
