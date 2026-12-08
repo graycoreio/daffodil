@@ -4,11 +4,14 @@ import {
   makeEnvironmentProviders,
 } from '@angular/core';
 
+import { daffProviderFeatureProviders } from '@daffodil/core';
 import {
   MagentoProductTypeEnum,
   provideDaffProductMagentoExtraProductPreviewTransforms,
   DAFF_PRODUCT_MAGENTO_EXTRA_PRODUCT_TRANSFORMS,
   DAFF_PRODUCT_MAGENTO_EXTRA_PRODUCT_FRAGMENTS,
+  MagentoProductDriverFeature,
+  makeMagentoProductDriverFeature,
 } from '@daffodil/product/driver/magento/2.4.7';
 
 import { magentoBundledProductFragment } from './fragments/bundled-product';
@@ -23,9 +26,22 @@ import {
 } from './transforms/public_api';
 
 /**
- * Provides the product fragment for composite products along with a composite product transformer.
+ * Provides the product fragment and transformer for composite products.
+ * A feature for {@link provideDaffProductMagentoDriver}.
+ *
+ * @example Providing the product driver with this feature
+ * ```ts
+ * import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
+ * import { withMagentoProductComposite } from '@daffodil/product-composite/driver/magento/2.4.7';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffProductMagentoDriver(withMagentoProductComposite()),
+ *   ],
+ * };
+ * ```
  */
-export const provideDaffProductCompositeMagentoDriver = (): EnvironmentProviders => makeEnvironmentProviders([
+export const withMagentoProductComposite = (): MagentoProductDriverFeature => makeMagentoProductDriverFeature([
   MagentoBundledProductTransformer,
   MagentoBundledProductItemTransformer,
   {
@@ -63,3 +79,10 @@ export const provideDaffProductCompositeMagentoDriver = (): EnvironmentProviders
         : daffProduct,
   ),
 ]);
+
+/**
+ * Provides the product fragment for composite products along with a composite product transformer.
+ *
+ * @deprecated in favor of {@link withMagentoProductComposite}, passed to {@link provideDaffProductMagentoDriver}: `provideDaffProductMagentoDriver(withMagentoProductComposite())`.
+ */
+export const provideDaffProductCompositeMagentoDriver = (): EnvironmentProviders => makeEnvironmentProviders(daffProviderFeatureProviders([withMagentoProductComposite()]));
