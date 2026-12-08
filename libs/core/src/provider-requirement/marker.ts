@@ -13,7 +13,7 @@ import {
  */
 export interface DaffProviderMarker {
   /**
-   * How the marked provider is called, e.g. `provideDaffProductCompositeState()`.
+   * How the marked provider is called, for example `provideDaffProductState()`.
    * Used in the error message when a requirement is not met.
    */
   readonly name: string;
@@ -26,7 +26,7 @@ export interface DaffProviderMarker {
 /**
  * Creates a {@link DaffProviderMarker}.
  *
- * @param name How the marked provider is called, e.g. `provideDaffProductCompositeState()`.
+ * @param name How the marked provider is called, for example `provideDaffProductState()`.
  */
 export const daffCreateProviderMarker = (name: string): DaffProviderMarker => ({
   name,
