@@ -5,7 +5,6 @@ import {
 import { provideEffects } from '@ngrx/effects';
 import { provideState } from '@ngrx/store';
 
-import { provideDaffCartState } from '@daffodil/cart/state';
 import { provideDaffOrderState } from '@daffodil/order/state';
 
 import { DaffCheckoutOrderEffects } from './order/effects/order.effects';
@@ -17,11 +16,10 @@ import {
 
 /**
  * Provides the `@daffodil/checkout/state` feature states.
- * Includes {@link provideDaffOrderState}, which itself includes {@link provideDaffCartState}.
+ * Includes {@link provideDaffOrderState}, which itself includes {@link provideDaffCartState}, so cart state is not provided again here.
  */
 export const provideDaffCheckoutState = (): EnvironmentProviders => makeEnvironmentProviders([
   provideDaffOrderState(),
-  provideDaffCartState(),
   provideState(DAFF_CHECKOUT_STORE_FEATURE_KEY, DAFF_CHECKOUT_REDUCERS, DAFF_CHECKOUT_STORE_CONFIG),
   provideEffects(
     DaffCheckoutOrderEffects,

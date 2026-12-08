@@ -9,7 +9,11 @@ import {
 } from '@ngrx/store';
 
 import { DaffTestingCartDriverModule } from '@daffodil/cart/driver/testing';
-import { DAFF_CART_STORE_FEATURE_KEY } from '@daffodil/cart/state';
+import {
+  DAFF_CART_RETRIEVAL_ACTIONS,
+  DAFF_CART_STORE_FEATURE_KEY,
+  daffCartRetrivalActions,
+} from '@daffodil/cart/state';
 import { provideDaffCheckoutTestingOrderDriver } from '@daffodil/checkout/driver/testing';
 import { DaffOrderTestingDriverModule } from '@daffodil/order/driver/testing';
 import { DAFF_ORDER_STORE_FEATURE_KEY } from '@daffodil/order/state';
@@ -44,5 +48,9 @@ describe('@daffodil/checkout/state | provideDaffCheckoutState', () => {
     expect(state[DAFF_CART_STORE_FEATURE_KEY]).toBeDefined();
     expect(state[DAFF_ORDER_STORE_FEATURE_KEY]).toBeDefined();
     expect(state[DAFF_CHECKOUT_STORE_FEATURE_KEY]).toBeDefined();
+  });
+
+  it('should provide the cart state once, so its retrieval actions are not registered twice', () => {
+    expect(TestBed.inject(DAFF_CART_RETRIEVAL_ACTIONS)).toEqual(daffCartRetrivalActions);
   });
 });
