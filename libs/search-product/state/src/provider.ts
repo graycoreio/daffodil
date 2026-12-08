@@ -8,19 +8,29 @@ import {
   provideState,
 } from '@ngrx/store';
 
-import { daffProviderFeatureProviders } from '@daffodil/core';
 import {
+  daffProviderFeatureProviders,
+  daffRequireProviders,
+} from '@daffodil/core';
+import {
+  DAFF_PRODUCT_STATE_MARKER,
   daffProductProvideExtraReducers,
   provideDaffProductState,
 } from '@daffodil/product/state';
 import {
+  DAFF_SEARCH_PAGE_STATE_MARKER,
   daffSearchProvideExtraReducers,
-  provideDaffSearchPageState,
+  DaffSearchStateFeature,
+  makeDaffSearchStateFeature,
   provideDaffSearchState,
+  withDaffSearchPage,
 } from '@daffodil/search/state';
 
 import { DaffSearchProductCollectionEffects } from './effects/collection.effects';
-import { DaffSearchProductStateFeature } from './feature';
+import {
+  DaffSearchProductStateFeature,
+  makeDaffSearchProductStateFeature,
+} from './feature';
 import {
   DAFF_SEARCH_PRODUCT_STORE_FEATURE_KEY,
   daffSearchProductReducers,
@@ -29,37 +39,116 @@ import {
 } from './reducers/public_api';
 
 /**
- * Provides the search product feature state and injects the search product reducers into the search and product states.
- * Includes {@link provideDaffProductState} and {@link provideDaffSearchState}.
+ * The search product feature state and the search product reducers for the search and product states.
  */
-export const provideDaffSearchProductStateCore = (): EnvironmentProviders => makeEnvironmentProviders([
+const daffSearchProductProviders = () => [
   provideState(DAFF_SEARCH_PRODUCT_STORE_FEATURE_KEY, daffSearchProductReducers),
-  provideDaffProductState(),
-  provideDaffSearchState(),
   daffSearchProvideExtraReducers(combineReducers(daffSearchProductCollectionSearchReducers)),
   daffProductProvideExtraReducers(combineReducers(daffSearchProductProductReducers)),
+];
+
+/**
+ * Provides the search product feature state and adds the search product reducers to the search and product states.
+ * Includes {@link provideDaffProductState} and {@link provideDaffSearchState}.
+ *
+ * @docs-private
+ */
+export const provideDaffSearchProductStateCore = (): EnvironmentProviders => makeEnvironmentProviders([
+  provideDaffProductState(),
+  provideDaffSearchState(),
+  ...daffSearchProductProviders(),
+]);
+
+/**
+ * Provides the search product feature state, and adds the search product reducers to the search and product states.
+ * A feature for {@link provideDaffSearchState} that takes its own features, such as {@link withDaffSearchProductPage}.
+ *
+ * It adds to the product state, so it requires {@link provideDaffProductState} in the same injector.
+ *
+ * @param features Optional features, such as those exported by other packages as `withDaff*()`.
+ *
+ * @example Providing search state with search product results
+ * ```ts
+ * import { provideDaffProductState } from '@daffodil/product/state';
+ * import {
+ *   provideDaffSearchState,
+ *   withDaffSearchPage,
+ * } from '@daffodil/search/state';
+ * import {
+ *   withDaffSearchProduct,
+ *   withDaffSearchProductPage,
+ * } from '@daffodil/search-product/state';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffProductState(),
+ *     provideDaffSearchState(
+ *       withDaffSearchPage(),
+ *       withDaffSearchProduct(withDaffSearchProductPage()),
+ *     ),
+ *   ],
+ * };
+ * ```
+ */
+export const withDaffSearchProduct = (...features: Array<DaffSearchProductStateFeature>): DaffSearchStateFeature => makeDaffSearchStateFeature([
+  ...daffSearchProductProviders(),
+  daffRequireProviders('withDaffSearchProduct()', 'injector', DAFF_PRODUCT_STATE_MARKER),
+  ...daffProviderFeatureProviders(features),
+]);
+
+/**
+ * Provides the search product page effects.
+ * A feature for {@link withDaffSearchProduct}.
+ *
+ * It responds to the search page actions, so it requires {@link withDaffSearchPage} in this injector or a parent.
+ *
+ * @example Providing search product page state
+ * ```ts
+ * import { provideDaffProductState } from '@daffodil/product/state';
+ * import {
+ *   provideDaffSearchState,
+ *   withDaffSearchPage,
+ * } from '@daffodil/search/state';
+ * import {
+ *   withDaffSearchProduct,
+ *   withDaffSearchProductPage,
+ * } from '@daffodil/search-product/state';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffProductState(),
+ *     provideDaffSearchState(
+ *       withDaffSearchPage(),
+ *       withDaffSearchProduct(withDaffSearchProductPage()),
+ *     ),
+ *   ],
+ * };
+ * ```
+ */
+export const withDaffSearchProductPage = (): DaffSearchProductStateFeature => makeDaffSearchProductStateFeature([
+  provideEffects(DaffSearchProductCollectionEffects),
+  daffRequireProviders('withDaffSearchProductPage()', 'ancestors', DAFF_SEARCH_PAGE_STATE_MARKER),
 ]);
 
 /**
  * Provides the search product state.
  * Includes {@link provideDaffProductState} and {@link provideDaffSearchState}.
  *
- * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
+ * @deprecated in favor of {@link withDaffSearchProduct}, passed to {@link provideDaffSearchState} alongside {@link provideDaffProductState}: `provideDaffProductState(), provideDaffSearchState(withDaffSearchProduct())`.
  */
-export const provideDaffSearchProductState = (...features: Array<DaffSearchProductStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffSearchProductState = (): EnvironmentProviders => makeEnvironmentProviders([
   provideDaffSearchProductStateCore(),
-  ...daffProviderFeatureProviders(features),
 ]);
 
 /**
  * Provides the search product state and the search product page effects.
- * Includes {@link provideDaffProductState}, {@link provideDaffSearchState}, and {@link provideDaffSearchPageState}.
+ * Includes {@link provideDaffProductState}, {@link provideDaffSearchState}, and {@link withDaffSearchPage}.
  *
- * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
+ * @deprecated in favor of {@link withDaffSearchProductPage}, passed to {@link withDaffSearchProduct}: `provideDaffProductState(), provideDaffSearchState(withDaffSearchPage(), withDaffSearchProduct(withDaffSearchProductPage()))`.
  */
-export const provideDaffSearchProductPageState = (...features: Array<DaffSearchProductStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
-  provideDaffSearchProductStateCore(),
-  provideDaffSearchPageState(),
+export const provideDaffSearchProductPageState = (): EnvironmentProviders => makeEnvironmentProviders([
+  provideDaffProductState(),
+  provideDaffSearchState(withDaffSearchPage()),
+  ...daffSearchProductProviders(),
   provideEffects(DaffSearchProductCollectionEffects),
-  ...daffProviderFeatureProviders(features),
 ]);

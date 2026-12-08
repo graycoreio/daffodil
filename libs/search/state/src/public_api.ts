@@ -11,5 +11,9 @@ export * from './page.module';
 export {
   provideDaffSearchState,
   provideDaffSearchIncrementalState,
+  withDaffSearchIncremental,
   provideDaffSearchPageState,
+  withDaffSearchPage,
 } from './provider';
+export * from './feature';
+export { DAFF_SEARCH_PAGE_STATE_MARKER } from './marker';

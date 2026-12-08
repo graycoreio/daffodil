@@ -1,38 +1,64 @@
-import { EnvironmentProviders } from '@angular/core';
+import {
+  EnvironmentProviders,
+  makeEnvironmentProviders,
+} from '@angular/core';
 import { combineReducers } from '@ngrx/store';
 
-import { daffProductProvideMetaReducers } from '@daffodil/product/state';
+import { daffRequireProviders } from '@daffodil/core';
 import {
+  daffProductProvideMetaReducers,
+  provideDaffProductState,
+} from '@daffodil/product/state';
+import {
+  DAFF_PRODUCT_COMPOSITE_STATE_MARKER,
   daffProductCompositeProvideExtraReducers,
-  provideDaffProductCompositeState,
+  withDaffProductComposite,
 } from '@daffodil/product-composite/state';
+import { provideDaffSearchState } from '@daffodil/search/state';
 import {
-  provideDaffSearchProductState,
   DaffSearchProductStateFeature,
   makeDaffSearchProductStateFeature,
+  withDaffSearchProduct,
 } from '@daffodil/search-product/state';
 
 import { daffSearchProductCompositeEnsureItemsMetaReducer } from './reducers/ensure-items.meta-reducer';
 import { daffSearchProductCompositeReducers } from './reducers/public_api';
 
 /**
- * Provides the search product composite reducers into the composite product and product states.
- * Includes {@link provideDaffProductCompositeState}.
+ * Adds the search product composite reducers to the composite product and product states.
+ * A feature for {@link withDaffSearchProduct}.
  *
- * A feature for {@link provideDaffSearchProductState} or {@link provideDaffSearchProductPageState}, e.g. `provideDaffSearchProductState(withDaffSearchProductComposite())`.
- * Combine it with other features in that one call rather than providing the base state again.
+ * It adds to the composite product state, so it requires {@link withDaffProductComposite} in the same injector.
+ *
+ * @example Providing search state with composite product results
+ * ```ts
+ * import { provideDaffProductState } from '@daffodil/product/state';
+ * import { withDaffProductComposite } from '@daffodil/product-composite/state';
+ * import { provideDaffSearchState } from '@daffodil/search/state';
+ * import { withDaffSearchProduct } from '@daffodil/search-product/state';
+ * import { withDaffSearchProductComposite } from '@daffodil/search-product-composite/state';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffProductState(withDaffProductComposite()),
+ *     provideDaffSearchState(withDaffSearchProduct(withDaffSearchProductComposite())),
+ *   ],
+ * };
+ * ```
  */
 export const withDaffSearchProductComposite = (): DaffSearchProductStateFeature => makeDaffSearchProductStateFeature([
-  provideDaffProductCompositeState(),
+  daffRequireProviders('withDaffSearchProductComposite()', 'injector', DAFF_PRODUCT_COMPOSITE_STATE_MARKER),
   ...daffProductCompositeProvideExtraReducers(combineReducers(daffSearchProductCompositeReducers)),
   ...daffProductProvideMetaReducers(daffSearchProductCompositeEnsureItemsMetaReducer),
 ]);
 
 /**
  * Provides the search product composite reducers into the composite product and product states.
- * Includes {@link provideDaffSearchProductState}.
- * Calling this alongside another search product extension provides the search product state more than once, which registers its extra search and product reducers twice.
+ * Includes the product, composite product, search, and search product states.
  *
- * @deprecated in favor of {@link withDaffSearchProductComposite}, passed to {@link provideDaffSearchProductState}: `provideDaffSearchProductState(withDaffSearchProductComposite())`.
+ * @deprecated in favor of {@link withDaffSearchProductComposite}, passed to {@link withDaffSearchProduct}: `provideDaffProductState(withDaffProductComposite()), provideDaffSearchState(withDaffSearchProduct(withDaffSearchProductComposite()))`.
  */
-export const provideDaffSearchProductCompositeState = (): EnvironmentProviders => provideDaffSearchProductState(withDaffSearchProductComposite());
+export const provideDaffSearchProductCompositeState = (): EnvironmentProviders => makeEnvironmentProviders([
+  provideDaffProductState(withDaffProductComposite()),
+  provideDaffSearchState(withDaffSearchProduct(withDaffSearchProductComposite())),
+]);
