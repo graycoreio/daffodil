@@ -1,2 +1,5 @@
 export { DaffSearchProductRoutingModule } from './module';
-export { provideDaffSearchProductRouting } from './provider';
+export {
+  provideDaffSearchProductRouting,
+  withDaffSearchProductRouting,
+} from './provider';

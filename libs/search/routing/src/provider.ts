@@ -5,6 +5,9 @@ import {
 } from '@angular/core';
 import { ActivatedRouteSnapshot } from '@angular/router';
 
+import { daffProviderFeatureProviders } from '@daffodil/core';
+
+import { DaffSearchRoutingFeature } from './feature';
 import {
   DAFF_SEARCH_ROUTING_OPTIONS_BUILDER,
   DAFF_SEARCH_ROUTING_OPTIONS_BUILDERS,
@@ -13,8 +16,10 @@ import { DaffSearchPageResolver } from './resolvers/public_api';
 
 /**
  * Provides the `@daffodil/search/routing` options builder and resolver.
+ *
+ * @param features Optional features, such as those exported by other packages as `withDaff*()`.
  */
-export const provideDaffSearchRouting = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffSearchRouting = (...features: Array<DaffSearchRoutingFeature>): EnvironmentProviders => makeEnvironmentProviders([
   {
     provide: DAFF_SEARCH_ROUTING_OPTIONS_BUILDER,
     useFactory: () => {
@@ -24,4 +29,5 @@ export const provideDaffSearchRouting = (): EnvironmentProviders => makeEnvironm
     },
   },
   DaffSearchPageResolver,
+  ...daffProviderFeatureProviders(features),
 ]);
