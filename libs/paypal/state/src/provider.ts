@@ -16,6 +16,8 @@ import {
   daffPaymentReducerFactory,
   DaffPaymentReducerState,
   provideDaffPaymentState,
+  DaffPaymentStateFeature,
+  makeDaffPaymentStateFeature,
 } from '@daffodil/payment/state';
 import { DAFF_PAYPAL_PAYMENT_KIND } from '@daffodil/paypal';
 import { DaffPaypalExpressPaymentDriver } from '@daffodil/paypal/driver';
@@ -39,10 +41,11 @@ export const provideDaffPaypalState = (): EnvironmentProviders => makeEnvironmen
 
 /**
  * Registers paypal as an available payment processor with `@daffodil/payment/state`.
- * Includes {@link provideDaffPaymentState}.
+ *
+ * A feature for {@link provideDaffPaymentState}, e.g. `provideDaffPaymentState(withDaffPaypalPayment())`.
+ * Combine it with other features in that one call rather than providing the base state again.
  */
-export const provideDaffPaypalPaymentState = (): EnvironmentProviders => makeEnvironmentProviders([
-  provideDaffPaymentState(),
+export const withDaffPaypalPayment = (): DaffPaymentStateFeature => makeDaffPaymentStateFeature([
   ...daffPaymentProvideAvailableProcessors({
     kind: DAFF_PAYPAL_PAYMENT_KIND,
     driver: DaffPaypalExpressPaymentDriver,
@@ -52,3 +55,12 @@ export const provideDaffPaypalPaymentState = (): EnvironmentProviders => makeEnv
     payment: daffComposeReducers<DaffPaymentReducerState, DaffPaypalActions | DaffPaymentActions>([daffPaymentReducerFactory([DaffPaypalActionTypes.ApplyPaymentAction]), daffPaypalPaymentReducer]),
   })),
 ]);
+
+/**
+ * Registers paypal as an available payment processor with `@daffodil/payment/state`.
+ * Includes {@link provideDaffPaymentState}.
+ * Calling this alongside other extensions of the same state provides that state more than once.
+ *
+ * @deprecated in favor of {@link withDaffPaypalPayment}, passed to {@link provideDaffPaymentState}: `provideDaffPaymentState(withDaffPaypalPayment())`.
+ */
+export const provideDaffPaypalPaymentState = (): EnvironmentProviders => provideDaffPaymentState(withDaffPaypalPayment());

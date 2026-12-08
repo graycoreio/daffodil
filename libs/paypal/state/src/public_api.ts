@@ -9,6 +9,7 @@ export { DaffPaypalPaymentStateModule } from './payment-state.module';
 export {
   provideDaffPaypalState,
   provideDaffPaypalPaymentState,
+  withDaffPaypalPayment,
 } from './provider';
 
 export * from './reducers/public_api';

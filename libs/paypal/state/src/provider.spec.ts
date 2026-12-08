@@ -9,6 +9,7 @@ import {
   DAFF_PAYMENT_AVAILABLE_PROCESSORS,
   DAFF_PAYMENT_STORE_FEATURE_KEY,
   DaffPaymentReducersState,
+  provideDaffPaymentState,
 } from '@daffodil/payment/state';
 import { DAFF_PAYPAL_PAYMENT_KIND } from '@daffodil/paypal';
 import { DaffPaypalTestingDriverModule } from '@daffodil/paypal/driver/testing';
@@ -21,6 +22,7 @@ import {
 import {
   provideDaffPaypalPaymentState,
   provideDaffPaypalState,
+  withDaffPaypalPayment,
 } from './provider';
 
 describe('@daffodil/paypal/state | provideDaffPaypalState', () => {
@@ -54,29 +56,34 @@ describe('@daffodil/paypal/state | provideDaffPaypalState', () => {
   });
 });
 
-describe('@daffodil/paypal/state | provideDaffPaypalPaymentState', () => {
-  let store: Store<{ [DAFF_PAYMENT_STORE_FEATURE_KEY]: DaffPaymentReducersState }>;
+[
+  { name: 'withDaffPaypalPayment', providers: () => provideDaffPaymentState(withDaffPaypalPayment()) },
+  { name: 'provideDaffPaypalPaymentState (deprecated)', providers: () => provideDaffPaypalPaymentState() },
+].forEach(({ name, providers }) => {
+  describe(`@daffodil/paypal/state | ${name}`, () => {
+    let store: Store<{ [DAFF_PAYMENT_STORE_FEATURE_KEY]: DaffPaymentReducersState }>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideStore(),
-        provideDaffPaypalPaymentState(),
-      ],
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [
+          provideStore(),
+          providers(),
+        ],
+      });
+
+      store = TestBed.inject(Store);
     });
 
-    store = TestBed.inject(Store);
-  });
+    it('should register the payment feature state', () => {
+      let state: DaffPaymentReducersState;
+      store.select(DAFF_PAYMENT_STORE_FEATURE_KEY).subscribe((s) => state = s);
 
-  it('should register the payment feature state', () => {
-    let state: DaffPaymentReducersState;
-    store.select(DAFF_PAYMENT_STORE_FEATURE_KEY).subscribe((s) => state = s);
+      expect(state).toBeDefined();
+      expect(state.payment).toBeDefined();
+    });
 
-    expect(state).toBeDefined();
-    expect(state.payment).toBeDefined();
-  });
-
-  it('should register paypal as an available payment processor', () => {
-    expect(TestBed.inject(DAFF_PAYMENT_AVAILABLE_PROCESSORS).map(({ kind }) => kind)).toContain(DAFF_PAYPAL_PAYMENT_KIND);
+    it('should register paypal as an available payment processor', () => {
+      expect(TestBed.inject(DAFF_PAYMENT_AVAILABLE_PROCESSORS).map(({ kind }) => kind)).toContain(DAFF_PAYPAL_PAYMENT_KIND);
+    });
   });
 });

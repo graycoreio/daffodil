@@ -22,12 +22,14 @@ import {
   DAFF_PAYMENT_AVAILABLE_PROCESSORS,
   DAFF_PAYMENT_STORE_FEATURE_KEY,
   DaffPaymentReducersState,
+  provideDaffPaymentState,
 } from '@daffodil/payment/state';
 
 import { DaffAuthorizeNetEffects } from './effects/authorize-net.effects';
 import {
   provideDaffAuthorizeNetPaymentState,
   provideDaffAuthorizeNetState,
+  withDaffAuthorizeNetPayment,
 } from './provider';
 
 describe('@daffodil/authorizenet/state | provideDaffAuthorizeNetState', () => {
@@ -78,29 +80,34 @@ describe('@daffodil/authorizenet/state | provideDaffAuthorizeNetState', () => {
   });
 });
 
-describe('@daffodil/authorizenet/state | provideDaffAuthorizeNetPaymentState', () => {
-  let store: Store<{ [DAFF_PAYMENT_STORE_FEATURE_KEY]: DaffPaymentReducersState }>;
+[
+  { name: 'withDaffAuthorizeNetPayment', providers: () => provideDaffPaymentState(withDaffAuthorizeNetPayment()) },
+  { name: 'provideDaffAuthorizeNetPaymentState (deprecated)', providers: () => provideDaffAuthorizeNetPaymentState() },
+].forEach(({ name, providers }) => {
+  describe(`@daffodil/authorizenet/state | ${name}`, () => {
+    let store: Store<{ [DAFF_PAYMENT_STORE_FEATURE_KEY]: DaffPaymentReducersState }>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideStore(),
-        provideDaffAuthorizeNetPaymentState(),
-      ],
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [
+          provideStore(),
+          providers(),
+        ],
+      });
+
+      store = TestBed.inject(Store);
     });
 
-    store = TestBed.inject(Store);
-  });
+    it('should register the payment feature state', () => {
+      let state: DaffPaymentReducersState;
+      store.select(DAFF_PAYMENT_STORE_FEATURE_KEY).subscribe((s) => state = s);
 
-  it('should register the payment feature state', () => {
-    let state: DaffPaymentReducersState;
-    store.select(DAFF_PAYMENT_STORE_FEATURE_KEY).subscribe((s) => state = s);
+      expect(state).toBeDefined();
+      expect(state.payment).toBeDefined();
+    });
 
-    expect(state).toBeDefined();
-    expect(state.payment).toBeDefined();
-  });
-
-  it('should register authorizenet as an available payment processor', () => {
-    expect(TestBed.inject(DAFF_PAYMENT_AVAILABLE_PROCESSORS).map(({ kind }) => kind)).toContain(DAFF_AUTHORIZENET_PAYMENT_KIND);
+    it('should register authorizenet as an available payment processor', () => {
+      expect(TestBed.inject(DAFF_PAYMENT_AVAILABLE_PROCESSORS).map(({ kind }) => kind)).toContain(DAFF_AUTHORIZENET_PAYMENT_KIND);
+    });
   });
 });

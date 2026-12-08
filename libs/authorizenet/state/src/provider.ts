@@ -17,6 +17,8 @@ import {
   daffPaymentProvideExtraReducers,
   daffPaymentReducerFactory,
   provideDaffPaymentState,
+  DaffPaymentStateFeature,
+  makeDaffPaymentStateFeature,
 } from '@daffodil/payment/state';
 
 import { DaffAuthorizeNetActionTypes } from './actions/authorizenet.actions';
@@ -55,10 +57,11 @@ export const provideDaffAuthorizeNetState = (config: Partial<DaffAuthorizeNetSta
 
 /**
  * Registers Authorize.Net as an available payment processor with `@daffodil/payment/state`.
- * Includes {@link provideDaffPaymentState}.
+ *
+ * A feature for {@link provideDaffPaymentState}, e.g. `provideDaffPaymentState(withDaffAuthorizeNetPayment())`.
+ * Combine it with other features in that one call rather than providing the base state again.
  */
-export const provideDaffAuthorizeNetPaymentState = (): EnvironmentProviders => makeEnvironmentProviders([
-  provideDaffPaymentState(),
+export const withDaffAuthorizeNetPayment = (): DaffPaymentStateFeature => makeDaffPaymentStateFeature([
   daffPaymentProvideAvailableProcessors({
     kind: DAFF_AUTHORIZENET_PAYMENT_KIND,
     action: DaffAuthorizeNetActionTypes.ApplyPaymentAction,
@@ -68,3 +71,12 @@ export const provideDaffAuthorizeNetPaymentState = (): EnvironmentProviders => m
     payment: daffPaymentReducerFactory([DaffAuthorizeNetActionTypes.ApplyPaymentAction]),
   })),
 ]);
+
+/**
+ * Registers Authorize.Net as an available payment processor with `@daffodil/payment/state`.
+ * Includes {@link provideDaffPaymentState}.
+ * Calling this alongside other extensions of the same state provides that state more than once.
+ *
+ * @deprecated in favor of {@link withDaffAuthorizeNetPayment}, passed to {@link provideDaffPaymentState}: `provideDaffPaymentState(withDaffAuthorizeNetPayment())`.
+ */
+export const provideDaffAuthorizeNetPaymentState = (): EnvironmentProviders => provideDaffPaymentState(withDaffAuthorizeNetPayment());
