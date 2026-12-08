@@ -8,6 +8,7 @@ import {
   provideState,
 } from '@ngrx/store';
 
+import { daffProviderFeatureProviders } from '@daffodil/core';
 import {
   daffProductProvideExtraReducers,
   provideDaffProductState,
@@ -19,6 +20,7 @@ import {
 } from '@daffodil/search/state';
 
 import { DaffSearchProductCollectionEffects } from './effects/collection.effects';
+import { DaffSearchProductStateFeature } from './feature';
 import {
   DAFF_SEARCH_PRODUCT_STORE_FEATURE_KEY,
   daffSearchProductReducers,
@@ -41,17 +43,23 @@ export const provideDaffSearchProductStateCore = (): EnvironmentProviders => mak
 /**
  * Provides the search product state.
  * Includes {@link provideDaffProductState} and {@link provideDaffSearchState}.
+ *
+ * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
  */
-export const provideDaffSearchProductState = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffSearchProductState = (...features: Array<DaffSearchProductStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideDaffSearchProductStateCore(),
+  ...daffProviderFeatureProviders(features),
 ]);
 
 /**
  * Provides the search product state and the search product page effects.
  * Includes {@link provideDaffProductState}, {@link provideDaffSearchState}, and {@link provideDaffSearchPageState}.
+ *
+ * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
  */
-export const provideDaffSearchProductPageState = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffSearchProductPageState = (...features: Array<DaffSearchProductStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideDaffSearchProductStateCore(),
   provideDaffSearchPageState(),
   provideEffects(DaffSearchProductCollectionEffects),
+  ...daffProviderFeatureProviders(features),
 ]);

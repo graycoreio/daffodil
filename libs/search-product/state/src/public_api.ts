@@ -9,3 +9,4 @@ export {
   provideDaffSearchProductState,
   provideDaffSearchProductPageState,
 } from './provider';
+export * from './feature';
