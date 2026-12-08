@@ -9,6 +9,8 @@ import {
   StoreModule,
 } from '@ngrx/store';
 
+
+import { daffProvideMarker } from '@daffodil/core';
 import { daffComposeReducers } from '@daffodil/core/state';
 
 import {
@@ -17,6 +19,7 @@ import {
   provideDaffAuthorizeNetStateConfig,
 } from './config/public_api';
 import { DaffAuthorizeNetEffects } from './effects/authorize-net.effects';
+import { DAFF_AUTHORIZENET_STATE_MARKER } from './marker';
 import { daffAuthorizeNetReducer } from './reducers/authorize-net/authorize-net.reducer';
 import { DAFF_AUTHORIZENET_STORE_FEATURE_KEY } from './reducers/authorizenet-store-feature-key';
 import { DAFF_AUTHORIZE_NET_EXTRA_REDUCERS } from './reducers/token/extra.token';
@@ -34,6 +37,7 @@ import {
     EffectsModule.forFeature([DaffAuthorizeNetEffects]),
   ],
   providers: [
+    daffProvideMarker(DAFF_AUTHORIZENET_STATE_MARKER),
     provideDaffAuthorizeNetStateConfig(daffAuthorizeNetStateDefaultConfig),
     provideDaffAuthorizeNetReducersFactory(() => daffComposeReducers([
       combineReducers({

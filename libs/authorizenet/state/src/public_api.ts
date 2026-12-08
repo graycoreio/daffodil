@@ -14,3 +14,4 @@ export {
   provideDaffAuthorizeNetPaymentState,
   withDaffAuthorizeNetPayment,
 } from './provider';
+export { DAFF_AUTHORIZENET_STATE_MARKER } from './marker';

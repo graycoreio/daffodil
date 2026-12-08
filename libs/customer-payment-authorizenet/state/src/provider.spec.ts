@@ -4,7 +4,14 @@ import {
   Store,
 } from '@ngrx/store';
 
-import { DAFF_AUTHORIZE_NET_EXTRA_REDUCERS } from '@daffodil/authorizenet/state';
+import {
+  DAFF_AUTHORIZE_NET_EXTRA_REDUCERS,
+  DAFF_AUTHORIZENET_STATE_MARKER,
+} from '@daffodil/authorizenet/state';
+import {
+  daffMissingProvidersMessage,
+  daffProvideMarker,
+} from '@daffodil/core';
 import { DAFF_CUSTOMER_PAYMENT_AUTHORIZENET_PAYMENT_KIND } from '@daffodil/customer-payment-authorizenet';
 import {
   DAFF_PAYMENT_AVAILABLE_PROCESSORS,
@@ -19,7 +26,7 @@ import {
 } from './provider';
 
 [
-  { name: 'withDaffCustomerPaymentAuthorizeNetPayment', providers: () => provideDaffPaymentState(withDaffCustomerPaymentAuthorizeNetPayment()) },
+  { name: 'withDaffCustomerPaymentAuthorizeNetPayment', providers: () => [daffProvideMarker(DAFF_AUTHORIZENET_STATE_MARKER), provideDaffPaymentState(withDaffCustomerPaymentAuthorizeNetPayment())]},
   { name: 'provideDaffCustomerPaymentAuthorizeNetPaymentState (deprecated)', providers: () => provideDaffCustomerPaymentAuthorizeNetPaymentState() },
 ].forEach(({ name, providers }) => {
   describe(`@daffodil/customer-payment-authorizenet/state | ${name}`, () => {
@@ -51,5 +58,22 @@ import {
     it('should provide an extra authorizenet reducer', () => {
       expect(TestBed.inject(DAFF_AUTHORIZE_NET_EXTRA_REDUCERS).length).toEqual(1);
     });
+  });
+});
+
+describe('@daffodil/customer-payment-authorizenet/state | withDaffCustomerPaymentAuthorizeNetPayment without provideDaffAuthorizeNetState', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideStore(),
+        provideDaffPaymentState(withDaffCustomerPaymentAuthorizeNetPayment()),
+      ],
+    });
+  });
+
+  it('should report that provideDaffAuthorizeNetState is required in the same injector', () => {
+    expect(() => TestBed.inject(Store)).toThrowError(
+      daffMissingProvidersMessage('withDaffCustomerPaymentAuthorizeNetPayment()', 'injector', [DAFF_AUTHORIZENET_STATE_MARKER]),
+    );
   });
 });

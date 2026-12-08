@@ -1,7 +1,11 @@
 import { EnvironmentProviders } from '@angular/core';
 import { combineReducers } from '@ngrx/store';
 
-import { daffAuthorizeNetProvideExtraReducers } from '@daffodil/authorizenet/state';
+import {
+  daffAuthorizeNetProvideExtraReducers,
+  DAFF_AUTHORIZENET_STATE_MARKER,
+} from '@daffodil/authorizenet/state';
+import { daffRequireProviders } from '@daffodil/core';
 import { DAFF_CUSTOMER_PAYMENT_AUTHORIZENET_PAYMENT_KIND } from '@daffodil/customer-payment-authorizenet';
 import { DaffCustomerPaymentAuthorizeNetPaymentDriver } from '@daffodil/customer-payment-authorizenet/driver';
 import {
@@ -17,12 +21,10 @@ import { DaffCustomerPaymentAuthorizeNetActionTypes } from './actions/payment.ac
 import { daffCustomerPaymentAuthorizenetReducer } from './reducers/authorizenet.reducer';
 
 /**
- * Registers customer Authorize.Net payments as an available payment processor with `@daffodil/payment/state`.
- *
- * A feature for {@link provideDaffPaymentState}, e.g. `provideDaffPaymentState(withDaffCustomerPaymentAuthorizeNetPayment())`.
- * Combine it with other features in that one call rather than providing the base state again.
+ * The providers shared by {@link withDaffCustomerPaymentAuthorizeNetPayment} and the deprecated
+ * {@link provideDaffCustomerPaymentAuthorizeNetPaymentState}, which does not check its requirements.
  */
-export const withDaffCustomerPaymentAuthorizeNetPayment = (): DaffPaymentStateFeature => makeDaffPaymentStateFeature([
+const daffCustomerPaymentAuthorizeNetPaymentProviders = () => [
   daffPaymentProvideAvailableProcessors({
     kind: DAFF_CUSTOMER_PAYMENT_AUTHORIZENET_PAYMENT_KIND,
     action: DaffCustomerPaymentAuthorizeNetActionTypes.ApplyPaymentAction,
@@ -34,13 +36,38 @@ export const withDaffCustomerPaymentAuthorizeNetPayment = (): DaffPaymentStateFe
   ...daffAuthorizeNetProvideExtraReducers(combineReducers({
     authorizeNet: daffCustomerPaymentAuthorizenetReducer,
   })),
+];
+
+/**
+ * Registers customer Authorize.Net payments as an available payment processor with `@daffodil/payment/state`.
+ * A feature for {@link provideDaffPaymentState}.
+ *
+ * It also adds to the Authorize.Net state, so it requires {@link provideDaffAuthorizeNetState} in the same injector.
+ *
+ * @example Providing payment state with this feature
+ * ```ts
+ * import { provideDaffAuthorizeNetState } from '@daffodil/authorizenet/state';
+ * import { withDaffCustomerPaymentAuthorizeNetPayment } from '@daffodil/customer-payment-authorizenet/state';
+ * import { provideDaffPaymentState } from '@daffodil/payment/state';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffAuthorizeNetState(),
+ *     provideDaffPaymentState(withDaffCustomerPaymentAuthorizeNetPayment()),
+ *   ],
+ * };
+ * ```
+ */
+export const withDaffCustomerPaymentAuthorizeNetPayment = (): DaffPaymentStateFeature => makeDaffPaymentStateFeature([
+  ...daffCustomerPaymentAuthorizeNetPaymentProviders(),
+  daffRequireProviders('withDaffCustomerPaymentAuthorizeNetPayment()', 'injector', DAFF_AUTHORIZENET_STATE_MARKER),
 ]);
 
 /**
  * Registers customer Authorize.Net payments as an available payment processor with `@daffodil/payment/state`.
  * Includes {@link provideDaffPaymentState}.
- * Calling this alongside other extensions of the same state provides that state more than once.
  *
  * @deprecated in favor of {@link withDaffCustomerPaymentAuthorizeNetPayment}, passed to {@link provideDaffPaymentState}: `provideDaffPaymentState(withDaffCustomerPaymentAuthorizeNetPayment())`.
  */
-export const provideDaffCustomerPaymentAuthorizeNetPaymentState = (): EnvironmentProviders => provideDaffPaymentState(withDaffCustomerPaymentAuthorizeNetPayment());
+export const provideDaffCustomerPaymentAuthorizeNetPaymentState = (): EnvironmentProviders =>
+  provideDaffPaymentState(makeDaffPaymentStateFeature(daffCustomerPaymentAuthorizeNetPaymentProviders()));
