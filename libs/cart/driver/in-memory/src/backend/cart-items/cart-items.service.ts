@@ -21,6 +21,10 @@ import { daffCartInMemoryComputeCartItemPrices } from '../../helpers/compute-car
 import { daffCartInMemoryComputeCartTotals } from '../../helpers/compute-cart-totals';
 import {
   DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK,
+  DAFF_CART_IN_MEMORY_EXTRA_CART_ITEM_INPUT_TRANSFORMS,
+  DAFF_CART_IN_MEMORY_EXTRA_CART_ITEM_MATCHERS,
+  DaffCartInMemoryCartItemInputTransform,
+  DaffCartInMemoryCartItemMatcher,
   DaffCartInMemoryExtraAttributesHook,
 } from '../../injection-tokens/public_api';
 
@@ -37,6 +41,8 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
     private cartItemFactory: DaffCartItemFactory,
     @Inject(DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK) private extraFieldsHook: DaffCartInMemoryExtraAttributesHook,
     private productBackend: DaffInMemoryBackendProductService,
+    @Inject(DAFF_CART_IN_MEMORY_EXTRA_CART_ITEM_MATCHERS) private extraCartItemMatchers: Array<DaffCartInMemoryCartItemMatcher>,
+    @Inject(DAFF_CART_IN_MEMORY_EXTRA_CART_ITEM_INPUT_TRANSFORMS) private extraCartItemInputTransforms: Array<DaffCartInMemoryCartItemInputTransform>,
   ) {}
 
   get(reqInfo: RequestInfo) {
@@ -89,11 +95,21 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
     return reqInfo.utils.findById<DaffCart>(reqInfo.collection, reqInfo.id);
   }
 
-  private transformItemInput(itemInput: DaffCartItemInput) {
-    return {
-      ...this.cartItemFactory.fromProduct(this.productBackend.products.find((product) => product.id === itemInput.productId)),
-      ...itemInput,
-    };
+  private transformItemInput(itemInput: DaffCartItemInput): DaffCartItem {
+    const product = this.productBackend.products.find(({ id }) => id === itemInput.productId);
+
+    return this.extraCartItemInputTransforms.reduce<DaffCartItem>(
+      (item, transform) => transform(item, itemInput, product),
+      {
+        ...this.cartItemFactory.fromProduct(product),
+        ...itemInput,
+      },
+    );
+  }
+
+  private itemMatchesInput(item: DaffCartItem, itemInput: DaffCartItemInput): boolean {
+    return item.product_id === itemInput.productId
+      && this.extraCartItemMatchers.every((matcher) => matcher(item, itemInput));
   }
 
   private listItems(reqInfo): DaffCartItem[] {
@@ -129,7 +145,7 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
     const cart = this.getCart(reqInfo);
     const cartIndex = reqInfo.collection.findIndex(c => c.id === reqInfo.id);
     const itemInput = reqInfo.utils.getJsonBody(reqInfo.req);
-    const existingCartItemIndex = cart.items.findIndex(item => item.product_id === itemInput.productId);
+    const existingCartItemIndex = cart.items.findIndex(item => this.itemMatchesInput(item, itemInput));
     if (existingCartItemIndex > -1) {
       const updatedCartItem = {
         ...cart.items[existingCartItemIndex],
