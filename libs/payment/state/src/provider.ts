@@ -24,7 +24,7 @@ import {
 /**
  * Provides the `@daffodil/payment/state` feature state.
  *
- * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
+ * @param features Optional features, such as those exported by other packages as `withDaff*()`.
  */
 export const provideDaffPaymentState = (...features: Array<DaffPaymentStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideState(DAFF_PAYMENT_STORE_FEATURE_KEY, DAFF_PAYMENT_REDUCERS),

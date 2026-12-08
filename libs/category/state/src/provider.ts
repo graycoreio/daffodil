@@ -46,8 +46,19 @@ export const provideDaffCategoryState = (): EnvironmentProviders => makeEnvironm
 /**
  * Provides the `@daffodil/category/state` extra reducers for the product state.
  *
- * A feature for {@link provideDaffProductState}, e.g. `provideDaffProductState(withDaffCategoryProduct())`.
- * Combine it with other features in that one call rather than providing the base state again.
+ * A feature for {@link provideDaffProductState}.
+ *
+ * @example Providing product state with this feature
+ * ```ts
+ * import { withDaffCategoryProduct } from '@daffodil/category/state';
+ * import { provideDaffProductState } from '@daffodil/product/state';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffProductState(withDaffCategoryProduct()),
+ *   ],
+ * };
+ * ```
  */
 export const withDaffCategoryProduct = (): DaffProductStateFeature => makeDaffProductStateFeature([
   ...daffProductProvideExtraReducers(
@@ -58,7 +69,7 @@ export const withDaffCategoryProduct = (): DaffProductStateFeature => makeDaffPr
 /**
  * Provides the `@daffodil/category/state` extra reducers for the product state.
  * Includes {@link provideDaffProductState}.
- * Calling this alongside other extensions of the same state provides that state more than once.
+ * Calling this alongside other features of the same state provides that state more than once.
  *
  * @deprecated in favor of {@link withDaffCategoryProduct}, passed to {@link provideDaffProductState}: `provideDaffProductState(withDaffCategoryProduct())`.
  */

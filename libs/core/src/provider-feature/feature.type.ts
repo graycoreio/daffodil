@@ -4,12 +4,12 @@ import {
 } from '@angular/core';
 
 /**
- * An optional extension that can be passed to a specific provider function,
+ * An optional feature that can be passed to a specific provider function,
  * in the style of Angular's `provideRouter(routes, withX())`.
  *
  * Features let a package plug into another package's provider without that
  * provider being called more than once. Provider functions have no
- * NgModule-style dedupe, so an extension that nested its base provider would
+ * NgModule-style dedupe, so a provider that nested its base provider would
  * register the base's multi-providers again each time it was used.
  *
  * `TTarget` names the provider function the feature belongs to, so a feature
