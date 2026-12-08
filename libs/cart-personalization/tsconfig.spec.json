@@ -1,0 +1,18 @@
+{
+	"extends": "./tsconfig.json",
+	"compilerOptions": {
+		"outDir": "../../dist/out-tsc/libs/cart-personalization",
+		"types": ["jasmine", "node"],
+		"composite": true
+	},
+	"include": ["**/*.spec.ts", "**/*.d.ts", "**/*.ts"],
+	"angularCompilerOptions": {
+		"extendedDiagnostics": {
+			"checks": {
+				"nullishCoalescingNotNullable": "suppress",
+				"optionalChainNotNullable": "suppress"
+			}
+		},
+		"strictTemplates": false
+	}
+}
