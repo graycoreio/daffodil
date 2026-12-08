@@ -9,11 +9,13 @@ import {
   provideState,
 } from '@ngrx/store';
 
+import { daffProviderFeatureProviders } from '@daffodil/core';
 import { daffComposeReducers } from '@daffodil/core/state';
 
 import { DaffProductGridEffects } from './effects/product-grid.effects';
 import { DaffProductPageEffects } from './effects/product-page.effects';
 import { DaffProductEffects } from './effects/product.effects';
+import { DaffProductStateFeature } from './feature';
 import { DAFF_PRODUCT_STORE_CONFIG } from './reducers/injection-tokens/config.token';
 import { DAFF_PRODUCT_EXTRA_REDUCERS } from './reducers/injection-tokens/extra.token';
 import {
@@ -25,8 +27,10 @@ import { DAFF_PRODUCT_STORE_FEATURE_KEY } from './reducers/public_api';
 
 /**
  * Provides the default reducers and effects for the product redux state.
+ *
+ * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
  */
-export const provideDaffProductState = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffProductState = (...features: Array<DaffProductStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideState(DAFF_PRODUCT_STORE_FEATURE_KEY, DAFF_PRODUCT_REDUCERS, DAFF_PRODUCT_STORE_CONFIG),
   provideEffects(
     DaffProductGridEffects,
@@ -37,4 +41,5 @@ export const provideDaffProductState = (): EnvironmentProviders => makeEnvironme
     combineReducers(daffProductReducers),
     ...inject(DAFF_PRODUCT_EXTRA_REDUCERS),
   ])),
+  ...daffProviderFeatureProviders(features),
 ]);

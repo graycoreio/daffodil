@@ -16,11 +16,13 @@ import { DaffProductTestingDriverModule } from '@daffodil/product/driver/testing
 import {
   DAFF_PRODUCT_STORE_FEATURE_KEY,
   DaffProductReducersState,
+  provideDaffProductState,
 } from '@daffodil/product/state';
 
 import {
   provideDaffCategoryProductState,
   provideDaffCategoryState,
+  withDaffCategoryProduct,
 } from './provider';
 
 describe('@daffodil/category/state | provideDaffCategoryState', () => {
@@ -69,27 +71,32 @@ describe('@daffodil/category/state | provideDaffCategoryState', () => {
   });
 });
 
-describe('@daffodil/category/state | provideDaffCategoryProductState', () => {
-  let store: Store<{ [DAFF_PRODUCT_STORE_FEATURE_KEY]: DaffProductReducersState }>;
+[
+  { name: 'withDaffCategoryProduct', providers: () => provideDaffProductState(withDaffCategoryProduct()) },
+  { name: 'provideDaffCategoryProductState (deprecated)', providers: () => provideDaffCategoryProductState() },
+].forEach(({ name, providers }) => {
+  describe(`@daffodil/category/state | ${name}`, () => {
+    let store: Store<{ [DAFF_PRODUCT_STORE_FEATURE_KEY]: DaffProductReducersState }>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideStore(),
-        provideEffects(),
-        importProvidersFrom(DaffProductTestingDriverModule.forRoot()),
-        provideDaffCategoryProductState(),
-      ],
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [
+          provideStore(),
+          provideEffects(),
+          importProvidersFrom(DaffProductTestingDriverModule.forRoot()),
+          providers(),
+        ],
+      });
+
+      store = TestBed.inject(Store);
     });
 
-    store = TestBed.inject(Store);
-  });
+    it('should register the product feature state', () => {
+      let state: DaffProductReducersState;
+      store.select(DAFF_PRODUCT_STORE_FEATURE_KEY).subscribe((s) => state = s);
 
-  it('should register the product feature state', () => {
-    let state: DaffProductReducersState;
-    store.select(DAFF_PRODUCT_STORE_FEATURE_KEY).subscribe((s) => state = s);
-
-    expect(state).toBeDefined();
-    expect(state.product).toBeDefined();
+      expect(state).toBeDefined();
+      expect(state.product).toBeDefined();
+    });
   });
 });
