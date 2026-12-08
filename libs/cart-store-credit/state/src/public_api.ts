@@ -5,4 +5,7 @@ export * from './facades/public_api';
 export * from './injection-tokens/public_api';
 
 export * from './state.module';
-export { provideDaffCartStoreCreditState } from './provider';
+export {
+  provideDaffCartStoreCreditState,
+  withDaffCartStoreCredit,
+} from './provider';

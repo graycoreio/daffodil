@@ -1,3 +1,6 @@
 export { DaffCartCustomerStateModule } from './state.module';
-export { provideDaffCartCustomerState } from './provider';
+export {
+  provideDaffCartCustomerState,
+  withDaffCartCustomer,
+} from './provider';
 export * from './injection-tokens/public_api';

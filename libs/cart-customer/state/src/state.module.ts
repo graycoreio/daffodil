@@ -19,7 +19,7 @@ import { daffCartCustomerLoginMutatingReducerMap } from './reducers/login-mutati
 import { daffCartCustomerUnauthenticatedReset } from './reducers/unauthenticated-reset';
 
 /**
- * @deprecated in favor of {@link provideDaffCartCustomerState} Deprecated in version 0.95.0. Will be removed in version 0.98.0.
+ * @deprecated in favor of {@link withDaffCartCustomer}, passed to {@link provideDaffCartState}: `provideDaffCartState(withDaffCartCustomer())`. Deprecated in version 0.95.0. Will be removed in version 0.98.0.
  */
 @NgModule({
   imports: [
