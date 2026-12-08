@@ -7,7 +7,7 @@ import {
 import { provideDaffCartStoreCreditMagentoDriver } from './provider';
 
 /**
- * @deprecated in favor of {@link provideDaffCartStoreCreditMagentoDriver} Deprecated in version 0.95.0. Will be removed in version 0.98.0.
+ * @deprecated in favor of {@link withMagentoCartStoreCredit}, passed to {@link provideDaffCartMagentoDriver}: `provideDaffCartMagentoDriver(withMagentoCartStoreCredit())`. Deprecated in version 0.95.0. Will be removed in version 0.98.0.
  */
 @NgModule({
   imports: [

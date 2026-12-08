@@ -21,3 +21,4 @@ export { DaffMagentoCartShippingInformationService } from './cart-shipping-infor
 
 export { DaffCartMagentoDriverModule } from './cart-driver.module';
 export { provideDaffCartMagentoDriver } from './provider';
+export * from './feature';
