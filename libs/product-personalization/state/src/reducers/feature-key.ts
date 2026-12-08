@@ -1,0 +1,1 @@
+export const DAFF_PRODUCT_PERSONALIZATION_STORE_FEATURE_KEY = 'daffProductPersonalization';

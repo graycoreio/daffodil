@@ -1,0 +1,60 @@
+{
+  "name": "@daffodil/product-personalization",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/product-personalization",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular/build:ng-packagr",
+      "options": {
+        "tsConfig": "libs/product-personalization/tsconfig.lib.json",
+        "project": "libs/product-personalization/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "tsConfig": "libs/product-personalization/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/product-personalization"
+      ]
+    },
+    "test": {
+      "executor": "@angular/build:karma",
+      "options": {
+        "polyfills": [
+          "zone.js",
+          "zone.js/testing"
+        ],
+        "tsConfig": "libs/product-personalization/tsconfig.spec.json",
+        "watch": false,
+        "browsers": "ChromeHeadless"
+      }
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/product-personalization/package.json",
+          "libs/product-personalization/**/*.ts",
+          "libs/product-personalization/**/*.html"
+        ]
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/product-personalization:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/product-personalization && npm publish --access=public",
+        "cwd": "libs/product-personalization"
+      }
+    }
+  }
+}
