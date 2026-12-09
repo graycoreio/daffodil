@@ -2,6 +2,7 @@ import {
   Component,
   ChangeDetectionStrategy,
   input,
+  booleanAttribute,
 } from '@angular/core';
 
 @Component({
@@ -18,5 +19,5 @@ export class DaffHintComponent {
   /**
    * Displays a validated hint UI.
    * */
-  validated = input(false);
+  validated = input(false, { transform: booleanAttribute });
 }
