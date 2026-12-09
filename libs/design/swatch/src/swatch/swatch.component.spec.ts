@@ -105,6 +105,10 @@ describe('@daffodil/design/swatch | DaffSwatchComponent', () => {
     });
   });
 
+  it('should hide the swatch fill from assistive technology', () => {
+    expect(de.query(By.css('.daff-swatch__fill')).attributes['aria-hidden']).toEqual('true');
+  });
+
   describe('src property', () => {
     it('should not render an image when src is not set', () => {
       expect(de.query(By.css('img'))).toBeNull();

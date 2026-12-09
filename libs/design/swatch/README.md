@@ -95,13 +95,13 @@ Swatch group follows the [Radio Group WAI-ARIA design pattern](https://www.w3.or
 - The swatch group has a role of `radiogroup` and each swatch has a role of `radio`.
 - `aria-checked` shows which swatch is selected.
 - `aria-disabled` is set on disabled swatches and disabled swatch groups.
+- The fill of a swatch, including its image and any content inside of it, is hidden from assistive technology, so only the swatch's label is read.
 - Disabled swatches are skipped during keyboard navigation.
 
 ### Developer responsibilities
 - Label the swatch group with `aria-label`, or with `aria-labelledby` pointing to a visible label.
 - Give every color, image, and color picker swatch an `aria-label`, since they don't have visible text. Text swatches are labelled by their text.
 - Label color picker swatches so users know they can choose a color, like `"Custom color"`.- Mention when an option is unavailable in its `aria-label`, like `"Green, out of stock"`.
-- Leave the `alt` attribute empty on images inside a swatch, so the label isn't read twice.
 
 ### Keyboard interactions
 | Key | Action |
