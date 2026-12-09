@@ -46,7 +46,8 @@ import { CustomComponent } from './custom.component';
 export class CustomComponentModule { }
 ```
 
-> Deprecation notice: This method is deprecated. It's recommended to update all custom components to standalone.
+> [!WARNING]
+> This method is deprecated. It's recommended to update all custom components to standalone.
 
 ## Accessibility
 Radio uses native `<input>` HTML elements to ensure an accesible experience by default. It supports inputs to customize the experience for accessibility by allowing native input for `aria-label` and `aria-labelledby`.

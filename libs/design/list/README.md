@@ -33,8 +33,7 @@ import { DAFF_LIST_COMPONENTS } from '@daffodil/design/list';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffListModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

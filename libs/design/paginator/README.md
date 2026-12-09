@@ -33,8 +33,7 @@ import { DAFF_PAGINATOR_COMPONENTS } from '@daffodil/design/paginator';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffPaginatorModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

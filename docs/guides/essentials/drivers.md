@@ -185,7 +185,8 @@ For each package, Daffodil picks:
 1. The driver version that exactly matches your platform version, if there is one.
 2. Otherwise, the closest driver version that is older than your platform version.
 
-> **Warning:** If every driver version in a package is newer than your platform version, the build logs a warning and adds no condition for that package. For example, with Magento `2.4.4`:
+> [!WARNING]
+> If every driver version in a package is newer than your platform version, the build logs a warning and adds no condition for that package. For example, with Magento `2.4.4`:
 
 
 For example, if a package ships `2.4.5` and `2.4.6` drivers:

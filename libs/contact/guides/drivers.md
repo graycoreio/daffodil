@@ -23,7 +23,8 @@ export class AppModule {}
 
 Now your `DaffContact` implementation will have access to the In-Memory driver to use while developing.
 
-> Note: It is important to only have one `@daffodil/contact` driver set up at a time in the root component.
+> [!NOTE]
+> It is important to only have one `@daffodil/contact` driver set up at a time in the root component.
 
 ## Hubspot forms driver
 The Hubspot forms driver allows the contact form to connect directly to your Hubspot account to manage contact form submissions.
@@ -48,4 +49,5 @@ export class AppModule {}
 
 Now your `DaffContact` implementation will connect to your registered Hubspot Form for use in your app!
 
-> Note: It is important to only have one `@daffodil/contact` driver set up at a time in the root component.
+> [!NOTE]
+> It is important to only have one `@daffodil/contact` driver set up at a time in the root component.

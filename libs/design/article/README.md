@@ -21,8 +21,7 @@ import { DAFF_ARTICLE_COMPONENTS } from '@daffodil/design/article';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffArticleModule` is deprecated. Use the standalone component imports instead.
 
 ## Custom elements

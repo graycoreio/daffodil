@@ -32,8 +32,7 @@ import { DAFF_NOTIFICATION_COMPONENTS } from '@daffodil/design/notification';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffNotificationModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

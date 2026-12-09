@@ -34,8 +34,7 @@ import { DAFF_HERO_COMPONENTS } from '@daffodil/design/hero';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffHeroModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

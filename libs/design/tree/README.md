@@ -23,8 +23,7 @@ import { DAFF_TREE_COMPONENTS } from '@daffodil/design/tree';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffTreeModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy
