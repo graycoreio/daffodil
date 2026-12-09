@@ -1,5 +1,3 @@
-/* eslint-disable quote-props */
-
 import { DOCUMENT } from '@angular/common';
 import {
   computed,
@@ -8,6 +6,7 @@ import {
   inject,
   input,
   untracked,
+  booleanAttribute,
 } from '@angular/core';
 
 import { DaffTreeNotifierService } from '../tree/tree-notifier.service';
@@ -37,7 +36,7 @@ import { daffTreeOpenAncestors } from '../utils/open-ancestors';
 @Directive({
   selector: '[daffTreeItem]',
   host: {
-    'class': 'daff-tree-item',
+    class: 'daff-tree-item',
     '[class.selected]': 'selected()',
     '[class.parent]': 'isParent()',
     '[class.open]': 'open()',
@@ -64,7 +63,7 @@ export class DaffTreeItemDirective {
    * When a tree item becomes selected, all of its ancestor nodes
    * will be automatically opened so that the selected item is visible.
    */
-  readonly selected = input(false);
+  readonly selected = input(false, { transform: booleanAttribute });
 
   /**
    * The html `id` of the tree item. This is derived from the {@link DaffTreeData}.
