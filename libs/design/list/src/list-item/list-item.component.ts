@@ -4,6 +4,7 @@ import {
   ElementRef,
   contentChild,
   input,
+  booleanAttribute,
 } from '@angular/core';
 
 import { DaffPrefixDirective } from '@daffodil/design';
@@ -32,7 +33,7 @@ import { DaffPrefixDirective } from '@daffodil/design';
 
 export class DaffListItemComponent {
   /** Whether an item in a `<daff-nav-list>` is the currently active item. */
-  active = input(false);
+  active = input(false, { transform: booleanAttribute });
 
   /**
    * @docs-private
