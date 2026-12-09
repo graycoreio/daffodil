@@ -46,6 +46,7 @@ Check the following before you consider deploying your app:
 - [Docker](/docs/guides/deployment/hosting/docker.md): Build a container image that runs anywhere containers run.
 - [Kubernetes](/docs/guides/deployment/hosting/kubernetes.md): Run the container image in a Kubernetes cluster.
 - [Vercel](/docs/guides/deployment/hosting/vercel.md): Run SSR as a Vercel Function, deployed with a GitHub Action.
+- [Netlify](/docs/guides/deployment/hosting/netlify.md): Deploy with the Netlify Angular Runtime.
 
 Your platform can change how you deploy. For example, we *strongly* recommend running Magento storefronts next to Magento in Kubernetes. See the guide for your platform:
 
