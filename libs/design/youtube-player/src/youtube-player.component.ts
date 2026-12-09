@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   input,
+  numberAttribute,
 } from '@angular/core';
 import {
   DomSanitizer,
@@ -10,12 +11,12 @@ import {
   SafeUrl,
 } from '@angular/platform-browser';
 
-const validateInput = (prop: string) => <T>(value: T): T => {
-  if (value === null || value === undefined || <unknown>value === '') {
+const validateInput = (prop: string) => (value: number | string): number => {
+  if (value === null || value === undefined || value === '') {
     throw new Error(`DaffYoutubePlayerComponent must have a defined ${prop} attribute.`);
   }
 
-  return value;
+  return numberAttribute(value);
 };
 
 @Component({
@@ -41,12 +42,12 @@ export class DaffYoutubePlayerComponent {
   /**
    * The width of the player.
    */
-  width = input.required<number, number>({ transform: validateInput('width') });
+  width = input.required({ transform: validateInput('width') });
 
   /**
    * The height of the player.
    */
-  height = input.required<number, number>({ transform: validateInput('height') });
+  height = input.required({ transform: validateInput('height') });
 
   constructor(private sanitizer: DomSanitizer) {}
 
