@@ -84,6 +84,10 @@ Swatch groups work with Angular forms using `formControl`, `formControlName`, or
 
 <daff-docs-example-viewer example="swatch-with-forms"></daff-docs-example-viewer>
 
+Swatch groups also work with signal forms using `formField`. If you give the field a union type, the selected value is typed as one of the swatch values.
+
+<daff-docs-example-viewer example="swatch-with-signal-forms"></daff-docs-example-viewer>
+
 ## Accessibility
 Swatch group follows the [Radio Group WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).
 

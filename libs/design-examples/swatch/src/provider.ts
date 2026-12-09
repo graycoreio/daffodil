@@ -31,4 +31,8 @@ export const provideDaffDesignSwatchExamplesContent = () => makeEnvironmentProvi
     id: 'swatch-with-forms',
     component: () => import('./swatch-with-forms/swatch-with-forms.component').then(c => c.SwatchWithFormsExampleComponent),
   },
+  {
+    id: 'swatch-with-signal-forms',
+    component: () => import('./swatch-with-signal-forms/swatch-with-signal-forms.component').then(c => c.SwatchWithSignalFormsExampleComponent),
+  },
 ));
