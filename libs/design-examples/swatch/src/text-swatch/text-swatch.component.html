@@ -2,7 +2,6 @@
 <daff-swatch-group aria-labelledby="text-swatch-label" [(value)]="selected">
   @for (size of sizes; track size.value) {
     <daff-swatch
-      shape="round"
       [value]="size.value"
       [label]="size.label"
       [disabled]="!size.inStock"
