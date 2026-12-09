@@ -6,7 +6,3 @@ export {
   DaffSwatchSize,
   DaffSwatchShape,
 } from './swatch-group/swatch-group.component';
-export {
-  DAFF_SWATCH_GROUP,
-  DaffSwatchGroup,
-} from './swatch-group/swatch-group.token';

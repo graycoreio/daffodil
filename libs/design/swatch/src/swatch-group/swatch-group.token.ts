@@ -4,7 +4,7 @@ import {
 } from '@angular/core';
 
 /**
- * The public shape of a swatch group, exposed to its descendant swatches.
+ * The parts of a swatch group that its descendant swatches use.
  */
 export interface DaffSwatchGroup<T = unknown> {
   /**
