@@ -1,106 +1,55 @@
-# Daffodil Ecommerce Schematic
+# @daffodil/commerce
 
-This Angular schematic adds Daffodil's ecommerce capabilities to existing Angular projects.
+`@daffodil/commerce` sets up a new Angular app as a Daffodil storefront. It also provides builders that select Daffodil driver versions for your platform version.
 
 ## Installation
 
+In a new Angular app, run:
+
 ```bash
-ng add @daffodil/ecommerce
+npx ng add @daffodil/commerce
 ```
 
-## Usage
+For a full walkthrough, see [getting started](/docs/guides/getting-started.md).
 
-The schematic will prompt you to configure:
+> [!NOTE]
+> `ng add` only sets up new projects. If you answer no when it asks whether this is a new Angular project, it stops without changing anything.
 
-- **Backend**: Choose between Magento GraphQL, in-memory (for development), or custom
-- **Features**: Select which ecommerce features to include:
-  - Shopping Cart
-  - Product Catalog
-  - Customer Authentication
-  - Product Search
-  - Checkout Process
-  - Daffodil Design System Components
-- **Routing**: Enable routing setup for ecommerce features
+## Drivers
+
+`ng add` asks which driver to use and configures the app for it:
+
+| Driver    | Configures                                                                                                                       |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Magento   | The Magento driver, pointed at the MageOS demo store.                                                                            |
+| Shopify   | The Shopify driver, pointed at the Daffodil demo store.                                                                          |
+| In-Memory | The in-memory driver, which serves sample data from the browser without a backend.                                               |
+| Demo      | All of the above, plus a [fakestoreapi.com](https://fakestoreapi.com) driver. You switch between them in the Daffodil dev tools. |
+
+To use your own store, change the driver configuration in `src/app/app.config.ts`. See [drivers](/docs/guides/essentials/drivers.md).
+
+## What it changes
+
+- Adds `@daffodil/core`, `@daffodil/driver`, `@daffodil/product`, `@daffodil/navigation`, `@daffodil/external-router`, and `@daffodil/dev-tools` to `package.json`, and installs them.
+- Adds `provideHttpClient` and the providers for the selected driver to `src/app/app.config.ts`.
+- Replaces `src/app/app.routes.ts` with routes for a home page, product pages, and a not found page.
+- Replaces `src/app/app.ts` and `src/app/app.html`, and adds the storefront's components to `src/app/daff/`.
+- Adds a [health check route](/docs/guides/deployment/hosting/docker.md#add-a-health-check-route) at `/healthz` to `src/server.ts`, if the app uses server-side rendering.
 
 ## Options
 
-You can also run the schematic with specific options:
+Pass options to skip the prompts:
 
 ```bash
-ng add @daffodil/ecommerce --backend=magento --features=cart,product-catalog,design-system
+npx ng add @daffodil/commerce --driver=magento --is-new-project
 ```
 
-### Available Options
-
-- `--project`: Target project name (defaults to default project)
-- `--backend`: Backend type (`magento` | `in-memory` | `custom`)
-- `--features`: Comma-separated list of features
-- `--routing`: Enable routing setup (default: `true`)
-- `--skip-package-json`: Skip updating package.json dependencies
-
-### Available Features
-
-- `cart`: Shopping cart functionality with state management
-- `product-catalog`: Product listing and details with state management
-- `customer-auth`: Customer authentication and account management
-- `search`: Product search capabilities
-- `checkout`: Checkout process and order management
-- `design-system`: Daffodil UI components (buttons, cards, etc.)
-
-## What it does
-
-This schematic will:
-
-1. **Add Dependencies**: Install necessary Daffodil packages based on selected features
-2. **Configure Modules**: Add feature modules to your app-module.ts
-3. **Setup State Management**: Configure NgRx stores for selected features
-4. **Add Components**: Create basic component templates for selected features
-5. **Configure Environment**: Setup environment configuration for your chosen backend
-6. **Setup Routing**: Add routing configuration for ecommerce features (if enabled)
-
-## Example
-
-After running `ng add @daffodil/ecommerce` with cart and product-catalog features:
-
-- Dependencies like `@daffodil/cart`, `@daffodil/product`, and `@ngrx/store` will be added
-- Your `app-module.ts` will import `DaffCartStateModule` and `DaffProductStateModule`
-- A basic `ProductListComponent` will be generated
-- Environment configuration will be setup for your chosen backend
-
-## Backend Configuration
-
-### Magento
-If you choose Magento backend, update your `environment.ts` with your Magento GraphQL endpoint:
-
-```typescript
-export const environment = {
-  production: false,
-  apiUrl: 'https://your-magento-store.com/graphql'
-};
-```
-
-### In-Memory
-The in-memory backend is great for development and testing. No additional configuration needed.
-
-### Custom
-If you choose custom backend, you'll need to implement the necessary driver services for your API.
-
-## Development
-
-To build this schematic package:
-
-```bash
-npx nx run @daffodil/commerce:build
-```
-
-To test locally:
-
-```bash
-npm link
-ng new test-app
-cd test-app
-ng add @daffodil/ecommerce
-```
+| Option                | Description                                                         |
+| --------------------- | ------------------------------------------------------------------- |
+| `--project`           | The project to set up. Defaults to the workspace's default project. |
+| `--driver`            | `magento`, `shopify`, `in-memory`, or `demo`.                       |
+| `--is-new-project`    | Confirms that the project is new.                                   |
+| `--skip-package-json` | Don't change `package.json` or install packages.                    |
 
 ## Driver auto versioning
 
