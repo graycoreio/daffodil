@@ -14,6 +14,9 @@
         (input)="_onPick($event)"
       />
     }
+    @if (src() && !picker()) {
+      <img class="daff-swatch__image" alt="" loading="lazy" decoding="async" [src]="src()" />
+    }
     <ng-content></ng-content>
   </span>
 }

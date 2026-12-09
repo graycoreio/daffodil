@@ -18,7 +18,7 @@ import {
 @Component({
   template: `
     <daff-swatch-group aria-label="Color" [(value)]="value">
-      <daff-swatch value="red" [color]="color()" [disabled]="disabled()" aria-label="Red"></daff-swatch>
+      <daff-swatch value="red" [color]="color()" [src]="src()" [disabled]="disabled()" aria-label="Red"></daff-swatch>
       <daff-swatch value="blue" color="#1976d2" aria-label="Blue"></daff-swatch>
     </daff-swatch-group>
   `,
@@ -29,6 +29,7 @@ import {
 })
 class WrapperComponent {
   value = signal<string>(null);
+  src = signal<string>(undefined);
   color = signal('#d32f2f');
   disabled = signal(false);
 }
@@ -101,6 +102,35 @@ describe('@daffodil/design/swatch | DaffSwatchComponent', () => {
       const fill = de.query(By.css('.daff-swatch__fill')).nativeElement;
 
       expect(fill.style.background).toEqual('');
+    });
+  });
+
+  describe('src property', () => {
+    it('should not render an image when src is not set', () => {
+      expect(de.query(By.css('img'))).toBeNull();
+    });
+
+    describe('when src is set', () => {
+      let image: DebugElement;
+
+      beforeEach(() => {
+        wrapper.src.set('/assets/plaid.jpg');
+        fixture.detectChanges();
+
+        image = de.query(By.css('.daff-swatch__fill img'));
+      });
+
+      it('should render an image with the src inside of the swatch fill', () => {
+        expect(image.attributes['src']).toEqual('/assets/plaid.jpg');
+      });
+
+      it('should have an empty alt', () => {
+        expect(image.attributes['alt']).toEqual('');
+      });
+
+      it('should lazy load the image', () => {
+        expect(image.attributes['loading']).toEqual('lazy');
+      });
     });
   });
 

@@ -82,6 +82,14 @@ export class DaffSwatchComponent<T = unknown> implements OnInit {
   color = input<string>();
 
   /**
+   * The URL of an image used to fill the swatch, like a pattern or a texture.
+   * The image is decorative, so label the swatch with `aria-label`.
+   *
+   * This has no effect on picker swatches or text swatches.
+   */
+  src = input<string>();
+
+  /**
    * Whether the swatch opens a color picker when it's selected.
    * The picked color becomes the value of the swatch.
    */
@@ -91,7 +99,7 @@ export class DaffSwatchComponent<T = unknown> implements OnInit {
    * Text displayed in the swatch, like a size. Text swatches are shaped to fit their text
    * and are labelled by it, so they don't need an `aria-label`.
    *
-   * Text swatches don't display `color`, projected content, or a color picker.
+   * Text swatches don't display `color`, `src`, projected content, or a color picker.
    */
   label = input<string>();
 

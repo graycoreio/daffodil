@@ -42,12 +42,10 @@ Use the `color` property to fill a swatch. It accepts any CSS color or backgroun
 <daff-swatch value="red" color="#ec0019" aria-label="Red"></daff-swatch>
 ```
 
-To show a pattern or texture, add an image inside the swatch:
+To show a pattern or texture, use the `src` property to fill a swatch with an image:
 
 ```html
-<daff-swatch value="plaid" aria-label="Plaid pattern">
-  <img src="/assets/plaid.jpg" alt="">
-</daff-swatch>
+<daff-swatch value="plaid" src="/assets/plaid.jpg" aria-label="Plaid pattern"></daff-swatch>
 ```
 
 ## Features
