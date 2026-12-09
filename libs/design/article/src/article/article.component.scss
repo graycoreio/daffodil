@@ -202,4 +202,27 @@
 			}
 		}
 	}
+
+	.daff-article-alert {
+		border-radius: 0.25rem;
+		margin: 1.5rem 0;
+		padding: 1rem;
+
+		@include layout.breakpoint(tablet) {
+			padding: 1rem 1.5rem;
+		}
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+
+		&__title {
+			font-weight: 600;
+			margin: 0 0 0.5rem;
+		}
+	}
 }

@@ -12,6 +12,13 @@
 	$text-color-dark: daff-color($neutral, 10);
 	$table-border-light: daff-color($neutral, 20);
 	$table-border-dark: daff-color($neutral, 80);
+	$alert-palettes: (
+		note: $primary,
+		tip: daff-get-palette($theme, success),
+		important: daff-get-palette($theme, secondary),
+		warning: daff-get-palette($theme, warn),
+		caution: daff-get-palette($theme, critical),
+	);
 
 	.daff-article {
 		@include daff-light-mode($mode) {
@@ -65,6 +72,17 @@
 				border: thin solid $table-border-light;
 
 				th {
+			@each $kind, $palette in $alert-palettes {
+				.daff-article-alert--#{$kind} {
+					background: rgba(daff-color($palette), 0.1);
+					border-left: 0.25rem solid daff-color($palette, 50);
+
+					.daff-article-alert__title {
+						color: daff-color($palette, 80);
+					}
+				}
+			}
+
 					background: daff-color($neutral, 10);
 				}
 
@@ -153,6 +171,17 @@
 				}
 
 				th,
+			@each $kind, $palette in $alert-palettes {
+				.daff-article-alert--#{$kind} {
+					background: rgba(daff-color($palette), 0.12);
+					border-left: 0.25rem solid daff-color($palette, 40);
+
+					.daff-article-alert__title {
+						color: daff-color($palette, 30);
+					}
+				}
+			}
+
 				td {
 					&:not(:last-child) {
 						border-right: thin solid $table-border-dark;
