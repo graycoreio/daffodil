@@ -1,4 +1,3 @@
-import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -6,6 +5,7 @@ import {
   input,
   model,
   output,
+  booleanAttribute,
 } from '@angular/core';
 
 import {
@@ -68,11 +68,11 @@ export class DaffSwitchComponent extends DaffSizableDirective<DaffSwitchSize> im
   /**
    * Whether the switch is disabled.
    */
-  @Input() get disabled() {
+  @Input({ transform: booleanAttribute }) get disabled() {
     return this.disabledDirective.disabled();
   }
-  set disabled(value: any) {
-    this.disabledDirective.disabled.set(coerceBooleanProperty(value));
+  set disabled(value: boolean) {
+    this.disabledDirective.disabled.set(value);
   }
 
   /**
