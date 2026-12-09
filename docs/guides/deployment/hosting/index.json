@@ -1,5 +1,6 @@
 [
   "docker",
   "kubernetes",
-  "vercel"
+  "vercel",
+  "netlify"
 ]
