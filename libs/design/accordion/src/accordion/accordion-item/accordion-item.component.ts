@@ -5,6 +5,7 @@ import {
   ViewEncapsulation,
   ChangeDetectionStrategy,
   input,
+  booleanAttribute,
 } from '@angular/core';
 
 import {
@@ -62,7 +63,7 @@ export class DaffAccordionItemComponent implements OnInit, DaffOpenable, DaffDis
   /**
    * Whether or not an accordion item is initially expanded by default.
    */
-  initiallyExpanded = input(false);
+  initiallyExpanded = input(false, { transform: booleanAttribute });
 
   /**
    * @docs-private
