@@ -1,0 +1,6 @@
+<span id="image-swatch-label">Fabric: {{ selectedLabel() }}</span>
+<daff-swatch-group aria-labelledby="image-swatch-label" [(value)]="selected">
+  @for (fabric of fabrics; track fabric.value) {
+    <daff-swatch [value]="fabric.value" [color]="fabric.color" [src]="fabric.src" [attr.aria-label]="fabric.label"></daff-swatch>
+  }
+</daff-swatch-group>

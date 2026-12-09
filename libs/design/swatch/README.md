@@ -48,6 +48,8 @@ To show a pattern or texture, use the `src` property to fill a swatch with an im
 <daff-swatch value="plaid" src="/assets/plaid.jpg" aria-label="Plaid pattern"></daff-swatch>
 ```
 
+<daff-docs-example-viewer example="image-swatch"></daff-docs-example-viewer>
+
 ## Features
 
 ### Text

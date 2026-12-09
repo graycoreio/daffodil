@@ -28,6 +28,10 @@ export const provideDaffDesignSwatchExamplesContent = () => makeEnvironmentProvi
     component: () => import('./text-swatch/text-swatch.component').then(c => c.TextSwatchExampleComponent),
   },
   {
+    id: 'image-swatch',
+    component: () => import('./image-swatch/image-swatch.component').then(c => c.ImageSwatchExampleComponent),
+  },
+  {
     id: 'swatch-with-forms',
     component: () => import('./swatch-with-forms/swatch-with-forms.component').then(c => c.SwatchWithFormsExampleComponent),
   },
