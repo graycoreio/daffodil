@@ -2,5 +2,6 @@
   "docker",
   "kubernetes",
   "vercel",
-  "netlify"
+  "netlify",
+  "digitalocean"
 ]

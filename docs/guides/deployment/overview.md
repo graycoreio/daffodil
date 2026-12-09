@@ -47,6 +47,7 @@ Check the following before you consider deploying your app:
 - [Kubernetes](/docs/guides/deployment/hosting/kubernetes.md): Run the container image in a Kubernetes cluster.
 - [Vercel](/docs/guides/deployment/hosting/vercel.md): Run SSR as a Vercel Function, deployed with a GitHub Action.
 - [Netlify](/docs/guides/deployment/hosting/netlify.md): Deploy with the Netlify Angular Runtime.
+- [DigitalOcean](/docs/guides/deployment/hosting/digitalocean.md): Run the Node.js server as a managed web service.
 
 Your platform can change how you deploy. For example, we *strongly* recommend running Magento storefronts next to Magento in Kubernetes. See the guide for your platform:
 
