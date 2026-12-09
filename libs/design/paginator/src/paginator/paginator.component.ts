@@ -4,6 +4,8 @@ import {
   input,
   output,
   computed,
+  booleanAttribute,
+  numberAttribute,
 } from '@angular/core';
 import {
   Params,
@@ -52,17 +54,17 @@ export class DaffPaginatorComponent {
    *
    * For example, if the `numberOfPages` is dynamically changed to a value less than the `currentPage`, the paginator will break.
    */
-  numberOfPages = input.required<number>();
+  numberOfPages = input.required({ transform: numberAttribute });
 
   /**
    * The currently selected page.
    */
-  currentPage = input.required<number>();
+  currentPage = input.required({ transform: numberAttribute });
 
   /**
    * Replace the paginator buttons with links. `url` is required if using this mode.
    */
-  linkMode = input(false);
+  linkMode = input(false, { transform: booleanAttribute });
 
   /**
    * The url to which to navigate if the paginator is in link mode.
