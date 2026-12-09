@@ -101,7 +101,8 @@ Swatch group follows the [Radio Group WAI-ARIA design pattern](https://www.w3.or
 ### Developer responsibilities
 - Label the swatch group with `aria-label`, or with `aria-labelledby` pointing to a visible label.
 - Give every color, image, and color picker swatch an `aria-label`, since they don't have visible text. Text swatches are labelled by their text.
-- Label color picker swatches so users know they can choose a color, like `"Custom color"`.- Mention when an option is unavailable in its `aria-label`, like `"Green, out of stock"`.
+- Label color picker swatches so users know they can choose a color, like `"Custom color"`.
+- Mention when an option is unavailable in its `aria-label`, like `"Green, out of stock"`.
 
 ### Keyboard interactions
 | Key | Action |
