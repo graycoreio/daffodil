@@ -4,6 +4,7 @@ import {
   EventEmitter,
   Input,
   Output,
+  booleanAttribute,
 } from '@angular/core';
 
 import { DaffSelectable } from '../selectable/selectable';
@@ -22,7 +23,7 @@ export class DaffSelectableDirective implements DaffSelectable {
   /**
    * Whether the component is selected.
    */
-  @Input() selected = false;
+  @Input({ transform: booleanAttribute }) selected = false;
 
   /**
    * An event that fires after the component becomes selected.

@@ -25,7 +25,7 @@ import { DaffSkeletonableDirective } from '@daffodil/design';
 })
 
 class WrapperComponent {
-  skeleton = signal<boolean>(undefined);
+  skeleton = signal(false);
 }
 
 describe('@daffodil/design | DaffSkeletonableDirective', () => {

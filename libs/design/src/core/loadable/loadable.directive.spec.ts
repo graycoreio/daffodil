@@ -23,7 +23,7 @@ import { DaffLoadableDirective } from '@daffodil/design';
 })
 
 class WrapperComponent {
-  loading = signal<boolean>(undefined);
+  loading = signal(false);
 }
 
 describe('@daffodil/design | DaffLoadableDirective', () => {

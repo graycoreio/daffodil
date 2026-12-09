@@ -23,7 +23,7 @@ import { DaffCompactableDirective } from '@daffodil/design';
 })
 
 class WrapperComponent {
-  compact = signal<boolean>(undefined);
+  compact = signal(false);
 }
 
 describe('@daffodil/design | DaffCompactableDirective', () => {
