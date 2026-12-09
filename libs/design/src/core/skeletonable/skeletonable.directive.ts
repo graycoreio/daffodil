@@ -1,6 +1,7 @@
 import {
   Directive,
   Input,
+  booleanAttribute,
 } from '@angular/core';
 
 /**
@@ -16,5 +17,5 @@ export class DaffSkeletonableDirective {
   /**
    * Whether the component displays a skeleton loading screen.
    */
-  @Input() skeleton = false;
+  @Input({ transform: booleanAttribute }) skeleton = false;
 }

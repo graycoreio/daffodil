@@ -1,6 +1,7 @@
 import {
   Directive,
   Input,
+  booleanAttribute,
 } from '@angular/core';
 
 /**
@@ -56,5 +57,5 @@ import {
   },
 })
 export class DaffLoadableDirective {
-  @Input() loading = false;
+  @Input({ transform: booleanAttribute }) loading = false;
 }

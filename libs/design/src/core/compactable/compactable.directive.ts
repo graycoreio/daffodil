@@ -1,6 +1,7 @@
 import {
   Directive,
   Input,
+  booleanAttribute,
 } from '@angular/core';
 
 /**
@@ -16,5 +17,5 @@ export class DaffCompactableDirective {
   /**
    * Whether the component is compact.
    */
-  @Input() compact = false;
+  @Input({ transform: booleanAttribute }) compact = false;
 }
