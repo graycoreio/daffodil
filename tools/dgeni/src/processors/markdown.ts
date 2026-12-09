@@ -18,6 +18,7 @@ import {
 import { absolutifyPaths } from './absolutify-paths';
 import { FilterableProcessor } from '../utils/filterable-processor.type';
 import { linkSymbols } from '../utils/link-symbols';
+import { markedAlert } from '../utils/marked-alert';
 
 hljs.registerLanguage('typescript', typescript);
 hljs.registerLanguage('ts', typescript);
@@ -54,6 +55,7 @@ export class MarkdownCodeProcessor implements FilterableProcessor {
           : hljs.highlight(code, { language }).value;
       },
     }),
+    markedAlert(),
     {
       walkTokens: (token) => {
         switch (token.type) {
