@@ -110,6 +110,9 @@ export class DaffSwatchGroupComponent<T = unknown> implements DaffSwatchGroup<T>
     private elementRef: ElementRef<HTMLElement>,
     private disabledDirective: DaffDisableableDirective,
     sizable: DaffSizableDirective<DaffSwatchSize>,
+    /**
+     * @docs-private
+     */
     @Optional() @Self() public ngControl: NgControl,
   ) {
     sizable.defaultSize = 'md';
