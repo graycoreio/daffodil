@@ -2,6 +2,7 @@ import {
   Component,
   ChangeDetectionStrategy,
   booleanAttribute,
+  numberAttribute,
   input,
   output,
   computed,
@@ -58,7 +59,7 @@ export class DaffProgressBarComponent {
    * Sets the percentage completion of the progression,
    * expressed as a whole number between 0 and 100.
    */
-  percentage = input(0, { transform: (val: number) => clamp(val, 0, 100) });
+  percentage = input(0, { transform: (val: number | string) => clamp(numberAttribute(val, 0), 0, 100) });
 
   /**
    * @docs-private
