@@ -5,6 +5,7 @@ import {
   input,
   output,
   contentChild,
+  booleanAttribute,
 } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -94,7 +95,7 @@ export class DaffNotificationComponent {
   /** Whether the notification can be dismissed by the user.
    * Displays a close icon if `true`.
    */
-  dismissible = input(false);
+  dismissible = input(false, { transform: booleanAttribute });
 
   constructor(
     private statusDirective: DaffStatusableDirective,
