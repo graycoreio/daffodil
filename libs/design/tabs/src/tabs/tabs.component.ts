@@ -10,6 +10,7 @@ import {
   ChangeDetectorRef,
   OnInit,
   input,
+  booleanAttribute,
   output,
   signal,
   contentChildren,
@@ -91,7 +92,7 @@ export class DaffTabsComponent implements AfterContentInit, OnInit {
   /**
    * Replace the tab buttons as links.
    */
-  linkMode = input(false);
+  linkMode = input(false, { transform: booleanAttribute });
 
   /**
    * The URL to navigate to when the component is in link mode.
