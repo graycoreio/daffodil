@@ -6,6 +6,7 @@ import {
   isDevMode,
   input,
   computed,
+  booleanAttribute,
 } from '@angular/core';
 
 import { DaffMediaGalleryRegistration } from '../helpers/media-gallery-registration.interface';
@@ -52,7 +53,7 @@ export class DaffThumbnailDirective implements OnInit {
   label = input<string | undefined>(undefined);
 
   /** Indicates whether the thumbnail represents a video. */
-  isVideo = input(false);
+  isVideo = input(false, { transform: booleanAttribute });
 
   constructor(
     /**
