@@ -11,6 +11,7 @@ import {
 
 import { DaffArticleCopyButtonService } from '../article-copy-button/service/copy-button.service';
 import { DaffArticleHeadingLinkService } from '../article-heading-link/service/heading-link.service';
+import { DaffArticleMermaidService } from '../article-mermaid/service/mermaid.service';
 
 /**
  * A component for creating articles within your page.
@@ -28,6 +29,7 @@ import { DaffArticleHeadingLinkService } from '../article-heading-link/service/h
   providers: [
     DaffArticleCopyButtonService,
     DaffArticleHeadingLinkService,
+    DaffArticleMermaidService,
   ],
 })
 export class DaffArticleComponent {
@@ -37,9 +39,12 @@ export class DaffArticleComponent {
   ) {
     const elementRef = inject(ElementRef<HTMLElement>);
     const viewContainerRef = inject(ViewContainerRef);
+    const mermaidService = inject(DaffArticleMermaidService);
 
     afterEveryRender({
       write: () => {
+        // Diagrams replace their code blocks before the code blocks get copy buttons.
+        mermaidService.renderDiagrams(elementRef.nativeElement);
         this.copyButtonService.addCopyButtonsToCodeBlocks(elementRef.nativeElement, viewContainerRef);
         this.headingLinkService.addLinksToHeadings(elementRef.nativeElement, viewContainerRef);
       },
@@ -49,6 +54,7 @@ export class DaffArticleComponent {
     destroyRef.onDestroy(() => {
       this.copyButtonService.cleanup();
       this.headingLinkService.cleanup();
+      mermaidService.cleanup();
     });
   }
 }

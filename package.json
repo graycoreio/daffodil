@@ -42,6 +42,7 @@
     "express": "^5.2.1",
     "graphql": "^16.10.0",
     "hsluv": "^1.0.1",
+    "mermaid": "^13.0.0-0",
     "modern-normalize": "^3.0.1",
     "monaco-editor": "^0.57.0",
     "rxjs": "^7.0.0",

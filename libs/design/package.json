@@ -24,8 +24,14 @@
     "@fortawesome/free-solid-svg-icons": "0.0.0-PLACEHOLDER",
     "@fortawesome/free-brands-svg-icons": "0.0.0-PLACEHOLDER",
     "@fortawesome/free-regular-svg-icons": "0.0.0-PLACEHOLDER",
+    "mermaid": "0.0.0-PLACEHOLDER",
     "modern-normalize": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "mermaid": {
+      "optional": true
+    }
   },
   "optionalDependencies": {
     "@faker-js/faker": "0.0.0-PLACEHOLDER"

@@ -16,6 +16,9 @@
       "@daffodil/design/article": [
         "./article/src"
       ],
+      "@daffodil/design/article/mermaid": [
+        "./article/mermaid/src"
+      ],
       "@daffodil/design/assets": [
         "./assets/src"
       ],
