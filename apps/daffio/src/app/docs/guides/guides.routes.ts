@@ -9,6 +9,7 @@ import { daffioDocsIndexResolver } from '../index/resolver';
 import { DaffioDocsPageComponent } from '../pages/docs-page/docs-page.component';
 import { DocsResolver } from '../resolvers/docs-resolver.service';
 import { provideDaffioDriverSupportExampleContent } from './driver-support/provider';
+import { provideDaffioMappiaExampleContent } from './mappia/provider';
 import { provideDaffioGuidesExampleService } from './services/example.service';
 
 export const DAFFIO_DOCS_GUIDE_DEFAULT = 'introduction';
@@ -19,6 +20,7 @@ export const daffioDocsGuidesRoutes = <Routes> [
     providers: [
       provideDaffioGuidesExampleService(),
       provideDaffioDriverSupportExampleContent(),
+      provideDaffioMappiaExampleContent(),
     ],
     data: {
       docKind: DaffDocKind.GUIDE,
