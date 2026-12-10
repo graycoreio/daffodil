@@ -66,17 +66,13 @@ export class DaffViewportComponent {
 
   /**
    * The list of sidebars in the viewport.
-   *
-   * @docs-private
    */
-  sidebars = contentChildren(DaffSidebarComponent);
+  private sidebars = contentChildren(DaffSidebarComponent);
 
   /**
    * The list of sidebar headers in the viewport.
-   *
-   * @docs-private
    */
-  sidebarHeaders = contentChildren(DaffSidebarHeaderComponent, { descendants: true });
+  private sidebarHeaders = contentChildren(DaffSidebarHeaderComponent, { descendants: true });
 
   /**
    * Event fired when the backdrop is clicked. A stateful viewport closes its open sidebars
@@ -126,10 +122,8 @@ export class DaffViewportComponent {
 
   /**
    * The backdrop rendered while a sidebar is open.
-   *
-   * @docs-private
    */
-  backdrop = viewChild(DaffViewportBackdropComponent);
+  private backdrop = viewChild(DaffViewportBackdropComponent);
 
   constructor(
     private viewportService: DaffViewportService,
