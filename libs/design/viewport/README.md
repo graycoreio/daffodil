@@ -5,7 +5,7 @@ The viewport structures a page using a predefined template based on common layou
 ## Overview
 The viewport hosts one or more [sidebars](/libs/design/sidebar/README.md), positions a navigation area, and manages content shifting and backdrop interactions as sidebars open and close.
 
-> A viewport represents the entire page, so an app should render it only once. The `DaffViewportService` manages a single viewport's state, and rendering more than one viewport leads to conflicting state and layout.
+> A viewport represents the entire page, so an app should render it only once. The `DaffViewportService` manages a single viewport's state, so viewports that share a service conflict with each other. If you do need more than one, see [scoped viewports](#scoped-viewports).
 
 ## Usage
 Import `DAFF_VIEWPORT_COMPONENTS` into your component:
@@ -74,6 +74,28 @@ export class CustomComponent {
     this.viewportService.toggle('left');
   }
 }
+```
+
+### Scoped viewports
+The `DaffViewportService` is provided in root, so every viewport shares one state by default. If a page renders more than one viewport, add `provideDaffViewport()` to the `providers` of each component that renders a `<daff-viewport>`. That component and its viewport then get their own state:
+
+```ts
+import {
+  DAFF_VIEWPORT_COMPONENTS,
+  provideDaffViewport,
+} from '@daffodil/design/viewport';
+
+@Component({
+  selector: 'custom-component',
+  templateUrl: './custom-component.component.html',
+  imports: [
+    DAFF_VIEWPORT_COMPONENTS,
+  ],
+  providers: [
+    provideDaffViewport(),
+  ],
+})
+export class CustomComponent {}
 ```
 
 ### Stateless
