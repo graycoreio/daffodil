@@ -5,20 +5,16 @@
 	$white: daff-get-base-color($theme, 'white');
 
 	.daff-docs-color-palette {
-		color: $black;
+		> .daff-docs-color-strip {
+			color: $black;
 
-		> * {
 			&:nth-child(n + 7) {
 				color: $white;
 			}
 		}
 
 		&__brand-daff-yellow {
-			.daff-docs-color-palette__name {
-				color: $black;
-			}
-
-			> * {
+			> .daff-docs-color-strip {
 				&:nth-child(n + 7) {
 					color: $black;
 				}
