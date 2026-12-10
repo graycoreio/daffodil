@@ -36,6 +36,8 @@ A sidebar must be rendered inside a `<daff-viewport>`. See the [Viewport](/libs/
 > **Deprecation notice:**
 > 
 > `DaffSidebarModule` is deprecated. Use the standalone component imports instead.
+>
+> `DaffSidebarViewportComponent` (`<daff-sidebar-viewport>`) is deprecated. Use `<daff-viewport>` from `@daffodil/design/viewport` instead.
 
 ## Anatomy
 A sidebar is composed of a container with an optional header and footer:
