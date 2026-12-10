@@ -69,6 +69,10 @@ export class CustomComponent {
   closeSidebar() {
     this.viewportService.close('left');
   }
+
+  toggleSidebar() {
+    this.viewportService.toggle('left');
+  }
 }
 ```
 
