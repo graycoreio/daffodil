@@ -65,6 +65,11 @@
             "output": "/assets/daff-branding/"
           },
           {
+            "glob": "**/*",
+            "input": "libs/design/assets/",
+            "output": "/assets/design/"
+          },
+          {
             "glob": "!(search-index)/**/*",
             "input": "dist/docs-assets",
             "output": "/assets/daffio"
