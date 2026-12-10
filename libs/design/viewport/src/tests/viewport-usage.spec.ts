@@ -13,10 +13,14 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import {
   DaffSidebarComponent,
+  DaffSidebarHeaderComponent,
   DaffSidebarMode,
   DaffSidebarSide,
 } from '@daffodil/design/sidebar';
-import { DaffViewportComponent } from '@daffodil/design/viewport';
+import {
+  DaffViewportComponent,
+  DaffViewportService,
+} from '@daffodil/design/viewport';
 
 import { DaffNavPlacement } from '../helpers/nav-placement';
 
@@ -172,5 +176,164 @@ describe('@daffodil/design/viewport | DaffViewportComponent | Sidebar State', ()
 
     expect(viewport.nativeElement.style.getPropertyValue('--daff-viewport-content-shift'))
       .toEqual(`${sidebar.width}px`);
+  });
+});
+
+@Component({
+  template: `
+    <daff-viewport [stateless]="stateless()" (backdropClicked)="onBackdropClicked()">
+      <daff-sidebar mode="over" side="left" [open]="open()">
+        <daff-sidebar-header [dismissible]="true">Title</daff-sidebar-header>
+      </daff-sidebar>
+    </daff-viewport>
+  `,
+  imports: [
+    DaffViewportComponent,
+    DaffSidebarComponent,
+    DaffSidebarHeaderComponent,
+  ],
+})
+class StatelessWrapperComponent {
+  stateless = signal(false);
+  open = signal(false);
+  backdropClicks = 0;
+
+  onBackdropClicked() {
+    this.backdropClicks++;
+  }
+}
+
+describe('@daffodil/design/viewport | DaffViewportComponent | Stateless', () => {
+  let wrapper: StatelessWrapperComponent;
+  let fixture: ComponentFixture<StatelessWrapperComponent>;
+  let service: DaffViewportService;
+  let sidebar: DaffSidebarComponent;
+  let sidebarHeader: DaffSidebarHeaderComponent;
+  let backdrop: HTMLElement;
+
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        // can be removed once `@angular/animations` is removed from sidebar
+        NoopAnimationsModule,
+        StatelessWrapperComponent,
+      ],
+    })
+      .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(StatelessWrapperComponent);
+    wrapper = fixture.componentInstance;
+    service = TestBed.inject(DaffViewportService);
+
+    fixture.detectChanges();
+
+    sidebar = fixture.debugElement.query(By.css('daff-sidebar')).componentInstance;
+    sidebarHeader = fixture.debugElement.query(By.css('daff-sidebar-header')).componentInstance;
+    backdrop = fixture.debugElement.query(By.css('daff-viewport-backdrop')).nativeElement;
+  });
+
+  describe('when `stateless` is false', () => {
+    beforeEach(() => {
+      wrapper.stateless.set(false);
+      fixture.detectChanges();
+    });
+
+    it('should open the sidebar when the service opens its side', () => {
+      service.open('left');
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeTrue();
+    });
+
+    it('should close the sidebar when the service closes its side', () => {
+      service.open('left');
+      fixture.detectChanges();
+      service.close('left');
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeFalse();
+    });
+
+    it('should close the sidebar and emit `backdropClicked` when the backdrop is clicked', () => {
+      service.open('left');
+      fixture.detectChanges();
+      backdrop.click();
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeFalse();
+      expect(wrapper.backdropClicks).toEqual(1);
+    });
+
+    it('should close the sidebar when `ESC` is pressed', () => {
+      service.open('left');
+      fixture.detectChanges();
+      sidebar.escapePressed.emit();
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeFalse();
+    });
+
+    it('should close the sidebar when the sidebar header is dismissed', () => {
+      service.open('left');
+      fixture.detectChanges();
+      sidebarHeader.closeSidebar.emit('left');
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeFalse();
+    });
+  });
+
+  describe('when `stateless` is true', () => {
+    beforeEach(() => {
+      wrapper.stateless.set(true);
+      fixture.detectChanges();
+    });
+
+    it('should not open the sidebar when the service opens its side', () => {
+      service.open('left');
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeFalse();
+    });
+
+    it('should open the sidebar from its `open` input', () => {
+      wrapper.open.set(true);
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeTrue();
+    });
+
+    it('should emit `backdropClicked` and leave the sidebar open when the backdrop is clicked', () => {
+      wrapper.open.set(true);
+      fixture.detectChanges();
+      backdrop.click();
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeTrue();
+      expect(wrapper.backdropClicks).toEqual(1);
+      expect(service.state().sidebar.left).toBeUndefined();
+    });
+
+    it('should leave the sidebar open when `ESC` is pressed', () => {
+      wrapper.open.set(true);
+      fixture.detectChanges();
+      sidebar.escapePressed.emit();
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeTrue();
+      expect(service.state().sidebar.left).toBeUndefined();
+    });
+
+    it('should leave the sidebar open when the sidebar header is dismissed', () => {
+      wrapper.open.set(true);
+      fixture.detectChanges();
+      sidebarHeader.closeSidebar.emit('left');
+      fixture.detectChanges();
+
+      expect(sidebar.open()).toBeTrue();
+      expect(service.state().sidebar.left).toBeUndefined();
+    });
   });
 });

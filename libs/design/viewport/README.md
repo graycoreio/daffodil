@@ -72,6 +72,51 @@ export class CustomComponent {
 }
 ```
 
+### Stateless
+By default, the viewport manages its sidebars for you. It opens and closes them from the `DaffViewportService`, and closes them when the backdrop is clicked, the `ESC` key is pressed, or a sidebar header's dismiss button is clicked.
+
+If you keep sidebar state somewhere else, such as a store, set `stateless` to `true`. A stateless viewport ignores the `DaffViewportService`. Bind `open` on each sidebar and close it from the `backdropClicked`, `escapePressed`, and `closeSidebar` events:
+
+```html
+<daff-viewport [stateless]="true" (backdropClicked)="close()">
+  <daff-sidebar mode="over" [open]="open()" (escapePressed)="close()">
+    <daff-sidebar-header [dismissible]="true" (closeSidebar)="close()">
+      Sidebar title
+    </daff-sidebar-header>
+    Sidebar content
+  </daff-sidebar>
+  <div class="page-content">
+    Page content
+  </div>
+</daff-viewport>
+```
+
+```ts
+import {
+  Component,
+  signal,
+} from '@angular/core';
+
+import { DAFF_SIDEBAR_COMPONENTS } from '@daffodil/design/sidebar';
+import { DAFF_VIEWPORT_COMPONENTS } from '@daffodil/design/viewport';
+
+@Component({
+  selector: 'custom-component',
+  templateUrl: './custom-component.component.html',
+  imports: [
+    DAFF_VIEWPORT_COMPONENTS,
+    DAFF_SIDEBAR_COMPONENTS,
+  ],
+})
+export class CustomComponent {
+  open = signal(false);
+
+  close() {
+    this.open.set(false);
+  }
+}
+```
+
 ### Navigation placement
 Use the `navPlacement` property to control where a `[daff-viewport-nav]` element sits in relation to a `side-fixed` sidebar:
 
