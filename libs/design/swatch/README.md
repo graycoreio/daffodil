@@ -35,34 +35,31 @@ A swatch group contains one or more swatches:
 - **`<daff-swatch-group>`**: Groups the swatches.
 - **`<daff-swatch>`**: A single swatch option. It **cannot** be used outside of `<daff-swatch-group>`.
 
-### Colors and images
+## Features
+
+### Colors
 Use the `color` property to fill a swatch. It accepts any CSS color or background value:
 
 ```html
 <daff-swatch value="red" color="#ec0019" aria-label="Red"></daff-swatch>
 ```
 
-To show a pattern or texture, use the `src` property to fill a swatch with an image:
-
-```html
-<daff-swatch value="plaid" src="/assets/plaid.jpg" aria-label="Plaid pattern"></daff-swatch>
-```
-
-<daff-docs-example-viewer example="image-swatch"></daff-docs-example-viewer>
-
-## Features
-
-### Text
-Use the `label` property to show text in a swatch instead of a color, like a size. Text swatches don't show `color` or images, and can't be color pickers.
-
-<daff-docs-example-viewer example="text-swatch"></daff-docs-example-viewer>
-
 ### Color picker
 Add the `picker` property to a swatch to let users choose their own color. Clicking the swatch selects it and opens the browser's color picker. The chosen color becomes the swatch's value.
 
 Picker swatches start out light gray and don't need a `value`.
 
-<daff-docs-example-viewer example="swatch-picker"></daff-docs-example-viewer>
+<daff-docs-example-viewer example="basic-swatch"></daff-docs-example-viewer>
+
+### Images
+To show a pattern or texture, use the `src` property to fill a swatch with an image:
+
+<daff-docs-example-viewer example="image-swatch"></daff-docs-example-viewer>
+
+### Text
+Use the `label` property to show text in a swatch instead of a color, like a size. Text swatches don't show `color` or images, and can't be color pickers.
+
+<daff-docs-example-viewer example="text-swatch"></daff-docs-example-viewer>
 
 ### Sizes
 Use the `size` property on the swatch group to change the size of its swatches. The default size is `md`.
@@ -107,16 +104,17 @@ Swatch group follows the [Radio Group WAI-ARIA design pattern](https://www.w3.or
 ### Keyboard interactions
 | Key | Action |
 | --- | ------ |
-| <kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd> | Moves focus into or out of the swatch group, landing on the selected swatch. |
-| <kbd>Right Arrow</kbd> / <kbd>Down Arrow</kbd> | Selects the next swatch, wrapping to the first. |
-| <kbd>Left Arrow</kbd> / <kbd>Up Arrow</kbd> | Selects the previous swatch, wrapping to the last. |
-| <kbd>Home</kbd> | Selects the first swatch. |
-| <kbd>End</kbd> | Selects the last swatch. |
-| <kbd>Space</kbd> | Selects the focused swatch. On a color picker swatch, also opens the color picker. |
+| `Tab` / `Shift` + `Tab` | Moves focus into or out of the swatch group, landing on the selected swatch. |
+| `Right Arrow` / `Down Arrow` | Selects the next swatch, wrapping to the first. |
+| `Left Arrow` / `Up Arrow` | Selects the previous swatch, wrapping to the last. |
+| `Home` | Selects the first swatch. |
+| `End` | Selects the last swatch. |
+| `Space` | Selects the focused swatch. On a color picker swatch, also opens the color picker. |
 
 ## Troubleshooting
 
-### Error: DaffSwatchComponent needs to be used inside of a DaffSwatchGroupComponent
+**Error: DaffSwatchComponent needs to be used inside of a DaffSwatchGroupComponent**
+
 This error is thrown when a swatch is used without a swatch group. Make sure your template looks like this:
 
 ```html
