@@ -24,7 +24,7 @@ import { DAFF_SWATCH_COMPONENTS } from '@daffodil/design/swatch';
 })
 export class ImageSwatchExampleComponent {
   fabrics = [
-    { value: 'plaid', label: 'Plaid', src: '/assets/design/swatch/plaid.webp' },
+    { value: 'plaid', label: 'Plaid', src: '/assets/design-examples/swatch/plaid.webp' },
     { value: 'red', label: 'Red', color: '#b3202a' },
     { value: 'navy', label: 'Navy', color: '#1d3557' },
   ];
