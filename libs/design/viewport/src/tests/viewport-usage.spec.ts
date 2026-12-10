@@ -18,11 +18,10 @@ import {
   DaffSidebarSide,
 } from '@daffodil/design/sidebar';
 import {
+  DaffNavPlacement,
   DaffViewportComponent,
   DaffViewportService,
 } from '@daffodil/design/viewport';
-
-import { DaffNavPlacement } from '../helpers/nav-placement';
 
 @Component({
   template: `<daff-viewport [navPlacement]="navPlacement()" [stateless]="stateless()"></daff-viewport>`,
