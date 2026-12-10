@@ -25,7 +25,20 @@ import { daffViewportContentShift } from './helpers/viewport-content-shift';
 import { daffViewportContentPadding } from './helpers/viewport-padding';
 import { DaffViewportService } from './services/viewport.service';
 
-//TODO noop backdrop clicked for BC
+/**
+ * The viewport is the page-level layout container. It positions a nav, the page content,
+ * a footer, and any {@link DaffSidebarComponent} rendered within it.
+ *
+ * By default, the viewport opens and closes its sidebars from the state held in
+ * {@link DaffViewportService}. Set `stateless` to manage the sidebars yourself.
+ *
+ * ```html
+ * <daff-viewport>
+ *   <daff-sidebar></daff-sidebar>
+ *   <div>Page content</div>
+ * </daff-viewport>
+ * ```
+ */
 @Component({
   selector: 'daff-viewport',
   templateUrl: './viewport.component.html',
@@ -66,12 +79,20 @@ export class DaffViewportComponent {
   sidebarHeaders = contentChildren(DaffSidebarHeaderComponent, { descendants: true });
 
   /**
-   * Event fired when the backdrop is clicked. This is often used to close the sidebar.
+   * Event fired when the backdrop is clicked. A stateful viewport closes its open sidebars
+   * before this fires. In a `stateless` viewport, use it to close the sidebar yourself.
    */
   backdropClicked = output<void>();
 
   /**
-   * Whether or not the component manages its own state.
+   * Whether the viewport leaves sidebar state to you.
+   *
+   * When `false` (the default), the viewport opens and closes its sidebars from
+   * {@link DaffViewportService} and closes them when the backdrop is clicked, `ESC` is pressed,
+   * or a sidebar header's dismiss button is clicked.
+   *
+   * When `true`, the viewport ignores {@link DaffViewportService}. Bind `open` on each sidebar
+   * and respond to `backdropClicked`, `escapePressed`, and `closeSidebar` yourself.
    */
   stateless = input(false);
 
@@ -114,6 +135,9 @@ export class DaffViewportComponent {
     private viewportService: DaffViewportService,
   ) {
     effect(() => {
+      if(this.stateless()) {
+        return;
+      }
       const state = this.viewportService.state();
       const leftSidebar = this.sidebars().find((e) => e.side === 'left');
       const rightSidebar = this.sidebars().find((e) => e.side === 'right');
@@ -126,6 +150,9 @@ export class DaffViewportComponent {
     });
 
     effect((onCleanup) => {
+      if(this.stateless()) {
+        return;
+      }
       const subscriptions = this.sidebars().map((sidebar) =>
         sidebar.escapePressed.subscribe(() => {
           this.viewportService.close(sidebar.side);
@@ -135,6 +162,9 @@ export class DaffViewportComponent {
     });
 
     effect((onCleanup) => {
+      if(this.stateless()) {
+        return;
+      }
       const subscriptions = this.sidebarHeaders().map((header) =>
         header.closeSidebar.subscribe((side) => {
           this.viewportService.close(side);
@@ -147,12 +177,14 @@ export class DaffViewportComponent {
       const backdrop = this.backdrop();
       if(backdrop) {
         const subscription = backdrop.backdropClicked.subscribe(() => {
-          const state = this.viewportService.state();
-          if(state.sidebar.left?.open) {
-            this.viewportService.close('left');
-          }
-          if(state.sidebar.right?.open) {
-            this.viewportService.close('right');
+          if(!this.stateless()) {
+            const state = this.viewportService.state();
+            if(state.sidebar.left?.open) {
+              this.viewportService.close('left');
+            }
+            if(state.sidebar.right?.open) {
+              this.viewportService.close('right');
+            }
           }
           this.backdropClicked.emit();
         });
