@@ -66,8 +66,8 @@
           },
           {
             "glob": "**/*",
-            "input": "libs/design/assets/",
-            "output": "/assets/design/"
+            "input": "libs/design-examples/assets/",
+            "output": "/assets/design-examples/"
           },
           {
             "glob": "!(search-index)/**/*",
