@@ -1,4 +1,3 @@
-import { DaffViewportBackdropComponent } from './backdrop/backdrop.component';
 import { DaffViewportComponent } from './viewport.component';
 
 /**
@@ -6,5 +5,4 @@ import { DaffViewportComponent } from './viewport.component';
  */
 export const DAFF_VIEWPORT_COMPONENTS = <const> [
   DaffViewportComponent,
-  DaffViewportBackdropComponent,
 ];
