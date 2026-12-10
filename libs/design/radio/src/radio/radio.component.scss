@@ -14,8 +14,7 @@
 	position: relative;
 	display: flex;
 
-	&.disabled,
-	&[disabled] {
+	&.daff-disabled {
 		opacity: 0.5;
 
 		#{$root}__wrapper {
@@ -23,7 +22,7 @@
 		}
 	}
 
-	&.checked {
+	&.daff-checked {
 		#{$root}__inner-circle {
 			transform: scale(0.6);
 		}

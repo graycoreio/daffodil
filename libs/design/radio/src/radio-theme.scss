@@ -17,7 +17,7 @@
 			background-color: daff-color($neutral, 90);
 		}
 
-		&.focused {
+		&.daff-focused {
 			#{$root}__outer-circle {
 				outline: 2px solid daff-color($primary);
 				outline-offset: 1.5px;

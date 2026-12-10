@@ -1,11 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  signal,
 } from '@angular/core';
-import {
-  UntypedFormControl,
-  ReactiveFormsModule,
-} from '@angular/forms';
 
 import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
 
@@ -15,9 +12,14 @@ import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DAFF_RADIO_COMPONENTS,
-    ReactiveFormsModule,
   ],
 })
 export class RadioWithHintExampleComponent {
-  shippingOptions = new UntypedFormControl('standard');
+  methods = [
+    { value: 'standard', label: 'Standard (5-7 business days)' },
+    { value: 'express', label: 'Express (2-3 business days)' },
+    { value: 'overnight', label: 'Overnight (next business day)' },
+  ];
+
+  selected = signal('standard');
 }
