@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
 } from '@angular/core';
@@ -25,6 +26,7 @@ import {
       Terms and conditions
     </daff-checkbox>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DAFF_CHECKBOX_COMPONENTS,
   ],
@@ -84,6 +86,7 @@ describe('@daffodil/design/checkbox | DaffCheckboxComponent Without Reactive For
       Terms and conditions
     </daff-checkbox>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     DAFF_CHECKBOX_COMPONENTS,
     ReactiveFormsModule,

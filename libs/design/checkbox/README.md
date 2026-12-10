@@ -1,18 +1,23 @@
 # Checkbox
-Checkbox allows users to select one or multiple options from a set of choices. It can be used independently or grouped together in a checkbox set.
+A checkbox lets users turn an option on or off, either on its own or as part of a group of related options.
 
 ## Overview
 Users can select zero, one, or any number of checkboxes. They can be used standalone for single selections or grouped within a checkbox set for multiple related options.
 
-The following components are available for checkboxes:
+<daff-docs-example-viewer example="basic-checkbox"></daff-docs-example-viewer>
 
-- **`<daff-checkbox>`**: Individual checkbox
-- **`<daff-checkbox-set>`**: Container for grouping related checkboxes
+## Best practices
+
+### When to use
+- Use a single checkbox when users need to confirm or opt in to something.
+- Use a checkbox group when users can choose zero, one, or several options from a list.
+
+### When not to use
+- Don't use checkboxes when users can only choose one option (of several choices). Use [radio](/libs/design/radio/README.md) instead.
+- Don't use a checkbox for a setting that takes effect immediately. Use [switch](/libs/design/switch/README.md) instead.
 
 ## Usage
-
-### Within a standalone component
-To use checkbox in a standalone component, import `DAFF_CHECKBOX_COMPONENTS` directly into your custom component:
+Import `DAFF_CHECKBOX_COMPONENTS` into your component:
 
 ```ts
 import { DAFF_CHECKBOX_COMPONENTS } from '@daffodil/design/checkbox';
@@ -27,178 +32,142 @@ import { DAFF_CHECKBOX_COMPONENTS } from '@daffodil/design/checkbox';
 export class CustomComponent {}
 ```
 
-### Within a module (deprecated)
-To use checkbox in a module, import `DaffCheckboxModule` into your custom module:
-
-```ts
-import { NgModule } from '@angular/core';
-import { DaffCheckboxModule } from '@daffodil/design/checkbox';
-import { CustomComponent } from './custom.component';
-
-@NgModule({
-  declarations: [
-    CustomComponent,
-  ],
-  exports: [
-    CustomComponent,
-  ],
-  imports: [
-    DaffCheckboxModule,
-  ],
-})
-export class CustomComponentModule { }
-```
-
-> Deprecation notice: This method is deprecated. It's recommended to update all custom components to standalone.
+> **Deprecation notice:**
+>
+> `DaffCheckboxSetComponent` (`<daff-checkbox-set>`) is deprecated and will be removed in version 0.99.0. Use `<daff-checkbox-group>` instead. Importing through `DaffCheckboxModule` is also deprecated.
 
 ## Anatomy
-
-### Checkbox
-A basic checkbox allows users to make a selection. Place the label text as content inside of `<daff-checkbox>`.
+A checkbox can be used on its own. Place the label text inside of it:
 
 ```html
-<daff-checkbox value="terms-and-conditions">
-  Accept terms and conditions
-</daff-checkbox>
+<daff-checkbox [formControl]="termsControl">Accept terms and conditions</daff-checkbox>
 ```
 
-### Checkbox Set
-Group related checkboxes together using `<daff-checkbox-set>` for better organization and accessibility. This provides consistent styling and helps organize multiple checkbox options under a common label.
-
-#### Label
-Use `<daff-checkbox-set-label>` to provide a descriptive label for the checkbox set. This helps users understand what the group of checkboxes represents.
+A checkbox group contains a label and one or more checkboxes:
 
 ```html
-<daff-checkbox-set>
-  <daff-checkbox-set-label>Preferences</daff-checkbox-set-label>
-  <daff-checkbox value="email">Email notifications</daff-checkbox>
-  <daff-checkbox value="sms">SMS notifications</daff-checkbox>
-  <daff-checkbox value="push">Push notifications</daff-checkbox>
-</daff-checkbox-set>
-```
-
-## Orientation
-Use the `orientation` property to stack checkboxes either `vertical` (default) or `horizontal`.
-
-```html
-<daff-checkbox-set orientation="horizontal">
-  <daff-checkbox-set-label>Preferences</daff-checkbox-set-label>
-  <daff-checkbox value="email">Email notifications</daff-checkbox>
-  <daff-checkbox value="sms">SMS notifications</daff-checkbox>
-  <daff-checkbox value="push">Push notifications</daff-checkbox>
-</daff-checkbox-set>
-```
-
-## Setting a custom ID
-Auto-generated IDs are provided by default and handle accessibility automatically, but the `id` property can be used to provide alternate labelling if necessary.
-
-```html
-<daff-checkbox id="terms-checkbox" value="terms">
-  I agree to the terms and conditions
-</daff-checkbox>
-
-<daff-checkbox-set id="notification-preferences">
-  <daff-checkbox-set-label>Notification Preferences</daff-checkbox-set-label>
+<daff-checkbox-group [formControl]="notificationsControl">
+  <daff-checkbox-group-label>Notifications</daff-checkbox-group-label>
   <daff-checkbox value="email">Email</daff-checkbox>
   <daff-checkbox value="sms">SMS</daff-checkbox>
-</daff-checkbox-set>
+  <daff-hint>Choose how you want to hear about your orders.</daff-hint>
+</daff-checkbox-group>
 ```
 
-## Required
-Mark a checkbox as required by using the `required` property. When used with Angular forms, this will automatically be set if the form control has the `Validators.required` validator. A required indicator will be shown next to the label.
+- **`<daff-checkbox>`**: A single checkbox and its label.
+- **`<daff-checkbox-group>`**: Groups related checkboxes and holds their combined value.
+- **`<daff-checkbox-group-label>`**: The label that describes the group.
+- **`<daff-hint>`**: Optional helper text for a checkbox or a group.
+- **`<daff-error-message>`**: Optional validation error for a checkbox or a group.
 
-```html
-<daff-checkbox [required]="true" value="agree">
-  I agree to the terms
-</daff-checkbox>
+## Features
+
+### Checkbox group
+A checkbox group collects the `value` of each checked checkbox into an array. Give every checkbox in the group a unique `value`.
+
+<daff-docs-example-viewer example="checkbox-group"></daff-docs-example-viewer>
+
+### Values
+On its own, a checkbox's value is `true` when it's checked and `false` when it isn't. Its `value` property is only set on the native input.
+
+In a group, the group's value is an array that contains the `value` of each checked checkbox, in the order that they were checked. A `value` can be any type, including objects. Checkboxes are matched to the group's value with `===`, so use the same object references in the group's value and on the checkboxes.
+
+```ts
+import { FormControl } from '@angular/forms';
+
+interface Size {
+  id: number;
+  label: string;
+}
+
+export class CustomComponent {
+  sizes: Size[] = [
+    { id: 1, label: 'Small' },
+    { id: 2, label: 'Medium' },
+  ];
+
+  sizesControl = new FormControl<Size[]>([this.sizes[1]]);
+}
 ```
 
-For checkbox sets, the entire set can be marked as required.
-
 ```html
-<daff-checkbox-set [required]="true">
-  <daff-checkbox-set-label>Required Selection</daff-checkbox-set-label>
-  <daff-checkbox value="option1">Option 1</daff-checkbox>
-  <daff-checkbox value="option2">Option 2</daff-checkbox>
-</daff-checkbox-set>
+<daff-checkbox-group [formControl]="sizesControl">
+  <daff-checkbox-group-label>Sizes</daff-checkbox-group-label>
+  @for (size of sizes; track size.id) {
+    <daff-checkbox [value]="size">{{ size.label }}</daff-checkbox>
+  }
+</daff-checkbox-group>
 ```
 
-## Disabled
-Disable a checkbox by using the `disabled` property. When used with Angular forms, this will automatically be set if the form control is disabled.
+### Forms
+A single checkbox works with `formControl`, `formControlName`, and `ngModel`.
+
+A checkbox group is a single form control, no matter how many checkboxes it contains. Bind the control to `<daff-checkbox-group>` instead of binding a control to each checkbox. The control's value only contains the checked values, so you don't need a control, or a `false` entry, for each unchecked checkbox. Values in the control that don't match a checkbox are kept.
+
+Without a form, use `[(value)]` on the group:
 
 ```html
-<daff-checkbox [disabled]="true" value="unavailable">
-  This option is unavailable
-</daff-checkbox>
-```
-
-## Hints
-Hints are shown below the checkbox and are used to provide helpful information that assists users in correctly completing a field.
-
-```html
-<daff-checkbox value="newsletter">
-  Subscribe to newsletter
-  <daff-hint>You can unsubscribe at any time.</daff-hint>
-</daff-checkbox>
-```
-
-Hints can also be used with checkbox sets:
-
-```html
-<daff-checkbox-set>
-  <daff-checkbox-set-label>Communication Preferences</daff-checkbox-set-label>
+<daff-checkbox-group [(value)]="notifications">
+  <daff-checkbox-group-label>Notifications</daff-checkbox-group-label>
   <daff-checkbox value="email">Email</daff-checkbox>
-  <daff-checkbox value="sms">SMS</daff-checkbox>
-  <daff-hint>Select at least one communication method.</daff-hint>
-</daff-checkbox-set>
+  <daff-checkbox value="sms">Text message</daff-checkbox>
+</daff-checkbox-group>
 ```
 
-## Errors
-Error messages are used to display validation errors. They are shown under the checkbox or checkbox set.
+A checkbox group also works with signal forms through `formField`:
 
-```html
-<daff-checkbox required value="terms">
-  I agree to the terms and conditions
-  @if (control.errors?.required && control.touched) {
-    <daff-error-message>You must agree to the terms.</daff-error-message>
-  }
-</daff-checkbox>
-```
+<daff-docs-example-viewer example="checkbox-group-with-signal-forms"></daff-docs-example-viewer>
 
-<design-land-example-viewer-container example="checkbox-with-error"></design-land-example-viewer-container>
+### Orientation
+Use the `orientation` property on a checkbox group to stack its checkboxes in a `vertical` (default) or `horizontal` direction.
 
-For checkbox sets:
+<daff-docs-example-viewer example="checkbox-group-orientations"></daff-docs-example-viewer>
 
-```html
-<daff-checkbox-set [formGroup]="formGroup">
-  <daff-checkbox-set-label>Required Selection</daff-checkbox-set-label>
-  <daff-checkbox formControlName="option1">Option 1</daff-checkbox>
-  <daff-checkbox formControlName="option2">Option 2</daff-checkbox>
-  @if (formGroup.invalid && formGroup.touched) {
-    <daff-error-message>At least one selection is required.</daff-error-message>
-  }
-</daff-checkbox-set>
-```
+### Required
+Use the `required` property to show a required indicator next to the label of a checkbox or a group. The property only shows the indicator. Validate the value with your form.
 
-<design-land-example-viewer-container example="checkbox-set-with-error"></design-land-example-viewer-container>
+With reactive forms, the indicator is shown automatically when the control of a checkbox has `Validators.required` or `Validators.requiredTrue`, or when the control of a group has `Validators.required`.
+
+<daff-docs-example-viewer example="required-checkbox"></daff-docs-example-viewer>
+
+### Disabled
+Use the `disabled` property to disable a checkbox, or disable its form control. Disabling a checkbox group disables every checkbox in it.
+
+<daff-docs-example-viewer example="disabled-checkbox"></daff-docs-example-viewer>
+
+### Hints
+Use `<daff-hint>` to show helper text below a checkbox or a group.
+
+<daff-docs-example-viewer example="checkbox-with-hint"></daff-docs-example-viewer>
+
+<daff-docs-example-viewer example="checkbox-group-with-hint"></daff-docs-example-viewer>
+
+Hints and error messages inside of a checkbox aren't shown when the checkbox is in a group. Place them in the group instead.
+
+### Errors
+Use `<daff-error-message>` to show a validation error below a checkbox or a group.
+
+<daff-docs-example-viewer example="checkbox-with-error"></daff-docs-example-viewer>
+
+<daff-docs-example-viewer example="checkbox-group-with-error"></daff-docs-example-viewer>
 
 ## Accessibility
-Checkbox implements the [Checkbox WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
+Checkbox follows the [Checkbox WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).
 
-### Daffodil provides
-- Each `<daff-checkbox>` has `role="checkbox"` with proper `aria-checked` state.
-- Checkbox sets have `role="group"` with `aria-labelledby` pointing to the label.
-- Labels are automatically associated with controls using `for` and `id` attributes.
-- `<daff-hint>` and `<daff-error-message>` are linked via `aria-describedby`.
+### Built-in behavior
+- Each checkbox uses a native `<input type="checkbox">` that's linked to its label.
+- A checkbox group has `role="group"` and is labelled by its `<daff-checkbox-group-label>` through `aria-labelledby`.
+- `<daff-hint>` and `<daff-error-message>` are linked to the checkbox or the group through `aria-describedby`. When both are shown, the error message is used.
+- A disabled group sets `aria-disabled="true"` and disables each of its checkboxes.
 
 ### Developer responsibilities
-Always provide clear, descriptive labels by placing text content inside `<daff-checkbox>` to help users understand what they're selecting.
-- Use `<daff-checkbox-set-label>` to label checkbox groups.
-- If `<daff-checkbox-set-label>` is not provided, set an `id` to link it with the set's `aria-labelledby`.
+- Place descriptive label text inside of every `<daff-checkbox>`.
+- Label every checkbox group with `<daff-checkbox-group-label>`. If you leave it out, set `aria-label` on `<daff-checkbox-group>`.
+- If you set a custom `id` on a checkbox or a group, make sure that it's unique.
 
-### Keyboard interaction
+### Keyboard interactions
 | Key | Action |
 | --- | ------ |
-| `Space` | Toggles the checkbox between checked and unchecked |
-| `Tab` | Moves focus to the next focusable element |
-| `Shift + Tab` | Moves focus to the previous focusable element |
+| `Space` | Checks or unchecks the focused checkbox. |
+| `Tab` | Moves focus to the next checkbox or focusable element. |
+| `Shift` + `Tab` | Moves focus to the previous checkbox or focusable element. |

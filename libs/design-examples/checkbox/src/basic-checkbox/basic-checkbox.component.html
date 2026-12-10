@@ -1,3 +1,2 @@
-<daff-checkbox value="terms-and-conditions">
-	Accept terms and conditions
-</daff-checkbox>
+<daff-checkbox [formControl]="termsControl">Accept terms and conditions</daff-checkbox>
+<p>Value: {{ termsControl.value }}</p>

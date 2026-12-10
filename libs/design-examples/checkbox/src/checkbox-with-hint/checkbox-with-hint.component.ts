@@ -6,7 +6,7 @@ import {
 import { DAFF_CHECKBOX_COMPONENTS } from '@daffodil/design/checkbox';
 
 @Component({
-  selector: 'checkbox-with-hint',
+  selector: 'checkbox-with-hint-example',
   templateUrl: './checkbox-with-hint.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [

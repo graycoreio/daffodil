@@ -19,12 +19,12 @@
 	}
 	<span class="daff-checkbox__label-text">
 		<ng-content></ng-content>
-		@if (!hasCheckboxSet && required) {
+		@if (!hasCheckboxGroup && required) {
 			<span aria-hidden="true">*</span>
 		}
 	</span>
 </label>
-@if (!hasCheckboxSet && (hasHint() || hasErrorMessage())) {
+@if (!hasCheckboxGroup && (hasHint() || hasErrorMessage())) {
 	<div class="daff-checkbox__hint-and-error">
 		@if (hasHint()) {
 			<div

@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   DebugElement,
 } from '@angular/core';
@@ -8,18 +9,18 @@ import {
   TestBed,
 } from '@angular/core/testing';
 
-import { DaffCheckboxSetLabelDirective } from './label.directive';
+import { DaffCheckboxGroupLabelDirective } from './checkbox-group-label.directive';
 
 @Component({
-  template: `<daff-checkbox-set-label>Label</daff-checkbox-set-label>`,
+  template: `<daff-checkbox-group-label>Label</daff-checkbox-group-label>`,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    DaffCheckboxSetLabelDirective,
+    DaffCheckboxGroupLabelDirective,
   ],
 })
-
 class WrapperComponent {}
 
-describe('@daffodil/design/checkbox | DaffCheckboxSetLabelDirective', () => {
+describe('@daffodil/design/checkbox | DaffCheckboxGroupLabelDirective', () => {
   let wrapper: WrapperComponent;
   let de: DebugElement;
   let fixture: ComponentFixture<WrapperComponent>;

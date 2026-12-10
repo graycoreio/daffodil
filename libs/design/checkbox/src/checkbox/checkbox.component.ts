@@ -13,6 +13,9 @@ import {
   Inject,
   ViewEncapsulation,
   booleanAttribute,
+  Self,
+  effect,
+  signal,
 } from '@angular/core';
 import {
   NgControl,
@@ -25,12 +28,23 @@ import { DaffDisableableDirective } from '@daffodil/design';
 import {
   DaffErrorMessageComponent,
   DaffHintComponent,
-} from '@daffodil/design/form-field';
+} from '@daffodil/design/form';
 
-import { DAFF_CHECKBOX_SET } from '../helpers/checkbox-set-token';
+import {
+  DAFF_CHECKBOX_GROUP,
+  DaffCheckboxGroup,
+} from '../checkbox-group/checkbox-group.token';
 
 let uniqueCheckboxId = 0;
 
+/**
+ * A checkbox lets users turn a single option on or off.
+ * Use it on its own with `formControl`, `formControlName`, or `ngModel`, or inside of a `<daff-checkbox-group>`.
+ *
+ * ```html
+ * <daff-checkbox [formControl]="termsControl">Accept terms and conditions</daff-checkbox>
+ * ```
+ */
 @Component({
   selector: 'daff-checkbox',
   templateUrl: './checkbox.component.html',
@@ -48,6 +62,7 @@ let uniqueCheckboxId = 0;
     role: 'checkbox',
     '[class.focused]': 'focused',
     '[class.checked]': 'checked',
+    '[class.daff-disabled]': 'disabled',
   },
   imports: [
     FaIconComponent,
@@ -67,10 +82,18 @@ export class DaffCheckboxComponent {
   constructor(
     private _cdRef: ChangeDetectorRef,
     private disabledDirective: DaffDisableableDirective,
-    @Optional() @Inject(DAFF_CHECKBOX_SET) private checkboxSet: unknown,
-    @Optional() private ngControl: NgControl,
+    @Optional() @Inject(DAFF_CHECKBOX_GROUP) private checkboxGroup: DaffCheckboxGroup,
+    @Optional() @Self() private ngControl: NgControl,
   ) {
     uniqueCheckboxId++;
+
+    if (this.checkboxGroup) {
+      // the group's value decides which of its checkboxes are checked
+      effect(() => {
+        this.checked = this.checkboxGroup.isChecked(this._value());
+        this._cdRef.markForCheck();
+      });
+    }
   }
 
   /**
@@ -78,20 +101,37 @@ export class DaffCheckboxComponent {
    */
   @Input() name: string;
 
+  private _value = signal<any>(undefined);
+
   /**
    * The value of the checkbox.
+   *
+   * Inside of a `<daff-checkbox-group>`, this is the value added to the group's value when the checkbox is checked,
+   * so each checkbox in a group needs a unique value. It can be any type.
+   *
+   * On its own, a checkbox's form value is always `true` or `false`, and this is only set as the `value` attribute of the native input.
    */
-  @Input() value: any;
+  @Input()
+  get value(): any {
+    return this._value();
+  }
+  set value(value: any) {
+    this._value.set(value);
+  }
 
   private _required = false;
 
   /**
    * Whether the checkbox is required. When used with Angular forms, this will automatically
-   * be set if the form control has the `Validators.required` validator.
+   * be set if the form control has the `Validators.required` or `Validators.requiredTrue` validator.
    */
   @Input({ transform: booleanAttribute })
   get required(): boolean {
-    return this.ngControl?.control?.hasValidator(Validators.required) ?? this._required;
+    const control = this.ngControl?.control;
+
+    return this._required
+      || !!control?.hasValidator?.(Validators.required)
+      || !!control?.hasValidator?.(Validators.requiredTrue);
   }
   set required(value: boolean) {
     this._required = value;
@@ -101,6 +141,8 @@ export class DaffCheckboxComponent {
 
   /**
    * Whether the checkbox is checked.
+   *
+   * Inside of a `<daff-checkbox-group>`, the group's value decides whether the checkbox is checked.
    */
   @Input()
   get checked() {
@@ -144,12 +186,13 @@ export class DaffCheckboxComponent {
    *
    * The disabled state of the checkbox. When used with Angular forms,
    * this will automatically be set if the form control is disabled.
+   * A checkbox is also disabled when its group is disabled.
    */
   get disabled() {
-    return this.ngControl?.disabled ?? this.disabledDirective.disabled;
+    return this.disabledDirective.disabled() || !!this.ngControl?.disabled || !!this.checkboxGroup?.disabled();
   }
   set disabled(value: any) {
-    this.disabledDirective.disabled = coerceBooleanProperty(value);
+    this.disabledDirective.disabled.set(coerceBooleanProperty(value));
   }
 
   /**
@@ -187,14 +230,15 @@ export class DaffCheckboxComponent {
   /**
    * @docs-private
    */
-  get hasCheckboxSet() {
-    return !!this.checkboxSet;
+  get hasCheckboxGroup() {
+    return !!this.checkboxGroup;
   }
 
   /**
    * Sets checked to true.
    */
   select() {
+    this.checkboxGroup?.toggle(this.value, true);
     this.checked = true;
     this._cdRef.markForCheck();
   }
@@ -203,6 +247,7 @@ export class DaffCheckboxComponent {
    * Sets checked to false.
    */
   deselect() {
+    this.checkboxGroup?.toggle(this.value, false);
     this.checked = false;
     this._cdRef.markForCheck();
   }

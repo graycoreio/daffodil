@@ -1,0 +1,13 @@
+<daff-checkbox-group [orientation]="orientationControl.value">
+  <daff-checkbox-group-label>Sizes</daff-checkbox-group-label>
+  <daff-checkbox value="xs">Extra small</daff-checkbox>
+  <daff-checkbox value="sm">Small</daff-checkbox>
+  <daff-checkbox value="md">Medium</daff-checkbox>
+  <daff-checkbox value="lg">Large</daff-checkbox>
+</daff-checkbox-group>
+
+<select aria-label="Orientation" [formControl]="orientationControl">
+  @for (option of options; track option.value) {
+    <option [value]="option.value">{{ option.label }}</option>
+  }
+</select>

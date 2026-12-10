@@ -1,7 +1,8 @@
-<daff-checkbox [formControl]="terms" value="terms-and-conditions">
-	Accept terms and conditions
-</daff-checkbox>
+<daff-checkbox [formControl]="termsControl">Accept terms and conditions</daff-checkbox>
+<daff-checkbox [disabled]="true">Accept the privacy policy</daff-checkbox>
 
-<daff-checkbox [disabled]="true" value="terms-and-conditions">
-	Accept terms and conditions
-</daff-checkbox>
+<daff-checkbox-group [disabled]="true">
+  <daff-checkbox-group-label>Notifications</daff-checkbox-group-label>
+  <daff-checkbox value="email">Email</daff-checkbox>
+  <daff-checkbox value="sms">Text message</daff-checkbox>
+</daff-checkbox-group>

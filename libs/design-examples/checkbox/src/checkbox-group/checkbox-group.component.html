@@ -1,0 +1,7 @@
+<daff-checkbox-group [formControl]="notificationsControl">
+  <daff-checkbox-group-label>Notifications</daff-checkbox-group-label>
+  <daff-checkbox value="email">Email</daff-checkbox>
+  <daff-checkbox value="sms">Text message</daff-checkbox>
+  <daff-checkbox value="push">Push notification</daff-checkbox>
+</daff-checkbox-group>
+<p>Value: {{ notificationsControl.value }}</p>

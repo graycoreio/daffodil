@@ -1,0 +1,23 @@
+<div class="daff-checkbox-group__label" [attr.id]="labelId()">
+  <ng-content select="daff-checkbox-group-label"></ng-content>
+  @if (isRequired()) {
+    <span aria-hidden="true">*</span>
+  }
+</div>
+<div class="daff-checkbox-group__wrapper">
+  <ng-content></ng-content>
+</div>
+@if (_hint() || _error()) {
+  <div class="daff-checkbox-group__hint-and-error">
+    @if (_hint()) {
+      <div class="daff-checkbox-group__hint-wrapper" [id]="hintId()">
+        <ng-content select="daff-hint"></ng-content>
+      </div>
+    }
+    @if (_error()) {
+      <div class="daff-checkbox-group__error-wrapper" [id]="errorMessageId()">
+        <ng-content select="daff-error-message"></ng-content>
+      </div>
+    }
+  </div>
+}
