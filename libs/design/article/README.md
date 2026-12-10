@@ -46,6 +46,7 @@ Code blocks include a copy button by default. To disable this, add a `nocopy` at
 
 #### Code blocks
 <daff-docs-example-viewer example="article-code-block"></daff-docs-example-viewer>
+
 ### Mermaid diagrams
 Article can render `mermaid` code blocks as [Mermaid](https://mermaid.js.org/) diagrams. Diagrams use the colors and font of your theme, and render again when the theme changes.
 
@@ -75,6 +76,8 @@ This feature is off by default. To turn it on:
    ```
 
 Article only loads Mermaid when it contains a diagram. Diagrams render in the browser, so server-rendered HTML contains the code block until the page loads. If a diagram fails to render, its code block stays in place.
+
+<daff-docs-example-viewer example="article-mermaid"></daff-docs-example-viewer>
 
 ### Encapsulation
 Articles support custom components like [accordion](/libs/design/accordion/README.md), [hero](/libs/design/hero/README.md), or [callout](/libs/design/callout/README.md). Unlike typical HTML elements (`<p>`, `<ol>`, `<ul>`, etc), these components must be style encapsulated to prevent article styles from bleeding into their content.
