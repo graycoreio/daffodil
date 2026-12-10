@@ -1,0 +1,19 @@
+<span id="swatch-with-signal-forms-label">Choose a color</span>
+<daff-swatch-group
+  aria-labelledby="swatch-with-signal-forms-label"
+  aria-describedby="swatch-with-signal-forms-error"
+  [formField]="shirtForm.color"
+>
+  @for (color of colors; track color.value) {
+    <daff-swatch [value]="color.value" [color]="color.color" [attr.aria-label]="color.label"></daff-swatch>
+  }
+</daff-swatch-group>
+
+@if (shirtForm.color().touched() && shirtForm.color().invalid()) {
+  <div id="swatch-with-signal-forms-error">
+    @for (error of shirtForm.color().errors(); track error.kind) {
+      <daff-error-message>{{ error.message }}</daff-error-message>
+    }
+  </div>
+}
+<p>Value: {{ shirt().color }}</p>
