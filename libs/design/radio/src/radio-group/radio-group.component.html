@@ -1,0 +1,22 @@
+@if (_label()) {
+  <div class="daff-radio-group__label" [id]="_labelId()">
+    <ng-content select="daff-form-label"></ng-content>
+  </div>
+}
+<div class="daff-radio-group__wrapper">
+  <ng-content></ng-content>
+</div>
+@if (_hint() || _error()) {
+  <div class="daff-radio-group__hint-and-error">
+    @if (_hint()) {
+      <div class="daff-radio-group__hint-wrapper" [id]="_hintId()">
+        <ng-content select="daff-hint"></ng-content>
+      </div>
+    }
+    @if (_error()) {
+      <div class="daff-radio-group__error-wrapper" [id]="_errorId()">
+        <ng-content select="daff-error-message"></ng-content>
+      </div>
+    }
+  </div>
+}

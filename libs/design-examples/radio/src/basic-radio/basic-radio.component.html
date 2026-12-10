@@ -1,8 +1,7 @@
-<daff-radio-set name="cc" value="visa" (valueChange)="update($event)">
-  <daff-form-label>Card Type</daff-form-label>
-  <daff-radio value="visa">Visa</daff-radio>
-  <daff-radio value="mastercard">MasterCard</daff-radio>
-  <daff-radio value="amex">American Express</daff-radio>
-</daff-radio-set>
-
-<div>Selected value: {{ value }}</div>
+<daff-radio-group [(value)]="selected">
+  <daff-form-label>Card type</daff-form-label>
+  @for (card of cards; track card.value) {
+    <daff-radio [value]="card.value">{{ card.label }}</daff-radio>
+  }
+</daff-radio-group>
+<p>Value: {{ selected() }}</p>

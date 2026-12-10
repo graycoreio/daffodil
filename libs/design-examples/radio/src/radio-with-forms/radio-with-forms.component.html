@@ -1,0 +1,10 @@
+<daff-radio-group [formControl]="methodControl">
+  <daff-form-label>Choose a shipping method</daff-form-label>
+  @for (method of methods; track method.value) {
+    <daff-radio [value]="method.value">{{ method.label }}</daff-radio>
+  }
+  @if (methodControl.touched && methodControl.invalid) {
+    <daff-error-message>Please choose a shipping method.</daff-error-message>
+  }
+</daff-radio-group>
+<p>Value: {{ methodControl.value }}</p>

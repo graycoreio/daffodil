@@ -1,15 +1,18 @@
 # Radio
-Radio allows users to select a single value from a group of options.
+A radio group lets users pick one option from a visible list of choices.
 
 ## Overview
-Use radio when you need users to pick exactly one option from a visible list of choices. Radio buttons are ideal when users need to see and compare all available options at once. It **cannot** be used by itself and must be contained within a `<daff-radio-set>`.
+Use radios when users need to see and compare every option before picking exactly one, like a shipping method or a card type. Only one radio in a group can be selected at a time.
 
 <daff-docs-example-viewer example="basic-radio"></daff-docs-example-viewer>
 
-## Usage
+## Best practices
+- Use radios for short lists. For long lists, use a select instead.
+- Use a checkbox or a switch for a single on or off choice.
+- Keep the text of each radio short so the options are easy to compare.
 
-### Within a standalone component
-To use radio in a standalone component, import `DAFF_RADIO_COMPONENTS` directly into your custom component:
+## Usage
+Import `DAFF_RADIO_COMPONENTS` into your component:
 
 ```ts
 import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
@@ -24,66 +27,89 @@ import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
 export class CustomComponent {}
 ```
 
-### Within a module (deprecated)
-To use radio in a module, import `DaffRadioModule` into your custom module:
-
-```ts
-import { NgModule } from '@angular/core';
-import { DaffRadioModule } from '@daffodil/design/radio';
-import { CustomComponent } from './custom.component';
-
-@NgModule({
-	declarations: [
-    CustomComponent,
-  ],
-  exports: [
-    CustomComponent,
-  ],
-  imports: [
-    DaffRadioModule,
-  ],
-})
-export class CustomComponentModule { }
-```
-
-> **Warning**
+> **Deprecation notice:**
 >
-> This method is deprecated. It's recommended to update all custom components to standalone.
+> `<daff-radio-set>` is deprecated. Use `<daff-radio-group>` instead.
+>
+> `DaffRadioModule` is deprecated. Use `DAFF_RADIO_COMPONENTS` instead.
 
 ## Anatomy
-Radio must be used inside `<daff-radio-set>` to enable proper state management and grouping. The radio set component manages the selected value and handles the shared `name` attribute for the group.
-
-### Basic structure
-Use `<daff-radio-set>` to group related radio buttons and `<daff-radio>` for individual options:
+A radio group contains a label, one or more radios, and an optional hint and error message:
 
 ```html
-<daff-radio-set name="cardType" value="visa">
-  Card Type
+<daff-radio-group [(value)]="cardType">
+  <daff-form-label>Card type</daff-form-label>
   <daff-radio value="visa">Visa</daff-radio>
   <daff-radio value="mastercard">MasterCard</daff-radio>
-  <daff-radio value="amex">American Express</daff-radio>
-</daff-radio-set>
+  <daff-hint>You can change this later.</daff-hint>
+  <daff-error-message>Please choose a card type.</daff-error-message>
+</daff-radio-group>
 ```
 
-## Reactive forms
-Radio can be used with Angular's reactive forms by binding a `FormControl` to the radio set:
+- **`<daff-radio-group>`**: Groups the radios and holds the selected value.
+- **`<daff-form-label>`**: The visible label of the radio group.
+- **`<daff-radio>`**: A single option. It **cannot** be used outside of `<daff-radio-group>`.
+- **`<daff-hint>`**: Optional help text displayed below the radios.
+- **`<daff-error-message>`**: An optional error message displayed below the radios.
 
-<design-land-example-viewer-container example="radio-with-control"></design-land-example-viewer-container>
+## Features
+
+### Orientations
+Use the `orientation` property on the radio group to change how its radios are laid out. The default orientation is `vertical`.
+
+<daff-docs-example-viewer example="radio-orientations"></daff-docs-example-viewer>
+
+### Hint
+Add a `<daff-hint>` to the radio group to give users more context about the options.
+
+<daff-docs-example-viewer example="radio-with-hint"></daff-docs-example-viewer>
+
+### Disabled
+Use the `disabled` property on a radio to make that option unavailable. Use it on the radio group to disable every radio in it.
+
+<daff-docs-example-viewer example="disabled-radio"></daff-docs-example-viewer>
+
+### Forms
+Radio groups work with Angular forms using `formControl`, `formControlName`, or `ngModel`. Disabling the form control disables the radio group. To show a validation error, add a `<daff-error-message>` to the radio group when the control is invalid.
+
+<daff-docs-example-viewer example="radio-with-forms"></daff-docs-example-viewer>
+
+Radio groups also work with signal forms using `formField`. If you give the field a union type, the selected value is typed as one of the radio values.
+
+<daff-docs-example-viewer example="radio-with-signal-forms"></daff-docs-example-viewer>
 
 ## Accessibility
-Radio follows the [Radio Group WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/). It uses native `<input type="radio">` elements to ensure an accessible experience by default.
+Radio follows the [Radio Group WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/). Each radio uses a native `<input type="radio">`.
 
-### Daffodil provides
-- Native radio button semantics with proper grouping
-- `aria-labelledby` on the `radiogroup` associated with the `<daff-form-label>`
+### Built-in behavior
+- The radio group has a role of `radiogroup`.
+- `aria-labelledby` on the radio group points to the `<daff-form-label>`.
+- `aria-describedby` on the radio group points to the `<daff-hint>` and the `<daff-error-message>` when they're present.
+- `aria-disabled` is set on disabled radio groups.
+- Every radio in a group shares the same `name`, so the browser handles keyboard navigation between them.
+- Disabled radios are skipped during keyboard navigation.
 
 ### Developer responsibilities
-- Always provide a visible label for the radio set using `<daff-form-label>`
-- Ensure each radio option has descriptive label text
+- Label the radio group with `<daff-form-label>`. If there's no visible label, use `aria-label` on the radio group.
+- Give every radio descriptive text.
 
 ### Keyboard interactions
 | Key | Action |
 | --- | ------ |
-| `Tab` | Move focus to the radio group |
-| `Up Arrow` / `Left Arrow` | Move focus to and select the previous option |
-| `Down Arrow` / `Right Arrow` | Move focus to and select the next option |
+| `Tab` / `Shift` + `Tab` | Moves focus into or out of the radio group, landing on the selected radio. |
+| `Right Arrow` / `Down Arrow` | Selects the next radio, wrapping to the first. |
+| `Left Arrow` / `Up Arrow` | Selects the previous radio, wrapping to the last. |
+| `Space` | Selects the focused radio. |
+
+## Troubleshooting
+
+**Error: DaffRadioComponent must be wrapped in a DaffRadioGroupComponent**
+
+This error is thrown when a radio is used without a radio group. Make sure your template looks like this:
+
+```html
+<daff-radio-group>
+  <daff-form-label>Card type</daff-form-label>
+  <daff-radio value="visa">Visa</daff-radio>
+</daff-radio-group>
+```

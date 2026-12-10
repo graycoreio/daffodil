@@ -8,6 +8,7 @@ import {
 } from '@daffodil/design/form';
 
 import { DaffRadioComponent } from './radio/radio.component';
+import { DaffRadioGroupComponent } from './radio-group/radio-group.component';
 import { DaffRadioSetComponent } from './radio-set/radio-set.component';
 
 /**
@@ -17,6 +18,7 @@ import { DaffRadioSetComponent } from './radio-set/radio-set.component';
   imports: [
     CommonModule,
     DaffRadioComponent,
+    DaffRadioGroupComponent,
     DaffRadioSetComponent,
     DaffFormFieldLabelDirective,
     DaffHintComponent,
@@ -24,6 +26,7 @@ import { DaffRadioSetComponent } from './radio-set/radio-set.component';
   ],
   exports: [
     DaffRadioComponent,
+    DaffRadioGroupComponent,
     DaffRadioSetComponent,
     DaffFormFieldLabelDirective,
     DaffHintComponent,

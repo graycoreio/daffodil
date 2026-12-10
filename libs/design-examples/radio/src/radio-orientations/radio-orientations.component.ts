@@ -2,10 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import {
-  UntypedFormControl,
-  ReactiveFormsModule,
-} from '@angular/forms';
 
 import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
 
@@ -15,17 +11,19 @@ import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DAFF_RADIO_COMPONENTS,
-    ReactiveFormsModule,
   ],
+  styles: [`
+    :host {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+  `],
 })
 export class RadioOrientationsExampleComponent {
-  giftWrap = new UntypedFormControl('none');
-
-  orientationControl: UntypedFormControl = new UntypedFormControl('');
-
   options = [
-    { value: '', label: 'Default' },
-    { value: 'vertical', label: 'Vertical' },
-    { value: 'horizontal', label: 'Horizontal' },
+    { value: 'none', label: 'None' },
+    { value: 'standard', label: 'Standard' },
+    { value: 'premium', label: 'Premium' },
   ];
 }
