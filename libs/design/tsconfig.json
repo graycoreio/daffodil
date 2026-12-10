@@ -133,6 +133,9 @@
       "@daffodil/design/tree": [
         "./tree/src"
       ],
+      "@daffodil/design/viewport": [
+        "./viewport/src"
+      ],
       "@daffodil/design/youtube-player": [
         "./youtube-player/src"
       ],
