@@ -49,7 +49,7 @@ Add the `picker` property to a swatch to let users choose their own color. Click
 
 Picker swatches start out light gray and don't need a `value`.
 
-<daff-docs-example-viewer example="basic-swatch"></daff-docs-example-viewer>
+<daff-docs-example-viewer example="swatch-picker"></daff-docs-example-viewer>
 
 ### Images
 To show a pattern or texture, use the `src` property to fill a swatch with an image:
