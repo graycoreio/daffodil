@@ -72,4 +72,32 @@ describe('@daffodil/design/viewport | DaffViewportService', () => {
       expect(service.state().sidebar.right).toEqual({ open: true });
     });
   });
+
+  describe('toggle', () => {
+    it('should open a side that was never opened', () => {
+      service.toggle('left');
+
+      expect(service.state().sidebar.left).toEqual({ open: true });
+    });
+
+    it('should close an open side', () => {
+      service.open('right');
+      service.toggle('right');
+
+      expect(service.state().sidebar.right).toEqual({ open: false });
+    });
+
+    it('should open a closed side', () => {
+      service.close('left');
+      service.toggle('left');
+
+      expect(service.state().sidebar.left).toEqual({ open: true });
+    });
+
+    it('should not affect the other side', () => {
+      service.toggle('left');
+
+      expect(service.state().sidebar.right).toBeUndefined();
+    });
+  });
 });
