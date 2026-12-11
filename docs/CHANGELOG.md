@@ -1,5 +1,57 @@
 # Changelog
 
+## [0.96.0](https://github.com/graycoreio/daffodil/compare/v0.95.1...v0.96.0) (2026-12-11)
+
+
+### ⚠ BREAKING CHANGES
+
+* **design:** `@daffodil/design/modal` now exposes the `DaffModalHeaderComponent` `dismissible` input as a signal rather than a plain property. Template bindings (`[dismissible]="..."`) continue to work unchanged. Programmatic reads must invoke the signal: `header.dismissible` → `header.dismissible()`. `dismissible` is now read-only and can no longer be assigned imperatively. `ariaLabelledBy` on `DaffModalComponent` is now a writable signal: read it with `modal.ariaLabelledBy()` and set it with `modal.ariaLabelledBy.set(...)`.
+* **design:** `undefined` passed to the `loading`, `compact`, and `skeleton` inputs will now be treated as `false`.
+* **commerce:** `@daffodil/commerce/ts-plugin` is removed. Remove it from the `plugins` in your tsconfig, add a target that uses `@daffodil/commerce:sync` and run this target. Sorry about this, we probably took the iron out of the fire a little too early!
+* **design:** `undefined` passed to the `elevated` input will now be treated as `false` on cards.
+
+### Features
+
+* **commerce:** add a health check route to SSR apps in ng-add ([#5248](https://github.com/graycoreio/daffodil/issues/5248)) ([3b39f5f](https://github.com/graycoreio/daffodil/commit/3b39f5fae95e2ec637df7ac42b1de37a1950e7e9))
+* **commerce:** read sync drivers from the build target ([#5215](https://github.com/graycoreio/daffodil/issues/5215)) ([169eb91](https://github.com/graycoreio/daffodil/commit/169eb915c48df1d1985f84011823ad034d46b2a5))
+* **commerce:** remove the TypeScript plugin ([#5216](https://github.com/graycoreio/daffodil/issues/5216)) ([6404757](https://github.com/graycoreio/daffodil/commit/6404757bdb6ed819a3456f0f067f53756d3454a7))
+* **daffio:** use the GitHub highlight.js themes ([#5270](https://github.com/graycoreio/daffodil/issues/5270)) ([0c111d0](https://github.com/graycoreio/daffodil/commit/0c111d0d658e92a5d8c9688e764551face5c0041))
+* **design, daffio:** render mermaid diagrams in articles ([#5251](https://github.com/graycoreio/daffodil/issues/5251)) ([9dfb067](https://github.com/graycoreio/daffodil/commit/9dfb067e7adff1be43b6e1b89e953434ff5d6207))
+* **design:** add boolean and number transforms to button inputs ([#5212](https://github.com/graycoreio/daffodil/issues/5212)) ([08472b8](https://github.com/graycoreio/daffodil/commit/08472b88c84e0bf9c53ff18a6e2c5a6a38ac26ac))
+* **design:** add boolean attribute to accordion input ([#5233](https://github.com/graycoreio/daffodil/issues/5233)) ([21ebfbb](https://github.com/graycoreio/daffodil/commit/21ebfbbf9d6771b020549af4f54dec89af87d1c5))
+* **design:** add boolean attribute to hint input ([#5239](https://github.com/graycoreio/daffodil/issues/5239)) ([05fd929](https://github.com/graycoreio/daffodil/commit/05fd929bf3f6c05f4e687472f7d129db84803476))
+* **design:** add boolean attribute to list input ([#5236](https://github.com/graycoreio/daffodil/issues/5236)) ([b5cc0da](https://github.com/graycoreio/daffodil/commit/b5cc0da85498767812ed32c1217c463dc253c932))
+* **design:** add boolean attribute to media gallery input ([#5238](https://github.com/graycoreio/daffodil/issues/5238)) ([62709ed](https://github.com/graycoreio/daffodil/commit/62709ed36e7df5dc7d401856c655f7282da08666))
+* **design:** add boolean attribute to progress bar input ([#5241](https://github.com/graycoreio/daffodil/issues/5241)) ([6910a3d](https://github.com/graycoreio/daffodil/commit/6910a3d9ff4c464dca80d9faad0b5a95694dbe81))
+* **design:** add boolean attribute to switch input ([#5240](https://github.com/graycoreio/daffodil/issues/5240)) ([86bb2f6](https://github.com/graycoreio/daffodil/commit/86bb2f67b5907b4d4ce0d084614a2fec57fc7671))
+* **design:** add boolean attribute to tabs input ([#5234](https://github.com/graycoreio/daffodil/issues/5234)) ([43f5f5c](https://github.com/graycoreio/daffodil/commit/43f5f5cf37f1c0a640812189fa43745d592a5f1c))
+* **design:** add boolean attribute to tree input ([#5237](https://github.com/graycoreio/daffodil/issues/5237)) ([bab4320](https://github.com/graycoreio/daffodil/commit/bab43205495ecba15ef1c49e4a40e16d38b86b1c))
+* **design:** add boolean attribute to youtube player inputs ([#5242](https://github.com/graycoreio/daffodil/issues/5242)) ([0f00a84](https://github.com/graycoreio/daffodil/commit/0f00a84fd4cdfc72cecaba9721990df2c6ac2239))
+* **design:** add boolean attributes to paginator inputs ([#5235](https://github.com/graycoreio/daffodil/issues/5235)) ([bc24a03](https://github.com/graycoreio/daffodil/commit/bc24a03c2b01b83c93e8591b696c2b15a9363625))
+* **design:** add boolean transform to card input ([#5213](https://github.com/graycoreio/daffodil/issues/5213)) ([9629d19](https://github.com/graycoreio/daffodil/commit/9629d1925f734cd663e38738c8302deeb84822d6))
+* **design:** add boolean transform to core directives inputs ([#5243](https://github.com/graycoreio/daffodil/issues/5243)) ([42dccc6](https://github.com/graycoreio/daffodil/commit/42dccc6acb06aa95bd6cccc07f82f556c484a8b5))
+* **design:** add boolean transform to modal input ([#5232](https://github.com/graycoreio/daffodil/issues/5232)) ([7c726cb](https://github.com/graycoreio/daffodil/commit/7c726cb4e007c3fc9635c81dd3421b242614e008))
+* **design:** add boolean transform to navbar input ([#5220](https://github.com/graycoreio/daffodil/issues/5220)) ([55db12b](https://github.com/graycoreio/daffodil/commit/55db12b190a5bca2224fb96cb7999017be5f6767))
+* **design:** add boolean transform to notification input ([#5231](https://github.com/graycoreio/daffodil/issues/5231)) ([e71022d](https://github.com/graycoreio/daffodil/commit/e71022d3cf2d22ad3c9e1e937ce5ef8ea00bee63))
+* **design:** convert `@daffodil/design/modal` to use signals ([#5263](https://github.com/graycoreio/daffodil/issues/5263)) ([bc1b75b](https://github.com/graycoreio/daffodil/commit/bc1b75bcf8e35f792435bf7de4933355e5697d68))
+* **design:** create swatch component ([#5198](https://github.com/graycoreio/daffodil/issues/5198)) ([26aa6de](https://github.com/graycoreio/daffodil/commit/26aa6dea5fca5211a60b898a1c086570f05e52e2))
+* **design:** update checkbox implementation ([#4180](https://github.com/graycoreio/daffodil/issues/4180)) ([ccc5647](https://github.com/graycoreio/daffodil/commit/ccc56479a87620121c8d918465dafe7a49d983ac))
+* **dgeni, design:** render GitHub alerts in docs ([#5250](https://github.com/graycoreio/daffodil/issues/5250)) ([2610466](https://github.com/graycoreio/daffodil/commit/26104660cddb525cdb36f9b9b71e0db4f0c8840e))
+* **dgeni:** highlight dockerfile code blocks ([#5269](https://github.com/graycoreio/daffodil/issues/5269)) ([d2f5416](https://github.com/graycoreio/daffodil/commit/d2f5416185bd15a19a62cf3ada0b167e7d714033))
+* **docs-utils, dgeni, docs, daffio:** add a driver support table for guides ([#5249](https://github.com/graycoreio/daffodil/issues/5249)) ([8b7e1a2](https://github.com/graycoreio/daffodil/commit/8b7e1a2ab9f48ceef5c3521485941ac485e0a288))
+* replace `withXhr()` with `withFetch()` in `provideHttpClient` ([#5224](https://github.com/graycoreio/daffodil/issues/5224)) ([9c4c532](https://github.com/graycoreio/daffodil/commit/9c4c532fd3393699457c6a550571681a67f72461))
+
+
+### Bug Fixes
+
+* **builders:** add missing required dependencies ([#5268](https://github.com/graycoreio/daffodil/issues/5268)) ([fbdc280](https://github.com/graycoreio/daffodil/commit/fbdc2800d270c8119afc6c5d0b5821b7a2035402))
+* **commerce:** apply driver conditions across the Angular toolchain ([#5214](https://github.com/graycoreio/daffodil/issues/5214)) ([4f42b62](https://github.com/graycoreio/daffodil/commit/4f42b62a99e98dbb2abd8d56b4929b6c7e298926))
+* **design:** close select when it becomes disabled while open ([#5193](https://github.com/graycoreio/daffodil/issues/5193)) ([0519b83](https://github.com/graycoreio/daffodil/commit/0519b830aef202f6968845ad9e68e0529ca3572f))
+* **dgeni:** replace dashes with spaces in navigation folder titles ([#5217](https://github.com/graycoreio/daffodil/issues/5217)) ([b166130](https://github.com/graycoreio/daffodil/commit/b166130a1cb97e59b987d0fc1aed7343d0b77cd0))
+* **dgeni:** resolve link anchors once and against the current page ([#5222](https://github.com/graycoreio/daffodil/issues/5222)) ([5356b3f](https://github.com/graycoreio/daffodil/commit/5356b3fa8dfff51cc2f491e65038c377332884e6))
+* **docs:** use page text color for color palette names ([#5262](https://github.com/graycoreio/daffodil/issues/5262)) ([fcf36eb](https://github.com/graycoreio/daffodil/commit/fcf36eb3d3664549e2084910cb170ec2f1662aec))
+* **plugins/magento/cms-ai-builder:** allow php 8.5 ([#5201](https://github.com/graycoreio/daffodil/issues/5201)) ([3d80c33](https://github.com/graycoreio/daffodil/commit/3d80c33a62f5df8ba3305c3e1c68cc08435eaae7))
+
 ## [0.95.1](https://github.com/graycoreio/daffodil/compare/v0.95.0...v0.95.1) (2026-11-20)
 
 
