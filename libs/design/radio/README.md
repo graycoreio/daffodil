@@ -7,9 +7,14 @@ Use radios when users need to see and compare every option before picking exactl
 <daff-docs-example-viewer example="basic-radio"></daff-docs-example-viewer>
 
 ## Best practices
-- Use radios for short lists. For long lists, use a select instead.
-- Use a checkbox or a switch for a single on or off choice.
-- Keep the text of each radio short so the options are easy to compare.
+
+**When to use**
+- Users need to pick exactly one option from a short list
+- Users need to see and compare every option before choosing
+
+**When not to use**
+- The list of options is long (use [native select](/libs/design/native-select/README.md) instead)
+- Users need to make a single on or off choice (use [checkbox](/libs/design/checkbox/README.md) or [switch](/libs/design/switch/README.md) instead)
 
 ## Usage
 Import `DAFF_RADIO_COMPONENTS` into your component:

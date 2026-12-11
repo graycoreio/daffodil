@@ -19,14 +19,14 @@
 	&.daff-horizontal {
 		#{$root}__wrapper {
 			flex-flow: row wrap;
-			gap: 0.375rem 1rem;
+			gap: 0.25rem 1rem;
 		}
 	}
 
 	&.daff-vertical {
 		#{$root}__wrapper {
 			flex-direction: column;
-			gap: 0.375rem;
+			gap: 0.25rem;
 		}
 	}
 
