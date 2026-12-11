@@ -11,6 +11,7 @@
 		"notMarkdownExcludingReadme": ["!{projectRoot}/*/**/*.md"],
 		"notReadMe": ["!{projectRoot}/README.md"],
 		"production": ["default", "notSpec", "notIndex", "notMarkdownExcludingReadme"],
+		"productionExcludingReadme": ["production", "notReadMe"],
 		"sharedGlobals": [
 			"{workspaceRoot}/tsconfig.json",
 			"{workspaceRoot}/lerna.json",
@@ -51,7 +52,7 @@
 				"notMarkdownExcludingReadme",
 				"notReadMe",
 				"sharedGlobals",
-				{ "dependentTasksOutputFiles": "**/!(*.md)", "transitive": true }
+				"^productionExcludingReadme"
 			],
 			"dependsOn": ["build"]
 		},
