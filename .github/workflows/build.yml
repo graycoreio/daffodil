@@ -112,8 +112,12 @@ jobs:
       - name: packages
         id: compute
         shell: bash
+        env:
+          # Select the tests a change reaches through their inputs, not every project that owns or depends on a changed file.
+          # TODO: remove once on Nx 24, where this is the default.
+          NX_LEGACY_AFFECTED: false
         run: |
-          packages=$(npx nx show projects --affected --json)
+          packages=$(npx nx show projects --affected --withTarget test --json)
           echo "packages=$packages" >> ${GITHUB_OUTPUT}
   test:
     name: Test

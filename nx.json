@@ -8,6 +8,10 @@
 		"default": ["{projectRoot}/**/*"],
 		"notSpec": ["!{projectRoot}/**/*.spec.{ts,tsx}"],
 		"notIndex": ["!{projectRoot}/**/index.json"],
+		"notMarkdownExcludingReadme": ["!{projectRoot}/*/**/*.md"],
+		"notReadMe": ["!{projectRoot}/README.md"],
+		"production": ["default", "notSpec", "notIndex", "notMarkdownExcludingReadme"],
+		"productionExcludingReadme": ["production", "notReadMe"],
 		"sharedGlobals": [
 			"{workspaceRoot}/tsconfig.json",
 			"{workspaceRoot}/lerna.json",
@@ -38,23 +42,17 @@
 	"targetDefaults": {
 		"build": {
 			"cache": true,
-			"inputs": [
-				"default",
-				"^default",
-				"notSpec",
-				"^notSpec",
-				"notIndex",
-				"^notIndex",
-				"sharedGlobals"
-			],
+			"inputs": ["production", "^production", "sharedGlobals"],
 			"dependsOn": ["^build"]
 		},
 		"test": {
 			"cache": true,
 			"inputs": [
 				"default",
+				"notMarkdownExcludingReadme",
+				"notReadMe",
 				"sharedGlobals",
-				{ "dependentTasksOutputFiles": "**/*", "transitive": true }
+				"^productionExcludingReadme"
 			],
 			"dependsOn": ["build"]
 		},
