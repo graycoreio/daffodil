@@ -12,14 +12,13 @@ import {
 import {
   Component,
   ChangeDetectionStrategy,
-  ViewChild,
   ElementRef,
   AfterContentInit,
   AfterViewInit,
   ViewEncapsulation,
-  ChangeDetectorRef,
   OnDestroy,
   signal,
+  viewChild,
 } from '@angular/core';
 import { Subject } from 'rxjs';
 import { delay } from 'rxjs/operators';
@@ -45,7 +44,7 @@ import { DaffModalService } from '../service/modal.service';
     'class': 'daff-modal',
     'role': 'dialog',
     'aria-modal': 'true',
-    '[attr.aria-labelledby]': 'ariaLabelledBy',
+    '[attr.aria-labelledby]': 'ariaLabelledBy()',
     '(keydown.escape)': 'onEscape()',
     '[animate.enter]': '"opening"',
     '[class.closing]': 'closing()',
@@ -63,25 +62,19 @@ export class DaffModalComponent implements AfterContentInit, AfterViewInit, OnDe
    */
   readonly closing = signal(false);
 
-  private _ariaLabelledBy = null;
-
   /**
    * @docs-private
    *
    * By default, the `aria-labelledby` of the modal is set to the `id` of the modal title.
    */
-  get ariaLabelledBy() {
-    return this._ariaLabelledBy;
-  } set ariaLabelledBy(value: string) {
-    this._ariaLabelledBy = value;
-  }
+  readonly ariaLabelledBy = signal<string | null>(null);
 
   /**
    * @docs-private
    *
    * The CDK Portal outlet used to portal content into the modal.
    */
-  @ViewChild(CdkPortalOutlet, { static: true }) private _portalOutlet: CdkPortalOutlet;
+  private readonly _portalOutlet = viewChild.required(CdkPortalOutlet);
 
   /**
    * Private subject for closed animation completion events.
@@ -108,7 +101,6 @@ export class DaffModalComponent implements AfterContentInit, AfterViewInit, OnDe
     private elementRef: ElementRef<HTMLElement>,
     private openDirective: DaffOpenableDirective,
     private _focusStack: DaffFocusStackService,
-    private changeDetector: ChangeDetectorRef,
   ) {
     this.openDirective.stateless = false;
   }
@@ -147,7 +139,7 @@ export class DaffModalComponent implements AfterContentInit, AfterViewInit, OnDe
    * Helper method to attach portable content to modal.
    */
   attachContent(portal: ComponentPortal<any>): any {
-    const attachContent = this._portalOutlet.attachComponentPortal(portal);
+    const attachContent = this._portalOutlet().attachComponentPortal(portal);
 
     return attachContent;
   }
@@ -166,7 +158,6 @@ export class DaffModalComponent implements AfterContentInit, AfterViewInit, OnDe
    */
   reveal() {
     this.openDirective.reveal();
-    this.changeDetector.markForCheck();
   }
 
   /**
@@ -180,8 +171,6 @@ export class DaffModalComponent implements AfterContentInit, AfterViewInit, OnDe
     this._closedAnimationCompleted.next(true);
     this._focusTrap?.destroy();
     this._focusStack.pop();
-
-    this.changeDetector.markForCheck();
   }
 
   /**
@@ -191,7 +180,6 @@ export class DaffModalComponent implements AfterContentInit, AfterViewInit, OnDe
    */
   toggle() {
     this.openDirective.toggle();
-    this.changeDetector.markForCheck();
   }
 
   /**

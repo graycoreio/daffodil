@@ -108,7 +108,7 @@ export class DaffModalService {
     const _contentRef = this._attachModalContent(component, _modal);
 
     if (configuration?.ariaLabelledBy) {
-      _modal.instance.ariaLabelledBy = configuration.ariaLabelledBy;
+      _modal.instance.ariaLabelledBy.set(configuration.ariaLabelledBy);
     }
 
     const modal: DaffModal = {

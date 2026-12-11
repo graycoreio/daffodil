@@ -3,8 +3,8 @@ import {
   Component,
   ViewEncapsulation,
   ChangeDetectionStrategy,
-  Input,
   booleanAttribute,
+  input,
 } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faXmark } from '@fortawesome/free-solid-svg-icons';
@@ -33,5 +33,5 @@ export class DaffModalHeaderComponent {
   /**
    * Whether or not a modal is dismissible.
    */
-  @Input({ transform: booleanAttribute }) dismissible = true;
+  readonly dismissible = input(true, { transform: booleanAttribute });
 }
