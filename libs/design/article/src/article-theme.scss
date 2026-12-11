@@ -72,18 +72,7 @@
 				border: thin solid $table-border-light;
 
 				th {
-			@each $kind, $palette in $alert-palettes {
-				.daff-article-alert--#{$kind} {
-					background: rgba(daff-color($palette), 0.1);
-					border-left: 0.25rem solid daff-color($palette, 50);
-
-					.daff-article-alert__title {
-						color: daff-color($palette, 80);
-					}
-				}
-			}
-
-					background: daff-color($neutral, 10);
+					background-color: daff-color($neutral, 10);
 				}
 
 				th,
@@ -105,6 +94,17 @@
 						td {
 							border-bottom: thin solid $table-border-light;
 						}
+					}
+				}
+			}
+
+			@each $kind, $palette in $alert-palettes {
+				.daff-article-alert--#{$kind} {
+					background-color: rgba(daff-color($palette), 0.1);
+					border-left: 0.25rem solid daff-color($palette, 50);
+
+					.daff-article-alert__title {
+						color: daff-color($palette, 80);
 					}
 				}
 			}
@@ -171,17 +171,6 @@
 				}
 
 				th,
-			@each $kind, $palette in $alert-palettes {
-				.daff-article-alert--#{$kind} {
-					background: rgba(daff-color($palette), 0.12);
-					border-left: 0.25rem solid daff-color($palette, 40);
-
-					.daff-article-alert__title {
-						color: daff-color($palette, 30);
-					}
-				}
-			}
-
 				td {
 					&:not(:last-child) {
 						border-right: thin solid $table-border-dark;
@@ -200,6 +189,17 @@
 						td {
 							border-bottom: thin solid $table-border-dark;
 						}
+					}
+				}
+			}
+
+			@each $kind, $palette in $alert-palettes {
+				.daff-article-alert--#{$kind} {
+					background: rgba(daff-color($palette), 0.12);
+					border-left: 0.25rem solid daff-color($palette, 40);
+
+					.daff-article-alert__title {
+						color: daff-color($palette, 30);
 					}
 				}
 			}
