@@ -1,5 +1,5 @@
 <ng-content select="[daffModalTitle]"></ng-content>
-@if (dismissible) {
+@if (dismissible()) {
 	<button daff-icon-button color="theme-contrast"
 		daffModalClose
 		class="daff-modal-header__dismiss-button"

@@ -33,7 +33,7 @@ export class DaffModalTitleDirective {
      * Sets the ariaLabelledBy of the modal to the id of the modal title.
      */
     if(this.modal) {
-      this.modal.ariaLabelledBy = this._id;
+      this.modal.ariaLabelledBy.set(this._id);
     }
   }
 }

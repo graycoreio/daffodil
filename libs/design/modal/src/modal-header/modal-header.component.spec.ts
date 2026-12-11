@@ -66,14 +66,14 @@ describe('@daffodil/design/modal | DaffModalHeaderComponent', () => {
 
   describe('dismissible property', () => {
     it('should be set to true by default', () => {
-      expect(component.dismissible).toBe(true);
+      expect(component.dismissible()).toBe(true);
     });
 
     it('should hide the close button if dismissible is false', () => {
       wrapper.dismissible.set(false);
       fixture.detectChanges();
 
-      expect(component.dismissible).toBe(false);
+      expect(component.dismissible()).toBe(false);
       expect(fixture.debugElement.query(By.css('.daff-modal-header__dismiss-button'))).toBeFalsy();
     });
   });

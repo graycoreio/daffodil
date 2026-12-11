@@ -44,6 +44,7 @@ export class DaffModalService {
         }),
       ),
     );
+    modal.instance.closeRequested.subscribe(() => this.close(modal.instance));
     modal.instance.reveal();
     return modal;
   }
@@ -108,7 +109,7 @@ export class DaffModalService {
     const _contentRef = this._attachModalContent(component, _modal);
 
     if (configuration?.ariaLabelledBy) {
-      _modal.instance.ariaLabelledBy = configuration.ariaLabelledBy;
+      _modal.instance.ariaLabelledBy.set(configuration.ariaLabelledBy);
     }
 
     const modal: DaffModal = {
@@ -134,6 +135,11 @@ export class DaffModalService {
   }
 
   close(component: DaffModalComponent): void {
+    // a modal that is already closing is removed once its animation completes
+    if (component.closing()) {
+      return;
+    }
+
     const modal = this._modals.get(component);
 
     modal.overlay.detachBackdrop();
