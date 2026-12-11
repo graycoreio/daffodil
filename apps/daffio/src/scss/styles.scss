@@ -16,7 +16,7 @@
 	background: var(--daff-base-bg);
 	color: var(--daff-base-text);
 
-	@include meta.load-css('highlight.js/scss/a11y-light');
+	@include meta.load-css('highlight.js/scss/github');
 
 	@include branding.daff-branding-theme(daff-default-theme.$theme);
 	@include daff-theme.daff-component-themes(daff-default-theme.$theme);
@@ -28,7 +28,7 @@
 	background: var(--daff-base-bg);
 	color: var(--daff-base-text);
 
-	@include meta.load-css('highlight.js/scss/a11y-dark');
+	@include meta.load-css('highlight.js/scss/github-dark');
 
 	@include branding.daff-branding-theme(daff-default-theme.$theme-dark);
 	@include daff-theme.daff-component-themes(daff-default-theme.$theme-dark);
