@@ -2,6 +2,8 @@
 
 This tutorial connects a local Daffodil storefront to your [Magento Open Source](https://magento-opensource.com/) store, then deploys the two together behind one domain. If you run Mage-OS, follow the [Mage-OS guide](/docs/guides/platforms/mage-os.md) instead. It has the same steps, with the differences for Mage-OS.
 
+## Overview
+
 Daffodil talks to Magento through drivers. A driver translates Daffodil's requests, such as "get this product", into Magento GraphQL queries. See [drivers](/docs/guides/essentials/drivers.md) for how they work.
 
 ## Supported versions
@@ -10,7 +12,11 @@ Daffodil supports the [Magento Open Source versions under standard support by Ad
 
 ## Supported features
 
-See [driver compatibility](/docs/guides/platforms/driver-compatibility.md) for the packages that have Magento drivers. `ng add` sets up the product, navigation, and external router drivers. To use another package with Magento, such as `@daffodil/cart`, install it and add its Magento driver provider, such as `provideDaffCartMagentoDriver()` from `@daffodil/cart/driver/magento/2.4.7`, next to the others in `app.config.ts`.
+See [driver compatibility](/docs/guides/platforms/driver-compatibility.md) for the packages that have Magento drivers.
+
+`ng add` sets up the product, navigation, and external router drivers.
+
+To use another package with Magento, such as `@daffodil/cart`, install it and add its Magento driver provider, such as `provideDaffCartMagentoDriver()` from `@daffodil/cart/driver/magento/2.4.7`, next to the others in `app.config.ts`.
 
 ## Prerequisites
 
@@ -91,22 +97,22 @@ Without CORS, when you load your storefront for the first time, the page you loa
 
 1. Install the [`graycoreio/magento2-cors`](https://github.com/graycoreio/magento2-cors) module. Its Composer package is [`graycore/magento2-cors`](https://packagist.org/packages/graycore/magento2-cors):
 
-   ```bash
-   composer require graycore/magento2-cors
-   bin/magento module:enable Graycore_Cors
-   bin/magento setup:upgrade
-   ```
+  ```bash
+  composer require graycore/magento2-cors
+  bin/magento module:enable Graycore_Cors
+  bin/magento setup:upgrade
+  ```
 
 2. Allow your local storefront's origin, the headers the driver sends, and the `X-Magento-Cache-Id` header the driver reads:
 
-   ```bash
-   bin/magento config:set web/graphql/cors_allowed_origins http://localhost:4200
-   bin/magento config:set web/graphql/cors_allowed_methods "GET, POST, OPTIONS"
-   bin/magento config:set web/graphql/cors_allowed_headers "Content-Type, Authorization, Store, X-Magento-Cache-Id"
-   bin/magento config:set web/graphql/cors_expose_headers X-Magento-Cache-Id
-   bin/magento config:set web/graphql/cors_max_age 86400
-   bin/magento cache:flush
-   ```
+  ```bash
+  bin/magento config:set web/graphql/cors_allowed_origins http://localhost:4200
+  bin/magento config:set web/graphql/cors_allowed_methods "GET, POST, OPTIONS"
+  bin/magento config:set web/graphql/cors_allowed_headers "Content-Type, Authorization, Store, X-Magento-Cache-Id"
+  bin/magento config:set web/graphql/cors_expose_headers X-Magento-Cache-Id
+  bin/magento config:set web/graphql/cors_max_age 86400
+  bin/magento cache:flush
+  ```
 
 See the module's [configuration guide](https://github.com/graycoreio/magento2-cors/blob/master/docs/stories/configuring-the-headers.md) for each setting, and [CORS](/docs/guides/deployment/cors.md) for how CORS works and what it costs. To avoid CORS during development instead, use Angular's development proxy. See [local development](/docs/guides/deployment/cors.md#local-development).
 
@@ -158,49 +164,49 @@ In `angular.json`, each target is under `projects.<your-project>.architect`, whe
 
 1. Change the `build` target's `builder` to `@daffodil/commerce:application`, and add `drivers` to its existing `options`. Keep every other option, such as `browser`, `server`, and `ssr`:
 
-   ```json
-   {
-     "build": {
-       "builder": "@daffodil/commerce:application",
-       "options": {
-         "drivers": {
-           "magento": "2.4.7-p11"
-         },
-         "browser": "src/main.ts",
-         ...
-       },
-       ...
-     }
-   }
-   ```
+  ```json
+  {
+    "build": {
+      "builder": "@daffodil/commerce:application",
+      "options": {
+        "drivers": {
+          "magento": "2.4.7-p11"
+        },
+        "browser": "src/main.ts",
+        ...
+      },
+      ...
+    }
+  }
+  ```
 
 2. Change the `serve` target's `builder` to `@daffodil/commerce:dev-server`, so that `npm start` uses the same drivers. Keep its `configurations`:
 
-   ```json
-   {
-     "serve": {
-       "builder": "@daffodil/commerce:dev-server",
-       ...
-     }
-   }
-   ```
+  ```json
+  {
+    "serve": {
+      "builder": "@daffodil/commerce:dev-server",
+      ...
+    }
+  }
+  ```
 
 3. If your project has a `test` target, change its `builder` to `@daffodil/commerce:unit-test`. Otherwise, your tests can't resolve `auto` imports. This builder only supports Vitest. If your project uses Karma, see [Karma](/docs/guides/developer-tools/workspace-configuration.md#karma).
 4. Add a `sync-drivers` target next to the others:
 
-   ```json
-   {
-     "sync-drivers": {
-       "builder": "@daffodil/commerce:sync"
-     }
-   }
-   ```
+  ```json
+  {
+    "sync-drivers": {
+      "builder": "@daffodil/commerce:sync"
+    }
+  }
+  ```
 
-   Run it, so that your editor and `tsc` resolve `auto` imports. Replace `my-project` with your project's name:
+  Run it, so that your editor and `tsc` resolve `auto` imports. Replace `my-project` with your project's name:
 
-   ```bash
-   npx ng run my-project:sync-drivers
-   ```
+  ```bash
+  npx ng run my-project:sync-drivers
+  ```
 
 5. In `src/app/app.config.ts`, change every import that ends in a Magento version to its `auto` subpackage. For example, change `@daffodil/product/driver/magento/2.4.7` to `@daffodil/product/driver/magento/auto`, and `@daffodil/external-router/driver/magento/2.4.3` to `@daffodil/external-router/driver/magento/auto`.
 
