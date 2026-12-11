@@ -44,6 +44,7 @@ export class DaffModalService {
         }),
       ),
     );
+    modal.instance.closeRequested.subscribe(() => this.close(modal.instance));
     modal.instance.reveal();
     return modal;
   }

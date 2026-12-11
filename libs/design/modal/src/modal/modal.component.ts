@@ -17,6 +17,7 @@ import {
   AfterViewInit,
   ViewEncapsulation,
   OnDestroy,
+  output,
   signal,
   viewChild,
 } from '@angular/core';
@@ -29,8 +30,6 @@ import {
   DaffFocusStackService,
   daffFocusableElementsSelector,
 } from '@daffodil/design';
-
-import { DaffModalService } from '../service/modal.service';
 
 @Component({
   selector: 'daff-modal',
@@ -45,7 +44,7 @@ import { DaffModalService } from '../service/modal.service';
     'role': 'dialog',
     'aria-modal': 'true',
     '[attr.aria-labelledby]': 'ariaLabelledBy()',
-    '(keydown.escape)': 'onEscape()',
+    '(keydown.escape)': 'closeRequested.emit()',
     '[animate.enter]': '"opening"',
     '[class.closing]': 'closing()',
   },
@@ -88,15 +87,15 @@ export class DaffModalComponent implements AfterContentInit, AfterViewInit, OnDe
 
   /**
    * @docs-private
+   *
+   * Emits when the modal asks to be closed, e.g. when the escape key is pressed.
+   * The `DaffModalService` listens to this to close the modal.
    */
-  onEscape() {
-    this.modalService.close(this);
-  }
+  readonly closeRequested = output<void>();
 
   private _focusTrap: ConfigurableFocusTrap;
 
   constructor(
-    private modalService: DaffModalService,
     private _focusTrapFactory: ConfigurableFocusTrapFactory,
     private elementRef: ElementRef<HTMLElement>,
     private openDirective: DaffOpenableDirective,
