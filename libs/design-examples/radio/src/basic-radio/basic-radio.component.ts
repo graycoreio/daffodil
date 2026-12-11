@@ -1,12 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  signal,
 } from '@angular/core';
-import {
-  UntypedFormGroup,
-  UntypedFormControl,
-  ReactiveFormsModule,
-} from '@angular/forms';
 
 import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
 
@@ -16,13 +12,21 @@ import { DAFF_RADIO_COMPONENTS } from '@daffodil/design/radio';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DAFF_RADIO_COMPONENTS,
-    ReactiveFormsModule,
   ],
+  styles: [`
+    :host {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  `],
 })
 export class BasicRadioExampleComponent {
-  radioGroup = new UntypedFormGroup({
-    race: new UntypedFormControl('Zerg'),
-  });
+  cards = [
+    { value: 'visa', label: 'Visa' },
+    { value: 'mastercard', label: 'MasterCard' },
+    { value: 'amex', label: 'American Express' },
+  ];
 
-  constructor() {}
+  selected = signal('visa');
 }

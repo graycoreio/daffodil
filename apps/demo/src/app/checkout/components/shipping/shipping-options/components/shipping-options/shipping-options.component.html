@@ -6,8 +6,8 @@
     </div>
   </div>
 </fieldset>
-<daff-radio-set [formGroup]="group" name="id">
+<daff-radio-group [formControl]="group.controls.id" name="id">
   @for (option of options; track $index) {
-    <daff-radio formControlName="id" [value]="option.id">{{option.method_title}}</daff-radio>
+    <daff-radio [value]="option.id">{{option.method_title}}</daff-radio>
   }
-</daff-radio-set>
+</daff-radio-group>

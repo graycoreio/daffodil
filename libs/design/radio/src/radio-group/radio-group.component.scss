@@ -1,0 +1,40 @@
+@use '../../../scss/typography' as t;
+
+// stylelint-disable selector-class-pattern
+:host {
+	$root: '.daff-radio-group';
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+
+	#{$root}__label {
+		font-size: t.$font-size-base;
+		font-weight: 500;
+	}
+
+	#{$root}__wrapper {
+		display: flex;
+	}
+
+	&.daff-horizontal {
+		#{$root}__wrapper {
+			flex-flow: row wrap;
+			gap: 0.25rem 1rem;
+		}
+	}
+
+	&.daff-vertical {
+		#{$root}__wrapper {
+			flex-direction: column;
+			gap: 0.25rem;
+		}
+	}
+
+	#{$root}__hint-and-error {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-start;
+		gap: 0.25rem;
+	}
+}

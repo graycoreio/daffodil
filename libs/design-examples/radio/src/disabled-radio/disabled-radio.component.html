@@ -1,0 +1,13 @@
+<daff-radio-group value="standard">
+  <daff-form-label>Some shipping methods are unavailable</daff-form-label>
+  @for (method of methods; track method.value) {
+    <daff-radio [value]="method.value" [disabled]="!method.available">{{ method.label }}</daff-radio>
+  }
+</daff-radio-group>
+
+<daff-radio-group value="standard" [disabled]="true">
+  <daff-form-label>The whole radio group is disabled</daff-form-label>
+  @for (method of methods; track method.value) {
+    <daff-radio [value]="method.value">{{ method.label }}</daff-radio>
+  }
+</daff-radio-group>

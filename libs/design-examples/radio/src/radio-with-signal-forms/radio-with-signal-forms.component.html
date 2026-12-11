@@ -1,0 +1,10 @@
+<daff-radio-group [formField]="shippingForm.method">
+  <daff-form-label>Choose a shipping method</daff-form-label>
+  @for (method of methods; track method.value) {
+    <daff-radio [value]="method.value">{{ method.label }}</daff-radio>
+  }
+  @if (shippingForm.method().touched() && shippingForm.method().invalid()) {
+    <daff-error-message>{{ shippingForm.method().errors()[0].message }}</daff-error-message>
+  }
+</daff-radio-group>
+<p>Value: {{ shipping().method }}</p>
