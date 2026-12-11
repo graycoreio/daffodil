@@ -34,8 +34,12 @@ import { DAFF_MAGENTO_CART_MUTATION_QUEUE } from './injection-tokens/cart-mutati
 import {
   DAFF_CART_MAGENTO_EXTRA_CART_FRAGMENTS,
   DAFF_CART_MAGENTO_CART_ITEM_TRANSFORMS,
+  MAGENTO_CART_ITEM_INPUT_TRANSFORMS,
 } from './injection-tokens/public_api';
-import { DaffCartMagentoCartItemTransform } from './interfaces/public_api';
+import {
+  DaffCartMagentoCartItemTransform,
+  MagentoCartItemInputTransform,
+} from './interfaces/public_api';
 import { MagentoCartItemInput } from './models/requests/cart-item';
 import {
   MagentoAddCartItemResponse,
@@ -73,6 +77,7 @@ export class DaffMagentoCartItemService implements DaffCartItemServiceInterface 
     @Inject(DAFF_MAGENTO_CART_MUTATION_QUEUE) private mutationQueue: DaffQueuedApollo,
     @Inject(DAFF_CART_MAGENTO_EXTRA_CART_FRAGMENTS) private extraCartFragments: DocumentNode[],
     @Inject(DAFF_CART_MAGENTO_CART_ITEM_TRANSFORMS) private cartItemTransforms: DaffCartMagentoCartItemTransform[],
+    @Inject(MAGENTO_CART_ITEM_INPUT_TRANSFORMS) private cartItemInputTransforms: Array<MagentoCartItemInputTransform>,
     private cartTransformer: DaffMagentoCartTransformer,
     private cartItemUpdateInputTransformer: DaffMagentoCartItemUpdateInputTransformer,
   ) {}
@@ -138,23 +143,26 @@ export class DaffMagentoCartItemService implements DaffCartItemServiceInterface 
   }
 
   private addBundledProduct(cartId: DaffCart['id'], cartItemInput: DaffCompositeCartItemInput): Observable<Partial<DaffCart>> {
-    return this.addCartItemRequest(cartId, transformCompositeCartItem(cartItemInput));
+    return this.addCartItemRequest(cartId, cartItemInput, transformCompositeCartItem(cartItemInput));
   }
 
   private addConfigurableProduct(cartId: DaffCart['id'], cartItemInput: DaffConfigurableCartItemInput): Observable<Partial<DaffCart>> {
-    return this.addCartItemRequest(cartId, transformConfigurableCartItem(cartItemInput));
+    return this.addCartItemRequest(cartId, cartItemInput, transformConfigurableCartItem(cartItemInput));
   }
 
   private addSimpleProduct(cartId: DaffCart['id'], cartItemInput: DaffCartItemInput): Observable<Partial<DaffCart>> {
-    return this.addCartItemRequest(cartId, transformSimpleCartItem(cartItemInput));
+    return this.addCartItemRequest(cartId, cartItemInput, transformSimpleCartItem(cartItemInput));
   }
 
-  private addCartItemRequest(cartId: DaffCart['id'], input: MagentoCartItemInput): Observable<Partial<DaffCart>> {
+  private addCartItemRequest(cartId: DaffCart['id'], daffInput: DaffCartItemInput, input: MagentoCartItemInput): Observable<Partial<DaffCart>> {
     return this.mutationQueue.mutate<MagentoAddCartItemResponse>({
       mutation: addCartItem(this.extraCartFragments),
       variables: {
         cartId,
-        input,
+        input: this.cartItemInputTransforms.reduce(
+          (magentoInput, transform) => transform(magentoInput, daffInput),
+          input,
+        ),
       },
       fetchPolicy: 'network-only',
     }).pipe(
