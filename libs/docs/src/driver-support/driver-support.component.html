@@ -3,6 +3,7 @@
 		<span class="daff-docs-driver-support__label" id="daff-docs-driver-support-compare">Compare</span>
 		@for (platform of matrix().platforms; track platform.id) {
 			<button type="button" class="daff-docs-driver-support__chip"
+				[class.selected]="selectedPlatforms().has(platform.id)"
 				[attr.aria-pressed]="selectedPlatforms().has(platform.id)"
 				(click)="togglePlatform(platform.id)">
 				{{ platform.label }}
@@ -12,13 +13,14 @@
 
 	<div class="daff-docs-driver-support__row">
 		<daff-form-field class="daff-docs-driver-support__search">
+			<daff-form-label>Search packages</daff-form-label>
 			<fa-icon [icon]="faMagnifyingGlass" daffPrefix></fa-icon>
-			<input daff-input type="text" placeholder="Filter packages" aria-label="Filter packages by name"
+			<input daff-input type="text"
 				autocomplete="off" spellcheck="false"
 				[formControl]="queryControl"
 				(keydown.escape)="queryControl.setValue('')" />
 			@if (query()) {
-				<button type="button" class="daff-docs-driver-support__clear" daffSuffix aria-label="Clear name filter" (click)="queryControl.setValue('')">
+				<button type="button" class="daff-docs-driver-support__clear" daffSuffix aria-label="Clear search" (click)="queryControl.setValue('')">
 					<fa-icon [icon]="faXmark"></fa-icon>
 				</button>
 			}
@@ -26,8 +28,10 @@
 	</div>
 </div>
 
+<div class="daff-docs-driver-support__sr-only" role="status">{{ caption() }}</div>
+
 <div class="daff-docs-driver-support__table-wrap">
-	<div class="daff-docs-driver-support__scroller" tabindex="0" role="region"
+	<div class="daff-docs-driver-support__scroller"
 		aria-labelledby="daff-docs-driver-support-caption"
 		[class.scrolled]="scrolled()"
 		(scroll)="scrolled.set($any($event.target).scrollLeft > 2)">
@@ -36,7 +40,7 @@
 			<thead>
 				<tr>
 					<th scope="col" class="daff-docs-driver-support__name">
-						Package<span class="daff-docs-driver-support__scope" aria-hidden="true">{{ scope }}…</span>
+						Package
 					</th>
 					@for (platform of columns(); track platform.id) {
 						<th scope="col" class="daff-docs-driver-support__platform" [attr.data-label]="platform.label">
@@ -59,7 +63,9 @@
 						<tr class="daff-docs-driver-support__package">
 							<th scope="row" class="daff-docs-driver-support__name">
 								@let parts = nameParts(pkg.name);
-								<a class="daff-docs-driver-support__package-name" [routerLink]="pkg.path" [attr.title]="pkg.name"><span class="daff-docs-driver-support__sr-only">{{ scope }}</span>{{ parts.before }}@if (parts.match) {<mark>{{ parts.match }}</mark>}{{ parts.after }}</a>
+								@let summaryId = 'daff-docs-driver-support-' + pkg.name;
+								<a class="daff-docs-driver-support__package-name" [routerLink]="pkg.path" [attr.title]="pkg.name" [attr.aria-describedby]="summaryId"><span class="daff-docs-driver-support__sr-only">{{ scope }}</span>{{ parts.before }}@if (parts.match) {<mark>{{ parts.match }}</mark>}{{ parts.after }}</a>
+								<span hidden [id]="summaryId">{{ supportSummary(pkg) }}</span>
 							</th>
 							@for (platform of columns(); track platform.id) {
 								@if (pkg.platforms.includes(platform.id)) {
@@ -96,7 +102,7 @@
 	</div>
 </div>
 
-<div class="daff-docs-driver-support__foot" aria-hidden="true">
+<div class="daff-docs-driver-support__footer" aria-hidden="true">
 	<span><fa-icon class="daff-docs-driver-support__yes" [icon]="faCircleCheck"></fa-icon>Driver available</span>
 	<span><fa-icon class="daff-docs-driver-support__no" [icon]="faMinus"></fa-icon>No driver</span>
 </div>

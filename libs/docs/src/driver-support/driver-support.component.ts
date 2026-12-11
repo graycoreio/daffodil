@@ -31,6 +31,8 @@ const SCOPE = '@daffodil/';
 
 const shortName = (name: string): string => name.startsWith(SCOPE) ? name.slice(SCOPE.length) : name;
 
+const listFormat = new Intl.ListFormat('en', { type: 'conjunction' });
+
 /**
  * The parts of a package name around the text that matches the name filter.
  */
@@ -142,6 +144,21 @@ export class DaffDocsDriverSupportComponent {
    */
   coverage(packages: DaffDocsDriverSupportPackage[], platform: string): number {
     return packages.filter((pkg) => pkg.platforms.includes(platform)).length;
+  }
+
+  /**
+   * Describes which of the shown platforms the package has drivers for.
+   */
+  supportSummary(pkg: DaffDocsDriverSupportPackage): string {
+    const columns = this.columns();
+    const yes = columns.filter((platform) => pkg.platforms.includes(platform.id)).map((platform) => platform.label);
+    const no = columns.filter((platform) => !pkg.platforms.includes(platform.id)).map((platform) => platform.label);
+    if (!yes.length) {
+      return `No drivers for ${listFormat.format(no)}`;
+    }
+    return no.length
+      ? `Drivers for ${listFormat.format(yes)}. None for ${listFormat.format(no)}`
+      : `Drivers for ${listFormat.format(yes)}`;
   }
 
   /**

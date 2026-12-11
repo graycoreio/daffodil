@@ -42,9 +42,9 @@ export interface DaffDriverSupportConfig {
 export const DAFF_DRIVER_SUPPORT_CONFIG: DaffDriverSupportConfig = {
   platforms: [
     { id: 'magento', label: 'Magento', selected: true, driver: 'magento' },
+    { id: 'shopify', label: 'Shopify', selected: true, driver: 'shopify' },
     // Mage-OS uses the Magento drivers.
     { id: 'mage-os', label: 'Mage-OS', selected: false, driver: 'magento' },
-    { id: 'shopify', label: 'Shopify', selected: true, driver: 'shopify' },
     { id: 'hubspot', label: 'HubSpot', selected: false, driver: 'hubspot' },
     { id: 'in-memory', label: 'In-memory', selected: false, driver: 'in-memory' },
   ],

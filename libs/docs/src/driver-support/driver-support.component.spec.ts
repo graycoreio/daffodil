@@ -38,8 +38,12 @@ describe('@daffodil/docs | DaffDocsDriverSupportComponent', () => {
 
   const headers = () => Array.from(element.querySelectorAll('thead .daff-docs-driver-support__platform'))
     .map((th) => (<HTMLElement>th).dataset['label']);
-  const rows = () => Array.from(element.querySelectorAll('tbody th[scope="row"]'))
-    .map((th) => th.textContent.trim());
+  const rows = () => Array.from(element.querySelectorAll('tbody th[scope="row"] a'))
+    .map((link) => link.textContent.trim());
+  const summary = (name: string) => {
+    const link = element.querySelector(`a[title="${name}"]`);
+    return element.querySelector(`[id="${link?.getAttribute('aria-describedby')}"]`)?.textContent.trim();
+  };
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -71,6 +75,24 @@ describe('@daffodil/docs | DaffDocsDriverSupportComponent', () => {
     const cells = Array.from(element.querySelectorAll('tbody tr.daff-docs-driver-support__package')[1].querySelectorAll('td'));
 
     expect(cells.map((cell) => cell.classList.contains('yes'))).toEqual([true, false]);
+  });
+
+  it('should describe which shown platforms each package has drivers for', () => {
+    expect(summary('@daffodil/product')).toEqual('Drivers for Magento and Shopify');
+    expect(summary('@daffodil/reviews')).toEqual('Drivers for Magento. None for Shopify');
+  });
+
+  it('should update the package descriptions when the platforms change', () => {
+    component.togglePlatform('magento');
+    fixture.detectChanges();
+
+    expect(summary('@daffodil/cart')).toEqual('No drivers for Shopify');
+  });
+
+  it('should mark which platforms are selected', () => {
+    const chips = Array.from(element.querySelectorAll('.daff-docs-driver-support__chip'));
+
+    expect(chips.map((chip) => chip.getAttribute('aria-pressed'))).toEqual(['true', 'true', 'false']);
   });
 
   it('should filter packages by name', () => {

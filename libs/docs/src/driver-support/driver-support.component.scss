@@ -2,29 +2,16 @@
 
 // stylelint-disable selector-class-pattern
 :host {
-	--ds-bg: var(--daff-theme);
-	--ds-fg: var(--daff-theme-contrast);
-	--ds-muted: rgba(var(--daff-theme-contrast-rgb), 0.68);
-	--ds-faint: rgba(var(--daff-theme-contrast-rgb), 0.45);
-	--ds-line: rgba(var(--daff-theme-contrast-rgb), 0.12);
-	--ds-line-strong: rgba(var(--daff-theme-contrast-rgb), 0.24);
-	--ds-sunk: rgba(var(--daff-theme-contrast-rgb), 0.04);
-	--ds-hover: rgba(var(--daff-theme-contrast-rgb), 0.07);
-	--ds-accent: var(--daff-theme-success);
-	--ds-accent-soft: color-mix(in srgb, var(--daff-theme-success) 14%, var(--daff-theme));
-	--ds-mark: color-mix(in srgb, var(--daff-theme-warn) 35%, var(--daff-theme));
-	--ds-focus: var(--daff-theme-primary);
 	--ds-mono: var(--daff-font-family-mono, monospace);
-
 	display: block;
 	margin: 1.5rem 0;
-	color: var(--ds-fg);
 	font-size: 0.875rem;
 	line-height: 1.4;
 
 	:focus-visible {
-		outline: 2px solid var(--ds-focus);
-		outline-offset: 2px;
+		outline-width: 0.125rem;
+		outline-style: solid;
+		outline-offset: 0.125rem;
 	}
 
 	button {
@@ -35,7 +22,6 @@
 	}
 }
 
-// Nested under :host so the styles win over the article's table styles.
 :host {
 	.daff-docs-driver-support {
 		&__sr-only {
@@ -50,7 +36,6 @@
 			border: 0;
 		}
 
-		// Toolbar
 		&__toolbar {
 			display: grid;
 			gap: 0.5rem;
@@ -74,7 +59,6 @@
 
 		&__label {
 			margin-right: 0.125rem;
-			color: var(--ds-muted);
 			font-size: 0.75rem;
 			font-weight: 600;
 			letter-spacing: 0.04em;
@@ -84,31 +68,16 @@
 		&__chip {
 			display: inline-flex;
 			align-items: center;
-			gap: 0.3125rem;
-			height: 1.875rem;
+			gap: 0.25rem;
+			height: 1.75rem;
 			padding: 0 0.625rem;
-			border: 1px solid var(--ds-line-strong);
 			border-radius: 999px;
-			background: var(--ds-bg);
-			color: var(--ds-muted);
-			font-size: 0.8125rem;
-			line-height: 1;
-			transition: background-color 120ms, border-color 120ms, color 120ms;
-
-			&:hover {
-				background: var(--ds-hover);
-				color: var(--ds-fg);
-			}
-
-			&[aria-pressed='true'] {
-				border-color: var(--ds-fg);
-				background: var(--ds-fg);
-				color: var(--ds-bg);
-
-				.daff-docs-driver-support__tick {
-					display: block;
-				}
-			}
+			font-size: 0.75rem;
+			line-height: 1rem;
+			transition:
+				background-color 120ms,
+				border-color 120ms,
+				color 120ms;
 		}
 
 		&__search {
@@ -121,26 +90,16 @@
 			place-items: center;
 			padding: 0;
 			border: 0;
-			background: transparent;
-			color: inherit;
 		}
 
 		&__link {
 			padding: 0.25rem 0.125rem;
 			border: 0;
-			background: none;
-			color: var(--ds-fg);
 			font-size: 0.75rem;
 			text-decoration: underline;
-			text-decoration-color: var(--ds-line-strong);
-			text-underline-offset: 2px;
-
-			&:hover {
-				text-decoration-color: currentColor;
-			}
+			text-underline-offset: 0.125rem;
 		}
 
-		// Table
 		&__table-wrap {
 			position: relative;
 		}
@@ -148,17 +107,10 @@
 		&__scroller {
 			position: relative;
 			overflow-x: auto;
-			border: 1px solid var(--ds-line);
-			border-radius: 0.625rem;
-			background: var(--ds-bg);
+			border-radius: 0.5rem;
 			overscroll-behavior-x: contain;
-
-			&.scrolled .daff-docs-driver-support__name {
-				box-shadow: 6px 0 6px -6px rgba(var(--daff-theme-contrast-rgb), 0.25);
-			}
 		}
 
-		// Overrides the article's table styles.
 		&__table {
 			display: table;
 			width: 100%;
@@ -173,32 +125,39 @@
 
 			th,
 			td {
-				border: 0;
-				border-bottom: 1px solid var(--ds-line);
-				background: var(--ds-bg);
+				border-width: 0 0 thin;
+				border-style: none none solid;
 				vertical-align: middle;
+
+				+ th,
+				+ td {
+					border-left-width: thin;
+					border-left-style: solid;
+				}
 			}
 
-			th + th,
-			td + td,
-			th + td {
-				border-left: 1px solid var(--ds-line);
+			tbody {
+				&:last-of-type {
+					tr {
+						&:last-child {
+							> * {
+								border-bottom-width: 0;
+							}
+						}
+					}
+				}
 			}
 
-			thead th {
-				border-bottom-color: var(--ds-line-strong);
-				vertical-align: bottom;
-			}
+			thead {
+				th {
+					vertical-align: bottom;
+				}
 
-			tbody:last-of-type tr:last-child > * {
-				border-bottom: 0;
-			}
-
-			thead .daff-docs-driver-support__name {
-				padding: 0.625rem 0.625rem 0.5rem 0.75rem;
-				color: var(--ds-muted);
-				font-size: 0.75rem;
-				font-weight: 600;
+				.daff-docs-driver-support__name {
+					font-size: 1rem;
+					font-weight: 600;
+					padding: 0.75rem;
+				}
 			}
 		}
 
@@ -206,85 +165,52 @@
 			position: sticky;
 			z-index: 2;
 			left: 0;
-			min-width: 9rem;
 			text-align: left;
-
-			@include daff.breakpoint(mobile) {
-				min-width: 13rem;
-			}
 		}
 
 		&__scope {
 			display: block;
+			font-family: var(--daff-font-family-mono);
+			font-size: 0.75rem;
+			font-weight: 400;
 			margin-top: 0.125rem;
-			color: var(--ds-faint);
-			font: 400 0.75rem var(--ds-mono);
 		}
 
 		&__platform {
-			min-width: 4.25rem;
-			padding: 0.625rem 0.25rem 0.5rem;
-			font-size: 0.78125rem;
+			font-size: 1rem;
 			font-weight: 600;
+			padding: 0.75rem;
 			text-align: center;
 			white-space: nowrap;
-
-			@include daff.breakpoint(mobile) {
-				min-width: 5.25rem;
-			}
 		}
 
 		&__area {
-			td {
-				background: var(--ds-sunk);
-			}
-
-			// The sticky column needs an opaque background, so the tint is layered on the page color.
 			th {
-				background: linear-gradient(var(--ds-sunk), var(--ds-sunk)), var(--ds-bg);
-				padding: 0.4375rem 0.625rem 0.375rem 0.75rem;
-				font-size: 0.75rem;
+				font-size: 0.875rem;
 				font-weight: 600;
+				padding: 0.5rem 0.75rem;
 			}
 
 			td {
+				font-family: var(--daff-font-family-mono);
+				font-size: 0.875rem;
+				font-weight: 500;
 				padding: 0;
-				color: var(--ds-faint);
-				font: 500 0.6875rem var(--ds-mono);
 				text-align: center;
-
-				&.full {
-					color: var(--ds-accent);
-				}
 			}
 		}
 
 		&__package {
 			th {
-				padding: 0.375rem 0.625rem 0.375rem 0.75rem;
+				padding: 0.375rem 0.75rem;
 				font-weight: 400;
-
-				@include daff.breakpoint(mobile) {
-					padding-left: 0.875rem;
-				}
-			}
-
-			&:hover > * {
-				background: linear-gradient(var(--ds-hover), var(--ds-hover)), var(--ds-bg);
-			}
-
-			&:hover > .yes {
-				background: var(--ds-accent-soft);
 			}
 		}
 
 		&__package-name {
 			display: block;
-			padding-left: 0.9em;
-			font: 0.78125rem/1.35 var(--ds-mono);
-			text-indent: -0.9em;
-			overflow-wrap: anywhere;
-			color: inherit;
+			font-family: var(--daff-font-family-mono);
+			font-size: 0.875rem;
 			text-decoration: none;
 
 			&:hover {
@@ -292,54 +218,39 @@
 			}
 
 			mark {
-				border-radius: 2px;
-				background: var(--ds-mark);
-				color: inherit;
+				border-radius: 0.125rem;
 			}
 		}
 
 		&__cell {
 			padding: 0;
-			height: 2.125rem;
-			min-width: 4.25rem;
 			text-align: center;
-
-			@include daff.breakpoint(mobile) {
-				height: 2.375rem;
-				min-width: 5.25rem;
-			}
-
-			&.yes {
-				background: var(--ds-accent-soft);
-			}
 		}
 
 		&__yes {
-			color: var(--ds-accent);
-			font-size: 1.25rem;
+			font-size: 1rem;
 			vertical-align: middle;
 		}
 
 		&__no {
-			color: var(--ds-faint);
 			font-size: 0.75rem;
 			vertical-align: middle;
 		}
 
-		&__empty td {
-			padding: 1.75rem 1rem;
-			color: var(--ds-muted);
-			text-align: center;
+		&__empty {
+			td {
+				padding: 1.75rem 1rem;
+				text-align: center;
+			}
 		}
 
-		&__foot {
+		&__footer {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
-			gap: 0.25rem 0.875rem;
+			font-size: 0.875rem;
+			gap: 0.5rem 1rem;
 			margin-top: 0.5rem;
-			color: var(--ds-muted);
-			font-size: 0.75rem;
 
 			> span {
 				display: inline-flex;
@@ -351,12 +262,5 @@
 				font-size: 1rem;
 			}
 		}
-
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	:host * {
-		transition: none !important;
 	}
 }

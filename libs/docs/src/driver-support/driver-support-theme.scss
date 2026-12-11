@@ -1,0 +1,305 @@
+@use '@daffodil/design/scss/theme' as *;
+
+// stylelint-disable selector-class-pattern
+@mixin daff-docs-driver-support-theme($theme) {
+	$primary: daff-get-palette($theme, primary);
+	$success: daff-get-palette($theme, success);
+	$warn: daff-get-palette($theme, warn);
+	$neutral: daff-get-palette($theme, neutral);
+	$mode: daff-get-theme-mode($theme);
+	$base: daff-get-base-color($theme, base);
+	$base-contrast: daff-get-base-color($theme, base-contrast);
+
+	.daff-docs-driver-support {
+		color: $base-contrast;
+
+		:focus-visible {
+			outline-color: daff-color($primary);
+		}
+
+		&__chip {
+			background: $base;
+
+			&:hover {
+				color: $base-contrast;
+			}
+
+			&.selected {
+				background: $base-contrast;
+				border-color: $base-contrast;
+				color: $base;
+
+				&:hover {
+					background: $base-contrast;
+					border-color: $base-contrast;
+					color: $base;
+					}
+			}
+		}
+
+		&__clear {
+			background: transparent;
+			color: inherit;
+		}
+
+		&__link {
+			background: none;
+			color: $base-contrast;
+
+			&:hover {
+				text-decoration-color: currentColor;
+			}
+		}
+
+		&__scroller {
+			background: $base;
+		}
+
+		// The element selectors raise specificity above the article's table colors.
+		table {
+			&.daff-docs-driver-support__table {
+				:is(thead, tbody) {
+					tr {
+						> th,
+						> td {
+							background: $base;
+						}
+					}
+				}
+			}
+		}
+
+		// The element selector keeps the article's link color from winning.
+		a {
+			&.daff-docs-driver-support__package-name {
+				color: inherit;
+
+				mark {
+					color: inherit;
+				}
+			}
+		}
+
+		&__yes {
+			color: daff-color($success);
+		}
+
+		@include daff-light-mode($mode) {
+			&__label {
+				color: daff-color($neutral, 70);
+			}
+
+			&__chip {
+				border: thin solid daff-color($neutral, 30);
+				color: daff-color($neutral, 70);
+
+				&:hover {
+					background: daff-color($neutral, 10);
+				}
+			}
+
+			&__link {
+				text-decoration-color: daff-color($neutral, 30);
+			}
+
+			&__scroller {
+				border: thin solid daff-color($neutral, 30);
+
+				&.scrolled {
+					.daff-docs-driver-support__name {
+						box-shadow: 6px 0 6px -6px daff-color($neutral, 40);
+					}
+				}
+			}
+
+			table {
+				&.daff-docs-driver-support__table {
+					:is(thead, tbody) {
+						tr {
+							> th,
+							> td {
+								border-color: daff-color($neutral, 30);
+							}
+						}
+					}
+
+					thead {
+						tr {
+							> th {
+								border-bottom-color: daff-color($neutral, 30);
+							}
+						}
+					}
+
+					tbody {
+						tr {
+							&.daff-docs-driver-support__area {
+								> th,
+								> td {
+									background: daff-color($neutral, 10);
+								}
+
+								> td {
+									color: daff-color($neutral, 70);
+
+									&.full {
+										color: daff-color($success);
+									}
+								}
+							}
+
+							&.daff-docs-driver-support__package {
+								> .yes {
+									background: daff-color($success, 10);
+								}
+
+								&:hover {
+									> .yes {
+										background: daff-color($success, 10);
+									}
+								}
+							}
+
+							&.daff-docs-driver-support__empty {
+								> td {
+									color: daff-color($neutral, 70);
+								}
+							}
+						}
+					}
+				}
+			}
+
+			&__scope {
+				color: daff-color($neutral, 50);
+			}
+
+			a {
+				&.daff-docs-driver-support__package-name {
+					mark {
+						background: daff-color($warn, 20);
+					}
+				}
+			}
+
+			&__no {
+				color: daff-color($neutral, 50);
+			}
+
+			&__foot {
+				color: daff-color($neutral, 70);
+			}
+		}
+
+		@include daff-dark-mode($mode) {
+			&__label {
+				color: daff-color($neutral, 40);
+			}
+
+			&__chip {
+				border: thin solid daff-color($neutral, 70);
+				color: daff-color($neutral, 40);
+
+				&:hover {
+					background: daff-color($neutral, 90);
+				}
+			}
+
+			&__link {
+				text-decoration-color: daff-color($neutral, 70);
+			}
+
+			&__scroller {
+				border: thin solid daff-color($neutral, 70);
+
+				&.scrolled {
+					.daff-docs-driver-support__name {
+						box-shadow: 6px 0 6px -6px daff-color($neutral, 80);
+					}
+				}
+			}
+
+			table {
+				&.daff-docs-driver-support__table {
+					:is(thead, tbody) {
+						tr {
+							> th,
+							> td {
+								border-color: daff-color($neutral, 70);
+							}
+						}
+					}
+
+					thead {
+						tr {
+							> th {
+								border-bottom-color: daff-color($neutral, 70);
+							}
+						}
+					}
+
+					tbody {
+						tr {
+							&.daff-docs-driver-support__area {
+								> th,
+								> td {
+									background: daff-color($neutral, 90);
+								}
+
+								> td {
+									color: daff-color($neutral, 40);
+
+									&.full {
+										color: daff-color($success);
+									}
+								}
+							}
+
+							&.daff-docs-driver-support__package {
+								> .yes {
+									background: daff-color($success, 100);
+								}
+
+								&:hover {
+									> * {
+										background: daff-color($neutral, 90);
+									}
+
+									> .yes {
+										background: daff-color($success, 100);
+									}
+								}
+							}
+
+							&.daff-docs-driver-support__empty {
+								> td {
+									color: daff-color($neutral, 40);
+								}
+							}
+						}
+					}
+				}
+			}
+
+			&__scope {
+				color: daff-color($neutral, 60);
+			}
+
+			a {
+				&.daff-docs-driver-support__package-name {
+					mark {
+						background: daff-color($warn, 90);
+					}
+				}
+			}
+
+			&__no {
+				color: daff-color($neutral, 60);
+			}
+
+			&__foot {
+				color: daff-color($neutral, 40);
+			}
+		}
+	}
+}
