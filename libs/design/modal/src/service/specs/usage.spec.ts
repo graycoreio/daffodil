@@ -112,6 +112,20 @@ describe('@daffodil/design/modal | DaffModalService', () => {
     ).toEqual(1);
   }));
 
+  it('should not throw when a modal is closed again while it is closing', fakeAsync(() => {
+    const ref = modalService.open(DynamicComponent);
+
+    ref.close();
+    overlayContainerElement.querySelector('daff-modal').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    ref.close();
+
+    expect(() => {
+      tick(300);
+      flush();
+    }).not.toThrow();
+    expect(overlayContainerElement.querySelector('daff-modal')).toBeNull();
+  }));
+
   it('should close all modals except the last one opened', fakeAsync(() => {
     modalService.open(DynamicComponent);
     modalService.open(DynamicTwoComponent);

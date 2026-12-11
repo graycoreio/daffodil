@@ -135,6 +135,11 @@ export class DaffModalService {
   }
 
   close(component: DaffModalComponent): void {
+    // a modal that is already closing is removed once its animation completes
+    if (component.closing()) {
+      return;
+    }
+
     const modal = this._modals.get(component);
 
     modal.overlay.detachBackdrop();
