@@ -23,8 +23,7 @@ import { DAFF_NAVBAR_COMPONENTS } from '@daffodil/design/navbar';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffNavbarModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

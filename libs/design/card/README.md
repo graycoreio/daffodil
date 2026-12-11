@@ -35,8 +35,7 @@ import { DAFF_CARD_COMPONENTS } from '@daffodil/design/card';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffCardModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

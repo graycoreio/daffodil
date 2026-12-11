@@ -20,6 +20,8 @@ Add it to your `styles.scss` file to apply styles globally:
 @include daff-theme.daff-component-themes(daff-default-theme.$theme);
 ```
 
+> [!NOTE]
+>
 > This applies the light theme only. To support both light and dark modes, see the [modes](/libs/design/guides/theming/modes.md) documentation.
 
 ## Next steps

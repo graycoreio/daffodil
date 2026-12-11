@@ -63,8 +63,7 @@ Use the `color` property to change the color of a tag. Supported colors: `primar
 ### Statuses
 Use the `status` property to convey semantic meaning. Supported statuses: `warn`, `critical`, `info`, `success`.
 
-> **Deprecation notice:**
->
+> [!WARNING]
 > The `status` property is deprecated. Tags are intended for selections, categories, and applied filters, so use the `color` property instead.
 
 <daff-docs-example-viewer example="statusable-tag"></daff-docs-example-viewer>

@@ -135,19 +135,34 @@ There is no code block metadata (no titles, line highlighting, or file includes)
 
 ### Notes and callouts
 
-Use a blockquote with a bold label:
+Use a [GitHub alert](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts): a blockquote whose first line is only the alert marker. dgeni renders it as a styled alert, and GitHub renders it the same way in the repo.
 
 ```markdown
-> **Note:** Only set up one `@daffodil/cart` driver in the root component at a time.
+> [!NOTE]
+> Only set up one `@daffodil/cart` driver in the root component at a time.
 
-> **Important:** Fragment introspection is required for the Magento driver.
-
-> **Deprecation notice:**
->
-> `DaffButtonModule` is deprecated. Use the standalone component imports instead.
+> [!IMPORTANT]
+> Fragment introspection is required for the Magento driver.
 ```
 
-Use `Note`, `Important`, `Warning`, or `Deprecation notice`. Use them sparingly. If every section has a note, none of them stand out.
+| Marker         | Use for                                                   |
+| -------------- | --------------------------------------------------------- |
+| `[!NOTE]`      | Information the reader should know, even when skimming.   |
+| `[!TIP]`       | Advice that makes a task easier.                          |
+| `[!IMPORTANT]` | Information the reader needs to succeed.                  |
+| `[!WARNING]`   | Something that needs attention now to avoid a problem.    |
+| `[!CAUTION]`   | Risks or negative outcomes of an action.                  |
+
+- The marker must be alone on the first line. `> [!NOTE] Text` renders as a regular blockquote.
+- No other markers exist, and bold labels like `> **Note:**` are not alerts. Pick the closest of the five.
+- For a deprecation, use `[!WARNING]` and say what to use instead:
+
+  ```markdown
+  > [!WARNING]
+  > `DaffButtonModule` is deprecated. Use the standalone component imports instead.
+  ```
+
+Use alerts sparingly. If every section has one, none of them stand out.
 
 ### Raw HTML
 

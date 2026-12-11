@@ -18,5 +18,6 @@ Install with yarn:
 yarn add @daffodil/checkout
 ```
 
-> Note that many checkout features are in the process of being migrated from `@daffodil/cart` to this package.
+> [!NOTE]
+> Many checkout features are in the process of being migrated from `@daffodil/cart` to this package.
 

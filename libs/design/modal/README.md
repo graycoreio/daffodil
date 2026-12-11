@@ -33,8 +33,7 @@ import { DAFF_MODAL_COMPONENTS } from '@daffodil/design/modal';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffModalModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy
@@ -108,7 +107,8 @@ showModal() {
 }
 ```
 
-> Note: The horizontal position is always centered and cannot be customized.
+> [!NOTE]
+> The horizontal position is always centered and cannot be customized.
 
 ## Accessibility
 Modal implements the [Dialog (Modal) WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).

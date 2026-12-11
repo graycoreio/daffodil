@@ -40,7 +40,8 @@ See the [`@angular/build:application` schema](https://github.com/angular/angular
 
 The builder computes the driver conditions each time it runs and adds them to the build's `conditions`.
 
-> **Warning:** Only list specific packages that you trust in `packages`. Never use a broad glob such as `**` or `@*/**` that covers all of `node_modules`. Every package that matches can add build conditions, and those conditions change which files the bundler resolves for imports across your whole application. A broad glob lets any installed dependency, including transitive dependencies you have never reviewed, decide what code ends up in your production bundle.
+> [!WARNING]
+> Only list specific packages that you trust in `packages`. Never use a broad glob such as `**` or `@*/**` that covers all of `node_modules`. Every package that matches can add build conditions, and those conditions change which files the bundler resolves for imports across your whole application. A broad glob lets any installed dependency, including transitive dependencies you have never reviewed, decide what code ends up in your production bundle.
 
 ## Dev server builder
 
@@ -187,7 +188,8 @@ If you can't use `@daffodil/commerce:application`, for example because you use a
 }
 ```
 
-> **Warning:** Only list specific packages that you trust in `packages`. Never use a broad glob such as `**` or `@*/**` that covers all of `node_modules`. Every package that matches can add build conditions, and those conditions change which files the bundler resolves for imports across your whole application. A broad glob lets any installed dependency, including transitive dependencies you have never reviewed, decide what code ends up in your production bundle.
+> [!WARNING]
+> Only list specific packages that you trust in `packages`. Never use a broad glob such as `**` or `@*/**` that covers all of `node_modules`. Every package that matches can add build conditions, and those conditions change which files the bundler resolves for imports across your whole application. A broad glob lets any installed dependency, including transitive dependencies you have never reviewed, decide what code ends up in your production bundle.
 
 The sync builder then also writes the driver conditions into the `conditions` option of the build target, followed by Angular's default conditions. It replaces the existing `conditions`.
 

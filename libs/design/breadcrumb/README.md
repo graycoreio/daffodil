@@ -30,8 +30,7 @@ import { DAFF_BREADCRUMB_COMPONENTS } from '@daffodil/design/breadcrumb';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffBreadcrumbModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

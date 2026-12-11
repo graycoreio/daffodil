@@ -24,7 +24,8 @@ export class AppModule {}
 
 Now this `DaffCart` implementation will have access to the in-memory driver to use while developing.
 
-> Note: It is important to only have one `daffodil/cart` driver set up at a time in the root component. To set up a driver configuration to make switching between different backend drivers simple, follow the [advanced setup guide](). <!-- TODO: add multiple drivers guide -->
+> [!NOTE]
+> It is important to only have one `daffodil/cart` driver set up at a time in the root component. To set up a driver configuration to make switching between different backend drivers simple, follow the [advanced setup guide](). <!-- TODO: add multiple drivers guide -->
 
 ## Magento
 The Magento driver communicates with the Magento backend through the GraphQL API.
@@ -51,7 +52,8 @@ export class AppModule {}
 
 This `DaffCart` implementation will now be able to interact with Magento.
 
-> Note: It is important to only have one `@daffodil/cart` driver set up in the root component at a time. To set up a driver configuration to make switching between different backend drivers simple, follow the [advanced setup guide](). <!-- TODO: add multiple drivers guide -->
+> [!NOTE]
+> It is important to only have one `@daffodil/cart` driver set up in the root component at a time. To set up a driver configuration to make switching between different backend drivers simple, follow the [advanced setup guide](). <!-- TODO: add multiple drivers guide -->
 
 ### Fragment introspection
 You should set up fragment introspection with the Magento backend. Refer to the [fragment introspection guide](/tools/builders/guides/fragment-introspection.md) for more information.

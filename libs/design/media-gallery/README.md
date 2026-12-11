@@ -33,8 +33,7 @@ import { DAFF_MEDIA_GALLERY_COMPONENTS } from '@daffodil/design/media-gallery';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffMediaGalleryModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

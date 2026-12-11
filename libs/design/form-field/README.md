@@ -30,8 +30,7 @@ import { DAFF_FORM_FIELD_COMPONENTS } from '@daffodil/design/form-field';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffFormFieldModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy
@@ -72,8 +71,7 @@ Form field supports two `appearances`: `fluid` and `fixed`. It will default to `
 - Fluid appearance: The action is positioned within the form control's UI.
 - Fixed appearance: The action is positioned adjacent to the form control's UI.
 
-> **Note**
->
+> [!NOTE]
 > In a fluid appearance, avoid using a suffix alongside an action.
 
 <daff-docs-example-viewer example="form-field-with-action"></daff-docs-example-viewer>
@@ -93,8 +91,7 @@ Form fields automatically generate IDs to handle accessibility. You can override
 </daff-form-field>
 ```
 
-> **Note**
->
+> [!NOTE]
 > When you provide a custom `id`, the `<daff-form-label>` automatically gets the correct `for` attribute that matches the control's `id`.
 
 ### Custom controls
@@ -136,8 +133,7 @@ export class CustomControlComponent implements DaffFormFieldControl<any> {}
 - `<daff-error-message>` is set to `aria-live="polite"` by default so that assistive technology only announce errors when they appear.
 - For controls that support auto-labelling, the component automatically associates labels with controls using `for` and `id` attributes.
 
-> **Note**
->
+> [!NOTE]
 > If a `<daff-form-label>` is not specified, use the `<label>` element to associate text with form elements explicitly. The `for` attribute of the label must exactly match the `id` of the form control.
 
 ```html

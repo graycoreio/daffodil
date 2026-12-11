@@ -23,7 +23,8 @@ export class AppModule {}
 
 Now your `@daffodil/newsletter` implementation will have access to the in-memory driver to use while developing.
 
-> Note: It is important to only have one driver set up at a time in the root component. To set up a driver configuration to make switching between different backend drivers simple, follow the [advanced setup guide](). <!-- later on this can link to a guide about setting up a config file for multiple drivers like demo -->
+> [!NOTE]
+> It is important to only have one driver set up at a time in the root component. To set up a driver configuration to make switching between different backend drivers simple, follow the [advanced setup guide](). <!-- later on this can link to a guide about setting up a config file for multiple drivers like demo -->
 
 ## Hubspot
 <!-- need docs>

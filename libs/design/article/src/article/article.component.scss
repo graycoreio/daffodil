@@ -1,6 +1,7 @@
 @use '../../../scss/typography' as t;
 @use '../../../scss/layout';
 @use 'stops-article-cascade' as *;
+@use 'alert-icons' as *;
 
 @mixin default-code-text() {
 	font-size: var(--daff-font-size-sm);
@@ -198,6 +199,53 @@
 				&:only-child,
 				&:last-child {
 					margin: 0;
+				}
+			}
+		}
+	}
+
+	.daff-article-alert {
+		border-radius: 0.25rem;
+		margin: 1.5rem 0;
+		padding: 1rem;
+
+		@include layout.breakpoint(tablet) {
+			padding: 1rem 1.5rem;
+		}
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		> :last-child {
+			margin-bottom: 0;
+		}
+
+		&__title {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			font-weight: 600;
+			margin: 0 0 0.5rem;
+
+			&::before {
+				content: '';
+				flex-shrink: 0;
+				width: 1em;
+				height: 1em;
+				background-color: currentColor;
+				mask-position: center;
+				mask-repeat: no-repeat;
+				mask-size: contain;
+			}
+		}
+
+		@each $kind, $icon in $alert-icons {
+			&--#{$kind} {
+				.daff-article-alert__title {
+					&::before {
+						mask-image: alert-icon($icon...);
+					}
 				}
 			}
 		}

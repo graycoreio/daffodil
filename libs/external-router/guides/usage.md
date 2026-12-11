@@ -98,8 +98,7 @@ export const routes: Routes = [
 ];
 ```
 
-> **Important:**
->
+> [!IMPORTANT]
 > - Static routes are evaluated first
 > - External routes use `path: '**'` with `canMatch` guards
 > - Order matters (more specific types should come first)

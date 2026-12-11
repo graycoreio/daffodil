@@ -21,8 +21,7 @@ import { DAFF_ARTICLE_COMPONENTS } from '@daffodil/design/article';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffArticleModule` is deprecated. Use the standalone component imports instead.
 
 ## Custom elements
@@ -86,3 +85,17 @@ For custom components, use the `DaffArticleEncapsulatedDirective` to prevent art
 
 ### Blockquote
 <daff-docs-example-viewer example="article-blockquote"></daff-docs-example-viewer>
+
+### Alerts
+Alerts call out information that readers should not miss. Article styles five kinds of alert: `note`, `tip`, `important`, `warning`, and `caution`.
+
+To create an alert, add the `daff-article-alert` class and a `daff-article-alert--<kind>` class to an element. Put the label in a child with the `daff-article-alert__title` class:
+
+```html
+<div class="daff-article-alert daff-article-alert--warning" role="note">
+  <p class="daff-article-alert__title">Warning</p>
+  <p>This action cannot be undone.</p>
+</div>
+```
+
+<daff-docs-example-viewer example="article-alert"></daff-docs-example-viewer>

@@ -4,6 +4,10 @@ import { provideDaffDocsExampleContent } from '@daffodil/docs';
 
 export const provideDaffDesignArticleExamplesContent = () => makeEnvironmentProviders(provideDaffDocsExampleContent(
   {
+    id: 'article-alert',
+    component: () => import('./article-alert/article-alert.component').then(c => c.ArticleAlertExampleComponent),
+  },
+  {
     id: 'article-blockquote',
     component: () => import('./article-blockquote/article-blockquote.component').then(c => c.ArticleBlockquoteExampleComponent),
   },

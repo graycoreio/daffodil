@@ -35,7 +35,8 @@ A beacon is a single dot with a ring that pulses outward from it. With no proper
 ### Colors
 Use the `color` property to change the color of a beacon. Left unset, the beacon matches the surrounding text color, so setting `color` on a parent element carries down to the beacon.
 
-> Note: `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
+> [!NOTE]
+> `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
 
 <daff-docs-example-viewer example="beacon-colors"></daff-docs-example-viewer>
 

@@ -1,8 +1,7 @@
 # Image
 Image has built-in performance and accessibility optimizations that allow users to easily display responsive images.
 
-> **Deprecation notice:**
->
+> [!WARNING]
 > Image is deprecated in version 0.95.0 and will be removed in version 0.98.0. Use [Image Lite](/libs/design/image-lite/README.md) instead.
 
 ## Overview
@@ -32,8 +31,7 @@ import { DAFF_IMAGE_COMPONENTS } from '@daffodil/design/image';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffImageModule` is deprecated. Use the standalone component imports instead.
 
 ## Required attributes

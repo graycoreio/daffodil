@@ -42,8 +42,7 @@ import { DAFF_BASIC_BUTTON_COMPONENTS } from '@daffodil/design/button';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffButtonModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy
@@ -69,14 +68,16 @@ Render an icon on either side of the button label with the `daffPrefix` and `daf
 ### Colors
 Use the `color` property to change the color of a button.
 
-> Note: `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
+> [!NOTE]
+> `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
 
 <daff-docs-example-viewer example="button-colors"></daff-docs-example-viewer>
 
 ### Elevation
 Add shadows to buttons with the `elevated` property.
 
-> Note: The `elevated` property is not supported for flat, icon, and underline buttons.
+> [!NOTE]
+> The `elevated` property is not supported for flat, icon, and underline buttons.
 
 <daff-docs-example-viewer example="elevated-button"></daff-docs-example-viewer>
 

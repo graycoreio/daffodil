@@ -1,3 +1,4 @@
+import { ArticleAlertExampleComponent } from './article-alert/article-alert.component';
 import { ArticleBlockquoteExampleComponent } from './article-blockquote/article-blockquote.component';
 import { ArticleCodeBlockExampleComponent } from './article-code-block/article-code-block.component';
 import { ArticleCodeInlineExampleComponent } from './article-code-inline/article-code-inline.component';
@@ -10,6 +11,7 @@ import { ArticleTableExampleComponent } from './article-table/article-table.comp
 import { ArticleUlExampleComponent } from './article-ul/article-ul.component';
 
 export const ARTICLE_EXAMPLES = [
+  ArticleAlertExampleComponent,
   ArticleBlockquoteExampleComponent,
   ArticleCodeBlockExampleComponent,
   ArticleCodeInlineExampleComponent,

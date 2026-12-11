@@ -34,8 +34,7 @@ import { DAFF_MENU_COMPONENTS } from '@daffodil/design/menu';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffMenuModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

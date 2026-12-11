@@ -21,8 +21,7 @@ import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
->
+> [!WARNING]
 > `DaffContainerModule` is deprecated. Use the standalone component imports instead.
 
 ## Sizes

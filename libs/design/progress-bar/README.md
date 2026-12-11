@@ -33,8 +33,7 @@ import { DAFF_PROGRESS_BAR_COMPONENTS } from '@daffodil/design/progress-bar';
 export class CustomComponent {}
 ```
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffProgressBarModule` is deprecated. Use the standalone component imports instead.
 
 ## Anatomy

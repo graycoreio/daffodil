@@ -46,7 +46,8 @@ We recommend adding a command to your `angular.json` to generate fragment types.
 NODE_TLS_REJECT_UNAUTHORIZED=0 ng run app:generateFragmentTypes -c magento-local
 ```
 
-> Note that using `NODE_TLS_REJECT_UNAUTHORIZED=0` is _unsafe_. It is recommended _only_ for local services using self-signed certificates, such as mage2docker.
+> [!WARNING]
+> Using `NODE_TLS_REJECT_UNAUTHORIZED=0` is _unsafe_. It is recommended _only_ for local services using self-signed certificates, such as mage2docker.
 
 Refer to the [`@daffodil/builders`](/tools/builders/README.md) documentation for more information.
 

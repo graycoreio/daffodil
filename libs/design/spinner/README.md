@@ -40,7 +40,8 @@ A spinner is composed of an animated indicator with an optional label:
 ### Colors
 Use the `color` property to change the color of a spinner.
 
-> Note: `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
+> [!NOTE]
+> `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
 
 <daff-docs-example-viewer example="spinner-colors"></daff-docs-example-viewer>
 

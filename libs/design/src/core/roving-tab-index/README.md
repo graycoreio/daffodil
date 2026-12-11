@@ -27,4 +27,5 @@ Boundaries are given unique anonymous IDs unless a value is passed to `rtiBounda
 | <kbd>Space</kbd> | Enters the focused group |
 | <kbd>ESC</kbd> | Leaves the current group |
 
-> Note: the parent group isn't necessarily the containing group in the DOM. Overriding boundary and target values can produce an RTI hierarchy that differs from the DOM tree.
+> [!NOTE]
+> The parent group isn't necessarily the containing group in the DOM. Overriding boundary and target values can produce an RTI hierarchy that differs from the DOM tree.

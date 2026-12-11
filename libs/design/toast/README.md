@@ -89,8 +89,7 @@ providers: [
 ],
 ```
 
-> **Note**
->
+> [!NOTE]
 > On mobile, toasts always appear in the bottom-center position, regardless of configuration settings.
 
 ## Best practices
