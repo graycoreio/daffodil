@@ -3,12 +3,9 @@ import {
   Component,
   Input,
   ChangeDetectionStrategy,
-  EventEmitter,
-  Output,
   ChangeDetectorRef,
   ViewChild,
   ElementRef,
-  ContentChild,
   Optional,
   Inject,
   ViewEncapsulation,
@@ -16,6 +13,10 @@ import {
   Self,
   effect,
   signal,
+  input,
+  computed,
+  output,
+  contentChild,
 } from '@angular/core';
 import {
   NgControl,
@@ -85,8 +86,6 @@ export class DaffCheckboxComponent {
     @Optional() @Inject(DAFF_CHECKBOX_GROUP) private checkboxGroup: DaffCheckboxGroup,
     @Optional() @Self() private ngControl: NgControl,
   ) {
-    uniqueCheckboxId++;
-
     if (this.checkboxGroup) {
       // the group's value decides which of its checkboxes are checked
       effect(() => {
@@ -99,7 +98,7 @@ export class DaffCheckboxComponent {
   /**
    * The name of the checkbox.
    */
-  @Input() name: string;
+  name = input<string>();
 
   private _value = signal<any>(undefined);
 
@@ -154,7 +153,7 @@ export class DaffCheckboxComponent {
     }
     if (value === true) {
       this.nativeCheckbox.nativeElement.checked = true;
-      this.becameChecked.emit(this._checked);
+      this.becameChecked.emit();
     } else {
       this.nativeCheckbox.nativeElement.checked = false;
       this.becameUnchecked.emit();
@@ -169,17 +168,17 @@ export class DaffCheckboxComponent {
    *
    * It gets assigned to the `for` attribute on the `<label>` inside of the checkbox.
    */
-  @Input() id = 'daff-checkbox-' + uniqueCheckboxId;
+  id = input('daff-checkbox-' + ++uniqueCheckboxId);
 
   /**
    * Event fired when a checkbox has been checked.
    */
-  @Output() becameChecked: EventEmitter<boolean> = new EventEmitter();
+  becameChecked = output<void>();
 
   /**
    * Event fired when a checkbox has been unchecked.
    */
-  @Output() becameUnchecked: EventEmitter<void> = new EventEmitter();
+  becameUnchecked = output<void>();
 
   /**
    * @docs-private
@@ -255,45 +254,45 @@ export class DaffCheckboxComponent {
   /**
    * @docs-private
    */
-  @ContentChild(DaffHintComponent) private _hint: DaffHintComponent;
+  private _hint = contentChild(DaffHintComponent);
 
   /**
    * @docs-private
    */
   hasHint() {
-    return this._hint ? true : false;
+    return !!this._hint();
   }
 
   /**
    * @docs-private
    */
-  hintId = this.id + '-hint';
+  hintId = computed(() => this.id() + '-hint');
 
   /**
    * @docs-private
    */
-  @ContentChild(DaffErrorMessageComponent) private _error: DaffErrorMessageComponent;
+  private _error = contentChild(DaffErrorMessageComponent);
 
   /**
    * @docs-private
    */
   hasErrorMessage() {
-    return this._error ? true : false;
+    return !!this._error();
   }
 
   /**
    * @docs-private
    */
-  errorMessageId = this.id + '-error';
+  errorMessageId = computed(() => this.id() + '-error');
 
   /**
    * @docs-private
    */
   get ariaDescribedBy() {
     if(this.hasErrorMessage()) {
-      return this.errorMessageId;
+      return this.errorMessageId();
     } else if(this.hasHint()) {
-      return this.hintId;
+      return this.hintId();
     } else {
       return null;
     }

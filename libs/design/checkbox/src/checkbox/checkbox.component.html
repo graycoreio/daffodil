@@ -1,11 +1,11 @@
-<label [attr.for]="id" class="daff-checkbox__label">
+<label [attr.for]="id()" class="daff-checkbox__label">
 	<input #inputElement
 		type="checkbox"
 		class="cdk-visually-hidden"
 		[attr.checked]="checked ? '' : null"
-		[attr.id] = "id"
+		[attr.id] = "id()"
 		[attr.value]="value"
-		[attr.name]="name"
+		[attr.name]="name()"
 		[attr.disabled] = "disabled ? '' : null" 
 		[attr.aria-required]="required"
 		[attr.aria-describedby]="ariaDescribedBy"
@@ -29,14 +29,14 @@
 		@if (hasHint()) {
 			<div
 				class="daff-checkbox__hint-wrapper"
-				[id]="hintId">
+				[id]="hintId()">
 				<ng-content select="daff-hint"></ng-content>
 			</div>
 		}
 		@if (hasErrorMessage()) {
 			<div
 				class="daff-checkbox__error-wrapper"
-				[id]="errorMessageId">
+				[id]="errorMessageId()">
 				<ng-content select="daff-error-message"></ng-content>
 			</div>
 		}

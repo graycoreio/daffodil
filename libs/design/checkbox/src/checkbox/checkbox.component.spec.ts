@@ -65,11 +65,11 @@ describe('@daffodil/design/checkbox | DaffCheckboxComponent | Defaults', () => {
   });
 
   it('should take name as an input', () => {
-    expect(component.name).toEqual(wrapper.name);
+    expect(component.name()).toEqual(wrapper.name);
   });
 
   it('should have a generated id', () => {
-    expect(component.id).toMatch('daff-checkbox-[0-9]*');
+    expect(component.id()).toMatch('daff-checkbox-[0-9]*');
   });
 
   it('should have a generated id for the hint', () => {
@@ -82,5 +82,50 @@ describe('@daffodil/design/checkbox | DaffCheckboxComponent | Defaults', () => {
     const error = fixture.debugElement.query(By.css('.daff-checkbox__error-wrapper'));
 
     expect(error.nativeElement.id).toMatch('daff-checkbox-[0-9]*-error');
+  });
+});
+
+@Component({
+  template: `
+    <daff-checkbox id="terms">
+      Terms and conditions
+      <daff-hint>Hint</daff-hint>
+      <daff-error-message>Error</daff-error-message>
+    </daff-checkbox>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    DAFF_CHECKBOX_COMPONENTS,
+  ],
+})
+class CustomIdWrapperComponent {}
+
+describe('@daffodil/design/checkbox | DaffCheckboxComponent | Custom id', () => {
+  let fixture: ComponentFixture<CustomIdWrapperComponent>;
+  let de: DebugElement;
+
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        CustomIdWrapperComponent,
+      ],
+    })
+      .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(CustomIdWrapperComponent);
+    de = fixture.debugElement.query(By.css('daff-checkbox'));
+    fixture.detectChanges();
+  });
+
+  it('should set the id on the native input and the label', () => {
+    expect(de.query(By.css('input')).nativeElement.id).toEqual('terms');
+    expect(de.query(By.css('label')).attributes['for']).toEqual('terms');
+  });
+
+  it('should base the hint and error message ids on the id', () => {
+    expect(de.query(By.css('.daff-checkbox__hint-wrapper')).nativeElement.id).toEqual('terms-hint');
+    expect(de.query(By.css('.daff-checkbox__error-wrapper')).nativeElement.id).toEqual('terms-error');
   });
 });
