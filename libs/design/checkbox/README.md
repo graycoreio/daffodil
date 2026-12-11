@@ -8,13 +8,13 @@ Users can select zero, one, or any number of checkboxes. They can be used standa
 
 ## Best practices
 
-### When to use
-- Use a single checkbox when users need to confirm or opt in to something.
-- Use a checkbox group when users can choose zero, one, or several options from a list.
+**When to use**
+- To let users confirm or opt in to something (single checkbox)
+- To let users choose zero, one, or several options from a list (checkbox group)
 
-### When not to use
-- Don't use checkboxes when users can only choose one option (of several choices). Use [radio](/libs/design/radio/README.md) instead.
-- Don't use a checkbox for a setting that takes effect immediately. Use [switch](/libs/design/switch/README.md) instead.
+**When not to use**
+- When users can only choose one option from several (use [radio](/libs/design/radio/README.md) instead)
+- For a setting that takes effect immediately (use [switch](/libs/design/switch/README.md) instead)
 
 ## Usage
 Import `DAFF_CHECKBOX_COMPONENTS` into your component:
@@ -37,7 +37,7 @@ export class CustomComponent {}
 > `DaffCheckboxSetComponent` (`<daff-checkbox-set>`) is deprecated and will be removed in version 0.99.0. Use `<daff-checkbox-group>` instead. Importing through `DaffCheckboxModule` is also deprecated.
 
 ## Anatomy
-A checkbox can be used on its own. Place the label text inside of it:
+A single checkbox contains its label text:
 
 ```html
 <daff-checkbox [formControl]="termsControl">Accept terms and conditions</daff-checkbox>
@@ -63,14 +63,14 @@ A checkbox group contains a label and one or more checkboxes:
 ## Features
 
 ### Checkbox group
-A checkbox group collects the `value` of each checked checkbox into an array. Give every checkbox in the group a unique `value`.
+A checkbox group's value is an array that contains the `value` of each checked checkbox. Give every checkbox in the group a unique `value`.
 
 <daff-docs-example-viewer example="checkbox-group"></daff-docs-example-viewer>
 
 ### Values
-On its own, a checkbox's value is `true` when it's checked and `false` when it isn't. Its `value` property is only set on the native input.
+On its own, a checkbox's value is `true` when it's checked and `false` when it isn't.
 
-In a group, the group's value is an array that contains the `value` of each checked checkbox, in the order that they were checked. A `value` can be any type, including objects. Checkboxes are matched to the group's value with `===`, so use the same object references in the group's value and on the checkboxes.
+In a group, a checkbox's `value` can be any type, including objects. If you use objects, set the group's value with the same objects you pass to the checkboxes, not copies.
 
 ```ts
 import { FormControl } from '@angular/forms';
@@ -102,7 +102,7 @@ export class CustomComponent {
 ### Forms
 A single checkbox works with `formControl`, `formControlName`, and `ngModel`.
 
-A checkbox group is a single form control, no matter how many checkboxes it contains. Bind the control to `<daff-checkbox-group>` instead of binding a control to each checkbox. The control's value only contains the checked values, so you don't need a control, or a `false` entry, for each unchecked checkbox. Values in the control that don't match a checkbox are kept.
+A checkbox group is one form control, no matter how many checkboxes it contains. Bind the control to `<daff-checkbox-group>`, not to each checkbox. The control's value only contains the checked values, so unchecked checkboxes don't need an entry.
 
 Without a form, use `[(value)]` on the group:
 
@@ -126,7 +126,7 @@ Use the `orientation` property on a checkbox group to stack its checkboxes in a 
 ### Required
 Use the `required` property to show a required indicator next to the label of a checkbox or a group. The property only shows the indicator. Validate the value with your form.
 
-With reactive forms, the indicator is shown automatically when the control of a checkbox has `Validators.required` or `Validators.requiredTrue`, or when the control of a group has `Validators.required`.
+With reactive forms, the indicator is also shown when the control has a required validator, so you don't need to set the property.
 
 <daff-docs-example-viewer example="required-checkbox"></daff-docs-example-viewer>
 
@@ -142,7 +142,7 @@ Use `<daff-hint>` to show helper text below a checkbox or a group.
 
 <daff-docs-example-viewer example="checkbox-group-with-hint"></daff-docs-example-viewer>
 
-Hints and error messages inside of a checkbox aren't shown when the checkbox is in a group. Place them in the group instead.
+In a group, place hints in `<daff-checkbox-group>`. Hints inside a checkbox in a group aren't shown.
 
 ### Errors
 Use `<daff-error-message>` to show a validation error below a checkbox or a group.
@@ -150,6 +150,8 @@ Use `<daff-error-message>` to show a validation error below a checkbox or a grou
 <daff-docs-example-viewer example="checkbox-with-error"></daff-docs-example-viewer>
 
 <daff-docs-example-viewer example="checkbox-group-with-error"></daff-docs-example-viewer>
+
+In a group, place error messages in `<daff-checkbox-group>`. Error messages inside a checkbox in a group aren't shown.
 
 ## Accessibility
 Checkbox follows the [Checkbox WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/checkbox/).

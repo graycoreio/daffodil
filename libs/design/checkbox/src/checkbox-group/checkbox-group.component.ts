@@ -79,6 +79,9 @@ export class DaffCheckboxGroupComponent<T = unknown> implements DaffCheckboxGrou
   /**
    * The values of the checked checkboxes, in the order that they were checked.
    *
+   * Values are matched to checkboxes with `===`, so object values must be the same
+   * objects that are passed to the checkboxes, not copies.
+   *
    * Values that don't belong to a checkbox in the group are kept as they are.
    */
   value = model<T[]>([]);
