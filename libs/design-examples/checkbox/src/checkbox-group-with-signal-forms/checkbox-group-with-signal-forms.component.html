@@ -1,0 +1,12 @@
+<daff-checkbox-group [formField]="preferencesForm.notifications">
+  <daff-checkbox-group-label>Notifications</daff-checkbox-group-label>
+  @for (option of options; track option.value) {
+    <daff-checkbox [value]="option.value">{{ option.label }}</daff-checkbox>
+  }
+  @if (preferencesForm.notifications().touched() && preferencesForm.notifications().invalid()) {
+    @for (error of preferencesForm.notifications().errors(); track error.kind) {
+      <daff-error-message>{{ error.message }}</daff-error-message>
+    }
+  }
+</daff-checkbox-group>
+<p>Value: {{ preferences().notifications }}</p>

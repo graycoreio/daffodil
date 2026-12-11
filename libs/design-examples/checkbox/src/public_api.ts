@@ -1,3 +1,11 @@
 export { BasicCheckboxExampleComponent } from './basic-checkbox/basic-checkbox.component';
-export { CheckboxSetExampleComponent } from './checkbox-set/checkbox-set.component';
+export { CheckboxWithHintExampleComponent } from './checkbox-with-hint/checkbox-with-hint.component';
+export { CheckboxWithErrorExampleComponent } from './checkbox-with-error/checkbox-with-error.component';
+export { RequiredCheckboxExampleComponent } from './required-checkbox/required-checkbox.component';
+export { DisabledCheckboxExampleComponent } from './disabled-checkbox/disabled-checkbox.component';
+export { CheckboxGroupExampleComponent } from './checkbox-group/checkbox-group.component';
+export { CheckboxGroupOrientationsExampleComponent } from './checkbox-group-orientations/checkbox-group-orientations.component';
+export { CheckboxGroupWithHintExampleComponent } from './checkbox-group-with-hint/checkbox-group-with-hint.component';
+export { CheckboxGroupWithErrorExampleComponent } from './checkbox-group-with-error/checkbox-group-with-error.component';
+export { CheckboxGroupWithSignalFormsExampleComponent } from './checkbox-group-with-signal-forms/checkbox-group-with-signal-forms.component';
 export { provideDaffDesignCheckboxExamplesContent } from './provider';

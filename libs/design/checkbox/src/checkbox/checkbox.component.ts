@@ -1,40 +1,148 @@
+import { coerceBooleanProperty } from '@angular/cdk/coercion';
 import {
   Component,
   Input,
-  HostBinding,
   ChangeDetectionStrategy,
-  EventEmitter,
-  Output,
   ChangeDetectorRef,
   ViewChild,
   ElementRef,
+  Optional,
+  Inject,
+  ViewEncapsulation,
+  booleanAttribute,
+  Self,
+  effect,
+  signal,
+  input,
+  computed,
+  output,
+  contentChild,
 } from '@angular/core';
+import {
+  NgControl,
+  Validators,
+} from '@angular/forms';
+import { FaIconComponent } from '@fortawesome/angular-fontawesome';
+import { faCheck } from '@fortawesome/free-solid-svg-icons';
 
-let checkboxIdNum = 0;
+import { DaffDisableableDirective } from '@daffodil/design';
+import {
+  DaffErrorMessageComponent,
+  DaffHintComponent,
+} from '@daffodil/design/form';
 
+import {
+  DAFF_CHECKBOX_GROUP,
+  DaffCheckboxGroup,
+} from '../checkbox-group/checkbox-group.token';
+
+let uniqueCheckboxId = 0;
+
+/**
+ * A checkbox lets users turn a single option on or off.
+ * Use it on its own with `formControl`, `formControlName`, or `ngModel`, or inside of a `<daff-checkbox-group>`.
+ *
+ * ```html
+ * <daff-checkbox [formControl]="termsControl">Accept terms and conditions</daff-checkbox>
+ * ```
+ */
 @Component({
   selector: 'daff-checkbox',
   templateUrl: './checkbox.component.html',
+  styleUrl: './checkbox.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
+  hostDirectives: [
+    {
+      directive: DaffDisableableDirective,
+      inputs: ['disabled'],
+    },
+  ],
+  host: {
+    class: 'daff-checkbox',
+    role: 'checkbox',
+    '[class.focused]': 'focused',
+    '[class.checked]': 'checked',
+    '[class.daff-disabled]': 'disabled',
+  },
+  imports: [
+    FaIconComponent,
+  ],
 })
 export class DaffCheckboxComponent {
   /**
    * @docs-private
    */
+  readonly faCheck = faCheck;
+
+  /**
+   * @docs-private
+   */
   @ViewChild('inputElement', { static: true, read: ElementRef }) nativeCheckbox: ElementRef<HTMLInputElement>;
+
+  constructor(
+    private _cdRef: ChangeDetectorRef,
+    private disabledDirective: DaffDisableableDirective,
+    @Optional() @Inject(DAFF_CHECKBOX_GROUP) private checkboxGroup: DaffCheckboxGroup,
+    @Optional() @Self() private ngControl: NgControl,
+  ) {
+    if (this.checkboxGroup) {
+      // the group's value decides which of its checkboxes are checked
+      effect(() => {
+        this.checked = this.checkboxGroup.isChecked(this._value());
+        this._cdRef.markForCheck();
+      });
+    }
+  }
+
   /**
    * The name of the checkbox.
    */
-  @Input() name: string;
+  name = input<string>();
+
+  private _value = signal<any>(undefined);
+
   /**
    * The value of the checkbox.
+   *
+   * Inside of a `<daff-checkbox-group>`, this is the value added to the group's value when the checkbox is checked,
+   * so each checkbox in a group needs a unique value. It can be any type.
+   *
+   * On its own, a checkbox's form value is always `true` or `false`, and this is only set as the `value` attribute of the native input.
    */
-  @Input() value: any;
+  @Input()
+  get value(): any {
+    return this._value();
+  }
+  set value(value: any) {
+    this._value.set(value);
+  }
+
+  private _required = false;
+
   /**
-   * Boolean value to determine whether or not the checkbox is checked.
+   * Whether the checkbox is required. When used with Angular forms, this will automatically
+   * be set if the form control has the `Validators.required` or `Validators.requiredTrue` validator.
    */
+  @Input({ transform: booleanAttribute })
+  get required(): boolean {
+    const control = this.ngControl?.control;
+
+    return this._required
+      || !!control?.hasValidator?.(Validators.required)
+      || !!control?.hasValidator?.(Validators.requiredTrue);
+  }
+  set required(value: boolean) {
+    this._required = value;
+  }
+
   private _checked = false;
 
+  /**
+   * Whether the checkbox is checked.
+   *
+   * Inside of a `<daff-checkbox-group>`, the group's value decides whether the checkbox is checked.
+   */
   @Input()
   get checked() {
     return this._checked;
@@ -45,7 +153,7 @@ export class DaffCheckboxComponent {
     }
     if (value === true) {
       this.nativeCheckbox.nativeElement.checked = true;
-      this.becameChecked.emit(this._checked);
+      this.becameChecked.emit();
     } else {
       this.nativeCheckbox.nativeElement.checked = false;
       this.becameUnchecked.emit();
@@ -53,74 +161,64 @@ export class DaffCheckboxComponent {
 
     this._checked = value;
   }
-  /**
-   * The id of the checkbox. Must be unique. If not entered by a user then it is generated.
-   */
-  @Input() id: string = 'daff-checkbox-' + checkboxIdNum;
 
   /**
-   * The aria-label of the checkbox.
-   */
-  // eslint-disable-next-line @angular-eslint/no-input-rename
-  @Input('aria-label') label = '';
-
-  /**
-   * The aria-labeledby of the checkbox.
-   */
-  // eslint-disable-next-line @angular-eslint/no-input-rename
-  @Input('aria-labelledby') labeledBy: string;
-
-  /**
-   * Event on whether or not the selection has changed.
-   */
-  @Output() becameChecked: EventEmitter<boolean> = new EventEmitter();
-  @Output() becameUnchecked: EventEmitter<void> = new EventEmitter();
-
-  /**
-   * Whether the checkbox is focused
-   */
-  focused: boolean;
-  /**
-   * Whether the checkbox is disabled.
-   */
-  disabled: boolean;
-
-  /**
-   * The role of the component. Set to "checkbox".
+   * The unique id of the checkbox. Defaults to an autogenerated value. When using this,
+   * it's your responsibility to ensure that the id for each checkbox is unique.
    *
-   * @docs-private
+   * It gets assigned to the `for` attribute on the `<label>` inside of the checkbox.
    */
-  @HostBinding('attr.role') role = 'checkbox';
+  id = input('daff-checkbox-' + ++uniqueCheckboxId);
 
+  /**
+   * Event fired when a checkbox has been checked.
+   */
+  becameChecked = output<void>();
+
+  /**
+   * Event fired when a checkbox has been unchecked.
+   */
+  becameUnchecked = output<void>();
+
+  /**
+   * @docs-private
+   *
+   * The disabled state of the checkbox. When used with Angular forms,
+   * this will automatically be set if the form control is disabled.
+   * A checkbox is also disabled when its group is disabled.
+   */
+  get disabled() {
+    return this.disabledDirective.disabled() || !!this.ngControl?.disabled || !!this.checkboxGroup?.disabled();
+  }
+  set disabled(value: any) {
+    this.disabledDirective.disabled.set(coerceBooleanProperty(value));
+  }
 
   /**
    * @docs-private
    */
-  _onChange(val: Event) {
-    if ((<HTMLInputElement>val.target).checked) {
+  _onChange(evt: Event) {
+    if ((<HTMLInputElement>evt.target).checked) {
       this.select();
     } else {
       this.deselect();
     }
   };
+
   /**
    * @docs-private
+   *
+   * Whether the checkbox is focused.
    */
-  @HostBinding('class.focused') get focusClass() {
-    return this.focused === true;
-  };
-  /**
-   * @docs-private
-   */
-  @HostBinding('class.disabled') get disabledClass() {
-    return this.disabled === true;
-  };
+  focused = false;
+
   /**
    * Sets focused to false.
    */
   onBlur() {
     this.focused = false;
   }
+
   /**
    * Sets focused to true.
    */
@@ -128,24 +226,75 @@ export class DaffCheckboxComponent {
     this.focused = true;
   }
 
-  constructor(private _cdRef: ChangeDetectorRef) {
-    /**
-     * Increments id number on new checkbox. Gurantees unique ID on generation.
-     */
-    checkboxIdNum++;
+  /**
+   * @docs-private
+   */
+  get hasCheckboxGroup() {
+    return !!this.checkboxGroup;
   }
+
   /**
    * Sets checked to true.
    */
   select() {
+    this.checkboxGroup?.toggle(this.value, true);
     this.checked = true;
     this._cdRef.markForCheck();
   }
+
   /**
-   * Sets checked to false
+   * Sets checked to false.
    */
   deselect() {
+    this.checkboxGroup?.toggle(this.value, false);
     this.checked = false;
     this._cdRef.markForCheck();
+  }
+
+  /**
+   * @docs-private
+   */
+  private _hint = contentChild(DaffHintComponent);
+
+  /**
+   * @docs-private
+   */
+  hasHint() {
+    return !!this._hint();
+  }
+
+  /**
+   * @docs-private
+   */
+  hintId = computed(() => this.id() + '-hint');
+
+  /**
+   * @docs-private
+   */
+  private _error = contentChild(DaffErrorMessageComponent);
+
+  /**
+   * @docs-private
+   */
+  hasErrorMessage() {
+    return !!this._error();
+  }
+
+  /**
+   * @docs-private
+   */
+  errorMessageId = computed(() => this.id() + '-error');
+
+  /**
+   * @docs-private
+   */
+  get ariaDescribedBy() {
+    if(this.hasErrorMessage()) {
+      return this.errorMessageId();
+    } else if(this.hasHint()) {
+      return this.hintId();
+    } else {
+      return null;
+    }
   }
 }

@@ -64,10 +64,10 @@ describe('@daffodil/design/checkbox | DaffCheckboxComponent with DaffCheckboxSet
   });
 
   it('should have a generated id', () => {
-    expect(component.id).toMatch('daff-checkbox-[0-9]*');
+    expect(component.id()).toMatch('daff-checkbox-[0-9]*');
   });
 
   it('should have a role of checkbox', () => {
-    expect(component.role).toBe('checkbox');
+    expect(de.attributes['role']).toBe('checkbox');
   });
 });

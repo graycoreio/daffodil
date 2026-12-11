@@ -12,6 +12,9 @@ import { UntypedFormArray } from '@angular/forms';
 
 import { DaffCheckboxComponent } from '../checkbox/checkbox.component';
 
+/**
+ * @deprecated in favor of {@link DaffCheckboxGroupComponent}. Deprecated in version 0.96.0. Will be removed in version 0.99.0.
+ */
 @Component({
   selector: 'daff-checkbox-set',
   templateUrl: './checkbox-set.component.html',

@@ -1,0 +1,6 @@
+<daff-checkbox [formControl]="termsControl">
+  Accept terms and conditions
+  @if (termsControl.touched && termsControl.invalid) {
+    <daff-error-message>You need to accept the terms and conditions.</daff-error-message>
+  }
+</daff-checkbox>

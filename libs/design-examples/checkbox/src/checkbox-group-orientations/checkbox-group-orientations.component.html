@@ -1,0 +1,16 @@
+<daff-form-field>
+  <daff-form-label>Orientation</daff-form-label>
+  <daff-select [options]="options" [formControl]="orientationControl">
+    <ng-template daffSelectOption let-option="option">
+      {{ option.label }}
+    </ng-template>
+  </daff-select>
+</daff-form-field>
+
+<daff-checkbox-group [orientation]="orientationControl.value.value">
+  <daff-checkbox-group-label>Sizes</daff-checkbox-group-label>
+  <daff-checkbox value="xs">Extra small</daff-checkbox>
+  <daff-checkbox value="sm">Small</daff-checkbox>
+  <daff-checkbox value="md">Medium</daff-checkbox>
+  <daff-checkbox value="lg">Large</daff-checkbox>
+</daff-checkbox-group>

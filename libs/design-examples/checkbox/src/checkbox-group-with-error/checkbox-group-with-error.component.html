@@ -1,0 +1,9 @@
+<daff-checkbox-group [formControl]="notificationsControl">
+  <daff-checkbox-group-label>Notifications</daff-checkbox-group-label>
+  <daff-checkbox value="email">Email</daff-checkbox>
+  <daff-checkbox value="sms">Text message</daff-checkbox>
+  <daff-checkbox value="push">Push notification</daff-checkbox>
+  @if (notificationsControl.touched && notificationsControl.invalid) {
+    <daff-error-message>Choose at least one notification.</daff-error-message>
+  }
+</daff-checkbox-group>
