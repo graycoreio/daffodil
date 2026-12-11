@@ -1,7 +1,9 @@
 @use '../src/color-palettes/color-palettes-theme' as color-palettes;
+@use '../src/driver-support/driver-support-theme' as driver-support;
 @use '../src/example-viewer/example-viewer-theme' as example-viewer;
 
 @mixin daff-docs-component-themes($theme) {
 	@include color-palettes.daff-docs-color-palettes-theme($theme);
+	@include driver-support.daff-docs-driver-support-theme($theme);
 	@include example-viewer.daff-docs-example-viewer-theme($theme);
 }

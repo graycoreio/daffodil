@@ -57,6 +57,7 @@ import {
   ADD_PACKAGE_TO_GUIDE_PROCESSOR_PROVIDER,
   AddPackageToGuideProcessor,
 } from './processors/add-package-to-guide';
+import { DRIVER_SUPPORT_PROCESSOR_PROVIDER } from './processors/driver-support';
 
 const docTypes = ['guide', 'package-guide'];
 
@@ -150,7 +151,8 @@ export const guideDocsPackage = pathsConfigurator({
   outputPath: DAFF_DOCS_PATH,
   inputPathBase: DOCS_SOURCE_PATH,
   docTypes,
-})(new Package('daffodil-guide', [base]));
+})(new Package('daffodil-guide', [base]))
+  .processor(...DRIVER_SUPPORT_PROCESSOR_PROVIDER);
 
 export const explanationDocsPackage = pathsConfigurator({
   kind: DaffDocKind.EXPLANATION,
