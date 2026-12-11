@@ -1,0 +1,17 @@
+<daff-article>
+  <pre><code class="language-mermaid">flowchart LR
+  A[Product page] --> B[Add to cart]
+  B --> C[Cart]
+  C --> D[Checkout]
+  D --> E[Order confirmation]
+</code></pre>
+  <pre><code class="language-mermaid">sequenceDiagram
+  participant Customer
+  participant Store
+  participant Payment
+  Customer->>Store: Place order
+  Store->>Payment: Authorize payment
+  Payment-->>Store: Approved
+  Store-->>Customer: Order confirmation
+</code></pre>
+</daff-article>

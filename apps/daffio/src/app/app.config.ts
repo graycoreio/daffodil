@@ -29,6 +29,8 @@ import { StoreModule } from '@ngrx/store';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 
 import { DAFF_THEME_INITIALIZER } from '@daffodil/design';
+import { provideDaffArticle } from '@daffodil/design/article';
+import { withMermaid } from '@daffodil/design/article/mermaid';
 import { provideDaffRouterDataServiceConfig } from '@daffodil/router';
 import { provideDaffSeoRouterSchema } from '@daffodil/seo/router';
 
@@ -74,6 +76,9 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     DAFF_THEME_INITIALIZER,
+    provideDaffArticle(
+      withMermaid(),
+    ),
     {
       provide: APP_ID,
       useValue: 'serverApp',

@@ -112,6 +112,7 @@ Highlighting is done with highlight.js, and only these languages are registered:
 | Terminal commands          | `bash`                                                              |
 | Dockerfiles                | `dockerfile`                                                        |
 | GraphQL                    | `graphql` or `gql`                                                  |
+| Diagrams                   | `mermaid`. Rendered as a diagram in the theme's colors.             |
 
 Anything else, including `json`, `yaml`, and `shell`, renders as plain text. That's acceptable for JSON or YAML, but use `bash` for commands, not `shell` or `sh`.
 

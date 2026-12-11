@@ -250,4 +250,22 @@
 			}
 		}
 	}
+
+	.daff-article-mermaid {
+		display: flex;
+		justify-content: center;
+		margin: 1.5rem 0;
+		padding: 1.5rem;
+		border-radius: 0.5rem;
+		overflow-x: auto;
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+
+		svg {
+			max-width: 100%;
+			height: auto;
+		}
+	}
 }

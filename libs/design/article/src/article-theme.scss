@@ -33,6 +33,10 @@
 				background: rgba(daff-color($neutral, 20), 0.5);
 			}
 
+			.daff-article-mermaid {
+				border: thin solid daff-color($neutral, 20);
+			}
+
 			pre {
 				background: rgba(daff-color($neutral, 20), 0.3);
 				border: thin solid daff-color($neutral, 20);
@@ -126,6 +130,10 @@
 
 			code {
 				background: rgba(daff-color($neutral, 20), 0.15);
+			}
+
+			.daff-article-mermaid {
+				border: thin solid rgba(daff-color($neutral, 20), 0.15);
 			}
 
 			pre {

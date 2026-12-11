@@ -8,6 +8,7 @@ export { ArticleLinkExampleComponent } from './article-link/article-link.compone
 export { ArticleAlertExampleComponent } from './article-alert/article-alert.component';
 export { ArticleBlockquoteExampleComponent } from './article-blockquote/article-blockquote.component';
 export { ArticleTableExampleComponent } from './article-table/article-table.component';
+export { ArticleMermaidExampleComponent } from './article-mermaid/article-mermaid.component';
 
 export { ARTICLE_EXAMPLES } from './examples';
 export { provideDaffDesignArticleExamplesContent } from './provider';
