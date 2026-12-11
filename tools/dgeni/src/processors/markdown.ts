@@ -1,6 +1,7 @@
 import { Document } from 'dgeni';
 import hljs from 'highlight.js';
 import bash from 'highlight.js/lib/languages/bash';
+import dockerfile from 'highlight.js/lib/languages/dockerfile';
 import graphql from 'highlight.js/lib/languages/graphql';
 import scss from 'highlight.js/lib/languages/scss';
 import typescript from 'highlight.js/lib/languages/typescript';
@@ -23,6 +24,7 @@ hljs.registerLanguage('ts', typescript);
 hljs.registerLanguage('xml', xml);
 hljs.registerLanguage('scss', scss);
 hljs.registerLanguage('bash', bash);
+hljs.registerLanguage('dockerfile', dockerfile);
 hljs.registerLanguage('graphql', graphql);
 hljs.registerLanguage('gql', graphql);
 
