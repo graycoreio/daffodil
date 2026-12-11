@@ -2,6 +2,8 @@
 
 This guide takes you from a new Angular project to the Daffodil demo running on [Netlify](https://www.netlify.com/) with server-side rendering (SSR). It uses the demo's in-memory driver, so you don't need a Magento or Shopify backend to complete it.
 
+## Overview
+
 Netlify builds the app, serves its static files, and runs its SSR handler as an [Edge Function](https://docs.netlify.com/build/edge-functions/overview/). Edge Functions run on Deno, not Node.js, and have a [limit of 50 ms of CPU time per request](https://docs.netlify.com/build/edge-functions/limits/), not counting time spent waiting for responses. Keep server-side work per request small. Waiting on your backend's API doesn't count toward the limit. If you connect a commerce backend later, that backend runs separately.
 
 ## Prerequisites
