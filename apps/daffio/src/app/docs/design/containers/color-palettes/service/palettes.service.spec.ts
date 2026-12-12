@@ -44,7 +44,7 @@ describe('@daffodil/daffio | DaffioColorPaletteService', () => {
       service.get().subscribe((resp) => {
         expect(resp).toEqual(mockSassItems);
         expect(fetchAssetServiceSpy.fetch).toHaveBeenCalledWith(
-          `/assets/daffio/${DOCS_LOCATION}.json`,
+          `/assets/${DOCS_LOCATION}.json`,
           DOCS_LOCATION,
         );
         done();

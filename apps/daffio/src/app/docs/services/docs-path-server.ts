@@ -37,7 +37,7 @@ export function provideServerDocsPath(): Provider {
       }
       //This works so long as chunks are located in the same folder as the default Angular `server.mjs`.
       //If these move, we'll get missing files.
-      return resolve(dirname(fileURLToPath(import.meta.url)), '../browser/assets/daffio');
+      return resolve(dirname(fileURLToPath(import.meta.url)), '../browser/assets');
     },
   };
 };

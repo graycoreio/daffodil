@@ -72,7 +72,7 @@
           {
             "glob": "!(search-index)/**/*",
             "input": "dist/docs-assets",
-            "output": "/assets/daffio"
+            "output": "/assets"
           }
         ],
         "styles": [
