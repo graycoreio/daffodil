@@ -1,6 +1,7 @@
 import { Dgeni } from 'dgeni';
 import { rimraf } from 'rimraf';
 
+import { buildOgImages } from './src/og/build';
 import {
   apiDocs,
   designApiPackage,
@@ -18,6 +19,12 @@ import {
   storefrontDocsPackage,
 } from './src/transforms/daffodil-guides-package';
 import { daffodilRoutesPackage } from './src/transforms/daffodil-routes-package';
+
+/**
+ * The `watch` target passes this flag, because rendering the Open Graph images
+ * on every change slows down the loop and nobody looks at them while writing docs.
+ */
+const SKIP_OG_IMAGES = process.argv.includes('--skip-og-images');
 
 async function build() {
   await rimraf('../../dist/docs-assets/docs/*', { glob: true });
@@ -44,6 +51,9 @@ async function build() {
       new Dgeni([storefrontExamplePackage]).generate(),
     ]);
     await new Dgeni([daffodilRoutesPackage]).generate();
+    if (!SKIP_OG_IMAGES) {
+      await buildOgImages();
+    }
   } catch (error) {
     console.error(error);
     process.exit(1);
