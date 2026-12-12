@@ -20,6 +20,11 @@ export class CollectRoutablePathsProcessor implements FilterableProcessor {
   readonly docTypes = [];
 
   /**
+   * Set this to false in a package whose docs have no page.
+   */
+  $enabled = true;
+
+  /**
    * If the processor should add a doc with the list of routes to the docs.
    */
   generate = false;

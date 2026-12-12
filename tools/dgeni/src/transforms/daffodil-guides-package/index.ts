@@ -159,7 +159,11 @@ export const explanationDocsPackage = pathsConfigurator({
   outputPath: DAFF_DOCS_PATH,
   inputPathBase: DOCS_SOURCE_PATH,
   docTypes,
-})(new Package('daffodil-explanation', [base]));
+})(new Package('daffodil-explanation', [base]))
+  // daffio has no pages for explanations, so they must not be listed as routes to prerender
+  .config((collectRoutablePaths: CollectRoutablePathsProcessor) => {
+    collectRoutablePaths.$enabled = false;
+  });
 //
 
 // design
