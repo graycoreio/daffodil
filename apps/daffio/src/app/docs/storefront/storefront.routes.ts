@@ -46,6 +46,7 @@ export const daffioDocsStorefrontRoutes = <Routes>[
         path: '',
         pathMatch: 'full',
         component: DaffioDocsStorefrontOverviewPageComponent,
+        title: '@daffodil/storefront',
       },
       {
         path: DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
@@ -57,6 +58,7 @@ export const daffioDocsStorefrontRoutes = <Routes>[
             resolve: {
               components: daffioDocsDesignComponentListResolverFactory(DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT]),
             },
+            title: 'Components',
             data: {
               title: 'Components',
               subtitle: 'Components are reusable UI elements in a design system that helps to create consistent, intuitive experiences across products.',

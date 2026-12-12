@@ -100,6 +100,24 @@ describe('daffioGetOgTitleMeta', () => {
     expect(meta).toEqual({ property: 'og:title', content: '@daffodil/order/driver/magento/2.4.1' });
   });
 
+  it('should use the name of an API symbol, followed by its package', () => {
+    const meta = daffioGetOgTitleMeta(<any>{
+      id: 'cart/src/DaffCartErrorCodes',
+      name: 'DaffCartErrorCodes',
+      kind: DaffDocKind.API,
+      path: 'docs/api/cart/DaffCartErrorCodes',
+      sourcePath: '/libs/cart/src/errors/codes.enum.ts',
+      breadcrumbs: [
+        { label: 'Docs', path: '/docs' },
+        { label: 'API', path: '/docs/api' },
+        { label: '@daffodil/cart', path: '/docs/api/cart' },
+        { label: 'DaffCartErrorCodes', path: '/docs/api/cart/DaffCartErrorCodes' },
+      ],
+    });
+
+    expect(meta).toEqual({ property: 'og:title', content: 'DaffCartErrorCodes | @daffodil/cart' });
+  });
+
   it('should return undefined for a page without a doc', () => {
     expect(daffioGetOgTitleMeta(undefined)).toBeUndefined();
   });
