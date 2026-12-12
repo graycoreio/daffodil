@@ -130,7 +130,7 @@
           "fileReplacements": [
             {
               "replace": "apps/daffio/src/environments/environment.ts",
-              "with": "apps/daffio/src/environments/environment.prod.ts"
+              "with": "apps/daffio/src/environments/environment.next.ts"
             }
           ],
           "security": {
