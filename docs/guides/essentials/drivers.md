@@ -68,15 +68,9 @@ export class ProductListComponent implements OnInit {
 
 ### Driver implementations
 
-Each package separately defines what drivers it currently has available.
+Each package separately defines what drivers it currently has available. See [driver compatibility](/docs/guides/platforms/driver-compatibility.md) for the platforms each package has drivers for.
 
-**Full support:**
-- [Adobe Commerce](https://business.adobe.com/products/commerce.html) / [Magento](https://magento-opensource.com/) / [MageOS](https://mage-os.org/)
-- In-memory: Mock drivers with fake data for development and testing
-- Testing: Specialized drivers for unit and integration testing
-
-**Partial support:**
-- [**Shopify**](https://www.shopify.com/): GraphQL Storefront API drivers for Shopify backends
+Most packages also have an in-memory driver, which returns fake data for development, and a testing driver for unit and integration tests.
 
 Drivers maintained by the Daffodil team are included as subpackages of feature domains. For example, `@daffodil/product` contains:
 - `@daffodil/product/driver/magento/2.4.7`
@@ -121,12 +115,6 @@ export class ProductComponent {
   }
 }
 ```
-
-## Supported platform versions
-
-Unless otherwise stated, Daffodil supports the platform versions each platform maintains under standard support.
-
-- [Magento](https://magento.watch/versions#magento-community)
 
 ## Versioned drivers
 
@@ -276,10 +264,6 @@ export const appConfig: ApplicationConfig = {
 	],
 };
 ```
-
-### Testing with mock drivers
-
-Support for testing with mock drivers is coming soon. Check our [GitHub](https://github.com/graycoreio/daffodil) for updates on availability.
 
 ## Contributing
 
