@@ -32,6 +32,7 @@ export const daffioDocsApiRoutes = <Routes> [
       {
         path: '',
         component: DaffioApiListPageComponent,
+        title: 'API reference',
       },
       {
         path: '**',

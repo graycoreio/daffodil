@@ -46,6 +46,7 @@ export const daffioDocsDesignRoutes = <Routes>[
         path: '',
         pathMatch: 'full',
         component: DaffioDocsDesignOverviewPageComponent,
+        title: '@daffodil/design',
       },
       {
         path: DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
@@ -57,6 +58,7 @@ export const daffioDocsDesignRoutes = <Routes>[
             resolve: {
               components: daffioDocsDesignComponentListResolverFactory(DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT]),
             },
+            title: 'Components',
             data: {
               title: 'Components',
               subtitle: 'Components are reusable UI elements in a design system that helps to create consistent, intuitive experiences across products.',
@@ -84,6 +86,7 @@ export const daffioDocsDesignRoutes = <Routes>[
             resolve: {
               components: daffioDocsDesignComponentListResolverFactory('behaviors'),
             },
+            title: 'Behaviors',
             data: {
               title: 'Behaviors',
               subtitle: 'Behaviors are reusable, composable traits for building UI components that enforce consistent inputs, types, and patterns across both Daffodil and custom components.',

@@ -14,6 +14,7 @@ import {
 import { provideAnimations } from '@angular/platform-browser/animations';
 import {
   provideRouter,
+  TitleStrategy,
   withEnabledBlockingInitialNavigation,
   withInMemoryScrolling,
   withRouterConfig,
@@ -40,6 +41,7 @@ import { provideDaffioOpenGraph } from './core/open-graph/provider';
 import { daffioRouterDataServiceConfig } from './core/router/data-service-config';
 import { provideScrollOffset } from './core/scrolling/provide-scroll-offset';
 import { provideDaffioSidebarFeature } from './core/sidebar/provider';
+import { DaffioTitleStrategy } from './core/title/strategy';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -86,6 +88,7 @@ export const appConfig: ApplicationConfig = {
     },
     provideDaffSeoRouterSchema(),
     provideDaffioOpenGraph(environment.siteUrl),
+    { provide: TitleStrategy, useClass: DaffioTitleStrategy },
     provideHttpClient(withInterceptorsFromDi()),
     provideDaffRouterDataServiceConfig(daffioRouterDataServiceConfig),
     provideDaffioSidebarFeature(),

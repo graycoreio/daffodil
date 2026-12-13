@@ -1,4 +1,5 @@
 import {
+  DaffApiDocBase,
   DaffBaseDoc,
   daffDocsGetOgImagePath,
 } from '@daffodil/docs-utils';
@@ -17,21 +18,33 @@ export const daffioGetOgImageMeta = (siteUrl: string, doc: DaffBaseDoc | undefin
 });
 
 /**
- * Builds the `og:title` tag of a page that shows a doc.
+ * Builds the title of a page that shows a doc.
  * A doc that belongs to a package gets the package's name after its title, because titles like "Drivers" repeat across packages.
- * Returns `undefined` for other pages, which leaves crawlers to fall back to the page's title.
+ * The doc of an API symbol has a name instead of a title.
+ * Returns `undefined` for other pages.
  *
  * @param doc the doc that the page shows, if any.
  */
-export const daffioGetOgTitleMeta = (doc: DaffBaseDoc | undefined): DaffSeoMetaDefinition | undefined => {
-  if (!doc?.title) {
+export const daffioGetDocTitle = (doc: DaffBaseDoc | undefined): string | undefined => {
+  const title = doc?.title || (<Partial<DaffApiDocBase>>doc)?.name;
+
+  if (!title) {
     return undefined;
   }
 
   const pkg = (doc.breadcrumbs || []).find((breadcrumb) => breadcrumb.label.startsWith('@'));
 
-  return {
-    property: 'og:title',
-    content: pkg && !doc.title.startsWith(pkg.label) ? `${doc.title} | ${pkg.label}` : doc.title,
-  };
+  return pkg && !title.startsWith(pkg.label) ? `${title} | ${pkg.label}` : title;
+};
+
+/**
+ * Builds the `og:title` tag of a page that shows a doc.
+ * Returns `undefined` for other pages, which leaves crawlers to fall back to the page's title.
+ *
+ * @param doc the doc that the page shows, if any.
+ */
+export const daffioGetOgTitleMeta = (doc: DaffBaseDoc | undefined): DaffSeoMetaDefinition | undefined => {
+  const title = daffioGetDocTitle(doc);
+
+  return title ? { property: 'og:title', content: title } : undefined;
 };

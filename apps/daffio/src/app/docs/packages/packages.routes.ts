@@ -24,6 +24,7 @@ export const daffioDocsPackagesRoutes = <Routes> [
         path: '',
         pathMatch: 'full',
         component: DaffioPackagesOverviewPageComponent,
+        title: 'Packages',
       },
       <DaffioRoute>{
         path: '**',
