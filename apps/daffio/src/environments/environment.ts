@@ -6,6 +6,7 @@ import { DaffioEnvironment } from './type';
 
 export const environment: DaffioEnvironment = {
   production: false,
+  siteUrl: 'http://localhost:4200',
 };
 
 /*

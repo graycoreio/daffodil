@@ -36,6 +36,7 @@ import { provideDaffSeoRouterSchema } from '@daffodil/seo/router';
 
 import { appRoutes } from './app.routes';
 import { environment } from '../environments/environment';
+import { provideDaffioOpenGraph } from './core/open-graph/provider';
 import { daffioRouterDataServiceConfig } from './core/router/data-service-config';
 import { provideScrollOffset } from './core/scrolling/provide-scroll-offset';
 import { provideDaffioSidebarFeature } from './core/sidebar/provider';
@@ -84,6 +85,7 @@ export const appConfig: ApplicationConfig = {
       useValue: 'serverApp',
     },
     provideDaffSeoRouterSchema(),
+    provideDaffioOpenGraph(environment.siteUrl),
     provideHttpClient(withInterceptorsFromDi()),
     provideDaffRouterDataServiceConfig(daffioRouterDataServiceConfig),
     provideDaffioSidebarFeature(),
