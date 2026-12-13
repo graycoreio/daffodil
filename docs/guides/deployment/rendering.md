@@ -1,19 +1,21 @@
-# Server-side rendering and prerendering
+# Server rendering
 
 Server-side rendering (SSR) and prerendering create a page's HTML before it reaches the browser, so visitors and search engines see content without waiting for JavaScript. This guide covers the setup that every SSR deployment of a Daffodil storefront needs, whichever host you use.
 
 ## Rendering modes
 
 > [!IMPORTANT]
-> Prerender every page you can. Prerendered pages are static files, so they cost almost nothing to serve, don't call your backend when visitors view them, and load faster than server-rendered pages. Use `RenderMode.Server` only for pages whose data changes too often to rebuild for, or that are too many to build. See [choose how pages render](/docs/guides/deployment/overview.md#choose-how-pages-render).
+> Prerender every page you can. Prerendered pages are static files, so they're cheap to serve, don't call your commerce backend on each visit, and load faster. Use `RenderMode.Server` only for pages whose data changes too often to rebuild, or that are too many to build. See [choose how pages render](/docs/guides/deployment/overview.md#choose-how-pages-render).
 
-`src/app/app.routes.server.ts` sets how each route renders. Angular's guide explains each [rendering mode](https://angular.dev/guide/ssr#rendering-modes):
+`src/app/app.routes.server.ts` sets how each route renders. Angular's guide explains each [rendering mode](https://angular.dev/guide/ssr#rendering-modes).
 
-- `RenderMode.Server` renders the page on each request.
-- `RenderMode.Prerender` renders the page once, at build time, and writes it to `browser/` as a static file.
-- `RenderMode.Client` sends an empty page and renders it in the browser.
+| Mode | Renders the page |
+| --- | --- |
+| `RenderMode.Prerender` | Once, at build time, as a static file in `browser/`. |
+| `RenderMode.Server` | On the server, on each request. |
+| `RenderMode.Client` | In the browser. The server sends an empty page. |
 
-A typical storefront uses all three:
+The following example shows a typical storefront that uses all three:
 
 ```ts
 import {
@@ -33,16 +35,19 @@ export const serverRoutes: ServerRoute[] = [
 ];
 ```
 
-Daffodil keeps the visitor's cart and customer session in the browser, so the server always renders the anonymous version of a page. Rendering cart, checkout, and account pages on the server only produces an empty page, so render them in the browser. See [caching](/docs/guides/deployment/caching.md#server-rendered-pages-are-anonymous) for what that means for caching.
+Daffodil keeps the visitor's cart and customer session in the browser, so the server can only render an empty cart, checkout, or account page. Render those pages in the browser. See [server-rendered pages are anonymous](/docs/guides/deployment/caching.md#server-rendered-pages-are-anonymous) for what this means for caching.
 
-> [!NOTE]
-> Angular's default `ng new` setup prerenders every route (`path: '**', renderMode: RenderMode.Prerender`). Prerendering can only find routes without parameters on its own. To prerender product and category pages, list their parameters with `getPrerenderParams`, and render the routes you don't list on the server. See Angular's guide to [prerendering parameterized routes](https://angular.dev/guide/ssr#parameterized-routes).
+### Prerender product and category pages
+
+Angular's default `ng new` setup prerenders every route. Prerendering only finds routes without parameters on its own. To prerender product and category pages, list their parameters with `getPrerenderParams`, and render the routes you don't list on the server. See Angular's guide to [prerendering parameterized routes](https://angular.dev/guide/ssr#parameterized-routes).
 
 ## Allowed hosts
 
-Angular's SSR server only renders requests whose `Host` header you allow. It answers requests for any other host with `400 Bad Request`. This protects your server from requests that would make it fetch data from a host an attacker chooses. See Angular's [guide to preventing server-side request forgery](https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf).
+Angular's SSR server only renders requests for host names you allow, and answers any other request with `400 Bad Request`. This stops attackers from making your server fetch data from a host they choose. See Angular's [guide to preventing server-side request forgery](https://angular.dev/best-practices/security#preventing-server-side-request-forgery-ssrf).
 
-List your storefront's domains in `angular.json`, under the build target's options:
+### Allow your domains
+
+List your storefront's domains in `angular.json`, under the build target's options. The following example allows `www.example.com` and every subdomain of `example.com`:
 
 ```json
 {
@@ -56,13 +61,18 @@ List your storefront's domains in `angular.json`, under the build target's optio
 }
 ```
 
-If a proxy or load balancer in front of your server sends `X-Forwarded-Host` or `X-Forwarded-Proto`, Angular ignores those headers unless you trust them with the `trustProxyHeaders` option.
+### Trust proxy headers
 
-You can also set both at run time with environment variables, without rebuilding:
+If a proxy or load balancer in front of your server sends `X-Forwarded-Host` or `X-Forwarded-Proto`, Angular ignores those headers unless you trust them. Trust them with the `trustProxyHeaders` option, or the `NG_TRUST_PROXY_HEADERS` variable.
 
-| Variable                 | Value                                                                       |
-| ------------------------ | --------------------------------------------------------------------------- |
-| `NG_ALLOWED_HOSTS`       | Comma-separated host names. Angular adds them to the list in `angular.json`. |
+### Set them at run time
+
+You can set both with environment variables, without rebuilding:
+
+| Variable | Value |
+| --- | --- |
+| `NG_ALLOWED_HOSTS` | Comma-separated host names. Angular adds them to the list in `angular.json`. |
 | `NG_TRUST_PROXY_HEADERS` | Comma-separated proxy headers to trust, such as `x-forwarded-host,x-forwarded-proto`. |
 
-`AngularNodeAppEngine` only reads these variables when `src/server.ts` doesn't pass the matching `allowedHosts` or `trustProxyHeaders` option to its constructor.
+> [!NOTE]
+> Angular ignores these variables if `src/server.ts` passes `allowedHosts` or `trustProxyHeaders` to `AngularNodeAppEngine`.

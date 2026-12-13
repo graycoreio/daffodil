@@ -2,35 +2,47 @@
 
 This guide runs a Daffodil storefront with server-side rendering (SSR) on [Kubernetes](https://kubernetes.io/). It uses the container image from the [Docker guide](/docs/guides/deployment/hosting/docker.md).
 
+## Overview
+
 If your commerce backend is Magento or Mage-OS, we recommend running it in the same cluster as the storefront, behind one domain. See [deploy Magento to Kubernetes](/docs/guides/platforms/magento.md#deploy-to-kubernetes) or [deploy Mage-OS to Kubernetes](/docs/guides/platforms/mage-os.md#deploy-to-kubernetes).
 
 ## Prerequisites
 
 - A storefront with a `Dockerfile` from the [Docker guide](/docs/guides/deployment/hosting/docker.md).
-- The setup in [server-side rendering and prerendering](/docs/guides/deployment/rendering.md): server route render modes and allowed hosts.
+- The setup in the [server rendering guide](/docs/guides/deployment/rendering.md): server route render modes and allowed hosts.
 - `kubectl` access to a cluster.
 - A container registry that the cluster can pull images from.
 - A [Gateway API](https://gateway-api.sigs.k8s.io/) implementation in the cluster, with a gateway that terminates TLS for your domain. To check, list the gateways with `kubectl get gateways -A`. This guide routes traffic with the Gateway API. An Ingress works too, but this guide doesn't cover it.
 
 ## Connect a commerce backend
 
-The storefront's deployment only runs the storefront. Your commerce backend, such as Magento or Shopify, runs in the cluster or elsewhere, and the browser has to reach its API. The driver is the part of Daffodil that calls that API. `ng add` sets it up in `src/app/app.config.ts`. To set its URL, see your platform's guide: [Magento](/docs/guides/platforms/magento.md#point-the-driver-at-production), [Mage-OS](/docs/guides/platforms/mage-os.md#point-the-driver-at-production), or [Shopify](/docs/guides/platforms/shopify.md#point-the-driver-at-your-store). See [drivers](/docs/guides/essentials/drivers.md) for how drivers work.
+The storefront's deployment only runs the storefront. Your commerce backend, such as Magento or Shopify, runs in the cluster or elsewhere. The [driver](/docs/guides/essentials/drivers.md) in `src/app/app.config.ts` calls its API. To set the driver's URL, see your platform's guide: [Magento](/docs/guides/platforms/magento.md#point-the-driver-at-production), [Mage-OS](/docs/guides/platforms/mage-os.md#point-the-driver-at-production), or [Shopify](/docs/guides/platforms/shopify.md#point-the-driver-at-your-store).
 
-The driver's configuration is compiled into both the browser and the server code when you build the image. The deployment's environment variables can't change it. Decide the following before you build:
+> [!IMPORTANT]
+> The driver's configuration is compiled into the image when you build it. The deployment's environment variables can't change it, so decide the URLs and render modes below before you build.
 
-- The URL the browser calls.
-- The URL the server calls during server-side rendering.
-- The render mode of each page that calls the commerce backend.
+### Choose how the browser reaches the API
 
-Use one of these approaches:
-
-- Configure the driver with the commerce backend's absolute HTTPS URL, and allow your storefront's domain in the commerce backend's CORS settings.
-- If the commerce backend runs in the cluster, route its API path, such as `/graphql`, on your storefront's domain to it with the gateway. See [route the commerce backend's API](#route-the-commerce-backends-api).
-- Proxy the commerce backend's API path in `src/server.ts` before the Angular request handler. See [proxy from the Node.js server](/docs/guides/deployment/cors.md#proxy-from-the-nodejs-server).
+| Approach | How |
+| --- | --- |
+| Call the commerce backend directly | Configure the driver with the commerce backend's absolute HTTPS URL. Allow your storefront's domain in the commerce backend's CORS settings. |
+| Route through the gateway | If the commerce backend runs in the cluster, route its API path, such as `/graphql`, on your storefront's domain to it. See [route the commerce backend's API](#route-the-commerce-backends-api). |
+| Proxy from the storefront's server | Proxy the API path in `src/server.ts` before the Angular request handler. See [proxy from the Node.js server](/docs/guides/deployment/cors.md#proxy-from-the-nodejs-server). |
 
 See [CORS](/docs/guides/deployment/cors.md) to choose between them.
 
-With the gateway or a proxy, point the driver at `/graphql` in the browser, and straight at the commerce backend on the server. If the commerce backend runs in the cluster, use its service's in-cluster URL, such as `http://my-backend/graphql`. That short URL only works when the commerce backend is in the same namespace as the storefront. Otherwise, use `http://my-backend.<namespace>.svc.cluster.local/graphql`. See [use different URLs on the server and in the browser](/docs/guides/deployment/cors.md#use-different-urls-on-the-server-and-in-the-browser).
+### Set the server's URL
+
+With the gateway or a proxy, point the driver at `/graphql` in the browser, and straight at the commerce backend on the server. See [use different URLs on the server and in the browser](/docs/guides/deployment/cors.md#use-different-urls-on-the-server-and-in-the-browser).
+
+If the commerce backend runs in the cluster, the server uses its service's in-cluster URL:
+
+| Commerce backend's namespace | URL |
+| --- | --- |
+| Same as the storefront | `http://my-backend/graphql` |
+| Different | `http://my-backend.<namespace>.svc.cluster.local/graphql` |
+
+### Render pages on the server
 
 The in-cluster URL only works inside the cluster. `docker build` runs `npm run build`, which prerenders pages by default, on a machine that can't reach it. Render the pages on the server instead. In `src/app/app.routes.server.ts`:
 
@@ -45,7 +57,7 @@ export const serverRoutes: ServerRoute[] = [
 ];
 ```
 
-To render cart, checkout, and account pages in the browser, add `RenderMode.Client` entries for them before the `**` entry. Only prerender a page if the build machine can reach a URL for the commerce backend. See [server-side rendering and prerendering](/docs/guides/deployment/rendering.md).
+To render cart, checkout, and account pages in the browser, add `RenderMode.Client` entries for them before the `**` entry. Only prerender a page if the build machine can reach a URL for the commerce backend. See the [rendering guide](/docs/guides/deployment/rendering.md).
 
 ## Build and push the image
 
@@ -125,7 +137,7 @@ The probes call the `/healthz` route that `ng add @daffodil/commerce` adds to `s
 
 ## Route the domain
 
-Create an `HTTPRoute` that sends your domain to the storefront's service. The following example attaches to a gateway named `web`. Replace `web` with the gateway in your cluster, which you can find with `kubectl get gateways -A`:
+Create an `HTTPRoute` that sends your domain to the storefront's service. The following example attaches to a gateway named `web`, and routes `www.example.com`. Replace them with the gateway in your cluster and your domain. To find the gateway, run `kubectl get gateways -A`. Save the route as `httproute.yaml`:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
@@ -147,21 +159,40 @@ spec:
           port: 80
 ```
 
-Save it as `httproute.yaml` and apply it with `kubectl apply -f httproute.yaml`. Use the same namespace as the deployment.
+Apply it in the same namespace as the deployment:
 
-If the gateway is in another namespace, add `namespace: <its namespace>` to the entry in `parentRefs`. By default, a gateway only accepts routes from its own namespace, so check that its listener's `allowedRoutes` includes your namespace.
+```bash
+kubectl apply -f httproute.yaml
+```
 
-The gateway forwards the `Host` header it receives, so `NG_ALLOWED_HOSTS` must contain every domain in the route's `hostnames`. Separate several domains with commas, for example `www.example.com,example.com`. The server combines this list with `allowedHosts` in `angular.json`. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
+> [!NOTE]
+> If the gateway is in another namespace, add `namespace: <its namespace>` to the entry in `parentRefs`. A gateway only accepts routes from its own namespace by default, so check that its listener's `allowedRoutes` includes your namespace.
 
-The gateway terminates TLS, and most gateways add `X-Forwarded-*` headers, such as `X-Forwarded-For` and `X-Forwarded-Proto`, to each request. Angular ignores these headers unless you trust them. For each one it doesn't trust, it logs a warning, `Received "x-forwarded-..." header but "trustProxyHeaders" was not set up to allow it`. Without a trusted `X-Forwarded-Proto`, it also builds the request URL with `http://`, so any canonical links or Open Graph URLs your app builds from the request URL use `http` instead of `https`. `NG_TRUST_PROXY_HEADERS` in the deployment lists the headers to trust. If the logs still show the warning, add the header it names to the list. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
+### Allow the domain
 
-If your gateway is backed by a cloud load balancer, the load balancer may run its own health checks against the pods, often on `/`. Point them at `/healthz`, which answers whatever `Host` header the check sends. On GKE, for example, set `requestPath` in a [`HealthCheckPolicy`](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/configure-gateway-resources).
+Angular only renders requests for domains you allow. Set `NG_ALLOWED_HOSTS` in the deployment to every domain in the route's `hostnames`, separated by commas, for example `www.example.com,example.com`. Angular combines this list with `allowedHosts` in `angular.json`. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
+
+### Trust the gateway's headers
+
+Most gateways add `X-Forwarded-*` headers, such as `X-Forwarded-For` and `X-Forwarded-Proto`, to each request. Angular ignores headers you don't trust. Without a trusted `X-Forwarded-Proto`, canonical links and Open Graph URLs that your app builds from the request URL use `http` instead of `https`.
+
+`NG_TRUST_PROXY_HEADERS` in the deployment lists the headers to trust. If the logs show the following warning, add the header it names to the list:
+
+```text
+Received "x-forwarded-..." header but "trustProxyHeaders" was not set up to allow it
+```
+
+### Point load balancer health checks at `/healthz`
+
+If a cloud load balancer backs your gateway, it may run its own health checks against the pods, often on `/`. Point them at `/healthz`, which answers whatever `Host` header the check sends. On GKE, for example, set `requestPath` in a [`HealthCheckPolicy`](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/configure-gateway-resources).
 
 ## Route the commerce backend's API
 
-The gateway routes to services in the cluster. If your commerce backend runs outside the cluster, use the `src/server.ts` proxy or CORS instead. See [connect a commerce backend](#connect-a-commerce-backend).
+The gateway can send the commerce backend's API path to its service, so the browser calls the API on your storefront's domain. This only works if the commerce backend runs in the cluster. Otherwise, use the `src/server.ts` proxy or CORS. See [connect a commerce backend](#connect-a-commerce-backend).
 
-If you route the commerce backend's API with the gateway, the gateway picks the longest matching path prefix, so `/graphql` requests go to the commerce backend and everything else goes to the storefront. Replace the `rules` in `httproute.yaml` with the following. Replace `my-backend` with the commerce backend's service, and `port` with that service's port. Then apply the file again:
+### Add the API route
+
+The following example sends `/graphql` to a service named `my-backend` on port `80`. Replace them with your commerce backend's service and port. Then replace the `rules` in `httproute.yaml` with it:
 
 ```yaml
   rules:
@@ -181,7 +212,26 @@ If you route the commerce backend's API with the gateway, the gateway picks the 
           port: 80
 ```
 
-If the commerce backend's service is in another namespace, add `namespace: <its namespace>` to its `backendRefs` entry. The Gateway API only allows that reference if a `ReferenceGrant` in the commerce backend's namespace allows routes from the storefront's namespace. Otherwise, `kubectl describe httproute storefront` shows `ResolvedRefs` as `False` with the reason `RefNotPermitted`. For example, replace `magento` with the commerce backend's namespace, and `default` with the storefront's:
+The gateway picks the longest matching path prefix, so `/graphql` requests go to the commerce backend, and everything else goes to the storefront. Apply the file again:
+
+```bash
+kubectl apply -f httproute.yaml
+```
+
+### Route more paths
+
+Some commerce backends need more paths than `/graphql`. For example, Magento and Mage-OS also serve product images and other files from `/media` and `/static`. Add a rule like the `/graphql` rule for each path.
+
+Magento and Mage-OS also need their base URLs set to your public domain, so that image URLs don't point at an internal host. For the paths to route and the base URL settings, see [Magento](/docs/guides/platforms/magento.md#serve-magento-and-the-storefront-from-one-domain) or [Mage-OS](/docs/guides/platforms/mage-os.md#serve-mage-os-and-the-storefront-from-one-domain).
+
+### Route to another namespace
+
+If the commerce backend's service is in another namespace than the storefront:
+
+1. Add `namespace: <its namespace>` to the commerce backend's `backendRefs` entry.
+2. Create a `ReferenceGrant` in the commerce backend's namespace that allows routes from the storefront's namespace.
+
+The following example allows routes from the `default` namespace to services in the `magento` namespace. Replace `magento` with the commerce backend's namespace, and `default` with the storefront's:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1beta1
@@ -199,19 +249,25 @@ spec:
       kind: Service
 ```
 
-Some commerce backends need more paths than `/graphql`. For example, Magento and Mage-OS also serve product images and other files from `/media` and `/static`. Add a rule like the `/graphql` rule for each path. They also need their base URLs set to your public domain, so that image URLs don't point at an internal host. For the paths to route and the base URL settings, see [Magento](/docs/guides/platforms/magento.md#serve-magento-and-the-storefront-from-one-domain) or [Mage-OS](/docs/guides/platforms/mage-os.md#serve-mage-os-and-the-storefront-from-one-domain).
+Without the `ReferenceGrant`, `kubectl describe httproute storefront` shows `ResolvedRefs` as `False`, with the reason `RefNotPermitted`.
 
 ## Cache pages
 
 To cache pages, run [Varnish](https://varnish-cache.org/) as its own deployment and service, and point the gateway's `/` rule at it instead of the storefront.
 
-Save the VCL from [put Varnish in front of the storefront](/docs/guides/deployment/caching.md#put-varnish-in-front-of-the-storefront) as `default.vcl`. Its backend's `.host = "storefront"` matches the service name in this guide. Change its `.port` to the storefront service's port, `"80"`. Then store the VCL in a ConfigMap:
+### Store the VCL
 
-```bash
-kubectl create configmap varnish-vcl --from-file=default.vcl
-```
+1. Save the VCL from [put Varnish in front of the storefront](/docs/guides/deployment/caching.md#put-varnish-in-front-of-the-storefront) as `default.vcl`. Its backend's `.host = "storefront"` already matches the service name in this guide.
+2. Change its `.port` to the storefront service's port, `"80"`.
+3. Store the VCL in a ConfigMap:
 
-Create a deployment and a service for the official `varnish` image, which reads its VCL from `/etc/varnish/default.vcl` and listens on port 80. Save the following as `varnish.yaml` and apply it with `kubectl apply -f varnish.yaml`:
+   ```bash
+   kubectl create configmap varnish-vcl --from-file=default.vcl
+   ```
+
+### Deploy Varnish
+
+The following example creates a deployment and a service for the official `varnish` image, which reads its VCL from `/etc/varnish/default.vcl` and listens on port 80. Save it as `varnish.yaml`:
 
 ```yaml
 apiVersion: apps/v1
@@ -254,25 +310,45 @@ spec:
       targetPort: 80
 ```
 
-In `httproute.yaml`, change the `/` rule's `backendRefs` to the Varnish service, and apply the file again:
+Apply it:
+
+```bash
+kubectl apply -f varnish.yaml
+```
+
+### Send traffic to Varnish
+
+In `httproute.yaml`, change the `/` rule's `backendRefs` to the Varnish service:
 
 ```yaml
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /
-      backendRefs:
-        - name: varnish
-          port: 80
+  - matches:
+      - path:
+          type: PathPrefix
+          value: /
+    backendRefs:
+      - name: varnish
+        port: 80
 ```
+
+Apply the file again:
+
+```bash
+kubectl apply -f httproute.yaml
+```
+
+Varnish passes the `Host` and `X-Forwarded-Proto` headers through to the storefront, so keep `NG_ALLOWED_HOSTS` and `NG_TRUST_PROXY_HEADERS` as they are.
 
 If you set up a load balancer health check for the storefront service, set one up for the `varnish` service too, on `/healthz`. Varnish passes the request through to the storefront.
 
-Varnish passes the `Host` and `X-Forwarded-Proto` headers through to the storefront, so keep `NG_ALLOWED_HOSTS` and `NG_TRUST_PROXY_HEADERS` as they are. Each Varnish replica keeps its own cache.
+### Set cache headers
 
-Without cache headers, Varnish caches a server-rendered page for its default lifetime of 2 minutes. Set a `Cache-Control` header on every route; see [set cache headers per route](/docs/guides/deployment/caching.md#set-cache-headers-per-route).
+Without cache headers, Varnish caches a server-rendered page for its default lifetime of 2 minutes. Set a `Cache-Control` header on every route. See [set cache headers per route](/docs/guides/deployment/caching.md#set-cache-headers-per-route).
 
-The pods don't pick up changes to the ConfigMap, because it's mounted with `subPath`. After you edit the VCL, update the ConfigMap and restart Varnish:
+Each Varnish replica keeps its own cache.
+
+### Update the VCL
+
+The pods don't pick up changes to the ConfigMap. After you edit the VCL, update the ConfigMap and restart Varnish:
 
 ```bash
 kubectl create configmap varnish-vcl --from-file=default.vcl --dry-run=client -o yaml | kubectl apply -f -
@@ -281,10 +357,34 @@ kubectl rollout restart deployment/varnish
 
 ## Verify the setup
 
-1. Check that the pods are ready with `kubectl get pods -l app=storefront`. Read the `STATUS` column. A `Running` pod with `0/1` under `READY` is failing its `/healthz` probe, so check that `src/server.ts` has the route from [deploy the storefront](#deploy-the-storefront). A missing route also shows up as a rising `RESTARTS` count or `CrashLoopBackOff`. `ImagePullBackOff` points to the registry name or a missing pull secret. For `CrashLoopBackOff`, check the logs with `kubectl logs -l app=storefront`.
-2. Check that the gateway accepted the route with `kubectl describe httproute storefront`. Under the parent's status, the `Accepted` and `ResolvedRefs` conditions should be `True`.
-3. Open `https://www.example.com` and confirm that the storefront loads.
-4. If pages return `400 Bad Request`, add the domain to `NG_ALLOWED_HOSTS`. The pod logs, from `kubectl logs -l app=storefront`, show `ERROR: Bad Request` for each rejected request.
+1. Check that the pods are ready:
+
+   ```bash
+   kubectl get pods -l app=storefront
+   ```
+
+   Each pod should show `Running` under `STATUS` and `1/1` under `READY`. If not, see [fix pod problems](#fix-pod-problems).
+
+2. Check that the gateway accepted the route:
+
+   ```bash
+   kubectl describe httproute storefront
+   ```
+
+   Under the parent's status, the `Accepted` and `ResolvedRefs` conditions should be `True`.
+
+3. Open `https://www.example.com` and confirm that the storefront loads. If pages return `400 Bad Request`, add the domain to `NG_ALLOWED_HOSTS`.
+
+### Fix pod problems
+
+To read the pod logs, run `kubectl logs -l app=storefront`.
+
+| What you see | Cause and fix |
+| --- | --- |
+| `Running`, but `0/1` under `READY` | The pod is failing its `/healthz` check. Check that `src/server.ts` has the route from [deploy the storefront](#deploy-the-storefront). |
+| A rising `RESTARTS` count, or `CrashLoopBackOff` | The `/healthz` route may be missing, or the server fails to start. Check the logs. |
+| `ImagePullBackOff` | Check the registry name in the image, and the pull secret. |
+| `ERROR: Bad Request` in the logs | A request's domain isn't in `NG_ALLOWED_HOSTS`. |
 
 ## Further reading
 
@@ -292,7 +392,7 @@ kubectl rollout restart deployment/varnish
 - [Mappia](https://www.mappia.io/): a Helm chart that runs Magento and Mage-OS in Kubernetes.
 - [Deploy Magento to Kubernetes](/docs/guides/platforms/magento.md#deploy-to-kubernetes): run Magento and the storefront in one cluster.
 - [Deploy Mage-OS to Kubernetes](/docs/guides/platforms/mage-os.md#deploy-to-kubernetes): run Mage-OS and the storefront in one cluster.
-- [Server-side rendering and prerendering](/docs/guides/deployment/rendering.md): choose how pages render, and configure allowed hosts.
+- [Server rendering](/docs/guides/deployment/rendering.md): choose how pages render, and configure allowed hosts.
 - [Caching](/docs/guides/deployment/caching.md): how to cache your storefront's pages.
 
 ## Get help

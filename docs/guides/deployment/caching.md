@@ -1,12 +1,14 @@
 # Caching
 
-A deployed Daffodil storefront has three kinds of responses you can cache:
+This guide covers caching for a deployed Daffodil storefront, and then shows how to put [Varnish](https://varnish-cache.org/) in front of it.
 
-- The static files of the browser build: JavaScript, CSS, fonts, and images.
-- The HTML that server-side rendering (SSR) or prerendering produces.
-- The responses of your platform's API.
+## Overview
 
-This guide covers each one, and then shows how to put [Varnish](https://varnish-cache.org/) in front of a storefront.
+A deployed storefront has three kinds of responses you can cache:
+
+- [Static files](#static-files) of the browser build: JavaScript, CSS, fonts, and images.
+- [Server-rendered HTML](#server-rendered-html) that server-side rendering (SSR) or prerendering produces.
+- [Platform API responses](#platform-api-responses).
 
 ## Static files
 
@@ -16,20 +18,21 @@ The Angular CLI adds a content hash to the names of the JavaScript and CSS files
 Cache-Control: public, max-age=31536000, immutable
 ```
 
-Files in `public/` keep their names between builds. Give them a shorter lifetime, or add a version to their names yourself. The Express server that `ng new` generates serves every static file with a one-year `maxAge`, so change it if your `public/` files change between deployments.
+Files in `public/` keep their names between builds. Give them a shorter lifetime, or add a version to their names yourself.
+
+> [!NOTE]
+> The server that `ng new` generates in `src/server.ts` serves every static file, including `public/` files, with a one-year `maxAge`. Change it if your `public/` files change between deployments.
 
 ## Server-rendered HTML
 
 ### Server-rendered pages are anonymous
 
-Daffodil keeps the visitor's cart and customer session in the browser. Requests for pages don't carry them, so the server never knows which cart or customer a request belongs to. It renders the anonymous version of every page, and the browser loads the cart and the customer after hydration.
-
-This has the following consequences for caching:
+Daffodil keeps the visitor's cart and customer session in the browser. The server renders the anonymous version of every page, and the browser loads the cart and the customer afterward. This means:
 
 - **The same URL renders the same HTML for every visitor.** That makes server-rendered catalog pages, such as the home page, category pages, product pages, and CMS pages, good candidates for a shared cache.
 - **Cookies don't change the HTML.** Daffodil doesn't read cookies, so a cache can ignore them for page requests. If your own code reads cookies or request headers during SSR, that's no longer true. See [what can make pages vary](#what-can-make-pages-vary).
 - **Customer-specific pages gain nothing from SSR.** The server can only render an empty cart, checkout, or account page. Render those routes in the browser with `RenderMode.Client`. See [rendering modes](/docs/guides/deployment/rendering.md#rendering-modes).
-- **Customer-specific parts of a page appear after hydration.** For example, the cart item count in the header is empty in the HTML. Reserve space for these elements so the layout doesn't shift.
+- **Customer-specific parts of a page appear after the page loads.** For example, the cart item count in the header is empty in the HTML. Reserve space for these elements so the layout doesn't shift.
 
 ### Set cache headers per route
 
@@ -54,9 +57,10 @@ export const serverRoutes: ServerRoute[] = [
 ];
 ```
 
-`max-age=0` makes browsers check for a new page on each visit, while `s-maxage` applies only to shared caches such as a CDN or Varnish. Adjust the routes to match your app.
+`max-age=0` makes browsers check for a new page on each visit. `s-maxage` applies only to shared caches, such as a CDN or Varnish. Adjust the routes to match your app.
 
-Without cache headers, most CDNs and Varnish don't cache HTML, or cache it for a default lifetime you didn't choose. Set the header explicitly, even if the value is `no-store`.
+> [!IMPORTANT]
+> Set a `Cache-Control` header on every route, even if the value is `no-store`. Without one, most CDNs and Varnish don't cache HTML, or cache it for a default lifetime you didn't choose.
 
 ### What can make pages vary
 
@@ -75,12 +79,12 @@ A shared cache must store a separate copy of a page for each variation of its HT
 
 ### Keep cached pages fresh
 
-Daffodil doesn't purge caches for you. When a price or product changes on your platform, cached pages keep the old content until they expire. Your platform may purge its own caches, but it doesn't purge the HTML of your storefront.
+When a price or product changes on your platform, cached pages keep the old content until they expire. Daffodil doesn't purge your storefront's cache, and neither does your platform. Choose one of these approaches:
 
-Choose one of the following approaches:
-
-- **Short lifetimes.** Keep `s-maxage` short, and use `stale-while-revalidate` so visitors rarely wait for a render. This is the simplest approach.
-- **Purge on change.** Send purge requests from your platform when catalog data changes, for example from a custom platform extension or an integration. You need to map each change to the URLs it affects.
+| Approach | How |
+| --- | --- |
+| Short lifetimes | Keep `s-maxage` short, and use `stale-while-revalidate` so visitors rarely wait for a render. This is the simplest approach. |
+| Purge on change | Send purge requests from your platform when catalog data changes, for example from a custom platform extension or an integration. You need to map each change to the URLs it affects. |
 
 Cached HTML also carries stale data into the browser. Angular's HTTP transfer cache, which `provideClientHydration` turns on by default, embeds the server's `GET` responses in the page, and the browser reuses them instead of fetching again. Some drivers can embed their own client cache the same way, such as the Magento driver with `withDaffDriverMagentoTransferState`. A page that is five minutes old shows five-minute-old prices and stock until the app fetches that data again.
 
@@ -88,10 +92,10 @@ The cart and checkout always load from the platform in the browser, so customers
 
 ## Platform API responses
 
-Your platform's API has its own cache, which the platform runs. Drivers send requests in a way that lets that cache work, for example by sending cacheable GraphQL queries as `GET` requests. Let the platform's cache handle API responses.
+Your platform's API has its own cache, which the platform runs. Drivers send requests in a way that lets that cache work, for example by sending cacheable GraphQL queries as `GET` requests. Let the platform's cache handle API responses, and send API requests around your storefront's cache or through it without caching.
 
 > [!WARNING]
-> Don't cache your platform's API responses in the storefront's own cache layer, such as the Varnish instance or CDN in front of your storefront. API responses can belong to one customer, such as their cart, orders, or customer-group prices. A cache that doesn't vary responses exactly the way the platform does will serve one customer's data to another. Route API requests around your storefront's cache, or pass them through it without caching.
+> Don't cache API responses in the Varnish instance or CDN in front of your storefront. It can serve one customer's cart, orders, or prices to another.
 
 See the guide for your platform:
 
@@ -137,14 +141,17 @@ sub vcl_backend_response {
 }
 ```
 
-Keep the following in mind:
+To run this configuration next to the storefront, see [add Varnish](/docs/guides/deployment/hosting/docker.md#add-varnish) in the Docker guide, or [cache pages](/docs/guides/deployment/hosting/kubernetes.md#cache-pages) in the Kubernetes guide.
 
-- Varnish uses `s-maxage`, then `max-age`, from the storefront's `Cache-Control` header to decide how long to keep a response, and `stale-while-revalidate` to decide how long to serve it stale.
-- The VCL above doesn't override Varnish's built-in `vcl_backend_response` logic, which doesn't cache responses that set cookies or send `private`, `no-cache`, or `no-store`.
-- Varnish forwards the `Host` header it receives. Your storefront's allowed hosts must include your public domain. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
-- Varnish doesn't terminate TLS. Put a TLS proxy or load balancer in front of it.
+### What Varnish caches
 
-The [Docker guide](/docs/guides/deployment/hosting/docker.md#add-varnish) shows how to run this configuration next to the storefront.
+- **How long:** Varnish keeps a response for its `s-maxage`, or its `max-age` if there's no `s-maxage`. It serves a stale copy for the `stale-while-revalidate` time.
+- **What it skips:** Varnish doesn't cache responses that set cookies, or that send `private`, `no-cache`, or `no-store`.
+
+### Before you deploy
+
+- **Allow your domain.** Varnish forwards the `Host` header it receives, so your storefront's allowed hosts must include your public domain. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
+- **Add TLS.** Varnish doesn't handle HTTPS. Put a TLS proxy or load balancer in front of it.
 
 ## Get help
 

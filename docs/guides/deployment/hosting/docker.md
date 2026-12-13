@@ -6,7 +6,7 @@ This guide packages a Daffodil storefront with server-side rendering (SSR) into 
 
 - An Angular app with SSR and Daffodil. To create one, follow [getting started](/docs/guides/getting-started.md).
 - [Docker](https://docs.docker.com/get-started/get-docker/).
-- The setup in [server-side rendering and prerendering](/docs/guides/deployment/rendering.md): server route render modes and allowed hosts.
+- The setup in the [server rendering guide](/docs/guides/deployment/rendering.md): server route render modes and allowed hosts.
 
 The examples use a project named `my-project`. Replace it with your project's name, which is also the folder that `ng build` creates under `dist/`. See [what you deploy](/docs/guides/deployment/overview.md#what-you-deploy).
 
@@ -48,17 +48,20 @@ The Dockerfile has three stages:
 
 1. `build` installs every dependency and builds the app with the build configuration in `CONFIGURATION`, which defaults to `production`.
 2. `dependencies` installs only production dependencies.
-3. The final stage copies the build output and the production dependencies, and runs the server as the unprivileged `node` user.
+3. The final stage copies the build output and the production dependencies, and runs the server as the unprivileged `node` user. It doesn't contain your source code, development dependencies, or the Angular CLI.
 
-`npm run build` also prerenders pages. A prerendered page that fetches data calls your commerce backend from the `build` stage, where `localhost` is the build container, not your machine. If the build can't reach your commerce backend, render those pages with `RenderMode.Server` instead. See [rendering modes](/docs/guides/deployment/rendering.md#rendering-modes) and [connect a commerce backend](#connect-a-commerce-backend).
+> [!IMPORTANT]
+> `npm run build` also prerenders pages, from inside the `build` stage. There, `localhost` is the build container, not your machine. If the build can't reach your commerce backend, render pages that fetch data with `RenderMode.Server`. See [rendering modes](/docs/guides/deployment/rendering.md#rendering-modes) and [connect a commerce backend](#connect-a-commerce-backend).
 
-`NODE_VERSION` defaults to the current Node.js LTS release. If your Angular version doesn't support that release (see Angular's [version compatibility](https://angular.dev/reference/versions)), pass another one with `--build-arg NODE_VERSION=<version>`, for example `22`.
+### Change the defaults
 
-The Dockerfile uses npm. If you use another package manager, change the install commands and the lockfile name.
+| Default | How to change it |
+| --- | --- |
+| Node.js version: the current LTS release | If your Angular version doesn't support it (see Angular's [version compatibility](https://angular.dev/reference/versions)), pass another with `--build-arg NODE_VERSION=<version>`, for example `22`. |
+| Package manager: npm | Change the install commands and the lockfile name. |
+| Health check: every 2 seconds while the server starts | `--start-interval` needs Docker Engine 25 or later. Remove it to use Docker's default of 30 seconds. The check calls the `/healthz` route. See [add a health check route](#add-a-health-check-route). |
 
-The `HEALTHCHECK` options check the server every 2 seconds while it starts, instead of waiting 30 seconds for the first check. `--start-interval` needs Docker Engine 25 or later. The health check calls the `/healthz` route. See [add a health check route](#add-a-health-check-route).
-
-The final image doesn't contain your source code, development dependencies, or the Angular CLI.
+### Ignore local files
 
 Create a `.dockerignore` file next to the `Dockerfile`, so that local build output, dependencies, and secrets don't end up in the build:
 
@@ -72,124 +75,148 @@ dist
 
 ## Add a health check route
 
-The `HEALTHCHECK` calls the `/healthz` route that `ng add @daffodil/commerce` adds to `src/server.ts`. To check that you have it, search `src/server.ts` for `/healthz`. If `ng add` can't add the route, it prints `Could not add a /healthz route`. If you added Daffodil with an older version of `ng add`, the route may also be missing.
+The `HEALTHCHECK` calls the `/healthz` route that `ng add @daffodil/commerce` adds to `src/server.ts`. To check that you have it, search `src/server.ts` for `/healthz`. The route may be missing if `ng add` printed `Could not add a /healthz route`, or if you added Daffodil with an older version of `ng add`.
 
-Without the route, the health check fails, and the container stays `unhealthy`. If you run Varnish with Docker Compose (see [add Varnish](#add-varnish)), Compose never starts it. To add the route yourself, put it before the `app.use` that calls `angularApp.handle`:
+Without the route, the container stays `unhealthy`, and Docker Compose never starts [Varnish](#add-varnish).
+
+The following example adds the route. Put it before the `app.use` that calls `angularApp.handle`, so that health checks work whatever host name they use:
 
 ```ts
 app.get('/healthz', (_req, res) => {
-	res.set('Cache-Control', 'no-store').send('ok');
+  res.set('Cache-Control', 'no-store').send('ok');
 });
 ```
 
-The route runs before the Angular request handler, so health checks work whatever host name they use.
+## Connect a commerce backend
+
+The container only runs the storefront. Your commerce backend, such as Magento or Shopify, runs elsewhere. The [driver](/docs/guides/essentials/drivers.md) calls its API. To set the driver's URL, see your platform's guide: [Magento](/docs/guides/platforms/magento.md#point-the-driver-at-production), [Mage-OS](/docs/guides/platforms/mage-os.md#point-the-driver-at-production), or [Shopify](/docs/guides/platforms/shopify.md#point-the-driver-at-your-store).
+
+> [!IMPORTANT]
+> The driver's URLs are compiled into the image when you build it. Set them before you build.
+
+### Choose how the browser reaches the API
+
+| Approach | How |
+| --- | --- |
+| Call the commerce backend directly | Configure the driver with the commerce backend's absolute HTTPS URL. Allow your storefront's domains in the commerce backend's CORS settings. |
+| Proxy from the storefront's server | Proxy the API path, such as `/graphql`, in `src/server.ts` before the Angular request handler. See [proxy from the Node.js server](/docs/guides/deployment/cors.md#proxy-from-the-nodejs-server). |
+
+See [CORS](/docs/guides/deployment/cors.md) to choose between them.
+
+### Set the server's URL
+
+During server-side rendering, the storefront's server calls the commerce backend from inside the container. With a proxy, point the driver at `/graphql` in the browser, and straight at the commerce backend on the server. See [use different URLs on the server and in the browser](/docs/guides/deployment/cors.md#use-different-urls-on-the-server-and-in-the-browser).
+
+Inside the container, `localhost` is the container itself, not your machine. To test against a commerce backend outside the container, the server uses one of these URLs:
+
+| Commerce backend runs | URL |
+| --- | --- |
+| On your machine, with Docker Desktop | `http://host.docker.internal/graphql` |
+| On your machine, with Linux | `http://host.docker.internal/graphql`. Also add `--add-host=host.docker.internal:host-gateway` to `docker run`, or the same entry under `extra_hosts` in Compose. |
+| As a service in the same Compose file | The service's name, such as `http://magento/graphql` |
+
+These host names only work inside containers. Give the browser a URL it can reach.
 
 ## Build and run the image
 
-The URLs your driver calls, in the browser and on the server, are compiled into the image. Set them before you build. See [connect a commerce backend](#connect-a-commerce-backend).
+### Check the build locally
 
-Build the app locally first, and fix any compilation or budget errors before you build the image. Errors are easier to read outside Docker.
+Build the app outside Docker first, and fix any compilation or budget errors. They're easier to read outside Docker.
 
 ```bash
 npm run build
 ```
 
-If the build fails with a budget error and your app started from the demo that `ng add` installs, raise the budget. The demo is larger than the default bundle budget of a new Angular app. In `angular.json`, under `projects.my-project.architect.build.configurations.production.budgets`, change the entry with `"type": "initial"`:
+If your app started from the demo that `ng add` installs, the build may fail with a budget error. The demo is larger than a new Angular app's default bundle budget. The following example raises the budget. In `angular.json`, under `projects.my-project.architect.build.configurations.production.budgets`, change the entry with `"type": "initial"`:
 
 ```json
 {
-	"type": "initial",
-	"maximumWarning": "2MB",
-	"maximumError": "3MB"
+  "type": "initial",
+  "maximumWarning": "2MB",
+  "maximumError": "3MB"
 }
 ```
 
-Build the image:
+### Build and run
 
-```bash
-docker build -t my-storefront .
-```
+1. Build the image:
 
-Run it, and pass the host names you'll use to reach it in `NG_ALLOWED_HOSTS`:
+   ```bash
+   docker build -t my-storefront .
+   ```
 
-```bash
-docker run --rm -p 4000:4000 -e NG_ALLOWED_HOSTS=localhost my-storefront
-```
+2. Run it. Pass the host names you'll use to reach it in `NG_ALLOWED_HOSTS`:
 
-`NG_ALLOWED_HOSTS` adds to the hosts in `angular.json`, so you don't have to rebuild the image to change host names. Use it for hosts that differ per environment, such as `localhost` for local testing or a staging domain. Don't include `localhost` in production.
+   ```bash
+   docker run --rm -p 4000:4000 -e NG_ALLOWED_HOSTS=localhost my-storefront
+   ```
 
-Open `http://localhost:4000`. If the page returns `400 Bad Request`, the host in your browser's address bar isn't in the allowed hosts. `localhost` and `127.0.0.1` are different hosts. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
+3. Open `http://localhost:4000`.
+
+If the page returns `400 Bad Request`, the host in your browser's address bar isn't allowed. `localhost` and `127.0.0.1` are different hosts. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
 
 ## Configure the container
 
-| Variable                 | Purpose                                                                                                                                                                                              |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PORT`                   | The port the server listens on. The image sets it to `4000`.                                                                                                                                         |
-| `NG_ALLOWED_HOSTS`       | Comma-separated host names that the server renders pages for, in addition to those in `angular.json`.                                                                                                |
+The container reads these variables when it starts, so you can change them without rebuilding the image:
+
+| Variable | Purpose |
+| --- | --- |
+| `PORT` | The port the server listens on. The image sets it to `4000`. |
+| `NG_ALLOWED_HOSTS` | Comma-separated host names that the server renders pages for, in addition to those in `angular.json`. Use it for hosts that differ per environment, such as a staging domain. Don't include `localhost` in production. |
 | `NG_TRUST_PROXY_HEADERS` | Comma-separated proxy headers to trust, such as `x-forwarded-host,x-forwarded-proto`, when a load balancer or proxy runs in front of the container. The forwarded host must also be an allowed host. |
 
-These variables are read when the server starts, so host names and proxy headers are runtime settings. The backend URL of your Daffodil [driver](/docs/guides/essentials/drivers.md), the part that calls your commerce backend's API, is compiled into the app, so it's a build-time setting. Build one image per environment.
+### Use a different commerce backend per environment
 
-To use a different backend URL per environment, create environment files with `ng generate environments`, and add a build configuration for each environment in `angular.json`, such as `staging`. See Angular's [guide to configuring application environments](https://angular.dev/tools/cli/environments). Then pass the configuration name when you build the image:
+The driver's URL is compiled into the image, so build one image per environment:
 
-```bash
-docker build --build-arg CONFIGURATION=staging -t my-storefront:staging .
-```
+1. Create environment files with `ng generate environments`. See Angular's [guide to configuring application environments](https://angular.dev/tools/cli/environments).
+2. Add a build configuration for each environment in `angular.json`, such as `staging`.
+3. Pass the configuration name when you build the image:
 
-## Connect a commerce backend
-
-The container only runs the storefront. Your commerce backend, such as Magento or Shopify, runs elsewhere, and the browser has to reach its API. The driver is the part of Daffodil that calls that API. To set its URL, see your platform's guide: [Magento](/docs/guides/platforms/magento.md#point-the-driver-at-production), [Mage-OS](/docs/guides/platforms/mage-os.md#point-the-driver-at-production), or [Shopify](/docs/guides/platforms/shopify.md#point-the-driver-at-your-store). See [drivers](/docs/guides/essentials/drivers.md) for how drivers work.
-
-Use one of these approaches:
-
-- Configure the driver with the backend's absolute HTTPS URL, and allow your storefront's domains in the backend's CORS settings.
-- Proxy the backend's API path, such as `/graphql`, in `src/server.ts` before the Angular request handler, so the browser calls it on your storefront's domain. See [proxy from the Node.js server](/docs/guides/deployment/cors.md#proxy-from-the-nodejs-server).
-
-See [CORS](/docs/guides/deployment/cors.md) to choose between them. With a proxy, use `isPlatformServer` to point the driver straight at the backend during SSR. See [use different URLs on the server and in the browser](/docs/guides/deployment/cors.md#use-different-urls-on-the-server-and-in-the-browser).
-
-During server-side rendering, the storefront's server also calls the backend, from inside the container. There, `localhost` is the container itself, not your machine. If you test against a backend on your own machine, use a host name that reaches it from the container:
-
-- On Docker Desktop, use `host.docker.internal`.
-- On Linux, add `--add-host=host.docker.internal:host-gateway` to `docker run`, or the same entry under `extra_hosts` in Compose. Then use `host.docker.internal`.
-- If the backend runs as a service in the same Compose file, use the service's name, such as `http://magento/graphql`.
-
-These host names only work inside containers, not in the browser. Use them for the server's URL, and give the browser a URL it can reach. See [use different URLs on the server and in the browser](/docs/guides/deployment/cors.md#use-different-urls-on-the-server-and-in-the-browser).
+   ```bash
+   docker build --build-arg CONFIGURATION=staging -t my-storefront:staging .
+   ```
 
 ## Add Varnish
 
-To cache pages in front of the storefront, run [Varnish](https://varnish-cache.org/) as a second container. Save the Varnish configuration (VCL) from the [caching guide](/docs/guides/deployment/caching.md#put-varnish-in-front-of-the-storefront) as `default.vcl`, and create a `compose.yaml`:
+To cache pages in front of the storefront, run [Varnish](https://varnish-cache.org/) as a second container.
 
-```yaml
-services:
-  storefront:
-    build: .
-    environment:
-      # For local testing only. Use your real domains in production.
-      NG_ALLOWED_HOSTS: localhost
-      NG_TRUST_PROXY_HEADERS: x-forwarded-for
+1. Save the Varnish configuration (VCL) from the [caching guide](/docs/guides/deployment/caching.md#put-varnish-in-front-of-the-storefront) as `default.vcl`.
+2. Create a `compose.yaml`. The following example runs the storefront and Varnish, and starts Varnish once the storefront's health check passes:
 
-  varnish:
-    image: varnish:7
-    depends_on:
-      storefront:
-        condition: service_healthy
-    ports:
-      - '8080:80'
-    volumes:
-      - ./default.vcl:/etc/varnish/default.vcl:ro
-```
+   ```yaml
+   services:
+     storefront:
+       build: .
+       environment:
+         # For local testing only. Use your real domains in production.
+         NG_ALLOWED_HOSTS: localhost
+         NG_TRUST_PROXY_HEADERS: x-forwarded-for
 
-Varnish adds an `X-Forwarded-For` header to every request it forwards. `NG_TRUST_PROXY_HEADERS` lets the storefront accept it. Without it, the storefront logs a `Received "x-forwarded-for" header but "trustProxyHeaders" was not set up to allow it` warning on every server-rendered page.
+     varnish:
+       image: varnish:7
+       depends_on:
+         storefront:
+           condition: service_healthy
+       ports:
+         - '8080:80'
+       volumes:
+         - ./default.vcl:/etc/varnish/default.vcl:ro
+   ```
 
-Start both containers:
+3. Start both containers:
 
-```bash
-docker compose up --build
-```
+   ```bash
+   docker compose up --build
+   ```
 
-Compose starts Varnish once the storefront's health check passes. Open `http://localhost:8080`. Varnish forwards the request to the `storefront` service, which the VCL names as its backend. Check the `Age` response header on a second request to see whether Varnish served the page from its cache.
+4. Open `http://localhost:8080`. On a second request, check the `Age` response header to see whether Varnish served the page from its cache.
 
-Angular's server doesn't set a `Cache-Control` header on rendered pages. Without one, Varnish caches a server-rendered page for its default lifetime of 2 minutes. The VCL also lets Varnish serve a stale page for up to a day after that while it fetches a fresh copy. Set a `Cache-Control` header on every route; see [set cache headers per route](/docs/guides/deployment/caching.md#set-cache-headers-per-route).
+Varnish adds an `X-Forwarded-For` header to every request. `NG_TRUST_PROXY_HEADERS` lets the storefront accept it. Without it, the storefront logs a warning on every server-rendered page.
+
+### Set cache headers
+
+Without a `Cache-Control` header, Varnish caches a server-rendered page for 2 minutes. The VCL also lets Varnish serve a stale page for up to a day while it fetches a fresh copy. Set a `Cache-Control` header on every route. See [set cache headers per route](/docs/guides/deployment/caching.md#set-cache-headers-per-route).
 
 ## Get help
 
