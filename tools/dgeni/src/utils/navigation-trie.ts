@@ -1,6 +1,6 @@
 import { DaffNavDoc } from '@daffodil/docs-utils';
 
-import { capitalize } from './capitalize';
+import { humanize } from './humanize';
 import { sortedArrayInsert } from './sorted-array-insert';
 import { absolutifyPaths } from '../processors/absolutify-paths';
 
@@ -113,7 +113,7 @@ export class NavigationTrie<T extends DaffNavDoc = DaffNavDoc> {
         ...doc,
         id,
         // Folders have no title of their own, so derive one from the folder name, e.g. `developer-tools` becomes `Developer tools`.
-        title: capitalize(id.replace(/-/g, ' ')),
+        title: humanize(id),
       });
       this.appendChild(child);
     } else if (child && child.children.length === 0) {
