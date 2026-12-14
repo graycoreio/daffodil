@@ -17,6 +17,7 @@ import {
   provideDaffCartCouponDriver,
   daffCartDriverProvideFreePaymentMethod,
 } from '@daffodil/cart/driver';
+import { daffProviderFeatureProviders } from '@daffodil/core';
 
 import { DaffMagentoCartAddressService } from './cart-address.service';
 import { DaffMagentoCartBillingAddressService } from './cart-billing-address.service';
@@ -29,6 +30,7 @@ import { DaffMagentoCartShippingAddressService } from './cart-shipping-address.s
 import { DaffMagentoCartShippingInformationService } from './cart-shipping-information.service';
 import { DaffMagentoCartShippingMethodsService } from './cart-shipping-methods.service';
 import { DaffMagentoCartService } from './cart.service';
+import { MagentoCartDriverFeature } from './feature';
 import { DaffMagentoBillingAddressInputTransformer } from './transforms/inputs/billing-address.service';
 import { DaffMagentoCartAddressInputTransformer } from './transforms/inputs/cart-address.service';
 import { DaffMagentoCartItemUpdateInputTransformer } from './transforms/inputs/cart-item-update.service';
@@ -45,8 +47,10 @@ import { DaffMagentoShippingAddressTransformer } from './transforms/outputs/ship
 
 /**
  * Provides the Magento implementations of the `@daffodil/cart/driver` interfaces.
+ *
+ * @param features Optional features, such as those exported by other packages as `withMagento*()`.
  */
-export const provideDaffCartMagentoDriver = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffCartMagentoDriver = (...features: Array<MagentoCartDriverFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideDaffCartDriver(DaffMagentoCartService),
   provideDaffCartItemDriver(DaffMagentoCartItemService),
   provideDaffCartAddressDriver(DaffMagentoCartAddressService),
@@ -82,4 +86,5 @@ export const provideDaffCartMagentoDriver = (): EnvironmentProviders => makeEnvi
       code: 'free',
     },
   }),
+  ...daffProviderFeatureProviders(features),
 ]);
