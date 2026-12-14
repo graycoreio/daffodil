@@ -8,3 +8,4 @@ export * from './interfaces/public_api';
 export * from './config/public_api';
 export * from './injection-tokens/public_api';
 export * from './models/public_api';
+export * from './feature';

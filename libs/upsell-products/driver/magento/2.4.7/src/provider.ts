@@ -4,11 +4,14 @@ import {
   inject,
 } from '@angular/core';
 
+import { daffProviderFeatureProviders } from '@daffodil/core';
 import { DaffProductDriverResponse } from '@daffodil/product/driver';
 import {
   DAFF_PRODUCT_MAGENTO_EXTRA_PRODUCT_PAGE_FRAGMENTS,
   DAFF_PRODUCT_MAGENTO_EXTRA_PRODUCT_PREVIEW_FRAGMENTS,
   DAFF_PRODUCT_MAGENTO_EXTRA_PRODUCT_RESPONSE_TRANSFORMS,
+  MagentoProductDriverFeature,
+  makeMagentoProductDriverFeature,
 } from '@daffodil/product/driver/magento/2.4.7';
 
 import { MagentoProductWithUpsell } from './models/product-with-upsell.interface';
@@ -16,9 +19,22 @@ import { magentoUpsellProductsFragment } from './queries/fragments/upsell-produc
 import { DaffMagentoUpsellProductsTransformers } from './transforms/product-response.service';
 
 /**
- * Provides the {@link magentoUpsellProductsFragment} and {@link DaffMagentoUpsellProductsTransformers}.
+ * Provides the upsell products fragment and transformer.
+ * A feature for {@link provideDaffProductMagentoDriver}.
+ *
+ * @example Providing the product driver with this feature
+ * ```ts
+ * import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
+ * import { withMagentoUpsellProducts } from '@daffodil/upsell-products/driver/magento/2.4.7';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffProductMagentoDriver(withMagentoUpsellProducts()),
+ *   ],
+ * };
+ * ```
  */
-export const provideDaffUpsellProductsMagentoDriver = (): EnvironmentProviders => makeEnvironmentProviders([
+export const withMagentoUpsellProducts = (): MagentoProductDriverFeature => makeMagentoProductDriverFeature([
   {
     provide: DAFF_PRODUCT_MAGENTO_EXTRA_PRODUCT_PAGE_FRAGMENTS,
     multi: true,
@@ -42,3 +58,10 @@ export const provideDaffUpsellProductsMagentoDriver = (): EnvironmentProviders =
     },
   },
 ]);
+
+/**
+ * Provides the {@link magentoUpsellProductsFragment} and {@link DaffMagentoUpsellProductsTransformers}.
+ *
+ * @deprecated in favor of {@link withMagentoUpsellProducts}, passed to {@link provideDaffProductMagentoDriver}: `provideDaffProductMagentoDriver(withMagentoUpsellProducts())`.
+ */
+export const provideDaffUpsellProductsMagentoDriver = (): EnvironmentProviders => makeEnvironmentProviders(daffProviderFeatureProviders([withMagentoUpsellProducts()]));
