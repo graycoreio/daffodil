@@ -5,4 +5,8 @@ export * from './selectors/public_api';
 export * from './helpers/public_api';
 
 export { DaffConfigurableProductStateModule } from './configurable-product-state.module';
-export { provideDaffProductConfigurableState } from './provider';
+export {
+  provideDaffProductConfigurableState,
+  withDaffProductConfigurable,
+} from './provider';
+export { DAFF_PRODUCT_CONFIGURABLE_STATE_MARKER } from './marker';

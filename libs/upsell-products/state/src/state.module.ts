@@ -12,7 +12,7 @@ import {
 /**
  * A module that provides the default reducers for the upsell product redux state.
  *
- * @deprecated in favor of {@link provideDaffUpsellProductsState} Deprecated in version 0.95.0. Will be removed in version 0.98.0.
+ * @deprecated in favor of {@link withDaffUpsellProducts}, passed to {@link provideDaffProductState}: `provideDaffProductState(withDaffUpsellProducts())`. Deprecated in version 0.95.0. Will be removed in version 0.98.0.
  */
 @NgModule({
   imports: [

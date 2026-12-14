@@ -1,41 +1,55 @@
 import { TestBed } from '@angular/core/testing';
+import { provideEffects } from '@ngrx/effects';
 import {
   provideStore,
   Store,
 } from '@ngrx/store';
 
-import { DAFF_PRODUCT_META_REDUCERS } from '@daffodil/product/state';
+import { provideDaffProductTestingDriver } from '@daffodil/product/driver/testing';
+import {
+  DAFF_PRODUCT_META_REDUCERS,
+  provideDaffProductState,
+} from '@daffodil/product/state';
 import {
   DAFF_UPSELL_PRODUCTS_STORE_FEATURE_KEY,
   daffUpsellProductsDedupeMetaReducer,
   DaffUpsellProductsReducersState,
 } from '@daffodil/upsell-products/state';
 
-import { provideDaffUpsellProductsState } from './provider';
 
-describe('@daffodil/upsell-products/state | provideDaffUpsellProductsState', () => {
-  let store: Store<{ [DAFF_UPSELL_PRODUCTS_STORE_FEATURE_KEY]: DaffUpsellProductsReducersState }>;
+import {
+  provideDaffUpsellProductsState,
+  withDaffUpsellProducts,
+} from './provider';
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideStore(),
-        provideDaffUpsellProductsState(),
-      ],
+[
+  { name: 'withDaffUpsellProducts', providers: () => [provideEffects(), provideDaffProductTestingDriver(), provideDaffProductState(withDaffUpsellProducts())]},
+  { name: 'provideDaffUpsellProductsState (deprecated)', providers: () => [provideDaffUpsellProductsState()]},
+].forEach(({ name, providers }) => {
+  describe(`@daffodil/upsell-products/state | ${name}`, () => {
+    let store: Store<{ [DAFF_UPSELL_PRODUCTS_STORE_FEATURE_KEY]: DaffUpsellProductsReducersState }>;
+
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [
+          provideStore(),
+          ...providers(),
+        ],
+      });
+
+      store = TestBed.inject(Store);
     });
 
-    store = TestBed.inject(Store);
-  });
+    it('should register the upsell products feature state', () => {
+      let state: DaffUpsellProductsReducersState;
+      store.select(DAFF_UPSELL_PRODUCTS_STORE_FEATURE_KEY).subscribe((s) => state = s);
 
-  it('should register the upsell products feature state', () => {
-    let state: DaffUpsellProductsReducersState;
-    store.select(DAFF_UPSELL_PRODUCTS_STORE_FEATURE_KEY).subscribe((s) => state = s);
+      expect(state).toBeDefined();
+      expect(state.upsellProducts).toBeDefined();
+    });
 
-    expect(state).toBeDefined();
-    expect(state.upsellProducts).toBeDefined();
-  });
-
-  it('should provide the dedupe meta reducer to the product feature', () => {
-    expect(TestBed.inject(DAFF_PRODUCT_META_REDUCERS)).toContain(daffUpsellProductsDedupeMetaReducer);
+    it('should provide the dedupe meta reducer to the product feature', () => {
+      expect(TestBed.inject(DAFF_PRODUCT_META_REDUCERS)).toContain(daffUpsellProductsDedupeMetaReducer);
+    });
   });
 });
