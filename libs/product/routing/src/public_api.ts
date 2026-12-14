@@ -7,3 +7,4 @@ export * from './effects/public_api';
 export * from './discrete-filter-params/public_api';
 export * from './module';
 export { provideDaffProductRouting } from './provider';
+export { DAFF_PRODUCT_ROUTING_MARKER } from './marker';
