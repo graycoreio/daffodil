@@ -180,7 +180,7 @@ export class AppModule {}
 Upon adding the code, load up the route and take a look at the Network Requests in your browser. You should see at least one request to your ecommerce systems's cart endpoint that attempts resolution.
 
 ### Configuration
-You can configure the route to which the `DaffResolvedCartGuard` navigates when an error occurs during resolution. See the [configuration guide](/libs/cart/guides/configuration.md) and the `resolution` key of `DaffCartStateConfiguration` for more information.
+You can configure the route to which the `DaffResolvedCartGuard` navigates when an error occurs during resolution. See the `resolution` key of `DaffCartStateConfiguration` for more information.
 
 ### Gotchas
 

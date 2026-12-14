@@ -22,10 +22,4 @@ npm install @daffodil/content monaco-editor --save
 ## See Also
 
 - [Content Schema](/libs/content/guides/schema.md) - Learn about schema structure
-- [Usage Guide](/libs/content/guides/usage.md) - Render schemas in your app
 
-## Prebuilt Integrations
-
-We have pre-built some integrations so that you don't have to integrate the visual editor yourself.
-
-- [Magento Integration](/libs/content/guides/drivers/magento.md) - Use with Magento backend

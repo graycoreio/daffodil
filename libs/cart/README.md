@@ -22,4 +22,4 @@ yarn add @daffodil/cart
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [State](/libs/cart/guides/state.md)          | Can be used with the models but also allow custom extensions to those models to be passed as generics                                              |
 | [Drivers](/libs/cart/guides/drivers.md)      | Sits on top of the driver layer                                                                                                                    |
-| [Extensions](/libs/cart/guides/extension.md) | Individual drivers can be overridden through driver injection tokens and custom extensions to models can be passed into the state layer's generics |
+| [Extensions](/libs/cart/guides/extensions.md) | Individual drivers can be overridden through driver injection tokens and custom extensions to models can be passed into the state layer's generics |
