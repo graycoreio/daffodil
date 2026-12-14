@@ -17,7 +17,7 @@ By default, `ng add` points the Shopify driver at a public demo store. The follo
 
 ### Create an access token
 
-The driver sends an access token in the `X-Shopify-Storefront-Access-Token` header of every request, from the browser and from the server. Use a public Storefront API access token, which Shopify designed for code that runs in the browser.
+The driver sends an access token with every request, from the browser and from the server. Use a public Storefront API access token, which Shopify designed for code that runs in the browser.
 
 1. Install the [Headless channel](https://apps.shopify.com/headless) in your Shopify admin, and create a storefront in it. You can also use a custom app.
 2. Give the storefront only the Storefront API access scopes your storefront needs, such as reading products and collections.
@@ -32,11 +32,15 @@ The Storefront API only returns products and collections that are published to t
 
 ### Create the navigation menu
 
-The Shopify navigation driver builds the storefront's navigation from the Shopify menu whose handle is `collections`. In your Shopify admin's menu settings, create a menu with the handle `collections`, and add the collections the storefront's navigation shows. Nest menu items to create submenus. The driver reads three levels by default.
+The Shopify navigation driver builds the storefront's navigation from the Shopify menu whose handle is `collections`. In your Shopify admin's menu settings:
+
+1. Create a menu with the handle `collections`.
+2. Add the collections that the storefront's navigation shows.
+3. Nest menu items to create submenus. The driver reads three levels by default.
 
 ### Point the driver at your store
 
-In `src/app/app.config.ts`, replace the demo store's domain and token with your own:
+The following example shows the Shopify providers in `src/app/app.config.ts`. Replace the demo store's domain and token with your own, and keep the other providers that `ng add` added:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -59,21 +63,29 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-Keep the other providers that `ng add` added.
+| Option | Value |
+| --- | --- |
+| `domain` | Your store's `myshopify.com` domain, with the protocol and without a path. The driver adds the Storefront API path, `/api/2025-01/graphql.json`, which also sets the Storefront API version. |
+| `accessToken` | The public access token from [create an access token](#create-an-access-token). |
 
-Set `domain` to your store's `myshopify.com` domain, with the protocol and without a path. The driver adds the Storefront API path, `/api/2025-01/graphql.json`, which also sets the Storefront API version. Shopify drivers aren't versioned, so you don't set a Shopify version in `angular.json`.
+Both options also accept a function that returns the value, for example to read it from your own configuration.
 
-`provideShopifyDriver` creates the Apollo client that every Shopify driver uses. `domain` and `accessToken` also accept functions that return the value, for example to read it from your own configuration.
+> [!NOTE]
+> Shopify drivers aren't versioned, so you don't set a Shopify version in `angular.json`.
 
 ### Run your storefront
 
-Start your storefront:
+1. Start your storefront:
 
-```bash
-npm start
-```
+   ```bash
+   npm start
+   ```
 
-Open `http://localhost:4200`. The navigation shows the items of your `collections` menu, and product pages show your store's products. If products are missing, check that they're published to the Headless channel.
+2. Open `http://localhost:4200`, and check that:
+   - The navigation shows the items of your `collections` menu.
+   - Product pages show your store's products.
+
+If products are missing, check that they're [published to the Headless channel](#publish-your-products).
 
 ## Deploy with Shopify
 
@@ -81,8 +93,8 @@ Shopify hosts the Storefront API, so you only deploy the storefront. Follow any 
 
 ## Further reading
 
-- [Shopify Caching](/libs/driver/guides/shopify.md#caching): how the Shopify driver works with Shopify's cache.
-- [Storefront Caching](/docs/guides/deployment/caching.md): how to cache your storefront's pages.
+- [Shopify caching](/libs/driver/guides/shopify.md#caching): how the Shopify driver works with Shopify's cache.
+- [Storefront caching](/docs/guides/deployment/caching.md): how to cache your storefront's pages.
 
 ## Get help
 
