@@ -33,10 +33,8 @@ import {
   isViewportContentShifted,
   sidebarViewportContentShift,
 } from './utils/content-shift';
-import {
-  DaffSidebarAnimationStates,
-  daffSidebarAnimations,
-} from '../animation/sidebar-animation';
+import { daffSidebarAnimations } from '../animation/sidebar-animation';
+import { DaffSidebarAnimationStates } from '../animation/sidebar-animation-state';
 import {
   DaffSidebarViewportAnimationStateWithParams,
   getSidebarViewportAnimationState,
@@ -60,6 +58,8 @@ import { DaffSidebarViewportBackdropComponent } from '../sidebar-viewport-backdr
  *    <div>Site content</div>
  * </daff-sidebar-viewport>
  * ```
+ *
+ * @deprecated in favor of `DaffViewportComponent` from `@daffodil/design/viewport`. Deprecated in version 0.96.0. Will be removed in version 1.0.0.
  */
 @Component({
   selector: 'daff-sidebar-viewport',

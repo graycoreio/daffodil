@@ -7,6 +7,7 @@ import {
   Component,
   signal,
   ChangeDetectionStrategy,
+  WritableSignal,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -17,10 +18,8 @@ import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
 import { provideMockStore } from '@ngrx/store/testing';
-import { BehaviorSubject } from 'rxjs';
 
 import {
-  DaffSidebarViewportComponent,
   DaffSidebarComponent,
   DaffSidebarModeEnum,
 } from '@daffodil/design/sidebar';
@@ -40,25 +39,23 @@ describe('DaffioSidebarViewportContainer', () => {
   let component: DaffioSidebarViewportContainer;
   let fixture: ComponentFixture<DaffioSidebarViewportContainer>;
 
-  let daffSidebarViewport: DaffSidebarViewportComponent;
   let daffSidebar: DaffSidebarComponent;
 
-  let activeRegistration: BehaviorSubject<DaffioSidebarRegistration>;
-  let mode: BehaviorSubject<DaffSidebarModeEnum>;
+  let activeRegistration: WritableSignal<DaffioSidebarRegistration>;
+  let mode: WritableSignal<DaffSidebarModeEnum>;
   let sidebarServiceSpy: jasmine.SpyObj<DaffioSidebarService>;
 
   beforeEach(waitForAsync(() => {
-    activeRegistration = new BehaviorSubject({
+    activeRegistration = signal({
       id: 'id',
     });
-    mode = new BehaviorSubject(DaffSidebarModeEnum.Over);
+    mode = signal(DaffSidebarModeEnum.Over);
     sidebarServiceSpy = jasmine.createSpyObj(
       'DaffioSidebarService',
       ['close'],
       {
-        activeRegistration$: activeRegistration,
-        mode$: mode,
-        isOpen: signal(false),
+        activeRegistration,
+        mode,
       },
     );
 
@@ -88,24 +85,23 @@ describe('DaffioSidebarViewportContainer', () => {
 
     fixture.detectChanges();
     daffSidebar = fixture.debugElement.query(By.css('daff-sidebar')).componentInstance;
-    daffSidebarViewport = fixture.debugElement.query(By.css('daff-sidebar-viewport')).componentInstance;
   });
 
   it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  describe('when the `daff-sidebar-viewport` emits `backdropClicked`', () => {
-    it('should call close', () => {
-      daffSidebarViewport.backdropClicked.emit();
+  it('should render the sidebar inside a `daff-viewport`', () => {
+    expect(fixture.debugElement.query(By.css('daff-viewport daff-sidebar')).componentInstance).toBe(daffSidebar);
+  });
 
-      expect(sidebarServiceSpy.close).toHaveBeenCalledWith();
-    });
+  it('should pass the mode to the sidebar', () => {
+    expect(daffSidebar.mode).toEqual(DaffSidebarModeEnum.Over);
   });
 
   describe('when there is a active registered component for the sidebar header', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
         header: TestComponent,
       });
@@ -120,7 +116,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when there is a active registered component for the sidebar header with a custom strategy', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
         header: TestComponent,
         headerStrategy: () => false,
@@ -136,7 +132,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when there is not a active registered component for the sidebar header', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
       });
       fixture.detectChanges();
@@ -150,7 +146,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when there is a active registered component for the sidebar footer', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
         footer: TestComponent,
       });
@@ -165,7 +161,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when there is a active registered component for the sidebar footer with a custom strategy', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
         footer: TestComponent,
         footerStrategy: () => false,
@@ -181,7 +177,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when there is not a active registered component for the sidebar footer', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
       });
       fixture.detectChanges();
@@ -195,7 +191,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when there is a active registered component for the sidebar body', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
         body: TestComponent,
       });
@@ -210,7 +206,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when there is not a active registered component for the sidebar body', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
       });
       fixture.detectChanges();
@@ -224,7 +220,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when the sidebar mode is side-fixed', () => {
     beforeEach(() => {
-      mode.next(DaffSidebarModeEnum.SideFixed);
+      mode.set(DaffSidebarModeEnum.SideFixed);
       fixture.detectChanges();
     });
 
@@ -241,7 +237,7 @@ describe('DaffioSidebarViewportContainer', () => {
 
   describe('when the sidebar mode is not side-fixed and there are named views for the header and footer', () => {
     beforeEach(() => {
-      activeRegistration.next({
+      activeRegistration.set({
         id: 'id',
         header: TestComponent,
         footer: TestComponent,
