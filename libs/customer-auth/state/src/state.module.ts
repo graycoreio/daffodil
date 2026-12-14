@@ -9,7 +9,7 @@ import {
 import { daffCustomerAuthReducerMap } from './reducers/public_api';
 
 /**
- * @deprecated in favor of {@link provideDaffCustomerAuthState} Deprecated in version 0.95.0. Will be removed in version 0.98.0.
+ * @deprecated in favor of {@link withDaffCustomerAuth}, passed to {@link provideDaffCustomerState}: `provideDaffCustomerState(withDaffCustomerAuth())`. Deprecated in version 0.95.0. Will be removed in version 0.98.0.
  */
 @NgModule({
   imports: [

@@ -9,10 +9,12 @@ import {
   provideState,
 } from '@ngrx/store';
 
+import { daffProviderFeatureProviders } from '@daffodil/core';
 import { daffComposeReducers } from '@daffodil/core/state';
 
 import { DaffCustomerAddressEffects } from './effects/address.effects';
 import { DaffCustomerEffects } from './effects/customer.effects';
+import { DaffCustomerStateFeature } from './feature';
 import { daffCustomerAddressReducer } from './reducers/address/public_api';
 import { daffCustomerAddressEntitiesReducer } from './reducers/address-entities/public_api';
 import { daffCustomerReducer } from './reducers/customer/reducer';
@@ -25,8 +27,10 @@ import {
 
 /**
  * Provides the `@daffodil/customer/state` feature state and effects.
+ *
+ * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
  */
-export const provideDaffCustomerState = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffCustomerState = (...features: Array<DaffCustomerStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideState(DAFF_CUSTOMER_STORE_FEATURE_KEY, DAFF_CUSTOMER_REDUCERS),
   provideEffects(
     DaffCustomerEffects,
@@ -40,4 +44,5 @@ export const provideDaffCustomerState = (): EnvironmentProviders => makeEnvironm
     }),
     ...inject(DAFF_CUSTOMER_EXTRA_REDUCERS),
   ])),
+  ...daffProviderFeatureProviders(features),
 ]);
