@@ -9,6 +9,8 @@ import {
   provideState,
 } from '@ngrx/store';
 
+
+import { daffProviderFeatureProviders } from '@daffodil/core';
 import {
   daffComposeReducers,
   daffIdentityReducer,
@@ -33,6 +35,7 @@ import { DaffCartShippingAddressEffects } from './effects/cart-shipping-address.
 import { DaffCartShippingInformationEffects } from './effects/cart-shipping-information.effects';
 import { DaffCartShippingMethodsEffects } from './effects/cart-shipping-methods.effects';
 import { DaffCartEffects } from './effects/cart.effects';
+import { DaffCartStateFeature } from './feature';
 import { provideDaffCartItemStateDebounceTime } from './injection-tokens/cart-item-state-debounce-time';
 import { daffCartRetrievalActionsReducerFactory } from './reducers/cart/retrieval-actions.reducer';
 import { daffCartItemEntitiesRetrievalActionsReducerFactory } from './reducers/cart-item-entities/retrieval-actions.reducer';
@@ -48,8 +51,10 @@ import {
 
 /**
  * Provides the `@daffodil/cart/state` feature state and effects.
+ *
+ * @param features Optional features, such as those exported by other packages as `withDaff*()`.
  */
-export const provideDaffCartState = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffCartState = (...features: Array<DaffCartStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideState(DAFF_CART_STORE_FEATURE_KEY, DAFF_CART_REDUCERS, DAFF_CART_STORE_CONFIG),
   provideEffects(
     DaffCartEffects,
@@ -87,4 +92,5 @@ export const provideDaffCartState = (): EnvironmentProviders => makeEnvironmentP
       ...inject(DAFF_CART_EXTRA_REDUCERS),
     ]);
   }),
+  ...daffProviderFeatureProviders(features),
 ]);

@@ -11,3 +11,4 @@ export { provideDaffCartState } from './provider';
 
 export { DaffCartFacade } from './facades/cart/cart.facade';
 export { DaffCartFacadeInterface } from './facades/cart/cart-facade.interface';
+export * from './feature';
