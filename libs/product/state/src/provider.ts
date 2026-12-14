@@ -28,7 +28,7 @@ import { DAFF_PRODUCT_STORE_FEATURE_KEY } from './reducers/public_api';
 /**
  * Provides the default reducers and effects for the product redux state.
  *
- * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
+ * @param features Optional features, such as those exported by other packages as `withDaff*()`.
  */
 export const provideDaffProductState = (...features: Array<DaffProductStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideState(DAFF_PRODUCT_STORE_FEATURE_KEY, DAFF_PRODUCT_REDUCERS, DAFF_PRODUCT_STORE_CONFIG),

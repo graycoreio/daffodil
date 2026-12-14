@@ -9,10 +9,10 @@ import {
 } from '@daffodil/core';
 
 /**
- * An optional extension for {@link provideDaffProductState}, created with {@link makeDaffProductStateFeature}.
+ * An optional feature for {@link provideDaffProductState}, created with {@link makeDaffProductStateFeature}.
  *
  * Other packages export functions that return these (named `withDaff*`), so
- * that they can extend this state without providing it a second time.
+ * that they can extend this provider without providing it a second time.
  */
 export type DaffProductStateFeature = DaffProviderFeature<'DaffProductState'>;
 

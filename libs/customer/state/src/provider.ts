@@ -28,7 +28,7 @@ import {
 /**
  * Provides the `@daffodil/customer/state` feature state and effects.
  *
- * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
+ * @param features Optional features, such as those exported by other packages as `withDaff*()`.
  */
 export const provideDaffCustomerState = (...features: Array<DaffCustomerStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideState(DAFF_CUSTOMER_STORE_FEATURE_KEY, DAFF_CUSTOMER_REDUCERS),

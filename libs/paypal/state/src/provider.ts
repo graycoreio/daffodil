@@ -42,8 +42,19 @@ export const provideDaffPaypalState = (): EnvironmentProviders => makeEnvironmen
 /**
  * Registers paypal as an available payment processor with `@daffodil/payment/state`.
  *
- * A feature for {@link provideDaffPaymentState}, e.g. `provideDaffPaymentState(withDaffPaypalPayment())`.
- * Combine it with other features in that one call rather than providing the base state again.
+ * A feature for {@link provideDaffPaymentState}.
+ *
+ * @example Providing payment state with this feature
+ * ```ts
+ * import { provideDaffPaymentState } from '@daffodil/payment/state';
+ * import { withDaffPaypalPayment } from '@daffodil/paypal/state';
+ *
+ * export const appConfig: ApplicationConfig = {
+ *   providers: [
+ *     provideDaffPaymentState(withDaffPaypalPayment()),
+ *   ],
+ * };
+ * ```
  */
 export const withDaffPaypalPayment = (): DaffPaymentStateFeature => makeDaffPaymentStateFeature([
   ...daffPaymentProvideAvailableProcessors({
@@ -59,7 +70,7 @@ export const withDaffPaypalPayment = (): DaffPaymentStateFeature => makeDaffPaym
 /**
  * Registers paypal as an available payment processor with `@daffodil/payment/state`.
  * Includes {@link provideDaffPaymentState}.
- * Calling this alongside other extensions of the same state provides that state more than once.
+ * Calling this alongside other features of the same state provides that state more than once.
  *
  * @deprecated in favor of {@link withDaffPaypalPayment}, passed to {@link provideDaffPaymentState}: `provideDaffPaymentState(withDaffPaypalPayment())`.
  */
