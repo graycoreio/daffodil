@@ -110,6 +110,26 @@
 					.daff-article-alert__title {
 						color: daff-color($palette, 80);
 					}
+
+					code {
+						background: rgba(daff-color($palette), 0.12);
+						color: daff-color($palette, 80);
+
+						a {
+							color: daff-color($palette, 80);
+							text-decoration-color: daff-color($palette, 80);
+						}
+					}
+
+					pre {
+						background: rgba(daff-color($palette), 0.08);
+						border: thin solid rgba(daff-color($palette), 0.2);
+						color: daff-color($palette, 80);
+
+						code {
+							background: none;
+						}
+					}
 				}
 			}
 
@@ -208,6 +228,26 @@
 
 					.daff-article-alert__title {
 						color: daff-color($palette, 30);
+					}
+
+					code {
+						background: rgba(daff-color($palette), 0.18);
+						color: daff-color($palette, 30);
+
+						a {
+							color: daff-color($palette, 30);
+							text-decoration-color: daff-color($palette, 30);
+						}
+					}
+
+					pre {
+						background: rgba(daff-color($palette), 0.12);
+						border: thin solid rgba(daff-color($palette), 0.2);
+						color: daff-color($palette, 30);
+
+						code {
+							background: none;
+						}
 					}
 				}
 			}
