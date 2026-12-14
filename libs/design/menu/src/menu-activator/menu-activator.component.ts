@@ -74,7 +74,7 @@ export class DaffMenuActivatorDirective implements OnDestroy {
 
   private _destroyed$ = new Subject<boolean>();
   private _defaultMenuId = daffNextMenuId();
-  protected _open: boolean;
+  protected _open = false;
   readonly isOpen = signal(false);
 
   private _nestedCache?: boolean;
@@ -82,7 +82,7 @@ export class DaffMenuActivatorDirective implements OnDestroy {
   /**
    * The menu content to display when activated.
    */
-  daffMenuActivator = input<Type<unknown> | TemplateRef<unknown>>();
+  daffMenuActivator = input.required<Type<unknown> | TemplateRef<unknown>>();
 
   /**
    * An optional ID for the activator.

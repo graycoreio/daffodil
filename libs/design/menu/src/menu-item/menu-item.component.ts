@@ -2,7 +2,7 @@ import { InputModalityDetector } from '@angular/cdk/a11y';
 import {
   Component,
   ChangeDetectionStrategy,
-  ContentChild,
+  contentChild,
   ElementRef,
   Optional,
   Self,
@@ -37,7 +37,7 @@ import { DaffMenuService } from '../services/menu.service';
     class: 'daff-menu-item',
     role: 'menuitem',
     '(click)': 'onClick()',
-    '(keydown)': 'handleKeydown($event)',
+    '(keydown.arrowleft)': 'onArrowLeft($event)',
     '(mouseenter)': 'onMouseEnter()',
   },
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -51,7 +51,7 @@ export class DaffMenuItemComponent {
   /**
    * @docs-private
    */
-  @ContentChild(DaffPrefixDirective) _prefix: DaffPrefixDirective;
+  _prefix = contentChild(DaffPrefixDirective);
 
   /**
    * @docs-private
@@ -143,8 +143,8 @@ export class DaffMenuItemComponent {
    *
    * Steps back out of a submenu, returning focus to the item that opened it.
    */
-  handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'ArrowLeft' && this._parentMenu.isNested) {
+  onArrowLeft(event: Event) {
+    if (this._parentMenu.isNested) {
       event.preventDefault();
       this._parentMenu.close();
     }

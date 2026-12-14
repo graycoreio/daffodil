@@ -75,7 +75,7 @@ import { DaffMenuService } from '../services/menu.service';
   ],
 })
 export class DaffMenuComponent implements AfterContentInit, OnDestroy, DaffMenuPanel {
-  private _keyManager: FocusKeyManager<FocusableOption>;
+  private _keyManager: FocusKeyManager<FocusableOption> | undefined;
   private _destroyed$ = new Subject<void>();
 
   /**
@@ -119,8 +119,8 @@ export class DaffMenuComponent implements AfterContentInit, OnDestroy, DaffMenuP
    */
   focusFirstItem(origin: FocusOrigin = 'program') {
     if (this._items().length > 0) {
-      this._keyManager.setFocusOrigin(origin);
-      this._keyManager.setFirstItemActive();
+      this._keyManager?.setFocusOrigin(origin);
+      this._keyManager?.setFirstItemActive();
     }
   }
 
@@ -148,7 +148,7 @@ export class DaffMenuComponent implements AfterContentInit, OnDestroy, DaffMenuP
       case 'Home':
       case 'End':
         event.preventDefault();
-        this._keyManager.onKeydown(event);
+        this._keyManager?.onKeydown(event);
         break;
     }
   }
@@ -174,15 +174,15 @@ export class DaffMenuComponent implements AfterContentInit, OnDestroy, DaffMenuP
   }
 
   /**
-   * Tracks which item's submenu is open, and points the keyboard back at that item once the submenu.
+   * Tracks which item's submenu is open, and points the keyboard back at that item once the submenu closes.
    */
   private _watchSubmenus() {
     toObservable(this._submenuItems, { injector: this._injector }).pipe(
       switchMap((items) => merge(
-        ...items.filter((item) => !!item.submenu).map((item) => item.submenu.open$.pipe(
+        ...items.flatMap((item) => item.submenu ? [item.submenu.open$.pipe(
           filter((open) => open),
           map(() => item),
-        )),
+        )] : []),
       )),
       takeUntil(this._destroyed$),
     ).subscribe((item) => {
