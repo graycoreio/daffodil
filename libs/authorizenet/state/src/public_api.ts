@@ -12,4 +12,5 @@ export { DaffAuthorizeNetPaymentStateModule } from './payment-state.module';
 export {
   provideDaffAuthorizeNetState,
   provideDaffAuthorizeNetPaymentState,
+  withDaffAuthorizeNetPayment,
 } from './provider';

@@ -8,8 +8,10 @@ import {
   provideState,
 } from '@ngrx/store';
 
+import { daffProviderFeatureProviders } from '@daffodil/core';
 import { daffComposeReducers } from '@daffodil/core/state';
 
+import { DaffPaymentStateFeature } from './feature';
 import { DAFF_PAYMENT_AVAILABLE_PROCESSORS } from './injection-tokens/public_api';
 import { daffPaymentReducerFactory } from './reducers/payment/reducer';
 import { DAFF_PAYMENT_STORE_FEATURE_KEY } from './reducers/public_api';
@@ -21,8 +23,10 @@ import {
 
 /**
  * Provides the `@daffodil/payment/state` feature state.
+ *
+ * @param features Optional extensions, such as those exported by other packages as `withDaff*()`.
  */
-export const provideDaffPaymentState = (): EnvironmentProviders => makeEnvironmentProviders([
+export const provideDaffPaymentState = (...features: Array<DaffPaymentStateFeature>): EnvironmentProviders => makeEnvironmentProviders([
   provideState(DAFF_PAYMENT_STORE_FEATURE_KEY, DAFF_PAYMENT_REDUCERS),
   provideDaffPaymentReducersFactory(() => daffComposeReducers([
     combineReducers({
@@ -30,4 +34,5 @@ export const provideDaffPaymentState = (): EnvironmentProviders => makeEnvironme
     }),
     ...inject(DAFF_PAYMENT_EXTRA_REDUCERS),
   ])),
+  ...daffProviderFeatureProviders(features),
 ]);

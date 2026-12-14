@@ -7,3 +7,4 @@ export * from './models/public_api';
 
 export * from './payment.module';
 export { provideDaffPaymentState } from './provider';
+export * from './feature';
