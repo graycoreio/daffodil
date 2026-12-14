@@ -1,4 +1,7 @@
-import { importProvidersFrom } from '@angular/core';
+import {
+  importProvidersFrom,
+  InjectionToken,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideEffects } from '@ngrx/effects';
 import {
@@ -14,6 +17,7 @@ import {
   DaffProductReducersState,
 } from '@daffodil/product/state';
 
+import { makeDaffProductStateFeature } from './feature';
 import { provideDaffProductState } from './provider';
 
 describe('@daffodil/product/state | provideDaffProductState', () => {
@@ -53,5 +57,37 @@ describe('@daffodil/product/state | provideDaffProductState', () => {
 
   it('should apply the meta reducers', () => {
     expect(metaReducer).toHaveBeenCalledWith(jasmine.any(Function));
+  });
+});
+
+describe('@daffodil/product/state | provideDaffProductState with features', () => {
+  const TEST_TOKEN = new InjectionToken<Array<string>>('TEST_TOKEN');
+  let store: Store<any>;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideStore(),
+        provideEffects(),
+        importProvidersFrom(DaffProductTestingDriverModule.forRoot()),
+        provideDaffProductState(
+          makeDaffProductStateFeature([{ provide: TEST_TOKEN, useValue: 'first', multi: true }]),
+          makeDaffProductStateFeature([{ provide: TEST_TOKEN, useValue: 'second', multi: true }]),
+        ),
+      ],
+    });
+
+    store = TestBed.inject(Store);
+  });
+
+  it('should still register its feature state', () => {
+    let state: any;
+    store.subscribe((s) => state = s);
+
+    expect(state[DAFF_PRODUCT_STORE_FEATURE_KEY]).toBeDefined();
+  });
+
+  it('should include the providers of every feature, in order', () => {
+    expect(TestBed.inject(TEST_TOKEN)).toEqual(['first', 'second']);
   });
 });

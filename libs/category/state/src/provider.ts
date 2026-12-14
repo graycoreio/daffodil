@@ -13,6 +13,8 @@ import { daffComposeReducers } from '@daffodil/core/state';
 import {
   daffProductProvideExtraReducers,
   provideDaffProductState,
+  DaffProductStateFeature,
+  makeDaffProductStateFeature,
 } from '@daffodil/product/state';
 
 import { DaffCategoryPageMetadataEffects } from './effects/category-page-metadata.effects';
@@ -42,12 +44,22 @@ export const provideDaffCategoryState = (): EnvironmentProviders => makeEnvironm
 ]);
 
 /**
- * Provides injectable reducers into product state.
- * Includes {@link provideDaffProductState}.
+ * Provides the `@daffodil/category/state` extra reducers for the product state.
+ *
+ * A feature for {@link provideDaffProductState}, e.g. `provideDaffProductState(withDaffCategoryProduct())`.
+ * Combine it with other features in that one call rather than providing the base state again.
  */
-export const provideDaffCategoryProductState = (): EnvironmentProviders => makeEnvironmentProviders([
-  provideDaffProductState(),
+export const withDaffCategoryProduct = (): DaffProductStateFeature => makeDaffProductStateFeature([
   ...daffProductProvideExtraReducers(
     combineReducers(daffCategoryProductReducers),
   ),
 ]);
+
+/**
+ * Provides the `@daffodil/category/state` extra reducers for the product state.
+ * Includes {@link provideDaffProductState}.
+ * Calling this alongside other extensions of the same state provides that state more than once.
+ *
+ * @deprecated in favor of {@link withDaffCategoryProduct}, passed to {@link provideDaffProductState}: `provideDaffProductState(withDaffCategoryProduct())`.
+ */
+export const provideDaffCategoryProductState = (): EnvironmentProviders => provideDaffProductState(withDaffCategoryProduct());

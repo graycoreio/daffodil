@@ -3,6 +3,7 @@ export { DaffCategoryProductStateModule } from './product-state.module';
 export {
   provideDaffCategoryState,
   provideDaffCategoryProductState,
+  withDaffCategoryProduct,
 } from './provider';
 
 export * from './selectors/category.selector';
