@@ -46,6 +46,20 @@ class WrapperComponent {
   appearance = signal<DaffBadgeAppearance>(undefined);
 }
 
+@Component({
+  template: `
+    <daff-badge>
+      <div daffPrefix></div>
+      Badge
+    </daff-badge>
+  `,
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [
+    DaffBadgeComponent,
+  ],
+})
+class WithoutPrefixDirectiveWrapperComponent {}
+
 describe('@daffodil/design/badge | DaffBadgeComponent | Usage', () => {
   let fixture: ComponentFixture<WrapperComponent>;
   let de: DebugElement;
@@ -70,6 +84,22 @@ describe('@daffodil/design/badge | DaffBadgeComponent | Usage', () => {
     badge = fixture.debugElement.query(By.directive(DaffBadgeComponent));
 
     fixture.detectChanges();
+  });
+
+  describe('using a prefix in a badge', () => {
+    it('should render the prefix before the label', () => {
+      const prefix: HTMLElement = de.nativeElement.querySelector('.daff-prefix');
+
+      expect(prefix).toBeTruthy();
+      expect(prefix.nextElementSibling.classList.contains('daff-badge__label')).toBe(true);
+    });
+
+    it('should not render the prefix slot when there is no `DaffPrefixDirective`', () => {
+      const withoutPrefixFixture = TestBed.createComponent(WithoutPrefixDirectiveWrapperComponent);
+      withoutPrefixFixture.detectChanges();
+
+      expect(withoutPrefixFixture.nativeElement.querySelector('daff-badge [daffPrefix]')).toBeNull();
+    });
   });
 
   describe('using the color property of a badge', () => {
