@@ -8,5 +8,7 @@ export { DaffSearchProductPageStateModule } from './page.module';
 export {
   provideDaffSearchProductState,
   provideDaffSearchProductPageState,
+  withDaffSearchProduct,
+  withDaffSearchProductPage,
 } from './provider';
 export * from './feature';

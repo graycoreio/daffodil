@@ -8,3 +8,4 @@ export * from './injection-tokens/public_api';
 export { DaffProductStateModule } from './product-state.module';
 export { provideDaffProductState } from './provider';
 export * from './feature';
+export { DAFF_PRODUCT_STATE_MARKER } from './marker';

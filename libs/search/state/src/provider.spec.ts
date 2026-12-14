@@ -1,4 +1,7 @@
-import { importProvidersFrom } from '@angular/core';
+import {
+  importProvidersFrom,
+  InjectionToken,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideEffects } from '@ngrx/effects';
 import {
@@ -16,10 +19,13 @@ import {
 
 import { DaffSearchIncrementalEffects } from './effects/incremental.effects';
 import { DaffSearchPageEffects } from './effects/page.effects';
+import { makeDaffSearchStateFeature } from './feature';
 import {
   provideDaffSearchIncrementalState,
   provideDaffSearchPageState,
   provideDaffSearchState,
+  withDaffSearchIncremental,
+  withDaffSearchPage,
 } from './provider';
 
 describe('@daffodil/search/state | provideDaffSearchState', () => {
@@ -54,62 +60,99 @@ describe('@daffodil/search/state | provideDaffSearchState', () => {
   });
 });
 
-describe('@daffodil/search/state | provideDaffSearchIncrementalState', () => {
-  let store: Store<{ [DAFF_SEARCH_STORE_FEATURE_KEY]: DaffSearchReducersState }>;
+[
+  { name: 'withDaffSearchIncremental', providers: () => [provideDaffSearchState(withDaffSearchIncremental({ incrementalResultLimit: 12 }))]},
+  { name: 'provideDaffSearchIncrementalState (deprecated)', providers: () => [provideDaffSearchIncrementalState({ incrementalResultLimit: 12 })]},
+].forEach(({ name, providers }) => {
+  describe(`@daffodil/search/state | ${name}`, () => {
+    let store: Store<{ [DAFF_SEARCH_STORE_FEATURE_KEY]: DaffSearchReducersState }>;
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        provideStore(),
-        provideEffects(),
-        importProvidersFrom(DaffSearchTestingDriverModule.forRoot()),
-        provideDaffSearchIncrementalState({ incrementalResultLimit: 12 }),
-      ],
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [
+          provideStore(),
+          provideEffects(),
+          importProvidersFrom(DaffSearchTestingDriverModule.forRoot()),
+          ...providers(),
+        ],
+      });
+
+      store = TestBed.inject(Store);
     });
 
-    store = TestBed.inject(Store);
-  });
+    it('should register the search feature state', () => {
+      let state: DaffSearchReducersState;
+      store.select(DAFF_SEARCH_STORE_FEATURE_KEY).subscribe((s) => state = s);
 
-  it('should register the search feature state', () => {
-    let state: DaffSearchReducersState;
-    store.select(DAFF_SEARCH_STORE_FEATURE_KEY).subscribe((s) => state = s);
+      expect(state).toBeDefined();
+    });
 
-    expect(state).toBeDefined();
-  });
+    it('should provide the incremental effects', () => {
+      expect(TestBed.inject(DaffSearchIncrementalEffects)).toBeTruthy();
+    });
 
-  it('should provide the incremental effects', () => {
-    expect(TestBed.inject(DaffSearchIncrementalEffects)).toBeTruthy();
-  });
-
-  it('should provide the config', () => {
-    expect(TestBed.inject(DAFF_SEARCH_STATE_CONFIG).incrementalResultLimit).toEqual(12);
+    it('should provide the config', () => {
+      expect(TestBed.inject(DAFF_SEARCH_STATE_CONFIG).incrementalResultLimit).toEqual(12);
+    });
   });
 });
 
-describe('@daffodil/search/state | provideDaffSearchPageState', () => {
-  let store: Store<{ [DAFF_SEARCH_STORE_FEATURE_KEY]: DaffSearchReducersState }>;
+[
+  { name: 'withDaffSearchPage', providers: () => [provideDaffSearchState(withDaffSearchPage())]},
+  { name: 'provideDaffSearchPageState (deprecated)', providers: () => [provideDaffSearchPageState()]},
+].forEach(({ name, providers }) => {
+  describe(`@daffodil/search/state | ${name}`, () => {
+    let store: Store<{ [DAFF_SEARCH_STORE_FEATURE_KEY]: DaffSearchReducersState }>;
+
+    beforeEach(() => {
+      TestBed.configureTestingModule({
+        providers: [
+          provideStore(),
+          provideEffects(),
+          importProvidersFrom(DaffSearchTestingDriverModule.forRoot()),
+          ...providers(),
+        ],
+      });
+
+      store = TestBed.inject(Store);
+    });
+
+    it('should register the search feature state', () => {
+      let state: DaffSearchReducersState;
+      store.select(DAFF_SEARCH_STORE_FEATURE_KEY).subscribe((s) => state = s);
+
+      expect(state).toBeDefined();
+    });
+
+    it('should provide the page effects', () => {
+      expect(TestBed.inject(DaffSearchPageEffects)).toBeTruthy();
+    });
+  });
+});
+
+describe('@daffodil/search/state | provideDaffSearchState with features', () => {
+  const TEST_TOKEN = new InjectionToken<Array<string>>('TEST_TOKEN');
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
         provideStore(),
-        provideEffects(),
-        importProvidersFrom(DaffSearchTestingDriverModule.forRoot()),
-        provideDaffSearchPageState(),
+        provideDaffSearchState(
+          makeDaffSearchStateFeature([{ provide: TEST_TOKEN, useValue: 'first', multi: true }]),
+          makeDaffSearchStateFeature([{ provide: TEST_TOKEN, useValue: 'second', multi: true }]),
+        ),
       ],
     });
-
-    store = TestBed.inject(Store);
   });
 
-  it('should register the search feature state', () => {
-    let state: DaffSearchReducersState;
-    store.select(DAFF_SEARCH_STORE_FEATURE_KEY).subscribe((s) => state = s);
+  it('should still register its feature state', () => {
+    let state: any;
+    TestBed.inject(Store).subscribe((s) => state = s);
 
-    expect(state).toBeDefined();
+    expect(state[DAFF_SEARCH_STORE_FEATURE_KEY]).toBeDefined();
   });
 
-  it('should provide the page effects', () => {
-    expect(TestBed.inject(DaffSearchPageEffects)).toBeTruthy();
+  it('should include the providers of every feature, in order', () => {
+    expect(TestBed.inject(TEST_TOKEN)).toEqual(['first', 'second']);
   });
 });

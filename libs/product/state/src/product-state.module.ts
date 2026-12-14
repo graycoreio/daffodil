@@ -8,11 +8,14 @@ import {
   StoreModule,
 } from '@ngrx/store';
 
+
+import { daffProvideMarker } from '@daffodil/core';
 import { daffComposeReducers } from '@daffodil/core/state';
 
 import { DaffProductGridEffects } from './effects/product-grid.effects';
 import { DaffProductPageEffects } from './effects/product-page.effects';
 import { DaffProductEffects } from './effects/product.effects';
+import { DAFF_PRODUCT_STATE_MARKER } from './marker';
 import { DAFF_PRODUCT_STORE_CONFIG } from './reducers/injection-tokens/config.token';
 import { DAFF_PRODUCT_EXTRA_REDUCERS } from './reducers/injection-tokens/extra.token';
 import {
@@ -37,6 +40,7 @@ import { DAFF_PRODUCT_STORE_FEATURE_KEY } from './reducers/public_api';
     ]),
   ],
   providers: [
+    daffProvideMarker(DAFF_PRODUCT_STATE_MARKER),
     provideDaffProductReducersFactory(() => daffComposeReducers([
       combineReducers(daffProductReducers),
       ...inject(DAFF_PRODUCT_EXTRA_REDUCERS),
