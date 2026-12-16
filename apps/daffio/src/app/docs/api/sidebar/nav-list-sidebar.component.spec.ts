@@ -45,6 +45,19 @@ describe('DaffioApiNavListSidebarContainer', () => {
                       },
                     ],
                   },
+                  {
+                    id: 'cart',
+                    title: '@daffodil/cart',
+                    path: '/docs/api/cart',
+                    children: [
+                      {
+                        id: 'cart/src/DaffCart',
+                        title: 'DaffCart',
+                        path: '/docs/api/cart/DaffCart',
+                        children: [],
+                      },
+                    ],
+                  },
                 ],
               },
             }),
@@ -52,7 +65,7 @@ describe('DaffioApiNavListSidebarContainer', () => {
         },
       ],
     });
-    await TestBed.inject(Router).navigateByUrl('/docs/api/analytics/DaffAnalyticsModule');
+    await TestBed.inject(Router).navigateByUrl('/docs/api/analytics/DaffAnalyticsModule#fragment');
     fixture = TestBed.createComponent(DaffioApiNavListSidebarContainer);
     fixture.autoDetectChanges();
     await fixture.whenStable();
@@ -67,10 +80,12 @@ describe('DaffioApiNavListSidebarContainer', () => {
     expect(fixture.nativeElement.querySelector('button').getAttribute('aria-expanded')).toEqual('true');
   });
 
-  it('should leave closed nodes out of the server render', async () => {
+  it('should render the package of the active symbol open on the server and leave closed nodes out', async () => {
     await setup('server');
 
-    expect(fixture.nativeElement.querySelector('button').textContent).toContain('@daffodil/analytics');
-    expect(fixture.nativeElement.querySelector('a')).toBeNull();
+    const buttons: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('button'));
+    expect(buttons.map((button) => button.getAttribute('aria-expanded'))).toEqual(['true', 'false']);
+    const links: HTMLElement[] = Array.from(fixture.nativeElement.querySelectorAll('a'));
+    expect(links.map((link) => link.textContent)).toEqual(['DaffAnalyticsModule']);
   });
 });

@@ -1,3 +1,4 @@
+import { daffTreeOpenAncestors } from './open-ancestors';
 import { traverse } from './traverse-tree';
 import { DaffTreeData } from '../interfaces/tree-data';
 import { DaffTreeUi } from '../interfaces/tree-ui';
@@ -33,7 +34,8 @@ export const hydrateTree = <T>(data: DaffTreeData<T>, treeId?: string): DaffTree
 
   traverse(data, (el) => {
     const treeEl = treeStack.pop();
-    treeEl.items = el.items.map((i) =>  daffDataTreeToUiTree(i, treeEl, false));
+    treeEl.items = el.items.map((i) =>  daffDataTreeToUiTree(i, treeEl, i.open));
+    treeEl.items.filter((i) => i.open).forEach((i) => daffTreeOpenAncestors(i));
     treeStack = [
       ...treeStack,
       ...treeEl.items,

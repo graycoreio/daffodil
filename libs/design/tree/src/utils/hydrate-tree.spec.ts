@@ -48,6 +48,21 @@ describe('@daffodil/design/tree - hydrateTree', () => {
     });
   });
 
+  it('should open the initially open nodes and their ancestors', () => {
+    const uiTree = hydrateTree({ title: 'Root', url: '', id: 'root', data: {}, items: [
+      { title: 'Parent', url: '', id: 'parent', data: {}, items: [
+        { title: 'Open', url: '', id: 'open', items: [], data: {}, open: true },
+        { title: 'Sibling', url: '', id: 'sibling', items: [], data: {}},
+      ]},
+      { title: 'Other', url: '', id: 'other', items: [], data: {}},
+    ]});
+
+    expect(uiTree.items[0].open).toBeTrue();
+    expect(uiTree.items[0].items[0].open).toBeTrue();
+    expect(uiTree.items[0].items[1].open).toBeFalse();
+    expect(uiTree.items[1].open).toBeFalse();
+  });
+
   describe('node IDs', () => {
     it('should use the treeId as the root node ID when provided', () => {
       const data = { title: 'Root', url: '', id: 'root', items: [], data: {}};
