@@ -1,8 +1,10 @@
 import {
   DOCUMENT,
   isPlatformBrowser,
+  NgTemplateOutlet,
 } from '@angular/common';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   inject,
@@ -34,6 +36,7 @@ import { DAFF_ICON_BUTTON_COMPONENTS } from '@daffodil/design/button';
     { directive: DaffArticleEncapsulatedDirective },
   ],
   imports: [
+    NgTemplateOutlet,
     RouterLink,
     FaIconComponent,
     DAFF_ICON_BUTTON_COMPONENTS,
@@ -42,6 +45,12 @@ import { DAFF_ICON_BUTTON_COMPONENTS } from '@daffodil/design/button';
 export class DaffArticleHeadingLinkComponent implements OnDestroy {
   fragment = input.required<string>();
   label = input.required<string>();
+
+  /**
+   * Whether the heading's content already contains an anchor.
+   * Anchors can't be nested, so the content is then not wrapped in a link to the fragment.
+   */
+  hasAnchor = input(false, { transform: booleanAttribute });
 
   private timeoutId?: ReturnType<typeof setTimeout>;
 

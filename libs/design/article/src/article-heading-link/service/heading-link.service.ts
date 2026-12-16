@@ -50,13 +50,15 @@ export class DaffArticleHeadingLinkService {
         heading.id = fragment;
       }
 
+      const hasAnchor = !!heading.querySelector('a');
+
       // Create the heading link component and set its inputs
-      // Anchors can't be nested, so a heading that contains one is reduced to its text
       const linkRef = viewContainerRef.createComponent(DaffArticleHeadingLinkComponent, {
-        projectableNodes: heading.querySelector('a') ? undefined : [Array.from(heading.childNodes)],
+        projectableNodes: [Array.from(heading.childNodes)],
       });
       linkRef.setInput('fragment', fragment);
       linkRef.setInput('label', textContent);
+      linkRef.setInput('hasAnchor', hasAnchor);
 
       // Replace whatever wasn't moved into the link component
       heading.replaceChildren(linkRef.location.nativeElement);

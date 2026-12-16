@@ -1,6 +1,11 @@
-<a class="daff-article-heading-link__anchor" routerLink="." [fragment]="fragment()" queryParamsHandling="preserve">
-	<ng-content>{{ label() }}</ng-content>
-</a>
+<ng-template #content><ng-content>{{ label() }}</ng-content></ng-template>
+@if (hasAnchor()) {
+	<ng-container [ngTemplateOutlet]="content"></ng-container>
+} @else {
+	<a class="daff-article-heading-link__anchor" routerLink="." [fragment]="fragment()" queryParamsHandling="preserve">
+		<ng-container [ngTemplateOutlet]="content"></ng-container>
+	</a>
+}
 <button class="daff-article-heading-link__button" [attr.aria-label]="ariaLabel" (click)="copyLink()">
 	@if (copied()) {
 		<fa-icon [icon]="faCheck"></fa-icon>

@@ -139,16 +139,19 @@ describe('DaffArticleHeadingLinkService', () => {
       expect(anchor.textContent.trim()).toEqual('Use daff-article');
     });
 
-    it('should reduce a heading that contains an anchor to its text', () => {
+    it('should keep an anchor inside the heading and only add the copy button', () => {
       const fixture = TestBed.createComponent(WrapperComponent);
       hostElement.innerHTML = '<h2><a href="/other">Other page</a></h2>';
+      const anchor = hostElement.querySelector('a');
 
       service.addLinksToHeadings(hostElement, fixture.componentInstance.viewContainerRef);
       fixture.detectChanges();
 
       const anchors = hostElement.querySelectorAll('h2 a');
       expect(anchors.length).toBe(1);
-      expect(anchors[0].textContent.trim()).toEqual('Other page');
+      expect(anchors[0]).toBe(anchor);
+      expect(anchor.getAttribute('href')).toEqual('/other');
+      expect(hostElement.querySelector('h2 button')).not.toBeNull();
     });
 
     it('should skip headings that already have a heading link component', () => {
