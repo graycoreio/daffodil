@@ -21,9 +21,9 @@ export interface DaffStatusable {
 export type DaffStatus = 'info' | 'warn' | 'critical' | 'success';
 
 /**
- * @deprecated Deprecated in version 0.96.0. Will be removed in version 0.99.0.
+ * The `DaffStatusEnum` enumerates the possible status values for a component.
  *
- * This is deprecated from the public api, not a full removal.
+ * @deprecated Deprecated in version 0.96.0. Will be removed in version 0.99.0.
  */
 export enum DaffStatusEnum {
   Info = 'info',
