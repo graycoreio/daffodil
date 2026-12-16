@@ -48,6 +48,13 @@ A paginator is a single navigation element labeled for the content it controls:
 ### Truncation
 Ellipses are used to truncate page numbers when the total number of pages exceeds the maximum display limit. Double truncation appears when the current page is separated by more than three pages from both the first and last page.
 
+### Link mode
+Set `linkMode` to `true` to replace the paginator buttons with links, giving each page its own URL. Link mode requires the `url` input.
+
+The paginator sets the page number on the `page` query param by default. Override this with the `queryParam` input.
+
+<daff-docs-example-viewer example="link-paginator"></daff-docs-example-viewer>
+
 ## Accessibility
 
 ### Built-in behavior

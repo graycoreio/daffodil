@@ -17,6 +17,8 @@ import {
   faChevronLeft,
 } from '@fortawesome/free-solid-svg-icons';
 
+import { DaffArticleEncapsulatedDirective } from '@daffodil/design';
+
 import {
   DaffPaginatorNumberOfPagesErrorMessage,
   DaffPaginatorPageOutOfRangeErrorMessage,
@@ -33,6 +35,7 @@ const visiblePageRange = 2;
     class: 'daff-paginator',
     role: 'navigation',
   },
+  hostDirectives: [DaffArticleEncapsulatedDirective],
   imports: [
     FaIconComponent,
     RouterLink,
