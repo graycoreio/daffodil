@@ -8,10 +8,6 @@ export const provideDaffDesignMediaGalleryExamplesContent = () => makeEnvironmen
     component: () => import('./basic-media-gallery/basic-media-gallery.component').then(c => c.BasicMediaGalleryExampleComponent),
   },
   {
-    id: 'iterated-media-gallery',
-    component: () => import('./iterated-media-gallery/iterated-media-gallery.component').then(c => c.IteratedMediaGalleryExampleComponent),
-  },
-  {
     id: 'media-gallery-with-video',
     component: () => import('./media-gallery-with-video/media-gallery-with-video.component').then(c => c.MediaGalleryWithVideoExampleComponent),
   },
