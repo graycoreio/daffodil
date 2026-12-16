@@ -1,7 +1,19 @@
-import { ViewContainerRef } from '@angular/core';
+import {
+  Component,
+  inject,
+  ViewContainerRef,
+} from '@angular/core';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 
 import { DaffArticleHeadingLinkService } from './heading-link.service';
+
+@Component({
+  template: '',
+})
+class WrapperComponent {
+  viewContainerRef = inject(ViewContainerRef);
+}
 
 describe('DaffArticleHeadingLinkService', () => {
   let service: DaffArticleHeadingLinkService;
@@ -12,7 +24,10 @@ describe('DaffArticleHeadingLinkService', () => {
     mockViewContainerRef = jasmine.createSpyObj('ViewContainerRef', ['createComponent']);
 
     TestBed.configureTestingModule({
-      providers: [DaffArticleHeadingLinkService],
+      providers: [
+        DaffArticleHeadingLinkService,
+        provideRouter([]),
+      ],
     });
 
     service = TestBed.inject(DaffArticleHeadingLinkService);
@@ -108,6 +123,35 @@ describe('DaffArticleHeadingLinkService', () => {
         expect(heading.children.length).toBe(1);
         expect(heading.firstElementChild.tagName.toLowerCase()).toBe('daff-article-heading-link');
       });
+    });
+
+    it('should keep the elements inside the heading', () => {
+      const fixture = TestBed.createComponent(WrapperComponent);
+      hostElement.innerHTML = '<h2><svg></svg>Use <code>daff-article</code></h2>';
+      const icon = hostElement.querySelector('svg');
+
+      service.addLinksToHeadings(hostElement, fixture.componentInstance.viewContainerRef);
+      fixture.detectChanges();
+
+      const anchor = hostElement.querySelector('h2 daff-article-heading-link a');
+      expect(anchor.contains(icon)).toBeTrue();
+      expect(anchor.querySelector('code').textContent).toEqual('daff-article');
+      expect(anchor.textContent.trim()).toEqual('Use daff-article');
+    });
+
+    it('should keep an anchor inside the heading and only add the copy button', () => {
+      const fixture = TestBed.createComponent(WrapperComponent);
+      hostElement.innerHTML = '<h2><a href="/other">Other page</a></h2>';
+      const anchor = hostElement.querySelector('a');
+
+      service.addLinksToHeadings(hostElement, fixture.componentInstance.viewContainerRef);
+      fixture.detectChanges();
+
+      const anchors = hostElement.querySelectorAll('h2 a');
+      expect(anchors.length).toBe(1);
+      expect(anchors[0]).toBe(anchor);
+      expect(anchor.getAttribute('href')).toEqual('/other');
+      expect(hostElement.querySelector('h2 button')).not.toBeNull();
     });
 
     it('should skip headings that already have a heading link component', () => {
