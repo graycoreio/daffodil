@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
+import { DaffDocsDesignGuideNavList } from '@daffodil/docs-compiler/angular-components/contract';
 import {
   DaffDocsNavList,
-  DaffDocsDesignGuideNavList,
   DaffDocsApiNavList,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffApiNavDocFactory } from './api-nav-doc.factory';
 import { DaffApiNavPackageDocFactory } from './api-nav-package-doc.factory';

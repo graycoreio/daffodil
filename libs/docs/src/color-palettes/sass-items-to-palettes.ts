@@ -1,9 +1,9 @@
+import { ColorPalette } from './color-palettes';
 import {
   DaffDocsSassItem,
   DaffDocsSassType,
-} from '@daffodil/docs-utils';
+} from '../sass/public_api';
 
-import { ColorPalette } from './color-palettes';
 
 /**
  * Converts sass documentation items into color palettes.

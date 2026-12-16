@@ -2,7 +2,6 @@
 
 // stylelint-disable selector-class-pattern
 :host {
-	--ds-mono: var(--daff-font-family-mono, monospace);
 	display: block;
 	margin: 1.5rem 0;
 	font-size: 0.875rem;
@@ -23,7 +22,7 @@
 }
 
 :host {
-	.daff-docs-driver-support {
+	.daffio-driver-support-table {
 		&__sr-only {
 			position: absolute;
 			width: 1px;
@@ -153,7 +152,7 @@
 					vertical-align: bottom;
 				}
 
-				.daff-docs-driver-support__name {
+				.daffio-driver-support-table__name {
 					font-size: 1rem;
 					font-weight: 600;
 					padding: 0.75rem;
@@ -166,14 +165,6 @@
 			z-index: 2;
 			left: 0;
 			text-align: left;
-		}
-
-		&__scope {
-			display: block;
-			font-family: var(--daff-font-family-mono);
-			font-size: 0.75rem;
-			font-weight: 400;
-			margin-top: 0.125rem;
 		}
 
 		&__platform {
@@ -256,10 +247,6 @@
 				display: inline-flex;
 				align-items: center;
 				gap: 0.375rem;
-			}
-
-			.daff-docs-driver-support__yes {
-				font-size: 1rem;
 			}
 		}
 	}

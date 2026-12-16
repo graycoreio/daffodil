@@ -1,11 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
-import {
-  DAFF_DOC_KIND_PATH_SEGMENT_MAP,
-  DAFF_DOCS_DESIGN_PATH,
-  DaffDocKind,
-} from '@daffodil/docs';
+import { DaffDocKind } from '@daffodil/docs';
 
 import { provideDaffioDocsDesignComponentContentComponent } from './components/component-content/component-content.provider';
 import { DAFFIO_DOCS_DESIGN_LIST_SIDEBAR_REGISTRATION } from './containers/docs-list/sidebar.provider';
@@ -16,21 +12,23 @@ import { daffioDocsDesignComponentDocResolver } from './resolvers/component-doc.
 import { daffioDocsDesignComponentListResolverFactory } from './resolvers/component-list.resolver';
 import { daffioDocsDesignIndexResolver } from './resolvers/index.resolver';
 import { provideDaffioDocsDesignIndexService } from './services/index.service';
+import {
+  DAFFIO_DOCS_DESIGN_PATH,
+  DAFFIO_DOC_KIND_PATH_SEGMENT_MAP,
+} from '../../../../docs/paths';
 import { DaffioRoute } from '../../core/router/route.type';
 import { daffioDocsApiRolesProvider } from '../api/roles/api-roles.provider';
 import { DaffioDocsPageComponent } from '../pages/docs-page/docs-page.component';
 import { DocsResolver } from '../resolvers/docs-resolver.service';
-import { provideDaffioDocsExampleService } from '../services/example.provider';
 
 export const daffioDocsDesignRoutes = <Routes>[
   <DaffioRoute>{
     path: '',
     providers: [
-      provideDaffioDocsDesignIndexService(DAFF_DOCS_DESIGN_PATH),
+      provideDaffioDocsDesignIndexService(DAFFIO_DOCS_DESIGN_PATH),
       provideDaffioDocsDesignComponentContentComponent(),
       ...daffioDocsApiRolesProvider(),
       provideDaffioDesignExamplesContent(),
-      provideDaffioDocsExampleService(),
     ],
     resolve: {
       index: daffioDocsDesignIndexResolver,
@@ -49,14 +47,14 @@ export const daffioDocsDesignRoutes = <Routes>[
         title: '@daffodil/design',
       },
       {
-        path: DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
         children: [
           {
             path: '',
             pathMatch: 'full',
             component: DaffioDocsDesignComponentOverviewPageComponent,
             resolve: {
-              components: daffioDocsDesignComponentListResolverFactory(DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT]),
+              components: daffioDocsDesignComponentListResolverFactory(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT]),
             },
             title: 'Components',
             data: {

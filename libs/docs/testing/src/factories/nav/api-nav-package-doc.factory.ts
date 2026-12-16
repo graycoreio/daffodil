@@ -6,7 +6,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffApiNavPackageDoc,
   DaffDocsApiRole,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs-compiler/contract';
 
 import { MockNavDoc } from './nav-doc.factory';
 

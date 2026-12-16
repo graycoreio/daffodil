@@ -1,4 +1,7 @@
-import { DaffDocKind } from '@daffodil/docs';
+import {
+  DaffDocKind,
+  DaffDocType,
+} from '@daffodil/docs';
 
 import {
   daffioGetOgImageMeta,
@@ -6,42 +9,45 @@ import {
 } from './meta';
 
 describe('daffioGetOgImageMeta', () => {
-  it('should point at the image of a guide', () => {
+  it('should point at the image of a page', () => {
     const meta = daffioGetOgImageMeta('https://www.daff.io', {
-      id: 'docs/guides/essentials/drivers',
+      id: '/docs/guides/essentials/drivers',
       title: 'Drivers',
+      type: DaffDocType.ARTICLE,
       kind: DaffDocKind.GUIDE,
-      path: 'docs/guides/essentials/drivers',
+      path: '/docs/guides/essentials/drivers',
       sourcePath: '/docs/guides/essentials/drivers.md',
       breadcrumbs: [],
+      og: { image: 'og/docs/guides/essentials/drivers.webp' },
     });
 
     expect(meta).toEqual({
       property: 'og:image',
-      content: 'https://www.daff.io/assets/og/docs/guides/essentials/drivers.png',
+      content: 'https://www.daff.io/assets/og/docs/guides/essentials/drivers.webp',
     });
   });
 
-  it('should point at the default image for an API doc', () => {
+  it('should point at the default image for a page without an image of its own', () => {
     const meta = daffioGetOgImageMeta('https://www.daff.io', {
-      id: 'docs/api/cart/DaffCart',
+      id: '/docs/api/cart/DaffCart',
       title: 'DaffCart',
+      type: DaffDocType.API,
       kind: DaffDocKind.API,
-      path: 'docs/api/cart/DaffCart',
+      path: '/docs/api/cart/DaffCart',
       sourcePath: '/libs/cart/src/models/cart.ts',
       breadcrumbs: [],
     });
 
     expect(meta).toEqual({
       property: 'og:image',
-      content: 'https://www.daff.io/assets/og/default.png',
+      content: 'https://www.daff.io/assets/og/default.webp',
     });
   });
 
   it('should point at the default image for a page without a doc', () => {
     expect(daffioGetOgImageMeta('https://next.daff.io', undefined)).toEqual({
       property: 'og:image',
-      content: 'https://next.daff.io/assets/og/default.png',
+      content: 'https://next.daff.io/assets/og/default.webp',
     });
   });
 });
@@ -49,15 +55,16 @@ describe('daffioGetOgImageMeta', () => {
 describe('daffioGetOgTitleMeta', () => {
   it('should use the title of a guide', () => {
     const meta = daffioGetOgTitleMeta({
-      id: 'docs/guides/essentials/drivers',
+      id: '/docs/guides/essentials/drivers',
       title: 'Drivers',
+      type: DaffDocType.ARTICLE,
       kind: DaffDocKind.GUIDE,
-      path: 'docs/guides/essentials/drivers',
+      path: '/docs/guides/essentials/drivers',
       sourcePath: '/docs/guides/essentials/drivers.md',
       breadcrumbs: [
         { label: 'Docs', path: '/docs' },
         { label: 'Guides', path: '/docs/guides' },
-        { label: 'Drivers', path: 'docs/guides/essentials/drivers' },
+        { label: 'Drivers', path: '/docs/guides/essentials/drivers' },
       ],
     });
 
@@ -66,10 +73,11 @@ describe('daffioGetOgTitleMeta', () => {
 
   it('should add the package to the title of a package guide', () => {
     const meta = daffioGetOgTitleMeta({
-      id: 'docs/packages/product/drivers',
+      id: '/docs/packages/product/drivers',
       title: 'Drivers',
+      type: DaffDocType.ARTICLE,
       kind: DaffDocKind.PACKAGE,
-      path: 'docs/packages/product/drivers',
+      path: '/docs/packages/product/drivers',
       sourcePath: '/libs/product/guides/drivers.md',
       breadcrumbs: [
         { label: 'Docs', path: '/docs' },
@@ -84,10 +92,11 @@ describe('daffioGetOgTitleMeta', () => {
 
   it('should not repeat the package in the title of a subpackage', () => {
     const meta = daffioGetOgTitleMeta({
-      id: 'docs/packages/order/driver/magento/2.4.1',
+      id: '/docs/packages/order/driver/magento/2.4.1',
       title: '@daffodil/order/driver/magento/2.4.1',
+      type: DaffDocType.ARTICLE,
       kind: DaffDocKind.PACKAGE,
-      path: 'docs/packages/order/driver/magento/2.4.1',
+      path: '/docs/packages/order/driver/magento/2.4.1',
       sourcePath: '/libs/order/driver/magento/2.4.1/README.md',
       breadcrumbs: [
         { label: 'Docs', path: '/docs' },
@@ -100,12 +109,15 @@ describe('daffioGetOgTitleMeta', () => {
     expect(meta).toEqual({ property: 'og:title', content: '@daffodil/order/driver/magento/2.4.1' });
   });
 
-  it('should use the name of an API symbol, followed by its package', () => {
+  it('should use the title of an API symbol, followed by its package', () => {
     const meta = daffioGetOgTitleMeta(<any>{
-      id: 'cart/src/DaffCartErrorCodes',
+      id: '/docs/api/cart/DaffCartErrorCodes',
+      symbolId: 'cart/src/DaffCartErrorCodes',
+      title: 'DaffCartErrorCodes',
       name: 'DaffCartErrorCodes',
+      type: DaffDocType.API,
       kind: DaffDocKind.API,
-      path: 'docs/api/cart/DaffCartErrorCodes',
+      path: '/docs/api/cart/DaffCartErrorCodes',
       sourcePath: '/libs/cart/src/errors/codes.enum.ts',
       breadcrumbs: [
         { label: 'Docs', path: '/docs' },

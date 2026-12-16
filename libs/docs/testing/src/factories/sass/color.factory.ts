@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffDocsSassParsedValue,
   DaffDocsSassType,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 /**
  * Mocked DaffDocsSassParsedValue object with data that mimics parsed color objects.

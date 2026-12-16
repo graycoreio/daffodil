@@ -142,12 +142,35 @@
       "options": {
         "command": "vitest run",
         "cwd": "libs/docs-compiler"
-      }
+      },
+      "dependsOn": [
+        "test:daffio"
+      ]
     },
     "test:watch": {
       "executor": "nx:run-commands",
       "options": {
         "command": "vitest",
+        "cwd": "libs/docs-compiler"
+      }
+    },
+    "test:daffio": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "sharedGlobals",
+        "docs",
+        "{workspaceRoot}/apps/daffio/docs.config.ts",
+        "{workspaceRoot}/apps/daffio/docs/**/*",
+        "{workspaceRoot}/libs/**/package.json",
+        "{workspaceRoot}/tools/*/package.json"
+      ],
+      "dependsOn": [
+        "build"
+      ],
+      "options": {
+        "command": "vitest run --config vitest.daffio.config.mts",
         "cwd": "libs/docs-compiler"
       }
     }

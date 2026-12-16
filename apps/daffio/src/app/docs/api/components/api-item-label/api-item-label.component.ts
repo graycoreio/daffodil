@@ -5,9 +5,10 @@ import {
   Input,
 } from '@angular/core';
 
-import { DaffDocsApiRole } from '@daffodil/docs';
-
-export type DaffioDocsApiItemLabelType = `${DaffDocsApiRole}` | 'package' | 'deprecated';
+/**
+ * What a label shows: the role of a doc, such as `facade`, or `package` or `deprecated`.
+ */
+export type DaffioDocsApiItemLabelType = string;
 
 @Component({
   selector: 'daffio-docs-api-item-label',

@@ -17,7 +17,7 @@ import {
 } from '@fortawesome/free-regular-svg-icons';
 
 import { DAFF_BUTTON_COMPONENTS } from '@daffodil/design/button';
-import { DaffDocsDesignExample } from '@daffodil/docs-utils';
+import { DaffDocsDesignExample } from '@daffodil/docs-compiler/angular-components/contract';
 
 export type DaffioExampleViewerTab = 'script' | 'template';
 

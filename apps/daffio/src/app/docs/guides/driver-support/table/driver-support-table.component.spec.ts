@@ -4,16 +4,15 @@ import {
 } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { DaffDocsDriverSupportMatrix } from '@daffodil/docs-utils';
+import { DaffioDriverSupportTableComponent } from './driver-support-table.component';
+import { DaffioDriverSupportMatrix } from '../../../../../../docs/driver-support/type';
 
-import { DaffDocsDriverSupportComponent } from './driver-support.component';
-
-describe('@daffodil/docs | DaffDocsDriverSupportComponent', () => {
-  let fixture: ComponentFixture<DaffDocsDriverSupportComponent>;
-  let component: DaffDocsDriverSupportComponent;
+describe('@daffodil/daffio | DaffioDriverSupportTableComponent', () => {
+  let fixture: ComponentFixture<DaffioDriverSupportTableComponent>;
+  let component: DaffioDriverSupportTableComponent;
   let element: HTMLElement;
 
-  const matrix: DaffDocsDriverSupportMatrix = {
+  const matrix: DaffioDriverSupportMatrix = {
     platforms: [
       { id: 'magento', label: 'Magento', selected: true },
       { id: 'shopify', label: 'Shopify', selected: true },
@@ -36,7 +35,7 @@ describe('@daffodil/docs | DaffDocsDriverSupportComponent', () => {
     ],
   };
 
-  const headers = () => Array.from(element.querySelectorAll('thead .daff-docs-driver-support__platform'))
+  const headers = () => Array.from(element.querySelectorAll('thead .daffio-driver-support-table__platform'))
     .map((th) => (<HTMLElement>th).dataset['label']);
   const rows = () => Array.from(element.querySelectorAll('tbody th[scope="row"] a'))
     .map((link) => link.textContent.trim());
@@ -49,7 +48,7 @@ describe('@daffodil/docs | DaffDocsDriverSupportComponent', () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([])],
     });
-    fixture = TestBed.createComponent(DaffDocsDriverSupportComponent);
+    fixture = TestBed.createComponent(DaffioDriverSupportTableComponent);
     fixture.componentRef.setInput('matrix', matrix);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
@@ -72,7 +71,7 @@ describe('@daffodil/docs | DaffDocsDriverSupportComponent', () => {
   });
 
   it('should mark the platforms a package has drivers for', () => {
-    const cells = Array.from(element.querySelectorAll('tbody tr.daff-docs-driver-support__package')[1].querySelectorAll('td'));
+    const cells = Array.from(element.querySelectorAll('tbody tr.daffio-driver-support-table__package')[1].querySelectorAll('td'));
 
     expect(cells.map((cell) => cell.classList.contains('yes'))).toEqual([true, false]);
   });
@@ -90,7 +89,7 @@ describe('@daffodil/docs | DaffDocsDriverSupportComponent', () => {
   });
 
   it('should mark which platforms are selected', () => {
-    const chips = Array.from(element.querySelectorAll('.daff-docs-driver-support__chip'));
+    const chips = Array.from(element.querySelectorAll('.daffio-driver-support-table__chip'));
 
     expect(chips.map((chip) => chip.getAttribute('aria-pressed'))).toEqual(['true', 'true', 'false']);
   });

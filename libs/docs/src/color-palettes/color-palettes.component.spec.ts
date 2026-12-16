@@ -14,9 +14,10 @@ import {
   DaffDocsSassParsedPaletteFactory,
   provideDaffDocsSassParsedValueFactories,
 } from '@daffodil/docs/testing';
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
 
 import { DaffDocsColorPalettesComponent } from './color-palettes.component';
+import { DaffDocsSassItem } from '../sass/public_api';
+
 
 @Component({
   template: `

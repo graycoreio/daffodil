@@ -8,7 +8,10 @@ import {
   of,
 } from 'rxjs';
 
-import { DaffDoc } from '@daffodil/docs';
+import {
+  DaffBaseDoc,
+  DaffDoc,
+} from '@daffodil/docs';
 import { DaffDocFactory } from '@daffodil/docs/testing';
 
 import { DaffioDocsServiceInterface } from './docs-service.interface';
@@ -20,8 +23,8 @@ import { DaffioDocsService } from './docs.service';
 export class DaffioDocsTestingService implements DaffioDocsServiceInterface {
   private factory = inject(DaffDocFactory);
 
-  get<T extends DaffDoc = DaffDoc>(path: string): Observable<T> {
-    return of(<T>this.factory.create({
+  get<T extends DaffBaseDoc = DaffDoc>(path: string): Observable<T> {
+    return of(<T><DaffBaseDoc>this.factory.create({
       path,
     }));
   }

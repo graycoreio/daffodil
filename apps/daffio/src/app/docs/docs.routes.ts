@@ -1,15 +1,15 @@
 import { Routes } from '@angular/router';
 
-import {
-  DAFF_DOC_KIND_PATH_SEGMENT_MAP,
-  DAFF_DOCS_DESIGN_PATH,
-  DAFF_DOCS_PATH,
-  DAFF_DOCS_STOREFRONT_PATH,
-  DaffDocKind,
-} from '@daffodil/docs';
+import { DaffDocKind } from '@daffodil/docs';
 
 import { DAFFIO_DOCS_LIST_SIDEBAR_REGISTRATION } from './containers/docs-list/sidebar.provider';
 import { DaffioDocsIndexService } from './index/index.service';
+import {
+  DAFFIO_DOCS_DESIGN_PATH,
+  DAFFIO_DOCS_PATH,
+  DAFFIO_DOCS_STOREFRONT_PATH,
+  DAFFIO_DOC_KIND_PATH_SEGMENT_MAP,
+} from '../../../docs/paths';
 import { DaffioActiveHeaderService } from '../core/dynamic-fragment/service';
 import { DaffioDocsFooterComponent } from '../core/footer/docs-footer/docs-footer.component';
 import { DaffioDocsNavContainer } from '../core/nav/docs/docs.component';
@@ -31,10 +31,10 @@ export const daffioDocsRoutes = <Routes> [
         [DaffioRouterNamedViewsEnum.FOOTER]: DaffioDocsFooterComponent,
       },
       daffioNavLinks: [
-        { url: `/${DAFF_DOCS_PATH}/${DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE]}`, title: 'Guides' },
-        { url: `/${DAFF_DOCS_PATH}/${DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE]}`, title: 'Packages' },
+        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE]}`, title: 'Guides' },
+        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE]}`, title: 'Packages' },
         DaffioDocsDesignNavMenuComponent,
-        { url: `/${DAFF_DOCS_PATH}/${DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API]}`, title: 'API Reference' },
+        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API]}`, title: 'API Reference' },
       ],
       daffioSidebars: {
         [DAFF_DOCS_NAV_SIDEBAR_REGISTRATION.id]: DAFF_DOCS_NAV_SIDEBAR_REGISTRATION,
@@ -43,29 +43,33 @@ export const daffioDocsRoutes = <Routes> [
     },
     children: [
       {
-        path: DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE],
         loadChildren: () => import('./packages/packages.routes').then(r => r.daffioDocsPackagesRoutes),
       },
       {
-        path: DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE],
         loadChildren: () => import('./guides/guides.routes').then(r => r.daffioDocsGuidesRoutes),
       },
       {
-        path: DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.EXPLANATION],
+        loadChildren: () => import('./explanations/explanations.routes').then(r => r.daffioDocsExplanationsRoutes),
+      },
+      {
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API],
         loadChildren: () => import('./api/api.routes').then(r => r.daffioDocsApiRoutes),
       },
       {
-        path: DAFF_DOCS_DESIGN_PATH,
+        path: DAFFIO_DOCS_DESIGN_PATH,
         loadChildren: () => import('./design/design.routes').then(r => r.daffioDocsDesignRoutes),
       },
       {
-        path: DAFF_DOCS_STOREFRONT_PATH,
+        path: DAFFIO_DOCS_STOREFRONT_PATH,
         loadChildren: () => import('./storefront/storefront.routes').then(r => r.daffioDocsStorefrontRoutes),
       },
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE],
+        redirectTo: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE],
       },
     ],
   },

@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
 
-import { DAFF_DOCS_PATH } from '@daffodil/docs';
-
 import { homeRoute } from './content/home/home.route';
 import { notFoundRoute } from './content/not-found/not-found.route';
 import { supportRoute } from './content/support/support.route';
@@ -11,6 +9,7 @@ import { DAFF_MARKETING_NAV_SIDEBAR_REGISTRATION } from './core/nav/marketing-si
 import { DaffioRouterNamedViewsEnum } from './core/router/named-views/models/named-views.enum';
 import { DaffioRoute } from './core/router/route.type';
 import { TemplateComponent } from './core/template/template.component';
+import { DAFFIO_DOCS_PATH } from '../../docs/paths';
 
 const DOCS_REDIRECTED_ROUTES = [
   'api',
@@ -49,7 +48,7 @@ export const appRoutes: Routes = [
 			  },
 			},
 			{
-			  path: DAFF_DOCS_PATH,
+			  path: DAFFIO_DOCS_PATH,
 			  loadChildren: () => import('./docs/docs.routes').then(r => r.daffioDocsRoutes),
 			},
 			...DOCS_REDIRECTED_ROUTES.map((path) => ({
@@ -57,7 +56,7 @@ export const appRoutes: Routes = [
 			  children: [
 			    {
 			      path: '**',
-			      redirectTo: (activatedRoute) => `/${DAFF_DOCS_PATH}/${path}/${activatedRoute.url.join('/')}`,
+			      redirectTo: (activatedRoute) => `/${DAFFIO_DOCS_PATH}/${path}/${activatedRoute.url.join('/')}`,
 			    },
 			  ],
 			})),

@@ -6,7 +6,7 @@ import {
   DaffApiServiceDoc,
   DaffDocsApiRole,
   DaffApiService,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiClassPropertyFactory } from './class-prop.factory';
 import { MockDaffDocsApiClass } from './class.factory';

@@ -2,13 +2,13 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { rimraf } from 'rimraf';
 
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
 
 import config from './sassdoc.config';
 import {
   SassDocConfig,
   processSassDoc,
 } from './src';
+import { DaffDocsSassItem } from './src/types';
 
 interface RunOptions {
   outputDir?: string;

@@ -4,7 +4,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffApiFacadeDoc,
   DaffDocsApiRole,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiClassPropertyFactory } from './class-prop.factory';
 import { DaffDocsApiDecoratorFactory } from './decorator.factory';

@@ -22,10 +22,11 @@ import {
 
 import { DAFF_FORM_FIELD_COMPONENTS } from '@daffodil/design/form-field';
 import { DaffInputComponent } from '@daffodil/design/input';
+
 import {
-  DaffDocsDriverSupportMatrix,
-  DaffDocsDriverSupportPackage,
-} from '@daffodil/docs-utils';
+  DaffioDriverSupportMatrix,
+  DaffioDriverSupportPackage,
+} from '../../../../../../docs/driver-support/type';
 
 const SCOPE = '@daffodil/';
 
@@ -36,7 +37,7 @@ const listFormat = new Intl.ListFormat('en', { type: 'conjunction' });
 /**
  * The parts of a package name around the text that matches the name filter.
  */
-export interface DaffDocsDriverSupportNameParts {
+export interface DaffioDriverSupportTableNameParts {
   before: string;
   match: string;
   after: string;
@@ -49,11 +50,11 @@ export interface DaffDocsDriverSupportNameParts {
  * The docs build generates the matrix from the packages' driver folders.
  */
 @Component({
-  selector: 'daff-docs-driver-support',
-  templateUrl: './driver-support.component.html',
-  styleUrl: './driver-support.component.scss',
+  selector: 'daffio-driver-support-table',
+  templateUrl: './driver-support-table.component.html',
+  styleUrl: './driver-support-table.component.scss',
   host: {
-    class: 'daff-docs-driver-support',
+    class: 'daffio-driver-support-table',
   },
   imports: [
     DAFF_FORM_FIELD_COMPONENTS,
@@ -64,11 +65,11 @@ export interface DaffDocsDriverSupportNameParts {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DaffDocsDriverSupportComponent {
+export class DaffioDriverSupportTableComponent {
   /**
    * The platforms and the packages that have drivers for them.
    */
-  matrix = input.required<DaffDocsDriverSupportMatrix>();
+  matrix = input.required<DaffioDriverSupportMatrix>();
 
   readonly scope = SCOPE;
 
@@ -142,14 +143,14 @@ export class DaffDocsDriverSupportComponent {
   /**
    * The number of packages among `packages` that have a driver for the platform.
    */
-  coverage(packages: DaffDocsDriverSupportPackage[], platform: string): number {
+  coverage(packages: DaffioDriverSupportPackage[], platform: string): number {
     return packages.filter((pkg) => pkg.platforms.includes(platform)).length;
   }
 
   /**
    * Describes which of the shown platforms the package has drivers for.
    */
-  supportSummary(pkg: DaffDocsDriverSupportPackage): string {
+  supportSummary(pkg: DaffioDriverSupportPackage): string {
     const columns = this.columns();
     const yes = columns.filter((platform) => pkg.platforms.includes(platform.id)).map((platform) => platform.label);
     const no = columns.filter((platform) => !pkg.platforms.includes(platform.id)).map((platform) => platform.label);
@@ -164,7 +165,7 @@ export class DaffDocsDriverSupportComponent {
   /**
    * Splits a package name around the text that matches the name filter.
    */
-  nameParts(name: string): DaffDocsDriverSupportNameParts {
+  nameParts(name: string): DaffioDriverSupportTableNameParts {
     const short = shortName(name);
     const query = this.normalizedQuery();
     const index = query ? short.toLowerCase().indexOf(query) : -1;

@@ -1,0 +1,108 @@
+<div class="daffio-driver-support-table__toolbar">
+	<div class="daffio-driver-support-table__chips" role="group" aria-labelledby="daffio-driver-support-table-compare">
+		<span class="daffio-driver-support-table__label" id="daffio-driver-support-table-compare">Compare</span>
+		@for (platform of matrix().platforms; track platform.id) {
+			<button type="button" class="daffio-driver-support-table__chip"
+				[class.selected]="selectedPlatforms().has(platform.id)"
+				[attr.aria-pressed]="selectedPlatforms().has(platform.id)"
+				(click)="togglePlatform(platform.id)">
+				{{ platform.label }}
+			</button>
+		}
+	</div>
+
+	<div class="daffio-driver-support-table__row">
+		<daff-form-field class="daffio-driver-support-table__search">
+			<daff-form-label>Search packages</daff-form-label>
+			<fa-icon [icon]="faMagnifyingGlass" daffPrefix></fa-icon>
+			<input daff-input type="text"
+				autocomplete="off" spellcheck="false"
+				[formControl]="queryControl"
+				(keydown.escape)="queryControl.setValue('')" />
+			@if (query()) {
+				<button type="button" class="daffio-driver-support-table__clear" daffSuffix aria-label="Clear search" (click)="queryControl.setValue('')">
+					<fa-icon [icon]="faXmark"></fa-icon>
+				</button>
+			}
+		</daff-form-field>
+	</div>
+</div>
+
+<div class="daffio-driver-support-table__sr-only" role="status">{{ caption() }}</div>
+
+<div class="daffio-driver-support-table__table-wrap">
+	<div class="daffio-driver-support-table__scroller"
+		aria-labelledby="daffio-driver-support-table-caption"
+		[class.scrolled]="scrolled()"
+		(scroll)="scrolled.set($any($event.target).scrollLeft > 2)">
+		<table class="daffio-driver-support-table__table">
+			<caption class="daffio-driver-support-table__sr-only" id="daffio-driver-support-table-caption">{{ caption() }}</caption>
+			<thead>
+				<tr>
+					<th scope="col" class="daffio-driver-support-table__name">
+						Package
+					</th>
+					@for (platform of columns(); track platform.id) {
+						<th scope="col" class="daffio-driver-support-table__platform" [attr.data-label]="platform.label">
+							{{ platform.label }}
+						</th>
+					}
+				</tr>
+			</thead>
+			@for (area of rows(); track area.label) {
+				<tbody>
+					<tr class="daffio-driver-support-table__area">
+						<th scope="rowgroup" class="daffio-driver-support-table__name">{{ area.label }}</th>
+						@for (platform of columns(); track platform.id) {
+							<td [class.full]="coverage(area.packages, platform.id) === area.packages.length">
+								<span class="daffio-driver-support-table__sr-only">{{ platform.label }}: </span>{{ coverage(area.packages, platform.id) }}/{{ area.packages.length }}
+							</td>
+						}
+					</tr>
+					@for (pkg of area.packages; track pkg.name) {
+						<tr class="daffio-driver-support-table__package">
+							<th scope="row" class="daffio-driver-support-table__name">
+								@let parts = nameParts(pkg.name);
+								@let summaryId = 'daffio-driver-support-table-' + pkg.name;
+								<a class="daffio-driver-support-table__package-name" [routerLink]="pkg.path" [attr.title]="pkg.name" [attr.aria-describedby]="summaryId"><span class="daffio-driver-support-table__sr-only">{{ scope }}</span>{{ parts.before }}@if (parts.match) {<mark>{{ parts.match }}</mark>}{{ parts.after }}</a>
+								<span hidden [id]="summaryId">{{ supportSummary(pkg) }}</span>
+							</th>
+							@for (platform of columns(); track platform.id) {
+								@if (pkg.platforms.includes(platform.id)) {
+									<td class="daffio-driver-support-table__cell yes">
+										<fa-icon class="daffio-driver-support-table__yes" [icon]="faCircleCheck" aria-hidden="true"></fa-icon>
+										<span class="daffio-driver-support-table__sr-only">Supported</span>
+									</td>
+								} @else {
+									<td class="daffio-driver-support-table__cell">
+										<fa-icon class="daffio-driver-support-table__no" [icon]="faMinus" aria-hidden="true"></fa-icon>
+										<span class="daffio-driver-support-table__sr-only">Not supported</span>
+									</td>
+								}
+							}
+						</tr>
+					}
+				</tbody>
+			}
+			@if (!columns().length || !shownCount()) {
+				<tbody class="daffio-driver-support-table__empty">
+					<tr>
+						<td [attr.colspan]="columns().length + 1">
+							@if (!columns().length) {
+								Select at least one platform to compare.
+							} @else {
+								No packages match the filter.
+								<button type="button" class="daffio-driver-support-table__link" (click)="clearFilters()">Clear filters</button>
+							}
+						</td>
+					</tr>
+				</tbody>
+			}
+		</table>
+	</div>
+</div>
+
+<div class="daffio-driver-support-table__footer" aria-hidden="true">
+	<span><fa-icon class="daffio-driver-support-table__yes" [icon]="faCircleCheck"></fa-icon>Driver available</span>
+	<span><fa-icon class="daffio-driver-support-table__no" [icon]="faMinus"></fa-icon>No driver</span>
+</div>

@@ -23,6 +23,7 @@ export const DAFFIO_DOCS_INDEX_LOADERS = new InjectionToken<Partial<Record<DaffD
       [DaffDocKind.API]: () => import('@daffodil/docs-assets/docs/api/index.json'),
       [DaffDocKind.PACKAGE]: () => import('@daffodil/docs-assets/docs/packages/index.json'),
       [DaffDocKind.GUIDE]: () => import('@daffodil/docs-assets/docs/guides/index.json'),
+      [DaffDocKind.EXPLANATION]: () => import('@daffodil/docs-assets/docs/explanations/index.json'),
     }),
   },
 );

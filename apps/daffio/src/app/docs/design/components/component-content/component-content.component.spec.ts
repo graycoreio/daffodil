@@ -23,6 +23,7 @@ import {
   DaffDocKind,
   DaffDocsApiRole,
   DaffDocTableOfContents,
+  DaffDocType,
   DaffPackageGuideDoc,
 } from '@daffodil/docs';
 
@@ -97,7 +98,6 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
       path: 'path',
       sourcePath: 'sourcePath',
       package: 'package',
-      symbols: [],
       tableOfContents: [{
         content: 'toc',
         lvl: 2,
@@ -113,6 +113,7 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
       longDescription: '<div id="longDescription">longDescription</div>',
       breadcrumbs: [],
       kind: DaffDocKind.COMPONENT,
+      type: DaffDocType.COMPONENT,
     };
     fixture.detectChanges();
 
