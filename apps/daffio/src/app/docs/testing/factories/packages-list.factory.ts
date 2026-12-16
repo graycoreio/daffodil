@@ -1,4 +1,4 @@
-import { DaffDocsNavList } from '@daffodil/docs-utils';
+import { DaffDocsNavList } from '@daffodil/docs';
 
 export const mockPackages: DaffDocsNavList = {
   id: '',

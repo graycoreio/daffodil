@@ -7,7 +7,7 @@ import { daffArrayToDict } from '@daffodil/core';
 import {
   DaffApiDoc,
   DaffDocsApiRole,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsApiDynamicContentFragments } from './fragment.type';
 import {

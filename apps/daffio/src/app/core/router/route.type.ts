@@ -1,6 +1,6 @@
 import { Route } from '@angular/router';
 
-import { DaffDocKind } from '@daffodil/docs-utils';
+import { DaffDocKind } from '@daffodil/docs';
 import { DaffRouteWithNamedViews } from '@daffodil/router';
 
 import { DaffioRouteWithNavLinks } from '../nav/link/route.type';

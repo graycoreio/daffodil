@@ -14,7 +14,7 @@ import {
 } from '@daffodil/design/button';
 import { DAFF_CALLOUT_COMPONENTS } from '@daffodil/design/callout';
 import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
-import { DAFF_DOCS_PATH } from '@daffodil/docs-utils';
+import { DAFF_DOCS_PATH } from '@daffodil/docs';
 
 @Component({
   selector: 'daffio-sub-footer',

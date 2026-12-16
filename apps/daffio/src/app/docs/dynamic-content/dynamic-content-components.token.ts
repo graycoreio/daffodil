@@ -4,7 +4,7 @@ import { createMultiInjectionToken } from '@daffodil/core';
 import {
   DaffBaseDoc,
   DaffDocKind,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsDynamicContent } from './dynamic-content.type';
 

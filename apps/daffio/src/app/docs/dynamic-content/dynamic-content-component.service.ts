@@ -10,7 +10,7 @@ import { daffArrayToDict } from '@daffodil/core';
 import {
   DaffDoc,
   DaffDocKind,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import {
   DAFFIO_DOCS_DYNAMIC_CONTENT_COMPONENT_INJECTION_GETTER_KEY,

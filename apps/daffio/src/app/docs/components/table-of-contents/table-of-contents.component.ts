@@ -7,7 +7,7 @@ import {
 import { RouterLink } from '@angular/router';
 import { LetDirective } from '@ngrx/component';
 
-import { DaffDocTableOfContents } from '@daffodil/docs-utils';
+import { DaffDocTableOfContents } from '@daffodil/docs';
 
 import { DaffioActiveHeaderService } from '../../../core/dynamic-fragment/service';
 

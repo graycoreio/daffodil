@@ -17,7 +17,7 @@ import {
   daffUriTruncateLeadingSlash,
   daffUriTruncateQueryFragment,
 } from '@daffodil/core/routing';
-import { DaffDoc } from '@daffodil/docs-utils';
+import { DaffDoc } from '@daffodil/docs';
 
 import { DaffioDocsService } from '../services/docs.service';
 

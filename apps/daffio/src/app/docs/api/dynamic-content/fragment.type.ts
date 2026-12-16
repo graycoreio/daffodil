@@ -7,7 +7,7 @@ import {
 import {
   DaffApiDocBase,
   DaffDocTableOfContents,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 export interface DaffioDocsApiDynamicContentFragment<T extends DaffApiDocBase = DaffApiDocBase> {
   readonly toc: InputSignal<WritableSignal<DaffDocTableOfContents>>;

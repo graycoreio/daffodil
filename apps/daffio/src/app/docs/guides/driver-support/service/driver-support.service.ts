@@ -4,7 +4,7 @@ import {
 } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DaffDocsDriverSupportMatrix } from '@daffodil/docs-utils';
+import { DaffDocsDriverSupportMatrix } from '@daffodil/docs';
 
 import {
   DaffioAssetFetchService,

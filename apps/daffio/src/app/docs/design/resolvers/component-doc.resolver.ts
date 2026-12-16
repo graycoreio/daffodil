@@ -23,7 +23,7 @@ import {
   DaffApiDoc,
   daffDocsApiArrayToDict,
   DaffPackageGuideDoc,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsService } from '../../services/docs.service';
 

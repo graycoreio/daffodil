@@ -8,7 +8,7 @@ import {
   DAFF_DOCS_DESIGN_PATH,
   DAFF_DOCS_STOREFRONT_PATH,
   DaffDocKind,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { apiServerRoutes } from './api/api.server.routes';
 import { docsDesignServerRoutes } from './design/design.server.routes';

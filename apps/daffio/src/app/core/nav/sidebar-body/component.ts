@@ -19,7 +19,7 @@ import {
   DAFF_DOCS_DESIGN_PATH,
   DAFF_DOCS_PATH,
   DAFF_DOCS_STOREFRONT_PATH,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioRouteWithNavLinks } from '../link/route.type';

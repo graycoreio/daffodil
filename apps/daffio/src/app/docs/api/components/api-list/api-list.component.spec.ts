@@ -13,7 +13,7 @@ import { RouterLink } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 
 import { DaffContainerModule } from '@daffodil/design/container';
-import { DaffDocsApiNavList } from '@daffodil/docs-utils';
+import { DaffDocsApiNavList } from '@daffodil/docs';
 
 import { DaffioApiListComponent } from './api-list.component';
 import { DaffioApiListSectionComponent } from '../api-list-section/api-list-section.component';

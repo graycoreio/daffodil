@@ -16,7 +16,7 @@ import {
 import {
   DaffApiDirective,
   DaffDocTableOfContents,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsTocHeaderDirective } from '../../../../toc/header.directive';
 import { DaffioDocsApiDynamicContentFragment } from '../../../dynamic-content/fragment.type';

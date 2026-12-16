@@ -9,7 +9,7 @@ import {
 } from '@angular/router';
 
 import { DAFF_NAV_LIST_COMPONENTS } from '@daffodil/design/list';
-import { DaffDocsApiNavList } from '@daffodil/docs-utils';
+import { DaffDocsApiNavList } from '@daffodil/docs';
 
 const DEFAULT_ROUTER_LINK_ACTIVE_CONFIG: RouterLinkActive['routerLinkActiveOptions'] = {
   exact: true,

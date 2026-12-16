@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { ResolveFn } from '@angular/router';
 import { map } from 'rxjs';
 
-import { DaffDocsDesignGuideNavList } from '@daffodil/docs-utils';
+import { DaffDocsDesignGuideNavList } from '@daffodil/docs';
 
 import { DaffioDocsDesignIndexService } from '../services/index.service';
 

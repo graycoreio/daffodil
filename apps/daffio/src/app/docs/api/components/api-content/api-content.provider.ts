@@ -2,7 +2,7 @@ import {
   DaffApiDoc,
   DaffApiPackageDoc,
   DaffDocKind,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsApiContentComponent } from './api-content.component';
 import {

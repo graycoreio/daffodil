@@ -7,7 +7,7 @@ import {
 } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
-import { DaffDocsNavList } from '@daffodil/docs-utils';
+import { DaffDocsNavList } from '@daffodil/docs';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { useDaffioNavList } from './nav-index';

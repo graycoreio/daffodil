@@ -9,8 +9,8 @@ import { Observable } from 'rxjs';
 import {
   DAFF_DOCS_EXAMPLE_SERVICE,
   DaffDocsExampleServiceInterface,
+  DaffDocsDesignExample,
 } from '@daffodil/docs';
-import { DaffDocsDesignExample } from '@daffodil/docs-utils';
 
 import { DaffioDocsService } from './docs.service';
 import { DAFFIO_DOCS_DESIGN_SECTION } from '../design/services/index.service';

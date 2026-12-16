@@ -3,7 +3,7 @@ import {
   signal,
 } from '@angular/core';
 
-import { DaffDocTableOfContents } from '@daffodil/docs-utils';
+import { DaffDocTableOfContents } from '@daffodil/docs';
 
 /**
  * A dumb singleton to hold the ToC on the current page so the sidebar can access it.

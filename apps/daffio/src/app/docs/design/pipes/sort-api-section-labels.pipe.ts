@@ -8,7 +8,7 @@ import {
   DaffApiDoc,
   DaffDocsApiRole,
   daffDocsApiRoleSort,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 @Pipe({
   name: 'daffioDocsDesignApiSortSectionLabels',

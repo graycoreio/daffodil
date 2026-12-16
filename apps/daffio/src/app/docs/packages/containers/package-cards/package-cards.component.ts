@@ -8,7 +8,7 @@ import {
   Observable,
 } from 'rxjs';
 
-import { DaffDocsNavList } from '@daffodil/docs-utils';
+import { DaffDocsNavList } from '@daffodil/docs';
 
 import { useDaffioNavList } from '../../../composables/nav-index';
 import {

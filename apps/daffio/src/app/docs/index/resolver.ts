@@ -4,7 +4,7 @@ import {
   ResolveFn,
 } from '@angular/router';
 
-import { DaffDocsNavList } from '@daffodil/docs-utils';
+import { DaffDocsNavList } from '@daffodil/docs';
 
 import { DaffioDocsIndexService } from './index.service';
 import { DaffioRoute } from '../../core/router/route.type';

@@ -3,7 +3,7 @@ import {
   ServerRoute,
 } from '@angular/ssr';
 
-import { DAFF_DOCS_PATH } from '@daffodil/docs-utils';
+import { DAFF_DOCS_PATH } from '@daffodil/docs';
 
 import { homeServerRoute } from './content/home/home.server.routes';
 import { notFoundServerRoutes } from './content/not-found/not-found.server.routes';

@@ -12,7 +12,7 @@ import {
   DaffApiDoc,
   DaffDocKind,
   DaffDocTableOfContents,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-viewer.component';
 import { DaffioDocsDynamicContent } from '../../../dynamic-content/dynamic-content.type';

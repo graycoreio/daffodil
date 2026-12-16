@@ -4,8 +4,10 @@ import {
   input,
 } from '@angular/core';
 
-import { DaffDocsDocRendererComponent } from '@daffodil/docs';
-import { DaffDoc } from '@daffodil/docs-utils';
+import {
+  DaffDocsDocRendererComponent,
+  DaffDoc,
+} from '@daffodil/docs';
 
 import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.type';
 import { DaffioDocViewerComponent } from '../doc-viewer/doc-viewer.component';

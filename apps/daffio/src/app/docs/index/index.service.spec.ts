@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import {
   DaffDocKind,
   DaffDocsNavList,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsIndexService } from './index.service';
 import { DAFFIO_DOCS_INDEX_LOADERS } from './loaders.token';

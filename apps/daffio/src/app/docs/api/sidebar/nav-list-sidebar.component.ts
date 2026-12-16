@@ -4,7 +4,7 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 
-import { DaffDocsApiNavList } from '@daffodil/docs-utils';
+import { DaffDocsApiNavList } from '@daffodil/docs';
 
 import { useDaffioNavList } from '../../composables/nav-index';
 import { DaffioApiNavListComponent } from '../components/nav-list/nav-list.component';

@@ -24,7 +24,7 @@ import {
   DaffDocsApiRole,
   DaffDocTableOfContents,
   DaffPackageGuideDoc,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsDesignComponentContentComponent } from './component-content.component';
 import { DaffioActiveHeaderService } from '../../../../core/dynamic-fragment/service';

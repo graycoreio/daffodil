@@ -8,7 +8,7 @@ import { DAFF_BRANDING_CONSTANTS } from '@daffodil/branding';
 import { DAFF_BUTTON_COMPONENTS } from '@daffodil/design/button';
 import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
 import { DAFF_HERO_COMPONENTS } from '@daffodil/design/hero';
-import { DAFF_DOCS_PATH } from '@daffodil/docs-utils';
+import { DAFF_DOCS_PATH } from '@daffodil/docs';
 
 @Component({
   selector: 'daffio-home-hero',

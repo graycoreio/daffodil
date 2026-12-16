@@ -8,8 +8,8 @@ import {
   of,
 } from 'rxjs';
 
+import { DaffDoc } from '@daffodil/docs';
 import { DaffDocFactory } from '@daffodil/docs/testing';
-import { DaffDoc } from '@daffodil/docs-utils';
 
 import { DaffioDocsServiceInterface } from './docs-service.interface';
 import { DaffioDocsService } from './docs.service';
