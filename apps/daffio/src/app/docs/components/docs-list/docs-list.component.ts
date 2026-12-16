@@ -19,6 +19,7 @@ import {
 
 import {
   DaffTreeData,
+  DaffTreeRenderMode,
   DAFF_TREE_COMPONENTS,
   daffTransformTree,
 } from '@daffodil/design/tree';
@@ -60,6 +61,11 @@ export class DaffioDocsListComponent implements OnInit {
   set list(val: DaffDocsNavList) {
     this._list$.next(val);
   }
+
+  /**
+   * Whether closed nodes of the list are rendered to the DOM.
+   */
+  @Input() renderMode: DaffTreeRenderMode = 'in-dom';
 
   tree$: Observable<DaffTreeData<unknown>>;
 
