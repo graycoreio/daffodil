@@ -7,8 +7,6 @@ import {
   booleanAttribute,
 } from '@angular/core';
 
-import { DaffSelectable } from '../selectable/selectable';
-
 /**
  * Enforces consistent use of the selected state.
  */
@@ -19,7 +17,7 @@ import { DaffSelectable } from '../selectable/selectable';
   },
 })
 
-export class DaffSelectableDirective implements DaffSelectable {
+export class DaffSelectableDirective {
   /**
    * Whether the component is selected.
    */
