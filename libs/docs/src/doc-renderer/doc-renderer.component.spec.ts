@@ -114,5 +114,22 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
       expect(exampleViewers[1].componentInstance.example()).toBe('example-2');
       expect(exampleViewers[1].componentInstance.simple()).toBeTrue();
     });
+
+    it('should replace example elements with the example of their name', () => {
+      const contentWithExamples = `
+        <example name="example-1"></example>
+        <example name="example-2" simple></example>
+      `;
+      fixture.componentRef.setInput('contents', contentWithExamples);
+      fixture.detectChanges();
+
+      const exampleViewers = fixture.debugElement.queryAll(By.directive(DaffDocsExampleViewerComponent));
+      expect(exampleViewers.length).toBe(2);
+      expect(exampleViewers[0].componentInstance.example()).toBe('example-1');
+      expect(exampleViewers[0].componentInstance.simple()).toBeFalse();
+      expect(exampleViewers[1].componentInstance.example()).toBe('example-2');
+      expect(exampleViewers[1].componentInstance.simple()).toBeTrue();
+      expect(fixture.nativeElement.querySelector('example')).toBeNull();
+    });
   });
 });
