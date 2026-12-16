@@ -112,6 +112,9 @@
       ],
       "@daffodil/design-examples/tree": [
         "./tree/src"
+      ],
+      "@daffodil/design-examples/youtube-player": [
+        "./youtube-player/src"
       ]
     }
   },

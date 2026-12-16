@@ -19,6 +19,19 @@ const validateInput = (prop: string) => (value: number | string): number => {
   return numberAttribute(value);
 };
 
+/**
+ * DaffYoutubePlayerComponent embeds a YouTube video in an `<iframe>` that keeps the aspect ratio of its `width` and `height`.
+ *
+ * @example
+ * ```html
+ * <daff-youtube-player
+ *   [src]="'https://www.youtube.com/embed/<video-id>' | daffYoutubeSafe"
+ *   title="Video title"
+ *   width="560"
+ *   height="315">
+ * </daff-youtube-player>
+ * ```
+ */
 @Component({
   selector: 'daff-youtube-player',
   templateUrl: './youtube-player.component.html',
@@ -30,7 +43,8 @@ const validateInput = (prop: string) => (value: number | string): number => {
 })
 export class DaffYoutubePlayerComponent {
   /**
-   * The URL of the YouTube video.
+   * The embed URL of the YouTube video, such as `https://www.youtube.com/embed/<video-id>`.
+   * Mark it as trusted with {@link DaffYoutubeSafePipe}. Nothing is rendered until it is set.
    */
   src = input<SafeUrl>();
 
@@ -40,12 +54,12 @@ export class DaffYoutubePlayerComponent {
   title = input('');
 
   /**
-   * The width of the player.
+   * The maximum width of the player in pixels. Throws an error if it is not set.
    */
   width = input.required({ transform: validateInput('width') });
 
   /**
-   * The height of the player.
+   * The height of the player in pixels, which sets the player's aspect ratio with `width`. Throws an error if it is not set.
    */
   height = input.required({ transform: validateInput('height') });
 

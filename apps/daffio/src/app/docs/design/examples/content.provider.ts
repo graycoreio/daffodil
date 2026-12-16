@@ -39,6 +39,7 @@ import { provideDaffDesignTextSnippetExamplesContent } from '@daffodil/design-ex
 import { provideDaffDesignTextareaExamplesContent } from '@daffodil/design-examples/textarea';
 import { provideDaffDesignToastExamplesContent } from '@daffodil/design-examples/toast';
 import { provideDaffDesignTreeExamplesContent } from '@daffodil/design-examples/tree';
+import { provideDaffDesignYoutubePlayerExamplesContent } from '@daffodil/design-examples/youtube-player';
 import { provideDaffDocsColorPaletteGeneratorExampleContent } from '@daffodil/docs';
 
 import { provideDaffioDesignColorPalettesExampleContent } from '../containers/color-palettes/provider';
@@ -84,5 +85,6 @@ export const provideDaffioDesignExamplesContent = () => makeEnvironmentProviders
   provideDaffDesignTextareaExamplesContent(),
   provideDaffDesignToastExamplesContent(),
   provideDaffDesignTreeExamplesContent(),
+  provideDaffDesignYoutubePlayerExamplesContent(),
   provideDaffDesignArticleEncapsulatedExamplesContent(),
 ]);
