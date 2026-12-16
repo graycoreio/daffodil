@@ -9,7 +9,7 @@ It **cannot** be used by itself and must be contained within a [form field](/lib
 <daff-docs-example-viewer example="basic-quantity-field"></daff-docs-example-viewer>
 
 ## Usage
-To use quantity field, import `DAFF_SF_QUANTITY_FIELD_COMPONENTS` directly into your custom component:
+Import `DAFF_SF_QUANTITY_FIELD_COMPONENTS` into your component:
 
 ```ts
 import { DAFF_SF_QUANTITY_FIELD_COMPONENTS } from '@daffodil/storefront/quantity-field';
@@ -41,6 +41,11 @@ Quantity field must be used inside `<daff-form-field>` to enable proper state ma
 The default allowed range of numbers is 1 to 500. This can be changed by passing in the desired min and max values as inputs. Note that this does not validate the actual input. It merely informs the select which options it should generate and sets the input's min and max attributes. See [input#min](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/number#min) and [input#max](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/number#max) for more information.
 
 <daff-docs-example-viewer example="custom-range-quantity-field"></daff-docs-example-viewer>
+
+### Dropdown limit
+By default, the dropdown shows options up to 10. Use the `selectMax` input to change this limit. When a user selects a value equal to or greater than `selectMax`, the dropdown switches to an input field so they can enter a larger quantity, up to `max`. If `max` is greater than `selectMax`, the last option in the dropdown is shown with a "+" (for example, "15+").
+
+<daff-docs-example-viewer example="select-max-quantity-field"></daff-docs-example-viewer>
 
 ## Hints
 Hints provide additional context or instructions to help users complete the input field correctly. Use `<daff-hint>` within the form field to display helpful information below the input. Unlike error messages, hints are always visible and provide guidance rather than validation feedback.
