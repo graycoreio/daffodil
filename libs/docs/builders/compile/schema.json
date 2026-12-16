@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Docs compile target",
+  "description": "Compiles the docs of a docs config, once or in watch mode.",
+  "type": "object",
+  "properties": {
+    "config": {
+      "type": "string",
+      "description": "The docs config file, relative to the workspace root. Defaults to a docs.config.ts, .mts, .mjs, .js or .json in the root of the project."
+    },
+    "watch": {
+      "type": "boolean",
+      "description": "Compile again when a source file changes.",
+      "default": false
+    },
+    "outDir": {
+      "type": "string",
+      "description": "The folder to write the docs to, relative to the workspace root, instead of the outDir of the config."
+    },
+    "skipOgImages": {
+      "type": "boolean",
+      "description": "Don't render the Open Graph images. They are only rendered when watch is off.",
+      "default": false
+    },
+    "force": {
+      "type": "boolean",
+      "description": "Compile the docs even if they are up to date.",
+      "default": false
+    }
+  },
+  "additionalProperties": false
+}

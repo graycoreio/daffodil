@@ -8,7 +8,7 @@
 		"types": [],
 		"composite": true
 	},
-	"exclude": ["**/*.spec.ts", "**/*.test.ts"],
+	"exclude": ["**/*.spec.ts", "**/*.test.ts", "builders/**"],
 	"include": ["**/*.ts"],
 	"angularCompilerOptions": {
 		"extendedDiagnostics": {
