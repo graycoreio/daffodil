@@ -1,8 +1,0 @@
-{
-  "name": "@daffodil/docs-utils",
-  "private": true,
-  "version": "0.0.0-PLACEHOLDER",
-  "main": "index.js",
-  "module": "index.mjs",
-  "description": "Internal utilities for Daffodil documentation generation. Part of the Daffodil ecommerce framework."
-}
