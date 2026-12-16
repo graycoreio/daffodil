@@ -28,10 +28,6 @@ export const provideDaffDesignArticleExamplesContent = () => makeEnvironmentProv
     component: () => import('./article-hr/article-hr.component').then(c => c.ArticleHrExampleComponent),
   },
   {
-    id: 'article-link',
-    component: () => import('./article-link/article-link.component').then(c => c.ArticleLinkExampleComponent),
-  },
-  {
     id: 'article-mermaid',
     component: () => import('./article-mermaid/article-mermaid.component').then(c => c.ArticleMermaidExampleComponent),
   },
