@@ -16,7 +16,7 @@ export class DaffArticleHeadingLinkService {
   private links: Array<LinkEntry> = [];
 
   /**
-   * Finds all h2, h3, and h4 elements and wraps their text content with heading link components.
+   * Finds all h2, h3, and h4 elements and wraps their content with heading link components.
    * @param hostElement - The host element to search for heading elements.
    * @param viewContainerRef - The view container to create the heading link components.
    */
@@ -51,13 +51,15 @@ export class DaffArticleHeadingLinkService {
       }
 
       // Create the heading link component and set its inputs
-      const linkRef = viewContainerRef.createComponent(DaffArticleHeadingLinkComponent);
+      // Anchors can't be nested, so a heading that contains one is reduced to its text
+      const linkRef = viewContainerRef.createComponent(DaffArticleHeadingLinkComponent, {
+        projectableNodes: heading.querySelector('a') ? undefined : [Array.from(heading.childNodes)],
+      });
       linkRef.setInput('fragment', fragment);
       linkRef.setInput('label', textContent);
 
-      // Clear the heading's content and append the link component
-      heading.innerHTML = '';
-      heading.appendChild(linkRef.location.nativeElement);
+      // Replace whatever wasn't moved into the link component
+      heading.replaceChildren(linkRef.location.nativeElement);
 
       this.links.push({
         linkRef,

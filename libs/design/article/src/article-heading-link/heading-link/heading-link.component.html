@@ -1,5 +1,5 @@
 <a class="daff-article-heading-link__anchor" routerLink="." [fragment]="fragment()" queryParamsHandling="preserve">
-	{{ label() }}
+	<ng-content>{{ label() }}</ng-content>
 </a>
 <button class="daff-article-heading-link__button" [attr.aria-label]="ariaLabel" (click)="copyLink()">
 	@if (copied()) {
