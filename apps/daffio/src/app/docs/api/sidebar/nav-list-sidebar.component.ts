@@ -30,7 +30,7 @@ export class DaffioApiNavListSidebarContainer {
 
   /**
    * The API index has thousands of nodes, so closed nodes are left out of the prerendered pages.
-   * The browser needs them in the DOM so that the active symbol can open its ancestors.
+   * The browser needs them in the DOM so that a symbol can open its ancestors when it becomes active.
    */
   readonly renderMode: DaffTreeRenderMode = isPlatformServer(inject(PLATFORM_ID)) ? 'not-in-dom' : 'in-dom';
 }
