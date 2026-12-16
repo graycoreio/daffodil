@@ -2,8 +2,12 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
 } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import {
+  ActivatedRoute,
+  Router,
+} from '@angular/router';
 import {
   Observable,
   map,
@@ -21,18 +25,16 @@ import { DAFF_PAGINATOR_COMPONENTS } from '@daffodil/design/paginator';
   ],
 })
 export class LinkPaginatorExampleComponent {
+  private route = inject(ActivatedRoute);
+
   numberOfPages = 15;
-  // TODO: don't hardcode this, pass it in design land
-  url = '/paginator';
+  // link to the current page so the example works wherever it's rendered
+  url = inject(Router).url.split(/[?#]/)[0];
   queryParam = 'currentPage';
 
   get currentPage$(): Observable<number> {
     return this.route.queryParamMap.pipe(
-      map((qps) => Number(qps.get(this.queryParam))),
+      map((qps) => Number(qps.get(this.queryParam) ?? 1)),
     );
   }
-
-  constructor(
-    private route: ActivatedRoute,
-  ) {}
 }
