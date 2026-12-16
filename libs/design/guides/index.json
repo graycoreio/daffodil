@@ -1,11 +1,10 @@
 [
   "overview",
   "getting-started",
-  "whats-new",
   "foundations",
   "typography",
   "theming",
   "components",
-	"behaviors",
+  "behaviors",
   "upgrading"
 ]

@@ -18,7 +18,7 @@ Install with yarn:
 yarn add @daffodil/contact
 ```
 
-> After installing, an ecommerce platform driver needs to be set up. We highly recommend installing the [in-memory web api](./guides/drivers.md) for fast, out-of-the-box development.
+> After installing, an ecommerce platform driver needs to be set up. We highly recommend installing the [in-memory web api](/libs/contact/guides/drivers.md) for fast, out-of-the-box development.
 
 ## Getting started
 

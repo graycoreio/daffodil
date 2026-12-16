@@ -37,7 +37,7 @@ export const appConfig: ApplicationConfig = {
 ## Core features
 
 ### Driver system
-[Drivers](/docs/guides/drivers.md) enable integration with any ecommerce backend through consistent interfaces. Drivers abstract platform-specific implementations, keeping application code platform-agnostic.
+[Drivers](/docs/guides/essentials/drivers.md) enable integration with any ecommerce backend through consistent interfaces. Drivers abstract platform-specific implementations, keeping application code platform-agnostic.
 
 - Platform switching with minimal code changes
 - Support for multiple backends simultaneously
@@ -61,11 +61,11 @@ The [Design System](/docs/design) provides ecommerce-specific components tested 
 ### Modular packages
 Daffodil uses [interoperable packages](/docs/packages) that work independently or together. Install only what you need:
 
-- [@daffodil/product](/docs/packages/product)
-- [@daffodil/cart](/docs/packages/cart)
-- [@daffodil/auth](/docs/packages/auth)
-- [@daffodil/customer](/docs/packages/customer)
-- [@daffodil/order](/docs/packages/order)
+- [@daffodil/product](/libs/product/README.md)
+- [@daffodil/cart](/libs/cart/README.md)
+- [@daffodil/auth](/libs/auth/README.md)
+- [@daffodil/customer](/libs/customer/README.md)
+- [@daffodil/order](/libs/order/README.md)
 - [And many more!](/docs/packages)
 
 ## Community and support

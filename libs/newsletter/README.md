@@ -17,7 +17,7 @@ Install with yarn:
 yarn add @daffodil/newsletter
 ```
 
-> After installing, a platform driver needs to be set up. We highly recommend installing the [in-memory web api](./guides/drivers.md) for getting started quickly.
+> After installing, a platform driver needs to be set up. We highly recommend installing the [in-memory web api](/libs/newsletter/guides/drivers.md) for getting started quickly.
 
 ## Getting started
 1. Import the `StoreModule` and the `DaffNewsletterModule` in the root component of your application.
