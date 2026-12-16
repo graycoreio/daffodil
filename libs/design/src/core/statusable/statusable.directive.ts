@@ -10,7 +10,6 @@ import {
 import {
   DaffStatus,
   DaffStatusEnum,
-  DaffStatusable,
 } from './statusable';
 
 const statusValues = (status: string) => (<any>Object).values(DaffStatusEnum).includes(status);
@@ -39,7 +38,7 @@ const validateStatus = (status: string) => {
     '[class.daff-success]': 'status === "success"',
   },
 })
-export class DaffStatusableDirective implements DaffStatusable, OnChanges, OnInit {
+export class DaffStatusableDirective implements OnChanges, OnInit {
   /**
    * The status of the component.
    */

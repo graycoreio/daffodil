@@ -1,6 +1,8 @@
 /**
  * The `DaffStatusable` interface defines a component that can have a status.
  * This status determines the styling or behavior of the component.
+ *
+ * @deprecated Deprecated in version 0.96.0. Will be removed in version 1.0.0.
  */
 export interface DaffStatusable {
   /**
@@ -20,6 +22,8 @@ export type DaffStatus = 'info' | 'warn' | 'critical' | 'success';
 
 /**
  * The `DaffStatusEnum` enumerates the possible status values for a component.
+ *
+ * @deprecated Deprecated in version 0.96.0. Will be removed in version 0.99.0.
  */
 export enum DaffStatusEnum {
   Info = 'info',
