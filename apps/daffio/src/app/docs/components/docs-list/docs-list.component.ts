@@ -2,10 +2,12 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  inject,
   Input,
   OnInit,
 } from '@angular/core';
 import {
+  Router,
   RouterLink,
   RouterLinkActive,
 } from '@angular/router';
@@ -19,6 +21,7 @@ import {
 
 import {
   DaffTreeData,
+  DaffTreeRenderMode,
   DAFF_TREE_COMPONENTS,
   daffTransformTree,
 } from '@daffodil/design/tree';
@@ -28,12 +31,14 @@ const DEFAULT_ROUTER_LINK_ACTIVE_CONFIG: RouterLinkActive['routerLinkActiveOptio
   exact: true,
 };
 
-const visit = (guide: DaffDocsNavList): DaffTreeData<unknown> => ({
+const visitForUrl = (url: string) => (guide: DaffDocsNavList): DaffTreeData<unknown> => ({
   id: guide.id,
   title: guide.title,
   url: guide.path || '',
   items: [],
   data: {},
+  // Opening the active page up front renders it on the server, even when closed nodes are left out of the DOM.
+  open: !guide.children?.length && guide.path === url,
 });
 
 @Component({
@@ -49,6 +54,7 @@ const visit = (guide: DaffDocsNavList): DaffTreeData<unknown> => ({
   ],
 })
 export class DaffioDocsListComponent implements OnInit {
+  private router = inject(Router);
   private _list$ = new BehaviorSubject<DaffDocsNavList>(null);
 
   readonly ROUTER_LINK_ACTIVE_CONFIG = DEFAULT_ROUTER_LINK_ACTIVE_CONFIG;
@@ -61,13 +67,18 @@ export class DaffioDocsListComponent implements OnInit {
     this._list$.next(val);
   }
 
+  /**
+   * Whether closed nodes of the list are rendered to the DOM.
+   */
+  @Input() renderMode: DaffTreeRenderMode = 'in-dom';
+
   tree$: Observable<DaffTreeData<unknown>>;
 
   ngOnInit(): void {
     this.tree$ = this._list$.pipe(
       filter((list) => !!list),
       distinctUntilChanged(),
-      map((list) => daffTransformTree(list, visit, 'children')),
+      map((list) => daffTransformTree(list, visitForUrl(this.router.url.split(/[?#]/)[0]), 'children')),
     );
   }
 }

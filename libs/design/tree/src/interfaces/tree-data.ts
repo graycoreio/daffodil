@@ -29,4 +29,10 @@ export interface DaffTreeData<T> {
    * Additional data associated with a tree node.
    */
   data: T;
+
+  /**
+   * Whether the tree node is initially open. Nodes are closed by default.
+   * The ancestors of an open node are opened as well, so that it is visible.
+   */
+  open?: boolean;
 }
