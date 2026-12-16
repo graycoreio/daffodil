@@ -4,7 +4,6 @@ import { ArticleCodeBlockExampleComponent } from './article-code-block/article-c
 import { ArticleCodeInlineExampleComponent } from './article-code-inline/article-code-inline.component';
 import { ArticleHeadingsExampleComponent } from './article-headings/article-headings.component';
 import { ArticleHrExampleComponent } from './article-hr/article-hr.component';
-import { ArticleLinkExampleComponent } from './article-link/article-link.component';
 import { ArticleMermaidExampleComponent } from './article-mermaid/article-mermaid.component';
 import { ArticleMetaExampleComponent } from './article-meta/article-meta.component';
 import { ArticleOlExampleComponent } from './article-ol/article-ol.component';
@@ -18,7 +17,6 @@ export const ARTICLE_EXAMPLES = [
   ArticleCodeInlineExampleComponent,
   ArticleHeadingsExampleComponent,
   ArticleHrExampleComponent,
-  ArticleLinkExampleComponent,
   ArticleMermaidExampleComponent,
   ArticleMetaExampleComponent,
   ArticleOlExampleComponent,
