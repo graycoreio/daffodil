@@ -5,7 +5,7 @@ import {
   DAFF_DOC_KIND_PATH_SEGMENT_MAP,
   DAFF_DOCS_STOREFRONT_PATH,
   DaffDocKind,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { provideDaffioStorefrontExamplesContent } from './examples/content.provider';
 import { DaffioDocsStorefrontOverviewPageComponent } from './pages/overview/overview.component';

@@ -11,7 +11,7 @@ import {
 import {
   DaffDocKind,
   DaffDocsNavList,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DAFFIO_DOCS_INDEX_LOADERS } from './loaders.token';
 

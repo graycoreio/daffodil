@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
-import { DaffDocKind } from '@daffodil/docs-utils';
+import { DaffDocKind } from '@daffodil/docs';
 
 import { DaffioPackagesOverviewPageComponent } from './pages/packages-overview/packages-overview.component';
 import { DaffioRoute } from '../../core/router/route.type';

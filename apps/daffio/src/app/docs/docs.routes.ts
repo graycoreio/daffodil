@@ -6,7 +6,7 @@ import {
   DAFF_DOCS_PATH,
   DAFF_DOCS_STOREFRONT_PATH,
   DaffDocKind,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DAFFIO_DOCS_LIST_SIDEBAR_REGISTRATION } from './containers/docs-list/sidebar.provider';
 import { DaffioDocsIndexService } from './index/index.service';

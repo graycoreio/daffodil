@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { DaffDocKind } from '@daffodil/docs-utils';
+import { DaffDocKind } from '@daffodil/docs';
 
 import { DaffioApiListPageComponent } from './pages/api-list-page/api-list-page.component';
 import { DaffioRoute } from '../../core/router/route.type';

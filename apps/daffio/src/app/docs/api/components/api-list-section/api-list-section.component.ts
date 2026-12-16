@@ -9,8 +9,10 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faExclamation } from '@fortawesome/free-solid-svg-icons';
 
 import { DaffArticleEncapsulatedDirective } from '@daffodil/design';
-import { DaffDocsApiRoleTagLabelPipe } from '@daffodil/docs';
-import { DaffApiNavDoc } from '@daffodil/docs-utils';
+import {
+  DaffDocsApiRoleTagLabelPipe,
+  DaffApiNavDoc,
+} from '@daffodil/docs';
 
 import { DaffioDocsApiGroupByRolePipe } from './group-by-role.pipe';
 import { DaffioDocsApiItemLabelComponent } from '../api-item-label/api-item-label.component';

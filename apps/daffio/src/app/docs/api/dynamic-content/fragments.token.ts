@@ -5,7 +5,7 @@ import { createMultiInjectionToken } from '@daffodil/core';
 import {
   DaffApiDocBase,
   DaffDocsApiRole,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocsApiDynamicContentFragments } from './fragment.type';
 

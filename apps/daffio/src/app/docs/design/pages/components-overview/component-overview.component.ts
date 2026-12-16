@@ -16,7 +16,7 @@ import {
 import { DAFF_CARD_COMPONENTS } from '@daffodil/design/card';
 import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
 import { DAFF_HERO_COMPONENTS } from '@daffodil/design/hero';
-import { DaffDocsDesignGuideNavList } from '@daffodil/docs-utils';
+import { DaffDocsDesignGuideNavList } from '@daffodil/docs';
 
 import { DaffioInterceptNavigationDirective } from '../../../../core/router/intercept-navigation.directive';
 

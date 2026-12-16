@@ -6,7 +6,7 @@ import {
 import {
   DaffApiDoc,
   daffDocsApiRoleGroup,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 @Pipe({
   name: 'daffioDocsApiRoleGroup',

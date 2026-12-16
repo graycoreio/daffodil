@@ -4,7 +4,7 @@ import {
   Component,
 } from '@angular/core';
 
-import { DaffDocsDesignGuideNavList } from '@daffodil/docs-utils';
+import { DaffDocsDesignGuideNavList } from '@daffodil/docs';
 
 import { DaffioDocsListComponent } from '../../../components/docs-list/docs-list.component';
 import { useDaffioNavList } from '../../../composables/nav-index';

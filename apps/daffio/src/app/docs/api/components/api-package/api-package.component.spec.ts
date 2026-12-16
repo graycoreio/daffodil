@@ -16,7 +16,7 @@ import {
   DaffApiPackageDoc,
   DaffDocKind,
   DaffDocsGenericNavList,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioApiPackageComponent } from './api-package.component';
 import { DaffioActiveHeaderService } from '../../../../core/dynamic-fragment/service';

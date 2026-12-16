@@ -11,7 +11,7 @@ import {
   DAFF_DOCS_DESIGN_PATH,
   DAFF_DOCS_PATH,
   DaffDocsDesignGuideNavList,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import {
   DaffioAssetFetchService,

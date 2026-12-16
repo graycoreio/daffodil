@@ -15,7 +15,7 @@ import {
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { DaffDoc } from '@daffodil/docs-utils';
+import { DaffDoc } from '@daffodil/docs';
 
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
 import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.type';

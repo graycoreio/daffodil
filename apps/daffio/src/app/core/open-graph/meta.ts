@@ -2,7 +2,7 @@ import {
   DaffApiDocBase,
   DaffBaseDoc,
   daffDocsGetOgImagePath,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 import { DaffSeoMetaDefinition } from '@daffodil/seo';
 
 /**

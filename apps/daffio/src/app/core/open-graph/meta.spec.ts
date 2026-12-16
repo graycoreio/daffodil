@@ -1,4 +1,4 @@
-import { DaffDocKind } from '@daffodil/docs-utils';
+import { DaffDocKind } from '@daffodil/docs';
 
 import {
   daffioGetOgImageMeta,

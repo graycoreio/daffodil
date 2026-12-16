@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
+import { DaffDocsSassItem } from '@daffodil/docs';
 
 import {
   DaffioColorPaletteService,

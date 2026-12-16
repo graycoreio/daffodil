@@ -7,7 +7,7 @@ import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { DaffDocsApiNavList } from '@daffodil/docs-utils';
+import { DaffDocsApiNavList } from '@daffodil/docs';
 
 import { DaffioApiNavListComponent } from './nav-list.component';
 

@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
 
 import { DaffArticleEncapsulatedDirective } from '@daffodil/design';
 import { DAFF_ARTICLE_COMPONENTS } from '@daffodil/design/article';
-import { DaffApiPackageDoc } from '@daffodil/docs-utils';
+import { DaffApiPackageDoc } from '@daffodil/docs';
 
 import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-viewer.component';
 import { DaffioDocsDynamicContent } from '../../../dynamic-content/dynamic-content.type';

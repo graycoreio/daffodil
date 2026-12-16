@@ -1,6 +1,6 @@
 import { InjectionToken } from '@angular/core';
 
-import { DaffDocKind } from '@daffodil/docs-utils';
+import { DaffDocKind } from '@daffodil/docs';
 
 /**
  * A function that lazy loads a docs nav index.

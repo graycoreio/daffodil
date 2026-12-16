@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 import {
   crossOsFilename,
   DaffDocsSassItem,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import {
   DaffioAssetFetchService,

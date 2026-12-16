@@ -13,7 +13,7 @@ import { faCode } from '@fortawesome/free-solid-svg-icons';
 import {
   DaffDocsApiFunction,
   DaffDocTableOfContents,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioSafeHtmlPipe } from '../../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../../core/router/intercept-navigation.directive';

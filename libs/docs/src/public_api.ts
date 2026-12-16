@@ -8,3 +8,5 @@ export * from './api/role/public_api';
 export * from './example/public_api';
 export * from './example-viewer/public_api';
 export * from './driver-support/public_api';
+
+export * from '@daffodil/docs-utils';

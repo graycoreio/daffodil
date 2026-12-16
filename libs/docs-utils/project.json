@@ -13,6 +13,7 @@
         "commands": [
           "rimraf ../../dist/docs-utils",
           "esbuild --outfile=../../dist/docs-utils/index.js --platform=node --bundle src/index.ts",
+          "esbuild --outfile=../../dist/docs-utils/index.mjs --format=esm --bundle src/index.ts",
           "npx tsc --emitDeclarationOnly --declaration --project tsconfig.json",
           "shx cp package.json README.md ../../dist/docs-utils && shx cp -R ../../dist/docs-utils/src/* ../../dist/docs-utils"
         ],
@@ -30,7 +31,11 @@
     "build:bundle": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "esbuild --outfile=../../dist/docs-utils/index.js --platform=node --bundle src/index.ts",
+        "commands": [
+          "esbuild --outfile=../../dist/docs-utils/index.js --platform=node --bundle src/index.ts",
+          "esbuild --outfile=../../dist/docs-utils/index.mjs --format=esm --bundle src/index.ts"
+        ],
+        "parallel": false,
         "cwd": "libs/docs-utils"
       }
     },

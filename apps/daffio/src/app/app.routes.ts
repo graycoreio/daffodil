@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { DAFF_DOCS_PATH } from '@daffodil/docs-utils';
+import { DAFF_DOCS_PATH } from '@daffodil/docs';
 
 import { homeRoute } from './content/home/home.route';
 import { notFoundRoute } from './content/not-found/not-found.route';

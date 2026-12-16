@@ -1,4 +1,4 @@
-import { DaffApiType } from '@daffodil/docs-utils';
+import { DaffApiType } from '@daffodil/docs';
 
 import { DaffioDocsApiBaseFragmentComponent } from '../../components/fragments/base/base.component';
 import { DaffioDocsApiExamplesFragmentComponent } from '../../components/fragments/examples/examples.component';

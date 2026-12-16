@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
-import { DaffDocsDriverSupportMatrix } from '@daffodil/docs-utils';
+import { DaffDocsDriverSupportMatrix } from '@daffodil/docs';
 
 import { DaffioDriverSupportService } from './driver-support.service';
 import {

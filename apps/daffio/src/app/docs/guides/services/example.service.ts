@@ -11,8 +11,8 @@ import {
 import {
   DAFF_DOCS_EXAMPLE_SERVICE,
   DaffDocsExampleServiceInterface,
+  DaffDocsDesignExample,
 } from '@daffodil/docs';
-import { DaffDocsDesignExample } from '@daffodil/docs-utils';
 
 /**
  * Guides only embed interactive widgets, which have no source files to show.

@@ -8,7 +8,7 @@ import {
   crossOsFilename,
   DAFF_DOCS_PATH,
   DaffDoc,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DAFFIO_DOCS_PATH_TOKEN } from './docs-path.token';
 import { DaffioDocsServiceInterface } from './docs-service.interface';

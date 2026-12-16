@@ -24,7 +24,7 @@ import {
   DaffButtonComponent,
   DaffIconButtonComponent,
 } from '@daffodil/design/button';
-import { DAFF_DOCS_PATH } from '@daffodil/docs-utils';
+import { DAFF_DOCS_PATH } from '@daffodil/docs';
 import { DaffRouterDataService } from '@daffodil/router';
 import { DaffSfThemeToggleComponent } from '@daffodil/storefront/theme-toggle';
 

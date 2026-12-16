@@ -16,7 +16,7 @@ import { DAFF_ARTICLE_COMPONENTS } from '@daffodil/design/article';
 import {
   DaffBreadcrumb,
   DaffDocTableOfContents,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioDocViewerComponent } from './doc-viewer.component';
 import { DaffioActiveHeaderService } from '../../../core/dynamic-fragment/service';

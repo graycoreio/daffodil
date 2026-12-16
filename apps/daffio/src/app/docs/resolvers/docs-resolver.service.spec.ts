@@ -11,8 +11,8 @@ import {
   throwError,
 } from 'rxjs';
 
+import { DaffDoc } from '@daffodil/docs';
 import { DaffDocFactory } from '@daffodil/docs/testing';
-import { DaffDoc } from '@daffodil/docs-utils';
 
 import { DocsResolver } from './docs-resolver.service';
 import { DaffioDocsServiceInterface } from '../services/docs-service.interface';

@@ -20,15 +20,13 @@ import {
   DaffTabsComponent,
 } from '@daffodil/design/tabs';
 import {
-  DaffDocsApiRoleSectionLabelPipe ,
+  DaffDocsApiRoleSectionLabelPipe,
   DaffDocsDocRendererComponent,
-} from '@daffodil/docs';
-import {
   DaffApiDoc,
   DaffDocKind,
   DaffDocTableOfContents,
   DaffPackageGuideDoc,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffioSafeHtmlPipe } from '../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../core/router/intercept-navigation.directive';
