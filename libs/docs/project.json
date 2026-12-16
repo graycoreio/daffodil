@@ -6,7 +6,23 @@
   "prefix": "@daffodil",
   "targets": {
     "build": {
+      "executor": "nx:noop",
+      "dependsOn": [
+        "build-lib",
+        "build-builders"
+      ]
+    },
+    "build-lib": {
       "executor": "@angular/build:ng-packagr",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
+      "dependsOn": [
+        "^build"
+      ],
       "options": {
         "tsConfig": "libs/docs/tsconfig.lib.json",
         "project": "libs/docs/ng-package.json"
@@ -21,8 +37,45 @@
         "{workspaceRoot}/dist/docs"
       ]
     },
+    "build-builders": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals",
+        {
+          "externalDependencies": [
+            "@angular/build"
+          ]
+        }
+      ],
+      "dependsOn": [
+        "build-lib"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/docs/builders",
+        "{workspaceRoot}/dist/docs/builders.json"
+      ],
+      "options": {
+        "commands": [
+          "tsc -p builders/tsconfig.json",
+          "shx cp builders.json ../../dist/docs/builders.json",
+          "shx cp builders-package.json ../../dist/docs/builders/package.json",
+          "shx cp builders/compile/schema.json ../../dist/docs/builders/compile/schema.json",
+          "node ../../dist/docs/builders/schema/write.js ../../dist/docs/builders",
+          "shx rm -rf ../../dist/docs/builders/schema"
+        ],
+        "parallel": false,
+        "cwd": "libs/docs"
+      }
+    },
     "test": {
       "executor": "@angular/build:karma",
+      "dependsOn": [
+        "build",
+        "test-builders"
+      ],
       "options": {
         "polyfills": [
           "zone.js",
@@ -35,7 +88,41 @@
           ]
         },
         "watch": false,
-        "browsers": "ChromeHeadless"
+        "browsers": "ChromeHeadless",
+        "exclude": [
+          "builders/**"
+        ]
+      }
+    },
+    "test-builders": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/builders/**/*",
+        "^production",
+        "sharedGlobals",
+        {
+          "externalDependencies": [
+            "@angular/build",
+            "@angular-devkit/core"
+          ]
+        }
+      ],
+      "dependsOn": [
+        {
+          "projects": [
+            "@daffodil/docs-compiler"
+          ],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "commands": [
+          "tsc -p tsconfig.spec.json",
+          "vitest run"
+        ],
+        "parallel": false,
+        "cwd": "libs/docs/builders"
       }
     },
     "lint": {

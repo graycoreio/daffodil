@@ -15,6 +15,10 @@
       "node_modules/@types"
     ],
     "paths": {
+      "@daffodil/docs": [
+        "./libs/docs",
+        "./dist/docs"
+      ],
       "@daffodil/*": [
         "./dist/*"
       ]
