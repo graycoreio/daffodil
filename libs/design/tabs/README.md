@@ -4,7 +4,7 @@ Tabs provide a way to navigate between panels that display related content witho
 ## Overview
 Tabs help organize related content into manageable sections, making it easier for users to find and focus on specific information. They're particularly useful for displaying content in compact spaces, such as within [modals](/libs/design/modal/README.md) or [cards](/libs/design/card/README.md), allowing users to switch between sections without navigating away from the current view.
 
-<daff-docs-example-viewer example="basic-tabs"></daff-docs-example-viewer>
+<example name="basic-tabs"></example>
 
 ## Best practices
 
@@ -65,22 +65,22 @@ Set `linkMode` to `true` to replace the tab buttons with anchors, connecting the
 
 By default, the current URL and `tab` query param are used. Override these with the `url` and `queryParam` inputs, respectively.
 
-<daff-docs-example-viewer example="link-tabs"></daff-docs-example-viewer>
+<example name="link-tabs"></example>
 
 ### Initially selected tab
 Set the `initiallySelected` input to a tab's `id` to select that tab on load. Without it, the first tab is selected by default.
 
-<daff-docs-example-viewer example="initially-select-tab"></daff-docs-example-viewer>
+<example name="initially-select-tab"></example>
 
 ### Disabled tab
 Set the `disabled` property on a `<daff-tab>` to make it non-interactive.
 
-<daff-docs-example-viewer example="disabled-tabs"></daff-docs-example-viewer>
+<example name="disabled-tabs"></example>
 
 ### Programmatic selection
 Call the `select` method with a tab's `id` to change the active tab from your own code.
 
-<daff-docs-example-viewer example="custom-select-tabs"></daff-docs-example-viewer>
+<example name="custom-select-tabs"></example>
 
 ## Accessibility
 Tabs follow the [Tabs WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/).

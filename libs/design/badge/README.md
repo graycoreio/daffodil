@@ -6,7 +6,7 @@ Badges are small visual indicators that highlight quick, essential information. 
 
 Because badges are not interactive, they aren't meant to group, sort, or filter information. When you need those interactions, use [tags](/libs/design/tag/README.md) instead.
 
-<daff-docs-example-viewer example="basic-badge"></daff-docs-example-viewer>
+<example name="basic-badge"></example>
 
 ## Best practices
 
@@ -55,27 +55,27 @@ A badge is composed of a wrapper, an optional prefix, and a label:
 ### Icon support
 Use the `[daffPrefix]` element to display a leading visual icon before the badge label.
 
-<daff-docs-example-viewer example="badge-prefix"></daff-docs-example-viewer>
+<example name="badge-prefix"></example>
 
 ### Appearances
 Use the `appearance` property to change the visual style of a badge.
 
-<daff-docs-example-viewer example="badge-appearances"></daff-docs-example-viewer>
+<example name="badge-appearances"></example>
 
 ### Colors
 Use the `color` property to change the color of a badge. The default color is `light`.
 
-<daff-docs-example-viewer example="badge-colors"></daff-docs-example-viewer>
+<example name="badge-colors"></example>
 
 ### Sizes
 Use the `size` property to change the size of a badge. The default size is `md`.
 
-<daff-docs-example-viewer example="badge-sizes"></daff-docs-example-viewer>
+<example name="badge-sizes"></example>
 
 ### Statuses
 Use the `status` property to convey semantic meaning. A `status` takes precedence over `color`.
 
-<daff-docs-example-viewer example="badge-statuses"></daff-docs-example-viewer>
+<example name="badge-statuses"></example>
 
 ## Accessibility
 Badges are not interactive and do not receive focus.

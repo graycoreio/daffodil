@@ -4,7 +4,7 @@ A media gallery displays a group of thumbnails in a gallery format, allowing use
 ## Overview
 Media galleries are ideal for showcasing multiple images or other media related to a single product or topic. They provide an interactive way to browse through content with thumbnail previews that update the primary display when selected.
 
-<daff-docs-example-viewer example="basic-media-gallery"></daff-docs-example-viewer>
+<example name="basic-media-gallery"></example>
 
 ## Best practices
 
@@ -64,19 +64,19 @@ A media gallery is composed of a container and one or more thumbnails:
 ### Video thumbnails
 Set the `isVideo` property on a thumbnail to display a video icon on its preview, signaling that the content opens a video.
 
-<daff-docs-example-viewer example="media-gallery-with-video"></daff-docs-example-viewer>
+<example name="media-gallery-with-video"></example>
 
 ### Skeleton screen
 Set the `skeleton` property to `true` to display a placeholder skeleton screen that helps reduce load-time frustration.
 
-<daff-docs-example-viewer example="skeleton-media-gallery"></daff-docs-example-viewer>
+<example name="skeleton-media-gallery"></example>
 
 ### Aspect ratio
 Use a consistent aspect ratio across all content to avoid layout shifts. Mismatched content sizes can cause the primary content area to shift as different thumbnails are selected.
 
 Thumbnails are rendered in a square by default, so a 1:1 ratio is recommended, but not required since thumbnails are automatically centered horizontally and vertically.
 
-<daff-docs-example-viewer example="mismatched-sizes-media-gallery"></daff-docs-example-viewer>
+<example name="mismatched-sizes-media-gallery"></example>
 
 ## Accessibility
 

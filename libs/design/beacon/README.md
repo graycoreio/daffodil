@@ -4,7 +4,7 @@ A beacon is a small indicator that draws visual attention to a specific location
 ## Overview
 Use a beacon to signal a "live" status or highlight a point of interest, such as a new feature or an active notification. It renders as a pulsing dot that draws the eye without interrupting the surrounding content.
 
-<daff-docs-example-viewer example="basic-beacon"></daff-docs-example-viewer>
+<example name="basic-beacon"></example>
 
 ## Usage
 
@@ -38,22 +38,22 @@ Use the `color` property to change the color of a beacon. Left unset, the beacon
 > [!NOTE]
 > `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
 
-<daff-docs-example-viewer example="beacon-colors"></daff-docs-example-viewer>
+<example name="beacon-colors"></example>
 
 ### Status
 Use the `status` property to color the beacon by meaning: `info`, `warn`, `critical`, or `success`. Use `status` instead of `color` when the dot represents a state.
 
-<daff-docs-example-viewer example="beacon-statuses"></daff-docs-example-viewer>
+<example name="beacon-statuses"></example>
 
 ### Sizes
 Use the `size` property to change the diameter of the dot. The default size is `sm`.
 
-<daff-docs-example-viewer example="beacon-sizes"></daff-docs-example-viewer>
+<example name="beacon-sizes"></example>
 
 ### Speed
 Use the `speed` property to set how fast the ring pulses. `slow` is a relaxed 3.6s cycle, `normal` (the default) a 2.4s cycle, and `fast` an urgent 1.2s cycle.
 
-<daff-docs-example-viewer example="beacon-speeds"></daff-docs-example-viewer>
+<example name="beacon-speeds"></example>
 
 ## Accessibility
 

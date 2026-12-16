@@ -375,7 +375,7 @@ To set up this deployment:
 
 - Run Magento in the cluster, with Varnish as its full-page cache. Mappia is a Helm chart that runs Magento, Varnish, and Magento's other services in Kubernetes:
 
-  <daff-docs-example-viewer example="mappia" simple></daff-docs-example-viewer>
+  <example name="mappia" simple></example>
 
 - Before you build the storefront, in `src/app/magento-driver.config.ts`, from [point the driver at production](#point-the-driver-at-production), set `SERVER_MAGENTO_URI` to the Varnish service's in-cluster URL, such as `http://magento-varnish/graphql`.
 - Deploy the storefront to the same cluster. See [Kubernetes](/docs/guides/deployment/hosting/kubernetes.md).

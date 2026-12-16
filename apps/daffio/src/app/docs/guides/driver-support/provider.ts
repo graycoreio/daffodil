@@ -4,7 +4,7 @@ import { provideDaffDocsExampleContent } from '@daffodil/docs';
 
 /**
  * Lets guides embed the driver support table with
- * `<daff-docs-example-viewer example="driver-support" simple>`.
+ * `<example name="driver-support" simple>`.
  */
 export const provideDaffioDriverSupportExampleContent = () => makeEnvironmentProviders(provideDaffDocsExampleContent(
   {

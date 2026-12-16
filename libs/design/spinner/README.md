@@ -4,7 +4,7 @@ A spinner is an animated indicator that lets users know content or action is bei
 ## Overview
 Use a spinner to indicate a short, indeterminate loading state. It can appear on its own or paired with a loading message. For longer processes with measurable progress, use the [Progress Bar](/libs/design/progress-bar/README.md) component.
 
-<daff-docs-example-viewer example="basic-spinner"></daff-docs-example-viewer>
+<example name="basic-spinner"></example>
 
 ## Usage
 
@@ -43,12 +43,12 @@ Use the `color` property to change the color of a spinner.
 > [!NOTE]
 > `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
 
-<daff-docs-example-viewer example="spinner-colors"></daff-docs-example-viewer>
+<example name="spinner-colors"></example>
 
 ### Sizes
 Use the `size` property to change the size of a spinner. The default size is `md`.
 
-<daff-docs-example-viewer example="spinner-sizes"></daff-docs-example-viewer>
+<example name="spinner-sizes"></example>
 
 ## Accessibility
 

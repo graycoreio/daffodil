@@ -11,7 +11,7 @@ Image builds on Angular's [`NgOptimizedImage`](https://angular.dev/guide/image-o
 - Ensuring accessibility by requiring descriptive `alt` text
 - Maintaining proper aspect ratios for responsive designs
 
-<daff-docs-example-viewer example="basic-image"></daff-docs-example-viewer>
+<example name="basic-image"></example>
 
 ## Usage
 
@@ -49,7 +49,7 @@ All four of the following attributes are required and will throw an error if mis
 ### Skeleton screen
 Use the `skeleton` property to display a placeholder skeleton screen that helps reduce load-time frustration.
 
-<daff-docs-example-viewer example="skeleton-image"></daff-docs-example-viewer>
+<example name="skeleton-image"></example>
 
 ### Priority loading
 Use the `priority` property to mark an image as a priority for loading. Priority images are loaded eagerly and not lazy-loaded.

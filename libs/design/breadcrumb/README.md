@@ -4,7 +4,7 @@ A breadcrumb is a secondary navigation pattern that shows users their current lo
 ## Overview
 Breadcrumbs visually represent the navigational structure of a site or app and help users navigate to parent levels with ease. Each breadcrumb item corresponds to a level in the hierarchy, with the last item indicating the current page or context.
 
-<daff-docs-example-viewer example="basic-breadcrumb"></daff-docs-example-viewer>
+<example name="basic-breadcrumb"></example>
 
 ## Best practices
 
@@ -59,7 +59,7 @@ A breadcrumb is composed of a container and one or more items:
 ### Truncation
 Breadcrumbs are automatically truncated into an overflow menu on mobile viewports. On desktop, truncation occurs when more than five items are present.
 
-<daff-docs-example-viewer example="truncated-breadcrumb"></daff-docs-example-viewer>
+<example name="truncated-breadcrumb"></example>
 
 ## Accessibility
 Breadcrumb follows the [Breadcrumb WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/).

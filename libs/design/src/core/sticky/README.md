@@ -51,4 +51,4 @@ Use `position: sticky` to make the element sticky, and the applied CSS class to 
 
 ## Example
 
-<daff-docs-example-viewer example="basic-sticky"></daff-docs-example-viewer>
+<example name="basic-sticky"></example>

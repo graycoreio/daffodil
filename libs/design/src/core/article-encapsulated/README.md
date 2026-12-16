@@ -46,4 +46,4 @@ export class CustomComponent { }
 
 `DaffArticleComponent` styles descendant headings with specific font sizes, weights, and margins. Without encapsulation, a pricing card nested inside an article would inherit those heading styles, breaking the card's layout:
 
-<daff-docs-example-viewer example="basic-article-encapsulated"></daff-docs-example-viewer>
+<example name="basic-article-encapsulated"></example>

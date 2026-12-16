@@ -211,17 +211,17 @@ Component READMEs in `libs/design/<component>/README.md` follow a fixed structur
 Embed a running example with:
 
 ```html
-<daff-docs-example-viewer example="button-types"></daff-docs-example-viewer>
+<example name="button-types"></example>
 ```
 
-The `example` value is an id registered in `libs/design-examples/<component>/src/provider.ts`. To add a new example:
+The `name` is an id registered in `libs/design-examples/<component>/src/provider.ts`. To add a new example:
 
 1. Create `libs/design-examples/<component>/src/<example-id>/<example-id>.component.{ts,html,scss}`. Use selector `<example-id>-example`, class `<PascalName>ExampleComponent`, `OnPush`, and standalone imports.
 2. Export the component from `libs/design-examples/<component>/src/public_api.ts`.
 3. Add `{ id: '<example-id>', component: () => import(...) }` to the `provideDaffDocsExampleContent` call in `provider.ts`.
 4. Reference it from the README with the viewer element.
 
-The docs build doesn't check `example` ids, so confirm the id exists in `provider.ts` yourself.
+The docs build doesn't check the names of examples, so confirm the id exists in `provider.ts` yourself.
 
 ## V. API docs (JSDoc)
 
@@ -264,6 +264,6 @@ Only files under a package's `src/` (and its secondary entry points' `src/`) are
 
 - The docs build (`npx nx run @daffodil/tools-dgeni:build`) catches missing titles and incomplete `index.json` files. It is a build, so ask the user before running it.
 - Check that every repo-relative link points at a file that exists.
-- Check that every `<daff-docs-example-viewer example="...">` id is registered in the matching `provider.ts`.
+- Check that every `<example name="...">` name is registered in the matching `provider.ts`.
 - Reread headings for sentence case and new pages for an `index.json` entry.
 - Run `npx prettier --write <file>` on each markdown file you changed.

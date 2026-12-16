@@ -4,7 +4,7 @@ Image lite applies Daffodil's image styling directly to a native `<img>` element
 ## Overview
 Image lite's main purpose is to handle the loading state of an image. It's a thin layer on top of Angular's [`NgOptimizedImage`](https://angular.dev/guide/image-optimization). `NgOptimizedImage` handles the performance work—lazy loading, preloading priority images, and requiring `width` and `height` so the browser can reserve space before the image loads.
 
-<daff-docs-example-viewer example="basic-image-lite"></daff-docs-example-viewer>
+<example name="basic-image-lite"></example>
 
 ## Usage
 
@@ -52,7 +52,7 @@ Add the `daff-image` attribute to an `<img>` and set the source with `ngSrc` ins
 ### Skeleton screen
 Use the `skeleton` property to display a placeholder skeleton screen that helps reduce load-time frustration. The skeleton fills the space the image will occupy, so `width` and `height` still need to be set.
 
-<daff-docs-example-viewer example="skeleton-image-lite"></daff-docs-example-viewer>
+<example name="skeleton-image-lite"></example>
 
 ## Accessibility
 Provide concise, meaningful descriptions that convey the content and purpose of the image by using the `alt` attribute.

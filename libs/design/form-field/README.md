@@ -65,7 +65,7 @@ Form field supports two `appearances`: `fluid` and `fixed`. It will default to `
 - `fluid`: alternate, stylized UI where the label is placed inside of the form control.
 - `fixed`: corresponds with a traditional style where the label is positioned outside and above the form control.
 
-<daff-docs-example-viewer example="form-field-appearances"></daff-docs-example-viewer>
+<example name="form-field-appearances"></example>
 
 ### Action
 - Fluid appearance: The action is positioned within the form control's UI.
@@ -74,12 +74,12 @@ Form field supports two `appearances`: `fluid` and `fixed`. It will default to `
 > [!NOTE]
 > In a fluid appearance, avoid using a suffix alongside an action.
 
-<daff-docs-example-viewer example="form-field-with-action"></daff-docs-example-viewer>
+<example name="form-field-with-action"></example>
 
 ### Validated hints
 Use the `validated` property on `<daff-hint>` to apply validation styling:
 
-<daff-docs-example-viewer example="form-field-validated-hint"></daff-docs-example-viewer>
+<example name="form-field-validated-hint"></example>
 
 ### Custom IDs
 Form fields automatically generate IDs to handle accessibility. You can override this by setting a custom `id` on the form field when needed for specific labeling requirements.
@@ -116,10 +116,10 @@ export class CustomControlComponent implements DaffFormFieldControl<any> {}
 ## Examples
 
 ### Form field with prefix
-<daff-docs-example-viewer example="form-field-with-prefix"></daff-docs-example-viewer>
+<example name="form-field-with-prefix"></example>
 
 ### Form field with suffix
-<daff-docs-example-viewer example="form-field-with-suffix"></daff-docs-example-viewer>
+<example name="form-field-with-suffix"></example>
 
 ## Best practices
 - Always provide labels for accessibility. Use `<daff-form-label>` for the best experience with auto-labelling controls.

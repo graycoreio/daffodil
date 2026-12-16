@@ -4,7 +4,7 @@ A swatch group lets users pick one option, like a color or pattern, from a group
 ## Overview
 Swatches are commonly used on product pages to choose between variants such as colors, finishes, or fabrics. Only one swatch in a group can be selected at a time.
 
-<daff-docs-example-viewer example="basic-swatch"></daff-docs-example-viewer>
+<example name="basic-swatch"></example>
 
 ## Usage
 Import `DAFF_SWATCH_COMPONENTS` into your component:
@@ -49,41 +49,41 @@ Add the `picker` property to a swatch to let users choose their own color. Click
 
 Picker swatches start out light gray and don't need a `value`.
 
-<daff-docs-example-viewer example="swatch-picker"></daff-docs-example-viewer>
+<example name="swatch-picker"></example>
 
 ### Images
 To show a pattern or texture, use the `src` property to fill a swatch with an image:
 
-<daff-docs-example-viewer example="image-swatch"></daff-docs-example-viewer>
+<example name="image-swatch"></example>
 
 ### Text
 Use the `label` property to show text in a swatch instead of a color, like a size. Text swatches don't show `color` or images, and can't be color pickers.
 
-<daff-docs-example-viewer example="text-swatch"></daff-docs-example-viewer>
+<example name="text-swatch"></example>
 
 ### Sizes
 Use the `size` property on the swatch group to change the size of its swatches. The default size is `md`.
 
-<daff-docs-example-viewer example="swatch-sizes"></daff-docs-example-viewer>
+<example name="swatch-sizes"></example>
 
 ### Shapes
 Use the `shape` property on the swatch group to change the shape of its swatches. The default shape is `round`.
 
-<daff-docs-example-viewer example="swatch-shapes"></daff-docs-example-viewer>
+<example name="swatch-shapes"></example>
 
 ### Disabled
 Use the `disabled` property on a swatch to make that option unavailable. Use it on the swatch group to disable every swatch in it.
 
-<daff-docs-example-viewer example="disabled-swatch"></daff-docs-example-viewer>
+<example name="disabled-swatch"></example>
 
 ### Forms
 Swatch groups work with Angular forms using `formControl`, `formControlName`, or `ngModel`. Disabling the form control disables the swatch group.
 
-<daff-docs-example-viewer example="swatch-with-forms"></daff-docs-example-viewer>
+<example name="swatch-with-forms"></example>
 
 Swatch groups also work with signal forms using `formField`. If you give the field a union type, the selected value is typed as one of the swatch values.
 
-<daff-docs-example-viewer example="swatch-with-signal-forms"></daff-docs-example-viewer>
+<example name="swatch-with-signal-forms"></example>
 
 ## Accessibility
 Swatch group follows the [Radio Group WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/radio/).

@@ -4,7 +4,7 @@ A callout is a versatile, pre-styled container used to highlight key pieces of c
 ## Overview
 Callouts help draw attention to important information and can be used multiple times on a page. They're flexible enough to support various content arrangements and include built-in containers for icons, taglines, titles, subtitles, and custom body content.
 
-<daff-docs-example-viewer example="basic-callout"></daff-docs-example-viewer>
+<example name="basic-callout"></example>
 
 ## Best practices
 
@@ -85,21 +85,21 @@ A callout is composed of a wrapper, icon, tagline, title, subtitle, and body, di
 ### Colors
 Use the `color` property to change the background of a callout.
 
-<daff-docs-example-viewer example="callout-theming"></daff-docs-example-viewer>
+<example name="callout-theming"></example>
 
 ### Text alignment
 Control callout-specific text alignment with the `textAlignment` property. It defaults to `left` and **does not** affect content placed within `[daffCalloutBody]`.
 
-<daff-docs-example-viewer example="callout-text-alignment"></daff-docs-example-viewer>
+<example name="callout-text-alignment"></example>
 
 ### Compact
 Use the `compact` property on callout to reduce padding and suit UIs with tighter spacing requirements.
 
-<daff-docs-example-viewer example="compact-callout"></daff-docs-example-viewer>
+<example name="compact-callout"></example>
 
 ## Examples
 
 ### Callout with two columns
 Callouts are flexible enough to support custom grid layouts for more complex arrangements:
 
-<daff-docs-example-viewer example="callout-with-grid"></daff-docs-example-viewer>
+<example name="callout-with-grid"></example>

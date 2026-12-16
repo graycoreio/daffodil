@@ -6,7 +6,7 @@ Toasts communicate updates about actions or events that require attention but ar
 
 For short messages tied to page-level content or actions, use the [notification](/libs/design/notification/README.md) component.
 
-<daff-docs-example-viewer example="default-toast"></daff-docs-example-viewer>
+<example name="default-toast"></example>
 
 ## Usage
 Add `provideDaffToast()` to your application's root providers:
@@ -61,11 +61,11 @@ Toasts can be dismissed automatically via a timed duration or manually with a cl
 
 By default, toasts without actions dismiss automatically after `5000ms`. Toasts with actions remain visible until dismissed manually or until an action is taken.
 
-<daff-docs-example-viewer example="custom-duration-toast"></daff-docs-example-viewer>
+<example name="custom-duration-toast"></example>
 
 For non-actionable toasts, set `dismissible: true` to display a close button. When a toast contains actions, the `dismissible` property is ignored.
 
-<daff-docs-example-viewer example="dismissible-toast"></daff-docs-example-viewer>
+<example name="dismissible-toast"></example>
 
 ### Stack limit
 A maximum of three toasts can be displayed at once. Toasts stack vertically with the most recent toast at the top.
@@ -73,7 +73,7 @@ A maximum of three toasts can be displayed at once. Toasts stack vertically with
 ### Statuses
 Toast status can be set when opening a toast through the `DaffToastService` by using a `DaffStatus` value.
 
-<daff-docs-example-viewer example="toast-status"></daff-docs-example-viewer>
+<example name="toast-status"></example>
 
 ### Positions
 On desktop, toasts appear in the top-right corner by default. Customize their position using the `position` property in `provideDaffToast()`:
