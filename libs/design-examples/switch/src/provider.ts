@@ -8,10 +8,6 @@ export const provideDaffDesignSwitchExamplesContent = () => makeEnvironmentProvi
     component: () => import('./basic-switch/basic-switch.component').then(c => c.BasicSwitchExampleComponent),
   },
   {
-    id: 'checked-switch',
-    component: () => import('./checked-switch/checked-switch.component').then(c => c.CheckedSwitchExampleComponent),
-  },
-  {
     id: 'disabled-switch',
     component: () => import('./disabled-switch/disabled-switch.component').then(c => c.DisabledSwitchExampleComponent),
   },
