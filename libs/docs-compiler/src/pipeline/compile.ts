@@ -43,6 +43,11 @@ import type {
 } from '../model/public_api';
 import { ogImagePath } from '../og/image-path';
 import { DAFF_DOCS_MARKDOWN_EXTRACTOR } from '../render/extractor';
+import {
+  type DaffDocsWatcher,
+  type DaffDocsWatchOptions,
+  watchDocs,
+} from '../watch/watch';
 
 /**
  * What a build did.
@@ -108,7 +113,15 @@ export interface DaffDocsCompileOptions {
  * Compiles docs. Keeps what it learned in a build to make the next one faster.
  */
 export interface DaffDocsCompiler {
+  /**
+   * Builds the docs once. Fails while the compiler is watching, since the watcher builds the docs then.
+   */
   build: () => Promise<DaffDocsBuildResult>;
+  /**
+   * Builds the docs, then builds them again whenever a source file changes, until the watcher is closed.
+   * Resolves after the first build, once the files are watched. Fails while the compiler is already watching.
+   */
+  watch: (options?: DaffDocsWatchOptions) => Promise<DaffDocsWatcher>;
 }
 
 /**
@@ -190,7 +203,7 @@ const emit = (graph: DaffDocsGraph, config: DaffDocsConfig, context: DaffDocsCon
  * 2. Link: links and symbols are resolved across all records, and markdown is rendered.
  * 3. Emit: only files whose content changed are written.
  *
- * Call `build` again after sources change. The compiler reuses what it can from the last build.
+ * Call `build` again after sources change, or `watch` to build whenever they change. The compiler reuses what it can from the last build.
  * Its first build is skipped when the docs are up to date, see {@link DaffDocsCompileOptions}.
  */
 export const daffDocsCreateCompiler = (config: DaffDocsConfig, options: DaffDocsCompileOptions = {}): DaffDocsCompiler => {
@@ -320,11 +333,43 @@ export const daffDocsCreateCompiler = (config: DaffDocsConfig, options: DaffDocs
     };
   };
 
+  const build = async (): Promise<DaffDocsBuildResult> => {
+    const skipped = first && !options.force ? skip() : undefined;
+    first = false;
+    return skipped ?? run();
+  };
+
+  let watching = false;
+  // the last call of `build`, so that a watcher that starts during it doesn't write the docs at the same time
+  let building: Promise<unknown> = Promise.resolve();
+
   return {
     build: async () => {
-      const skipped = first && !options.force ? skip() : undefined;
-      first = false;
-      return skipped ?? run();
+      if (watching) {
+        throw new Error('The compiler is watching the docs, and builds them when they change. Close the watcher before you call build.');
+      }
+      const result = build();
+      building = result.catch(() => undefined);
+      return result;
+    },
+    watch: async (watchOptions) => {
+      if (watching) {
+        throw new Error('The compiler is already watching the docs. Close the watcher before you call watch again.');
+      }
+      watching = true;
+      try {
+        await building;
+        const watcher = await watchDocs(config, build, watchOptions);
+        return {
+          close: async () => {
+            await watcher.close();
+            watching = false;
+          },
+        };
+      } catch (error) {
+        watching = false;
+        throw error;
+      }
     },
   };
 };
