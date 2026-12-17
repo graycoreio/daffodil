@@ -1,0 +1,141 @@
+{
+  "name": "@daffodil/docs-compiler",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/docs-compiler",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:noop",
+      "dependsOn": [
+        "build:cjs",
+        "build:esm",
+        "link"
+      ]
+    },
+    "link": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        "build:cjs"
+      ],
+      "options": {
+        "commands": [
+          "shx mkdir -p node_modules/@daffodil",
+          "shx ln -sf ../../dist/docs-compiler node_modules/@daffodil/docs-compiler"
+        ],
+        "parallel": false
+      }
+    },
+    "build:cjs": {
+      "executor": "@nx/esbuild:esbuild",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "main": "libs/docs-compiler/src/contract/index.ts",
+        "additionalEntryPoints": [
+          "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
+        ],
+        "outputPath": "dist/docs-compiler",
+        "tsConfig": "libs/docs-compiler/tsconfig.json",
+        "platform": "node",
+        "format": [
+          "cjs"
+        ],
+        "thirdParty": false,
+        "declaration": true,
+        "declarationRootDir": "libs/docs-compiler/src",
+        "assets": [
+          "libs/docs-compiler/package.json"
+        ],
+        "esbuildOptions": {
+          "outdir": "dist/docs-compiler",
+          "outbase": "libs/docs-compiler/src",
+          "outExtension": {
+            ".js": ".js"
+          },
+          "packages": "external"
+        }
+      }
+    },
+    "build:esm": {
+      "executor": "@nx/esbuild:esbuild",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
+      "dependsOn": [
+        "build:cjs"
+      ],
+      "outputs": [
+        "{options.outputPath}/**/*.mjs"
+      ],
+      "options": {
+        "main": "libs/docs-compiler/src/contract/index.ts",
+        "additionalEntryPoints": [
+          "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
+        ],
+        "outputPath": "dist/docs-compiler",
+        "deleteOutputPath": false,
+        "tsConfig": "libs/docs-compiler/tsconfig.json",
+        "platform": "node",
+        "format": [
+          "esm"
+        ],
+        "thirdParty": false,
+        "declaration": false,
+        "esbuildOptions": {
+          "outdir": "dist/docs-compiler",
+          "outbase": "libs/docs-compiler/src",
+          "outExtension": {
+            ".js": ".mjs"
+          },
+          "packages": "external"
+        }
+      }
+    },
+    "clean": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "rimraf ../../dist/docs-compiler",
+        "cwd": "libs/docs-compiler"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint .",
+        "cwd": "libs/docs-compiler"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint . --fix",
+        "cwd": "libs/docs-compiler"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run",
+        "cwd": "libs/docs-compiler"
+      }
+    },
+    "test:watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest",
+        "cwd": "libs/docs-compiler"
+      }
+    }
+  }
+}

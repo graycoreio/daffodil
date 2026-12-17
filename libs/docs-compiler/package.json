@@ -1,0 +1,19 @@
+{
+  "name": "@daffodil/docs-compiler",
+  "private": true,
+  "version": "0.0.0-PLACEHOLDER",
+  "exports": {
+    "./contract": {
+      "types": "./contract/index.d.ts",
+      "import": "./contract/index.mjs",
+      "require": "./contract/index.js"
+    },
+    "./angular-components/contract": {
+      "types": "./builders/angular-components/contract/index.d.ts",
+      "import": "./builders/angular-components/contract/index.mjs",
+      "require": "./builders/angular-components/contract/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "description": "Compiles markdown into the docs that a Daffodil docs site renders. Part of the Daffodil ecommerce framework."
+}
