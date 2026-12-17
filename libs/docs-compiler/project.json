@@ -40,6 +40,7 @@
       "options": {
         "main": "libs/docs-compiler/src/index.ts",
         "additionalEntryPoints": [
+          "libs/docs-compiler/src/cli.ts",
           "libs/docs-compiler/src/contract/index.ts",
           "libs/docs-compiler/src/builders/markdown/index.ts",
           "libs/docs-compiler/src/builders/packages/index.ts",
@@ -59,6 +60,7 @@
         "declaration": true,
         "declarationRootDir": "libs/docs-compiler/src",
         "assets": [
+          "libs/docs-compiler/README.md",
           "libs/docs-compiler/package.json"
         ],
         "esbuildOptions": {
