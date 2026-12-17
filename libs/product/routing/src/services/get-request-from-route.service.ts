@@ -19,8 +19,8 @@ import { DAFF_PRODUCT_ROUTING_DISCRETE_FILTER_PARAMS } from '../discrete-filter-
 
 /**
  * Builds a {@link DaffCollectionRequest} from the query params of the passed route.
- * Its behavior can be configured via the {@link DAFF_PRODUCT_COLLECTION_QUERY_PARAMS} and
- * {@link DAFF_PRODUCT_COLLECTION_QUERY_PARAM_TRANSFORMS} injection tokens.
+ * Its behavior can be configured with the `params` and `transforms` of {@link DAFF_PRODUCT_ROUTING_CONFIG},
+ * and with {@link DAFF_PRODUCT_ROUTING_DISCRETE_FILTER_PARAMS}.
  */
 @Injectable()
 export class DaffProductGetCollectionRequestFromRoute {

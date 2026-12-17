@@ -9,8 +9,6 @@ import {
 /**
  * Transforms an abstract {@link ShopifyImageNode} into a concrete type (e.g. ShopifyProductImageNode) by modifying the Shopify id
  *
- * See {@link ShopifyObjectTypes} for more information on the requirements for the type argument.
- *
  * @param node - default ShopifyImageNode created by factory (id initially left empty)
  * @param type - name of Shopify image object (e.g. CollectionImage, ProductImage)
  */

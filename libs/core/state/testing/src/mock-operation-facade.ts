@@ -9,7 +9,7 @@ import {
 } from '@daffodil/core/state';
 
 /**
- * Can be used to mock out the {@link DaffOperationStateFacade} in testing environments.
+ * Can be used to mock out the {@link DaffOperationStateFacadeInterface} in testing environments.
  *
  * @inheritdoc
  */
