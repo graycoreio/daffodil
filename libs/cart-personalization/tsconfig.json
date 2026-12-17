@@ -1,0 +1,42 @@
+{
+  "extends": "../../tsconfig.json",
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@daffodil/*": [
+        "../../dist/*"
+      ],
+      "@daffodil/cart-personalization": [
+        "./src"
+      ],
+      "@daffodil/cart-personalization/testing": [
+        "./testing/src"
+      ],
+      "@daffodil/cart-personalization/state": [
+        "./state/src"
+      ],
+      "@daffodil/cart-personalization/state/testing": [
+        "./state/testing/src"
+      ],
+      "@daffodil/cart-personalization/driver": [
+        "./driver/src"
+      ],
+      "@daffodil/cart-personalization/driver/in-memory": [
+        "./driver/in-memory/src"
+      ],
+      "@daffodil/cart-personalization/driver/magento/2.4.7": [
+        "./driver/magento/2.4.7/src"
+      ],
+      "@daffodil/cart-personalization/driver/magento/2.4.7/testing": [
+        "./driver/magento/2.4.7/testing/src"
+      ]
+    }
+  }
+}
