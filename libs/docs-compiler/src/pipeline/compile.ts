@@ -9,18 +9,24 @@ import {
   daffDocsLink,
   DaffDocsRenderCache,
 } from './link';
-import { daffDocsSerializeRecord } from './serialize';
+import {
+  type DaffDocsPageFields,
+  daffDocsSerializeRecord,
+} from './serialize';
+import type { DaffDocKind } from '../contract';
 import {
   daffDocsWriteOutput,
   DaffDocsWriteCache,
 } from '../fs/write';
 import type {
+  DaffDocsCollection,
   DaffDocsConfig,
   DaffDocsContext,
   DaffDocsGraph,
   DaffDocsOutputFile,
   DaffDocsRecord,
 } from '../model/public_api';
+import { ogImagePath } from '../og/image-path';
 import { DAFF_DOCS_MARKDOWN_EXTRACTOR } from '../render/extractor';
 
 /**
@@ -87,10 +93,19 @@ const derive = (records: Array<DaffDocsRecord>, config: DaffDocsConfig, context:
 /**
  * The emit stage. Serializes every record that has an output path, then adds the files from the plugins' `emit` hooks.
  */
+/**
+ * Returns what is written for a page, with the path of its Open Graph image if the config renders images.
+ */
+const serializePage = (record: DaffDocsRecord, config: DaffDocsConfig, fields?: DaffDocsCollection['fields']): object => {
+  const page: DaffDocsPageFields & { kind?: DaffDocKind } = daffDocsSerializeRecord(record, fields);
+  const image = config.openGraph ? ogImagePath(page) : undefined;
+  return image ? { ...page, og: { image }} : page;
+};
+
 const emit = (graph: DaffDocsGraph, config: DaffDocsConfig, context: DaffDocsContext): Array<DaffDocsOutputFile> => {
   const serializers = new Map(config.collections.map((collection) => [
     collection.name,
-    collection.serialize ?? ((record: DaffDocsRecord) => daffDocsSerializeRecord(record, collection.fields)),
+    collection.serialize ?? ((record: DaffDocsRecord) => serializePage(record, config, collection.fields)),
   ]));
 
   const files = [
@@ -98,7 +113,7 @@ const emit = (graph: DaffDocsGraph, config: DaffDocsConfig, context: DaffDocsCon
       .filter((record) => !!record.outputPath)
       .map((record) => ({
         path: <string>record.outputPath,
-        content: JSON.stringify((serializers.get(record.collection) ?? daffDocsSerializeRecord)(record), null, 2),
+        content: JSON.stringify((serializers.get(record.collection) ?? ((page: DaffDocsRecord) => serializePage(page, config)))(record), null, 2),
       })),
     ...(config.plugins ?? []).flatMap((plugin) => plugin.emit?.(graph, context) ?? []),
   ];
