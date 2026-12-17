@@ -1,0 +1,39 @@
+{
+  "extends": "../../tsconfig.json",
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    },
+    {
+      "path": "./tsconfig.spec.json"
+    }
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@daffodil/*": [
+        "../../dist/*"
+      ],
+      "@daffodil/order-personalization": [
+        "./src"
+      ],
+      "@daffodil/order-personalization/testing": [
+        "./testing/src"
+      ],
+      "@daffodil/order-personalization/state": [
+        "./state/src"
+      ],
+      "@daffodil/order-personalization/state/testing": [
+        "./state/testing/src"
+      ],
+      "@daffodil/order-personalization/driver/in-memory": [
+        "./driver/in-memory/src"
+      ],
+      "@daffodil/order-personalization/driver/testing": [
+        "./driver/testing/src"
+      ],
+      "@daffodil/order-personalization/driver/magento/2.4.7": [
+        "./driver/magento/2.4.7/src"
+      ]
+    }
+  }
+}
