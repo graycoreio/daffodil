@@ -178,6 +178,9 @@ export const daffDocsConfigFiles = (loaded: unknown): Array<string> => {
  * They are compiled while they load, and the `paths` of the nearest `tsconfig.json` to the config file are applied to their imports.
  * Node.js does not need a loader flag for this.
  *
+ * The compiler remembers what loading the config read, such as the modules that it imported,
+ * so that a build of the config can be skipped when none of its inputs changed. See `force` of {@link daffDocsCreateCompiler}.
+ *
  * @param file the config file, relative to `cwd`. If it is left out, the first of {@link DAFF_DOCS_CONFIG_FILES} that exists is used.
  * @param cwd the folder to look in.
  */
