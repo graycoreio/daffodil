@@ -3,6 +3,7 @@ import type {
   DaffDocsSiteConfig,
 } from './section';
 import type { daffDocsAngularApiBuilder } from '../builders/angular-api/builder';
+import type { daffDocsAngularComponentsBuilder } from '../builders/angular-components/builder';
 import type { daffDocsDaffodilApiBuilder } from '../builders/daffodil-api/builder';
 import type { daffDocsMarkdownBuilder } from '../builders/markdown/builder';
 import type { daffDocsPackagesBuilder } from '../builders/packages/builder';
@@ -17,6 +18,7 @@ interface DaffDocsBuiltInBuilders {
   '@daffodil/docs-compiler/typescript-api': typeof daffDocsTypeScriptApiBuilder;
   '@daffodil/docs-compiler/angular-api': typeof daffDocsAngularApiBuilder;
   '@daffodil/docs-compiler/daffodil-api': typeof daffDocsDaffodilApiBuilder;
+  '@daffodil/docs-compiler/angular-components': typeof daffDocsAngularComponentsBuilder;
 }
 
 /**

@@ -1,4 +1,5 @@
 import type { DaffDocsOf } from './docs-of';
+import type { DaffDocsAngularComponentsOptions } from '../builders/angular-components/builder';
 import type { DaffDocsMarkdownOptions } from '../builders/markdown/builder';
 import type { DaffDocsPackagesOptions } from '../builders/packages/builder';
 import type {
@@ -46,8 +47,8 @@ export interface DaffDocsSectionBase {
 export interface DaffDocsSection<Builder extends string | DaffDocsBuilder<any> = string | DaffDocsBuilder<any>> extends DaffDocsSectionBase {
   /**
    * The builder that reads the section's sources and writes its docs, or the module that default-exports it.
-   * The built-ins are `@daffodil/docs-compiler/markdown`, `/packages`, `/typescript-api`, `/angular-api`
-   * and `/daffodil-api`.
+   * The built-ins are `@daffodil/docs-compiler/markdown`, `/packages`, `/typescript-api`, `/angular-api`,
+   * `/daffodil-api` and `/angular-components`.
    * A name that starts with `.` is relative to the config file.
    */
   builder: Builder;
@@ -61,6 +62,7 @@ export type DaffDocsSectionConfig =
   | (DaffDocsSection<'@daffodil/docs-compiler/markdown'> & DaffDocsMarkdownOptions)
   | (DaffDocsSection<'@daffodil/docs-compiler/packages'> & DaffDocsPackagesOptions)
   | (DaffDocsSection<'@daffodil/docs-compiler/typescript-api' | '@daffodil/docs-compiler/angular-api' | '@daffodil/docs-compiler/daffodil-api'> & DaffDocsApiOptions)
+  | (DaffDocsSection<'@daffodil/docs-compiler/angular-components'> & DaffDocsAngularComponentsOptions)
   | (DaffDocsSection & Record<string, unknown>);
 
 /**

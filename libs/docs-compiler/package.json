@@ -16,11 +16,6 @@
       "import": "./contract/index.mjs",
       "require": "./contract/index.js"
     },
-    "./angular-components/contract": {
-      "types": "./builders/angular-components/contract/index.d.ts",
-      "import": "./builders/angular-components/contract/index.mjs",
-      "require": "./builders/angular-components/contract/index.js"
-    },
     "./markdown": {
       "types": "./builders/markdown/index.d.ts",
       "import": "./builders/markdown/index.mjs",
@@ -45,6 +40,16 @@
       "types": "./builders/daffodil-api/index.d.ts",
       "import": "./builders/daffodil-api/index.mjs",
       "require": "./builders/daffodil-api/index.js"
+    },
+    "./angular-components": {
+      "types": "./builders/angular-components/index.d.ts",
+      "import": "./builders/angular-components/index.mjs",
+      "require": "./builders/angular-components/index.js"
+    },
+    "./angular-components/contract": {
+      "types": "./builders/angular-components/contract/index.d.ts",
+      "import": "./builders/angular-components/contract/index.mjs",
+      "require": "./builders/angular-components/contract/index.js"
     },
     "./package.json": "./package.json"
   },
