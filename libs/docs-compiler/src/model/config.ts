@@ -1,6 +1,7 @@
 import type { DaffDocsContext } from './context';
 import type { DaffDocsPlugin } from './plugin';
 import type { DaffDocsRecord } from './record';
+import type { DaffDocsOpenGraphOptions } from '../og/type';
 
 /**
  * A set of source files that are documented the same way.
@@ -69,4 +70,9 @@ export interface DaffDocsConfig {
    * A config that was loaded always has one, so that the tools that prerender the pages can find it.
    */
   routesFile?: string;
+  /**
+   * Renders an Open Graph image for the pages after the build. Left out, no images are rendered.
+   * The `build` command of the CLI renders them; {@link daffDocsCreateCompiler} does not.
+   */
+  openGraph?: DaffDocsOpenGraphOptions;
 }
