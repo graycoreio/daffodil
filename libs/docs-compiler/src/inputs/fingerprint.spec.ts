@@ -1,6 +1,12 @@
+import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
+import { createRequire } from 'node:module';
 import * as os from 'node:os';
 import * as path from 'node:path';
+import {
+  fileURLToPath,
+  pathToFileURL,
+} from 'node:url';
 import {
   afterEach,
   beforeEach,
@@ -22,6 +28,9 @@ const write = (root: string, files: Record<string, string>): void => {
     fs.writeFileSync(path.join(root, file), content);
   });
 };
+
+const CLI = fileURLToPath(new URL('../cli.ts', import.meta.url));
+const TSX = pathToFileURL(createRequire(import.meta.url).resolve('tsx')).href;
 
 describe('the fingerprint of a build', () => {
   let root: string;
@@ -325,5 +334,53 @@ describe('the fingerprint of a build', () => {
     await daffDocsCreateCompiler(config).build();
 
     expect((await daffDocsCreateCompiler(config).build()).upToDate).toBe(false);
+  });
+
+  describe('in a new process', () => {
+    /**
+     * Runs `daff-docs-compiler build` from the sources in the root, and returns what it printed.
+     */
+    const build = (): string => execFileSync(process.execPath, ['--import', TSX, CLI, 'build', '--config', 'docs.config.mjs'], { cwd: root, encoding: 'utf8' });
+
+    it('should build when the config file changed, and skip the build after', () => {
+      write(root, {
+        'package-lock.json': '{ "lockfileVersion": 3 }\n',
+        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\', title: \'Docs\' }] };\n',
+        'docs/a.md': '# A\n\nSome text.\n',
+      });
+      build();
+      expect(build()).toContain('docs: up to date');
+
+      write(root, {
+        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\', title: \'Pages\' }] };\n',
+      });
+
+      expect(build()).not.toContain('docs: up to date');
+      expect(build()).toContain('docs: up to date');
+    }, 60_000);
+
+    it('should build when a module that the config imports changed, though no option did', () => {
+      write(root, {
+        'package-lock.json': '{ "lockfileVersion": 3 }\n',
+        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'./builder.mjs\', source: \'docs\', path: \'/docs\' }] };\n',
+        'builder.mjs': 'import { transform } from \'./transform.mjs\';\n'
+          + 'export default {\n'
+          + '  name: \'local\',\n'
+          + '  cacheable: true,\n'
+          + '  setup: (section) => ({ collections: [{ name: \'docs\', base: section.source, include: [\'**/*.md\'], transform }] }),\n'
+          + '};\n',
+        'transform.mjs': 'export const transform = (record) => ({ ...record, section: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'One\' });\n',
+        'docs/a.md': '# A\n\nSome text.\n',
+      });
+      build();
+      expect(build()).toContain('docs: up to date');
+
+      write(root, {
+        'transform.mjs': 'export const transform = (record) => ({ ...record, section: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'Two\' });\n',
+      });
+
+      expect(build()).not.toContain('docs: up to date');
+      expect(build()).toContain('docs: up to date');
+    }, 60_000);
   });
 });

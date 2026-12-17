@@ -53,5 +53,8 @@
     },
     "./package.json": "./package.json"
   },
-  "description": "Compiles markdown into the docs that a Daffodil docs site renders. Part of the Daffodil ecommerce framework."
+  "description": "Compiles markdown into the docs that a Daffodil docs site renders. Part of the Daffodil ecommerce framework.",
+  "bin": {
+    "daff-docs-compiler": "cli.js"
+  }
 }
