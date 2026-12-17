@@ -50,7 +50,7 @@
           "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",
-        "tsConfig": "libs/docs-compiler/tsconfig.json",
+        "tsConfig": "libs/docs-compiler/tsconfig.lib.json",
         "platform": "node",
         "format": [
           "cjs"
@@ -98,7 +98,7 @@
         ],
         "outputPath": "dist/docs-compiler",
         "deleteOutputPath": false,
-        "tsConfig": "libs/docs-compiler/tsconfig.json",
+        "tsConfig": "libs/docs-compiler/tsconfig.lib.json",
         "platform": "node",
         "format": [
           "esm"
