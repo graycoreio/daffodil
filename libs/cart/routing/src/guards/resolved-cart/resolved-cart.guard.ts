@@ -27,7 +27,7 @@ import {
  * A routing guard that will optionally redirect to a given url if the cart is not properly resolved.
  * It will initiate cart resolution.
  * The url has no default and the guard will not redirect if no value is specified.
- * Specify a redirect path with the {@link DaffResolvedCartGuardRedirectUrl} injection token.
+ * Specify a redirect path with `resolution.failedResolutionPath` of {@link DAFF_CART_ROUTING_CONFIG}.
  * The guard will wait until the cart has been resolved before performing the check and emitting.
  */
 @Injectable({

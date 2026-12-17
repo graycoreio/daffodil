@@ -13,8 +13,7 @@ import { DaffPaymentResponseKindFactory } from '@daffodil/payment/testing';
 import { DAFF_PAYMENT_IN_MEMORY_COLLECTION_NAME } from '../collection-name.const';
 
 /**
- * An in-memory service that delegates payment queries to child backends
- * via the {@link DAFF_PAYMENT_IN_MEMORY_BACKENDS}.
+ * An in-memory backend that handles the requests of the payment driver.
  */
 @Injectable({
   providedIn: 'root',

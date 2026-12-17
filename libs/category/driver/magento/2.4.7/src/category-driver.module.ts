@@ -7,8 +7,7 @@ import {
 import { provideDaffCategoryMagentoDriver } from './provider';
 
 /**
- * A module that provides the {@link DaffCategoryDriver} and {@link MAGENTO_CATEGORY_CONFIG_TOKEN} as the {@link DaffMagentoCategoryService} and
- * {@link MAGENTO_CATEGORY_CONFIG_DEFAULT} respectively
+ * A module that provides the {@link DaffMagentoCategoryService} as the {@link DaffCategoryDriver}.
  *
  * @deprecated in favor of {@link provideDaffCategoryMagentoDriver} Deprecated in version 0.95.0. Will be removed in version 0.98.0.
  */

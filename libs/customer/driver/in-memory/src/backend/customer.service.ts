@@ -14,8 +14,7 @@ import { DaffInMemorySingleRouteableBackend } from '@daffodil/driver/in-memory';
 import { DAFF_CUSTOMER_IN_MEMORY_COLLECTION_NAME } from '../collection-names/customer.const';
 
 /**
- * An in-memory service that delegates customer queries to child backends
- * via the {@link DAFF_CUSTOMER_IN_MEMORY_BACKENDS}.
+ * An in-memory backend that handles the requests of the customer driver.
  */
 @Injectable({
   providedIn: 'root',
