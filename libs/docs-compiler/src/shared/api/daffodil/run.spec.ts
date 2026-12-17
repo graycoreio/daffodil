@@ -1,0 +1,205 @@
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import * as ts from 'typescript';
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from 'vitest';
+
+import type {
+  ApiPipelineConfig,
+  ComponentLibrary,
+} from './config';
+import {
+  type ApiDocsResult,
+  runApiPipelines,
+} from './run';
+
+/**
+ * What the build takes from a result, to compare the results of two runs.
+ */
+const output = ({ groups, links, embedded }: ApiDocsResult) => ({
+  files: groups.flatMap((group) => group.files.map(({ path: file, content }) => [file, content])),
+  symbols: Array.from(links.symbols),
+  canonical: Array.from(links.canonical),
+  routes: links.routes,
+  unresolvedLinks: Array.from(links.unresolvedLinks),
+  unresolvedSymbols: Array.from(links.unresolvedSymbols),
+  embedded: Array.from(embedded),
+});
+
+describe('runApiPipelines', () => {
+  let root: string;
+  let configs: Array<ApiPipelineConfig>;
+  let libraries: Array<ComponentLibrary>;
+
+  beforeEach(() => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'daff-docs-api-'));
+    fs.mkdirSync(path.join(root, 'libs/cart/src'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'libs/design/button/src'), { recursive: true });
+    configs = [
+      {
+        name: 'design',
+        basePath: `${root}/libs/design`,
+        libsPath: `${root}/libs`,
+        scope: '@daffodil',
+        include: ['*/src/index.ts'],
+        apiPath: '/docs/design/api',
+        removeDuplicates: true,
+        packageName: (id) => `@daffodil/design/${id}`,
+        breadcrumbs: () => [],
+        pages: false,
+      },
+      {
+        name: 'packages',
+        basePath: `${root}/libs`,
+        libsPath: `${root}/libs`,
+        scope: '@daffodil',
+        include: ['cart/**/src/index.ts'],
+        apiPath: '/docs/api',
+        removeDuplicates: false,
+        packageName: (id) => `@daffodil/${id}`,
+        breadcrumbs: () => [{ label: 'API', path: '/docs/api' }],
+        pages: true,
+      },
+    ];
+    libraries = [{ folder: `${root}/libs/design`, path: '/docs/design', groups: [{ path: 'components', source: '*' }]}];
+  });
+
+  afterEach(() => {
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  it('should only run the pipelines again whose sources changed', () => {
+    const cart = path.join(root, 'libs/cart/src/index.ts');
+    const button = path.join(root, 'libs/design/button/src/index.ts');
+    fs.writeFileSync(path.join(root, 'libs/design/button/README.md'), '# Button\n');
+    fs.writeFileSync(cart, '/**\n * A cart.\n */\nexport interface DaffCart {\n  id: string;\n}\n');
+    fs.writeFileSync(button, '/**\n * A button for a `DaffCart`.\n */\nexport interface DaffButton {\n  size: string;\n}\n');
+
+    const first = runApiPipelines(ts, configs, libraries, root);
+    const unchanged = runApiPipelines(ts, configs, libraries, root, first.groups);
+    fs.writeFileSync(button, '/**\n * A round button for a `DaffCart`.\n */\nexport interface DaffButton {\n  size: string;\n}\n');
+    const buttonEdited = runApiPipelines(ts, configs, libraries, root, unchanged.groups);
+    fs.writeFileSync(cart, '/**\n * A trolley.\n */\nexport interface DaffCart {\n  id: string;\n}\n');
+    const cartEdited = runApiPipelines(ts, configs, libraries, root, buttonEdited.groups);
+
+    expect(first.groups.map((group) => Array.from(group.programs.keys()))).toEqual([['packages'], ['design']]);
+    expect(unchanged.groups[0]).toBe(first.groups[0]);
+    expect(unchanged.groups[1]).toBe(first.groups[1]);
+    expect(output(unchanged)).toEqual(output(first));
+    expect(buttonEdited.groups[0]).toBe(first.groups[0]);
+    expect(buttonEdited.groups[1]).not.toBe(first.groups[1]);
+    expect(buttonEdited.embedded.get('/docs/design:button')?.[0].description).toContain('A round button');
+    expect(cartEdited.groups[0]).not.toBe(first.groups[0]);
+    expect(cartEdited.groups[1]).toBe(buttonEdited.groups[1]);
+    expect(output(cartEdited)).toEqual(output(runApiPipelines(ts, configs, libraries, root)));
+  });
+
+  it('should generate the docs of a clean run after a base class of another pipeline changes', () => {
+    const base = path.join(root, 'libs/cart/src/base.ts');
+    fs.writeFileSync(path.join(root, 'libs/design/button/README.md'), '# Button\n');
+    fs.writeFileSync(path.join(root, 'libs/cart/src/index.ts'), 'export * from \'./base\';\n');
+    fs.writeFileSync(base, '/**\n * A base.\n */\nexport class DaffBase {\n  /**\n   * The id.\n   */\n  id: string;\n}\n');
+    fs.writeFileSync(
+      path.join(root, 'libs/design/button/src/index.ts'),
+      'import { DaffBase } from \'@daffodil/cart\';\n\n/**\n * A button.\n */\nexport class DaffButton extends DaffBase {\n  size: string;\n}\n',
+    );
+
+    const first = runApiPipelines(ts, configs, libraries, root);
+    fs.writeFileSync(base, '/**\n * A base.\n */\nexport class DaffBase {\n  /**\n   * The key.\n   */\n  id: number;\n  label: string;\n}\n');
+    const second = runApiPipelines(ts, configs, libraries, root, first.groups);
+
+    expect(output(second)).toEqual(output(runApiPipelines(ts, configs, libraries, root)));
+    const props = (<any>second.embedded.get('/docs/design:button')?.[0]).props;
+    expect(props.map(({ name, type }: { name: string; type: string }) => [name, type])).toEqual([['size', 'string'], ['id', 'number'], ['label', 'string']]);
+  });
+
+  it('should generate the docs of a clean run after a symbol that other docs link to is renamed', () => {
+    const cart = path.join(root, 'libs/cart/src/index.ts');
+    fs.writeFileSync(path.join(root, 'libs/design/button/README.md'), '# Button\n');
+    fs.writeFileSync(cart, '/**\n * A cart.\n */\nexport interface DaffCart {\n  id: string;\n}\n');
+    fs.writeFileSync(
+      path.join(root, 'libs/design/button/src/index.ts'),
+      '/**\n * A button for a `DaffCart` or a `DaffTrolley`.\n */\nexport interface DaffButton {\n  size: string;\n}\n',
+    );
+
+    const first = runApiPipelines(ts, configs, libraries, root);
+    fs.writeFileSync(cart, '/**\n * A cart.\n */\nexport interface DaffTrolley {\n  id: string;\n}\n');
+    const second = runApiPipelines(ts, configs, libraries, root, first.groups);
+
+    expect(output(second)).toEqual(output(runApiPipelines(ts, configs, libraries, root)));
+    expect(first.embedded.get('/docs/design:button')?.[0].description).toContain('href="/docs/api/cart/DaffCart"');
+    expect(second.embedded.get('/docs/design:button')?.[0].description).not.toContain('href="/docs/api/cart/DaffCart"');
+    expect(second.embedded.get('/docs/design:button')?.[0].description).toContain('href="/docs/api/cart/DaffTrolley"');
+  });
+
+  it('should generate the docs of a clean run after an export is added and removed', () => {
+    const index = path.join(root, 'libs/cart/src/index.ts');
+    const coupon = path.join(root, 'libs/cart/src/coupon.ts');
+    fs.writeFileSync(path.join(root, 'libs/design/button/README.md'), '# Button\n');
+    fs.writeFileSync(index, 'export * from \'./cart\';\n');
+    fs.writeFileSync(path.join(root, 'libs/cart/src/cart.ts'), '/**\n * A cart.\n */\nexport interface DaffCart {\n  id: string;\n}\n');
+    fs.writeFileSync(
+      path.join(root, 'libs/design/button/src/index.ts'),
+      '/**\n * A button for a `DaffCoupon`.\n */\nexport interface DaffButton {\n  size: string;\n}\n',
+    );
+
+    const first = runApiPipelines(ts, configs, libraries, root);
+    fs.writeFileSync(index, 'export * from \'./cart\';\nexport * from \'./coupon\';\n');
+    fs.writeFileSync(coupon, '/**\n * A coupon.\n */\nexport interface DaffCoupon {\n  code: string;\n}\n');
+    const added = runApiPipelines(ts, configs, libraries, root, first.groups);
+    const addedClean = runApiPipelines(ts, configs, libraries, root);
+    fs.writeFileSync(index, 'export * from \'./cart\';\n');
+    fs.rmSync(coupon);
+    const removed = runApiPipelines(ts, configs, libraries, root, added.groups);
+
+    expect(output(added)).toEqual(output(addedClean));
+    expect(added.links.routes).toContain('/docs/api/cart/DaffCoupon');
+    expect(added.embedded.get('/docs/design:button')?.[0].description).toContain('href="/docs/api/cart/DaffCoupon"');
+    expect(output(removed)).toEqual(output(first));
+  });
+
+  it('should generate the docs of a clean run after an entry point is added', () => {
+    fs.writeFileSync(path.join(root, 'libs/design/button/README.md'), '# Button\n');
+    fs.writeFileSync(path.join(root, 'libs/cart/src/index.ts'), '/**\n * A cart.\n */\nexport interface DaffCart {\n  id: string;\n}\n');
+    fs.writeFileSync(
+      path.join(root, 'libs/design/button/src/index.ts'),
+      '/**\n * A button.\n */\nexport interface DaffButton {\n  size: string;\n}\n',
+    );
+
+    const first = runApiPipelines(ts, configs, libraries, root);
+    fs.mkdirSync(path.join(root, 'libs/cart/state/src'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'libs/cart/state/src/index.ts'), '/**\n * A state.\n */\nexport interface DaffCartState {\n  id: string;\n}\n');
+    const second = runApiPipelines(ts, configs, libraries, root, first.groups);
+
+    expect(output(second)).toEqual(output(runApiPipelines(ts, configs, libraries, root)));
+    expect(second.links.routes).toContain('/docs/api/cart/state/DaffCartState');
+  });
+
+  it('should generate the docs of a clean run after a component README appears and goes away', () => {
+    const readme = path.join(root, 'libs/design/button/README.md');
+    fs.writeFileSync(path.join(root, 'libs/cart/src/index.ts'), '/**\n * A cart.\n */\nexport interface DaffCart {\n  id: string;\n}\n');
+    fs.writeFileSync(
+      path.join(root, 'libs/design/button/src/index.ts'),
+      '/**\n * A button.\n */\nexport interface DaffButton {\n  size: string;\n}\n',
+    );
+
+    const first = runApiPipelines(ts, configs, libraries, root);
+    fs.writeFileSync(readme, '# Button\n');
+    const added = runApiPipelines(ts, configs, libraries, root, first.groups);
+    const addedClean = runApiPipelines(ts, configs, libraries, root);
+    fs.rmSync(readme);
+    const removed = runApiPipelines(ts, configs, libraries, root, added.groups);
+
+    expect(first.links.canonical.size).toBe(0);
+    expect(added.groups[0]).toBe(first.groups[0]);
+    expect(Array.from(added.links.canonical)).toEqual([['DaffButton', '/docs/design/components/button?tab=api-tab#daffbutton']]);
+    expect(output(added)).toEqual(output(addedClean));
+    expect(output(removed)).toEqual(output(first));
+  });
+});
