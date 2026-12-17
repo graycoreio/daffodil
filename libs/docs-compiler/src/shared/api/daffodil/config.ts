@@ -59,7 +59,7 @@ export interface ApiPipelineConfig {
 }
 
 /**
- * A group of the component pages of a library, as the angular builder takes it.
+ * A group of the component pages of a library, as the angular-components builder takes it.
  */
 export interface ComponentGroup {
   /**
@@ -156,7 +156,7 @@ export interface ComponentPageLookup {
 }
 
 /**
- * Looks up component pages the way the angular builder places their READMEs.
+ * Looks up component pages the way the angular-components builder places their READMEs.
  * With the groups of `libs/design` in daffio's config, a symbol of `libs/design/button/src/button.component.ts`
  * is shown on `/docs/design/components/button`, from `libs/design/button/README.md`.
  */
