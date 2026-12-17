@@ -38,8 +38,9 @@
         "{options.outputPath}"
       ],
       "options": {
-        "main": "libs/docs-compiler/src/contract/index.ts",
+        "main": "libs/docs-compiler/src/index.ts",
         "additionalEntryPoints": [
+          "libs/docs-compiler/src/contract/index.ts",
           "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",
@@ -55,7 +56,6 @@
           "libs/docs-compiler/package.json"
         ],
         "esbuildOptions": {
-          "outdir": "dist/docs-compiler",
           "outbase": "libs/docs-compiler/src",
           "outExtension": {
             ".js": ".js"
@@ -79,8 +79,9 @@
         "{options.outputPath}/**/*.mjs"
       ],
       "options": {
-        "main": "libs/docs-compiler/src/contract/index.ts",
+        "main": "libs/docs-compiler/src/index.ts",
         "additionalEntryPoints": [
+          "libs/docs-compiler/src/contract/index.ts",
           "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",
@@ -93,7 +94,6 @@
         "thirdParty": false,
         "declaration": false,
         "esbuildOptions": {
-          "outdir": "dist/docs-compiler",
           "outbase": "libs/docs-compiler/src",
           "outExtension": {
             ".js": ".mjs"
