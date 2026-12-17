@@ -6,11 +6,19 @@ import {
   DaffCartItem,
   DaffCartItemInputType,
 } from '@daffodil/cart';
-import { DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK } from '@daffodil/cart/driver/in-memory';
+import {
+  DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK,
+  DaffCartInMemoryCartItemInputTransform,
+  DaffCartInMemoryCartItemMatcher,
+  provideDaffCartInMemoryExtraCartItemInputTransforms,
+  provideDaffCartInMemoryExtraCartItemMatchers,
+} from '@daffodil/cart/driver/in-memory';
 import {
   DaffCartFactory,
   DaffCartItemFactory,
 } from '@daffodil/cart/testing';
+import { DaffProduct } from '@daffodil/product';
+import { DaffInMemoryBackendProductService } from '@daffodil/product/driver/in-memory';
 import { DaffProductTestingModule } from '@daffodil/product/testing';
 
 import { DaffInMemoryBackendCartItemsService } from './cart-items.service';
@@ -138,6 +146,88 @@ describe('DaffInMemoryBackendCartItemsService', () => {
 
     it('should set extra_attributes to the value returned by the provided hook function', () => {
       expect(result.body.extra_attributes).toEqual(extraAttributes);
+    });
+  });
+
+  describe('processing an add item request when extra matchers and input transforms are provided', () => {
+    let matcherResult: boolean;
+    let matcherSpy: jasmine.Spy<DaffCartInMemoryCartItemMatcher>;
+    let transformSpy: jasmine.Spy<DaffCartInMemoryCartItemInputTransform>;
+    let extraService: DaffInMemoryBackendCartItemsService;
+    let product: DaffProduct;
+
+    beforeEach(() => {
+      matcherSpy = jasmine.createSpy('matcher').and.callFake(() => matcherResult);
+      transformSpy = jasmine.createSpy('transform').and.callFake((item) => ({
+        ...item,
+        name: 'transformed',
+      }));
+
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [
+          DaffProductTestingModule,
+        ],
+        providers: [
+          DaffInMemoryBackendCartItemsService,
+          {
+            provide: DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK,
+            useValue: () => extraAttributes,
+          },
+          ...provideDaffCartInMemoryExtraCartItemMatchers(matcherSpy),
+          ...provideDaffCartInMemoryExtraCartItemInputTransforms(transformSpy),
+        ],
+      });
+      extraService = TestBed.inject(DaffInMemoryBackendCartItemsService);
+      product = TestBed.inject(DaffInMemoryBackendProductService).products[0];
+
+      reqInfoStub.collection[0].items[0].product_id = product.id;
+      mockCartItemInput = {
+        ...mockCartItemInput,
+        productId: product.id,
+      };
+      reqInfoStub.url = cartUrl;
+      reqInfoStub.req.body = mockCartItemInput;
+    });
+
+    describe('when the matchers return true for an item with the same product', () => {
+      beforeEach(() => {
+        matcherResult = true;
+      });
+
+      it('should add the qty to the existing cart item', () => {
+        const existingQty = reqInfoStub.collection[0].items[0].qty;
+        const result: any = extraService.post(reqInfoStub);
+
+        expect(result.body.items.length).toEqual(mockCartItems.length);
+        expect(result.body.items[0].qty).toEqual(existingQty + mockCartItemInput.qty);
+      });
+
+      it('should call the matcher with the existing item and the input', () => {
+        const existingItem = reqInfoStub.collection[0].items[0];
+        extraService.post(reqInfoStub);
+
+        expect(matcherSpy).toHaveBeenCalledWith(existingItem, mockCartItemInput);
+      });
+    });
+
+    describe('when a matcher returns false', () => {
+      beforeEach(() => {
+        matcherResult = false;
+      });
+
+      it('should add a new cart item', () => {
+        const result: any = extraService.post(reqInfoStub);
+
+        expect(result.body.items.length).toEqual(mockCartItems.length + 1);
+      });
+
+      it('should run the input transforms on the new cart item', () => {
+        const result: any = extraService.post(reqInfoStub);
+
+        expect(transformSpy).toHaveBeenCalledWith(jasmine.objectContaining({ product_id: product.id }), mockCartItemInput, product);
+        expect(result.body.items[mockCartItems.length].name).toEqual('transformed');
+      });
     });
   });
 

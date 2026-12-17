@@ -42,6 +42,7 @@ import {
   DaffCartMagentoCartItemTransform,
   provideDaffCartMagentoCartItemTransforms,
   MagentoCartUserInputErrorType,
+  provideMagentoCartItemInputTransforms,
 } from '@daffodil/cart/driver/magento/2.4.7';
 import {
   MagentoCartFactory,
@@ -367,6 +368,78 @@ describe('@daffodil/cart/driver/magento | CartItemService', () => {
         op.flush({
           data: mockAddCartItemResponse,
         });
+      });
+    });
+
+    afterEach(() => {
+      controller.verify();
+    });
+  });
+
+  describe('add | when cart item input transforms are provided', () => {
+    let inputTransformService: DaffMagentoCartItemService;
+
+    beforeEach(() => {
+      TestBed.resetTestingModule();
+      TestBed.configureTestingModule({
+        imports: [
+          ApolloTestingModule,
+        ],
+        providers: [
+          DaffMagentoCartItemService,
+          ...provideMagentoCartItemInputTransforms(
+            (input) => ({
+              ...input,
+              entered_options: [{ uid: 'first', value: 'value' }],
+            }),
+            (input, daffInput) => ({
+              ...input,
+              selected_options: [...(input.selected_options ?? []), String(daffInput.qty)],
+            }),
+          ),
+          {
+            provide: APOLLO_TESTING_CACHE,
+            useValue: new InMemoryCache({
+              possibleTypes: MAGENTO_POSSIBLE_TYPES.possibleTypes,
+            }),
+          },
+        ],
+      });
+
+      inputTransformService = TestBed.inject(DaffMagentoCartItemService);
+      controller = TestBed.inject(ApolloTestingController);
+    });
+
+    it('should apply the transforms in order to the mutation input', () => {
+      inputTransformService.add(cartId, mockDaffCartItemInput).subscribe();
+
+      const op = controller.expectOne(addTypenameToDocument(addCartItem([])));
+
+      expect(op.operation.variables.input).toEqual({
+        quantity: mockDaffCartItemInput.qty,
+        sku: mockDaffCartItemInput.productId,
+        entered_options: [{ uid: 'first', value: 'value' }],
+        selected_options: [String(mockDaffCartItemInput.qty)],
+      });
+
+      op.flush({
+        data: mockAddCartItemResponse,
+      });
+    });
+
+    it('should append to the selected options built for the cart item type', () => {
+      const compositeInput: DaffCompositeCartItemInput = {
+        ...mockDaffCompositeCartItemInput,
+        options: [{ code: 'code', quantity: 1, value: 'bundleOption' }],
+      };
+      inputTransformService.add(cartId, compositeInput).subscribe();
+
+      const op = controller.expectOne(addTypenameToDocument(addCartItem([])));
+
+      expect(op.operation.variables.input.selected_options).toEqual(['bundleOption', String(mockDaffCompositeCartItemInput.qty)]);
+
+      op.flush({
+        data: mockAddCartItemResponse,
       });
     });
 
