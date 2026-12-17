@@ -33,4 +33,46 @@ export default defineConfig([
       ],
     },
   },
+  {
+    // the contract entry points of @daffodil/docs-compiler are imported by sites in the browser,
+    // so they can only import each other's files.
+    files: [
+      '**/libs/docs-compiler/src/contract/**/*.ts',
+      '**/libs/docs-compiler/src/builders/*/contract/**/*.ts',
+    ],
+    ignores: ['**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(?!\\.\\.?(/|$))',
+              message: 'The contract entry points run in the browser. Import only their own files, not Node.js modules or packages.',
+            },
+          ],
+        },
+      ],
+      'import/no-restricted-paths': [
+        'error',
+        {
+          basePath: import.meta.dirname,
+          zones: [
+            {
+              target: [
+                './libs/docs-compiler/src/contract',
+                './libs/docs-compiler/src/builders/angular-components/contract',
+              ],
+              from: '.',
+              except: [
+                './libs/docs-compiler/src/contract',
+                './libs/docs-compiler/src/builders/angular-components/contract',
+              ],
+              message: 'The contract entry points run in the browser. Import only their own files.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 ]);
