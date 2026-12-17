@@ -46,6 +46,7 @@
           "libs/docs-compiler/src/builders/typescript-api/index.ts",
           "libs/docs-compiler/src/builders/angular-api/index.ts",
           "libs/docs-compiler/src/builders/daffodil-api/index.ts",
+          "libs/docs-compiler/src/builders/angular-components/index.ts",
           "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",
@@ -92,6 +93,7 @@
           "libs/docs-compiler/src/builders/typescript-api/index.ts",
           "libs/docs-compiler/src/builders/angular-api/index.ts",
           "libs/docs-compiler/src/builders/daffodil-api/index.ts",
+          "libs/docs-compiler/src/builders/angular-components/index.ts",
           "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",

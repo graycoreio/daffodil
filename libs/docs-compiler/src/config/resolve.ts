@@ -42,6 +42,7 @@ const BUILT_IN_BUILDERS: Record<string, () => Promise<{ default: DaffDocsBuilder
   '@daffodil/docs-compiler/typescript-api': () => import('../builders/typescript-api/index'),
   '@daffodil/docs-compiler/angular-api': () => import('../builders/angular-api/index'),
   '@daffodil/docs-compiler/daffodil-api': () => import('../builders/daffodil-api/index'),
+  '@daffodil/docs-compiler/angular-components': () => import('../builders/angular-components/index'),
 };
 
 /**
@@ -223,8 +224,8 @@ export const daffDocsResolveConfigWithBuilders = async (
  * A plugin that more than one section adds is added once.
  * The compiler then adds what spans the sections: a navigation index for each section path that has one,
  * the search index in `docs/search-index`, and the routes file, `routesFile` or {@link DAFF_DOCS_ROUTES_FILE}.
- * Links to the path of a section, or of a folder that a section lists in its navigation, resolve,
- * since the site serves an index there. So do links to the `appPages` of the config,
+ * Links to the path of a section, or of a folder that a section lists in its navigation, like a group of an
+ * `angular-components` section, resolve, since the site serves an index there. So do links to the `appPages` of the config,
  * which are listed in the navigation index of the section whose path is their key.
  *
  * @param configFile the absolute path of the config file, which builders and the default root are resolved from.

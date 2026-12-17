@@ -15,6 +15,7 @@ import {
   daffDocsResolveConfig,
 } from './resolve';
 import type { DaffDocsBuilder } from './section';
+import { daffDocsGlob } from '../fs/glob';
 import type { DaffDocsPlugin } from '../model/public_api';
 
 describe('daffDocsResolveConfig', () => {
@@ -195,6 +196,19 @@ describe('daffDocsResolveConfig', () => {
     );
   });
 
+  it('should not read the README at the base of an angular-components section', async () => {
+    fs.mkdirSync(path.join(root, 'libs/ui/button'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'libs/ui/README.md'), '# @lib/ui\n');
+    fs.writeFileSync(path.join(root, 'libs/ui/button/README.md'), '# Button\n');
+    const config = await daffDocsResolveConfig({
+      outDir: 'dist',
+      sections: [{ builder: '@daffodil/docs-compiler/angular-components', source: 'libs/ui', path: '/ui' }],
+    }, path.join(root, 'apps/site/docs.config.ts'));
+    const collection = config.collections.find((candidate) => candidate.name === '/ui');
+
+    expect(daffDocsGlob(collection?.include ?? [], collection?.exclude ?? [], path.join(root, 'libs/ui'))).toEqual(['button/README.md']);
+  });
+
   it('should resolve the root-relative links of the files that a link base matches against its URL', async () => {
     const config = await daffDocsResolveConfig(
       { outDir: 'dist', sections: [], linkBases: [{ files: 'libs/shopify/src/*.ts', url: 'https://shopify.dev' }]},
@@ -211,6 +225,7 @@ describe('daffDocsResolveConfig', () => {
     ['packages', 'src/*', 'found no packages that aren\'t private in its source, src/*'],
     ['typescript-api', 'src/*', 'found no packages that aren\'t private in its source, src/*'],
     ['typescript-api', 'libs/*', 'found no src/index.ts files in its source, libs/*'],
+    ['angular-components', 'libs', 'found no component folders with a README.md in its source, libs'],
   ])('should fail for a section of the %s builder that finds nothing in %s', async (name, source, message) => {
     fs.mkdirSync(path.join(root, 'libs/cart/src'), { recursive: true });
     fs.writeFileSync(path.join(root, 'libs/cart/src/public-api.ts'), 'export const a = 1;\n');
@@ -253,6 +268,12 @@ describe('daffDocsResolveBuilder', () => {
     const builder = await daffDocsResolveBuilder('@daffodil/docs-compiler/markdown', path.join(folder, 'docs.config.ts'));
 
     expect(builder.name).toEqual('markdown');
+  });
+
+  it('should resolve the angular-components builder by its name', async () => {
+    const builder = await daffDocsResolveBuilder('@daffodil/docs-compiler/angular-components', path.join(folder, 'docs.config.ts'));
+
+    expect(builder.name).toEqual('angular-components');
   });
 
   it('should resolve a relative path from the folder of the config file', async () => {
