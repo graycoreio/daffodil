@@ -41,6 +41,11 @@
         "main": "libs/docs-compiler/src/index.ts",
         "additionalEntryPoints": [
           "libs/docs-compiler/src/contract/index.ts",
+          "libs/docs-compiler/src/builders/markdown/index.ts",
+          "libs/docs-compiler/src/builders/packages/index.ts",
+          "libs/docs-compiler/src/builders/typescript-api/index.ts",
+          "libs/docs-compiler/src/builders/angular-api/index.ts",
+          "libs/docs-compiler/src/builders/daffodil-api/index.ts",
           "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",
@@ -82,6 +87,11 @@
         "main": "libs/docs-compiler/src/index.ts",
         "additionalEntryPoints": [
           "libs/docs-compiler/src/contract/index.ts",
+          "libs/docs-compiler/src/builders/markdown/index.ts",
+          "libs/docs-compiler/src/builders/packages/index.ts",
+          "libs/docs-compiler/src/builders/typescript-api/index.ts",
+          "libs/docs-compiler/src/builders/angular-api/index.ts",
+          "libs/docs-compiler/src/builders/daffodil-api/index.ts",
           "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",

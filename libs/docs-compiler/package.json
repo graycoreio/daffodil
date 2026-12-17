@@ -21,6 +21,31 @@
       "import": "./builders/angular-components/contract/index.mjs",
       "require": "./builders/angular-components/contract/index.js"
     },
+    "./markdown": {
+      "types": "./builders/markdown/index.d.ts",
+      "import": "./builders/markdown/index.mjs",
+      "require": "./builders/markdown/index.js"
+    },
+    "./packages": {
+      "types": "./builders/packages/index.d.ts",
+      "import": "./builders/packages/index.mjs",
+      "require": "./builders/packages/index.js"
+    },
+    "./typescript-api": {
+      "types": "./builders/typescript-api/index.d.ts",
+      "import": "./builders/typescript-api/index.mjs",
+      "require": "./builders/typescript-api/index.js"
+    },
+    "./angular-api": {
+      "types": "./builders/angular-api/index.d.ts",
+      "import": "./builders/angular-api/index.mjs",
+      "require": "./builders/angular-api/index.js"
+    },
+    "./daffodil-api": {
+      "types": "./builders/daffodil-api/index.d.ts",
+      "import": "./builders/daffodil-api/index.mjs",
+      "require": "./builders/daffodil-api/index.js"
+    },
     "./package.json": "./package.json"
   },
   "description": "Compiles markdown into the docs that a Daffodil docs site renders. Part of the Daffodil ecommerce framework."
