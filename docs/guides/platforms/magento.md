@@ -263,7 +263,7 @@ Set the production URLs for the setup you choose in the following sections:
 | [Its own domain](#serve-magento-from-its-own-domain) | `https://magento.example.com/graphql` | `https://magento.example.com/graphql` |
 | [Kubernetes](#deploy-to-kubernetes) | `/graphql` | `http://magento-varnish/graphql` |
 
-By default, `ng build` prerenders pages on the build machine, so the build calls `SERVER_MAGENTO_URI`, and prerendered pages show Magento's data from build time. Make sure the build can reach that URL, or render the pages that call Magento on the server. See [server-side rendering and prerendering](/docs/guides/deployment/rendering.md). The storefront's server also needs your domain in its allowed hosts. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
+By default, `ng build` prerenders pages on the build machine, so the build calls `SERVER_MAGENTO_URI`, and prerendered pages show Magento's data from build time. Make sure the build can reach that URL, or render the pages that call Magento on the server. See the [rendering guide](/docs/guides/deployment/rendering.md). The storefront's server also needs your domain in its allowed hosts. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
 
 Angular only reuses the server's `GET` responses in the browser when both called the same URL. When the URLs differ, the browser repeats every query after the page loads. The `withDaffDriverMagentoTransferState` feature sends the server's results to the browser with the page instead.
 
@@ -394,7 +394,7 @@ export const serverRoutes: ServerRoute[] = [
 ];
 ```
 
-See [server-side rendering and prerendering](/docs/guides/deployment/rendering.md) to prerender some pages against a URL the build can reach.
+See the [server rendering guide](/docs/guides/deployment/rendering.md) to prerender some pages against a URL the build can reach.
 
 ## How to upgrade Magento with a Daffodil storefront
 
