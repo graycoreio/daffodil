@@ -4,7 +4,7 @@ An accordion is a group of vertically stacked, collapsible sections that allow u
 ## Overview
 Accordions help reduce scrolling by hiding non-essential information until it's needed. They organize content into collapsible sections, making it easier for users to find and focus on information relevant to them. This is especially useful for long pages where not all information needs to be visible at once.
 
-<daff-docs-example-viewer example="basic-accordion"></daff-docs-example-viewer>
+<example name="basic-accordion"></example>
 
 ## Best practices
 
@@ -54,12 +54,12 @@ An accordion is composed of a container, items, titles, and content:
 ### Default expansion
 Use the `initiallyExpanded` property on the accordion item to have an item open by default.
 
-<daff-docs-example-viewer example="initially-expanded-accordion"></daff-docs-example-viewer>
+<example name="initially-expanded-accordion"></example>
 
 ### Disabled item
 Use the `disabled` property on the accordion item to disable and prevent it from being expanded or collapsed.
 
-<daff-docs-example-viewer example="disabled-accordion"></daff-docs-example-viewer>
+<example name="disabled-accordion"></example>
 
 ## Accessibility
 Accordion follows the [Accordion WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).

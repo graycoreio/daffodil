@@ -6,7 +6,7 @@ Notifications display short messages that are closely associated with nearby con
 
 Notifications should not be used to display app-level alerts. For global messages, use the [Toast](/libs/design/toast/README.md) component.
 
-<daff-docs-example-viewer example="default-notification"></daff-docs-example-viewer>
+<example name="default-notification"></example>
 
 ## Best practices
 
@@ -61,19 +61,19 @@ A notification is composed of a container with a title, message, and optional ic
 ### Status
 Use the `status` property to visually differentiate between notification types such as `info`, `warn`, `critical`, or `success`.
 
-<daff-docs-example-viewer example="notification-status"></daff-docs-example-viewer>
+<example name="notification-status"></example>
 
 ### Orientation
 Use the `orientation` property to stack notification content either `vertical` (default) or `horizontal`.
 
-<daff-docs-example-viewer example="notification-orientations"></daff-docs-example-viewer>
+<example name="notification-orientations"></example>
 
 ### Dismissable notification
 Notifications are persistent by default. To display a close button, set the `dismissible` property to `true`.
 
 > Avoid making critical notifications dismissible to ensure users can read or interact with the necessary information.
 
-<daff-docs-example-viewer example="dismissible-notification"></daff-docs-example-viewer>
+<example name="dismissible-notification"></example>
 
 ## Accessibility
 

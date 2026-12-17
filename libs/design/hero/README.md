@@ -4,7 +4,7 @@ A hero is a top-level container designed to be large and captivating, typically 
 ## Overview
 Heroes are the first visual element users see on a page and are intended to make a bold statement. They're flexible and extensible, including pre-styled content containers for common layouts such as titles, subtitles, taglines, and body content. Heroes should only be used once per page.
 
-<daff-docs-example-viewer example="basic-hero"></daff-docs-example-viewer>
+<example name="basic-hero"></example>
 
 ## Best practices
 
@@ -67,21 +67,21 @@ A hero is composed of a wrapper, icon, tagline, title, subtitle, and body, displ
 ### Colors
 Use the `color` property to change the background of a hero.
 
-<daff-docs-example-viewer example="hero-theming"></daff-docs-example-viewer>
+<example name="hero-theming"></example>
 
 ### Text alignment
 Control hero-specific text alignment with the `textAlignment` property. It defaults to `left` and **does not** affect `[daffHeroBody]` content or nested elements.
 
-<daff-docs-example-viewer example="hero-text-alignment"></daff-docs-example-viewer>
+<example name="hero-text-alignment"></example>
 
 ### Compact
 Use the `compact` property on hero to reduce padding and suit UIs with tighter spacing requirements.
 
-<daff-docs-example-viewer example="compact-hero"></daff-docs-example-viewer>
+<example name="compact-hero"></example>
 
 ## Examples
 
 ### Hero with two columns
 Heroes are flexible enough to support custom grid layouts for more complex arrangements:
 
-<daff-docs-example-viewer example="hero-with-grid"></daff-docs-example-viewer>
+<example name="hero-with-grid"></example>

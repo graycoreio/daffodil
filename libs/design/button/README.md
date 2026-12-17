@@ -16,7 +16,7 @@ Native `<button>` or `<a>` elements should always be used in order to provide an
 - Use `<a>` for navigation to new pages or different sections.
 - Use `<button>` for actions performed within the same page.
 
-<daff-docs-example-viewer example="button-types"></daff-docs-example-viewer>
+<example name="button-types"></example>
 
 ## Usage
 
@@ -63,7 +63,7 @@ A button is composed of a label with optional icons:
 ### Icons
 Render an icon on either side of the button label with the `daffPrefix` and `daffSuffix` directives.
 
-<daff-docs-example-viewer example="button-with-icon"></daff-docs-example-viewer>
+<example name="button-with-icon"></example>
 
 ### Colors
 Use the `color` property to change the color of a button.
@@ -71,7 +71,7 @@ Use the `color` property to change the color of a button.
 > [!NOTE]
 > `dark`, `light`, and `theme` should be used on appropriate backgrounds for sufficient contrast.
 
-<daff-docs-example-viewer example="button-colors"></daff-docs-example-viewer>
+<example name="button-colors"></example>
 
 ### Elevation
 Add shadows to buttons with the `elevated` property.
@@ -79,27 +79,27 @@ Add shadows to buttons with the `elevated` property.
 > [!NOTE]
 > The `elevated` property is not supported for flat, icon, and underline buttons.
 
-<daff-docs-example-viewer example="elevated-button"></daff-docs-example-viewer>
+<example name="elevated-button"></example>
 
 ### Sizes
 Use the `size` property to control button dimensions. The default size is `md`.
 
-<daff-docs-example-viewer example="button-sizes"></daff-docs-example-viewer>
+<example name="button-sizes"></example>
 
 ### Status indicators
 Status indicators help users understand the type of action a button performs and its importance relative to other buttons in the same context. Use the `status` property to convey different semantic meanings.
 
-<daff-docs-example-viewer example="statusable-button"></daff-docs-example-viewer>
+<example name="statusable-button"></example>
 
 ### Disabled
 Use the `disabled` property to disable a button that shouldn't be actionable. The button will appear faded and won't respond to user interaction.
 
-<daff-docs-example-viewer example="disabled-button"></daff-docs-example-viewer>
+<example name="disabled-button"></example>
 
 ### Loading
 Use the `loading` property to indicate that an action is being processed. When `loading` is set to `true`, the button displays a spinner.
 
-<daff-docs-example-viewer example="loading-button"></daff-docs-example-viewer>
+<example name="loading-button"></example>
 
 ## Accessibility
 

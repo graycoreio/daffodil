@@ -4,7 +4,7 @@ A switch allows users to toggle the state of a single setting.
 ## Overview
 Switches provide a way to toggle between two states with a visual indicator of the current state. A label can be positioned on the left, right, top, or bottom of the switch.
 
-<daff-docs-example-viewer example="basic-switch"></daff-docs-example-viewer>
+<example name="basic-switch"></example>
 
 ## Usage
 
@@ -37,17 +37,17 @@ A switch consists of a toggle control with a label projected as content:
 ### Sizes
 A small switch variant is available for dense layouts. Use the `size="sm"` property to render a more compact version of a switch.
 
-<daff-docs-example-viewer example="switch-sizes"></daff-docs-example-viewer>
+<example name="switch-sizes"></example>
 
 ### Disabled switch
 Use the `disabled` property on switch to make it non-interactive.
 
-<daff-docs-example-viewer example="disabled-switch"></daff-docs-example-viewer>
+<example name="disabled-switch"></example>
 
 ### Label positions
 Use the `labelPosition` property to control the visual relationship between the switch and its label. By default, labels appear to the left of the switch control.
 
-<daff-docs-example-viewer example="switch-label-positions"></daff-docs-example-viewer>
+<example name="switch-label-positions"></example>
 
 ## Accessibility
 Switch follows the [ARIA Switch design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/switch/).

@@ -4,7 +4,7 @@ YouTube player embeds a responsive YouTube video.
 ## Overview
 YouTube player renders a YouTube video in an `<iframe>`. The player keeps the aspect ratio of its `width` and `height`. It's never wider than `width`, and shrinks to fit smaller containers.
 
-<daff-docs-example-viewer example="basic-youtube-player"></daff-docs-example-viewer>
+<example name="basic-youtube-player"></example>
 
 ## Usage
 

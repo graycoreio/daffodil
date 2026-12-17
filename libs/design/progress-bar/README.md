@@ -4,7 +4,7 @@ A progress bar provides visual feedback about the duration or progress of a task
 ## Overview
 Progress bars help users understand the status of ongoing processes or tasks. They can display either determinate progress (when the percentage is known) or indeterminate progress (when the percentage is unknown or cannot be calculated).
 
-<daff-docs-example-viewer example="progress-bar-default"></daff-docs-example-viewer>
+<example name="progress-bar-default"></example>
 
 ## Best practices
 
@@ -55,14 +55,14 @@ If a label is not provided, add an `aria-label` to `<daff-progress-bar>` to ensu
 ### Indeterminate
 Use an indeterminate progress bar when the percentage of completion is unknown or cannot be calculated. Set the `indeterminate` property to `true`.
 
-<daff-docs-example-viewer example="progress-bar-indeterminate"></daff-docs-example-viewer>
+<example name="progress-bar-indeterminate"></example>
 
 ### Colors
 The default color is `primary`. Use the `color` property to change a progress bar's color.
 
 > `theme`, `light`, and `dark` should be used with caution to ensure that there is sufficient contrast.
 
-<daff-docs-example-viewer example="progress-bar-themes"></daff-docs-example-viewer>
+<example name="progress-bar-themes"></example>
 
 ## Accessibility
 Progress bar implements the ARIA `role="progressbar"` pattern.

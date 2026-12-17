@@ -4,7 +4,7 @@ Pagination organizes and divides large amounts of content on separate pages and 
 ## Overview
 Pagination can be used with a data table or on a page. It automatically truncates page numbers when there are many pages, using ellipses to indicate skipped pages.
 
-<daff-docs-example-viewer example="basic-paginator"></daff-docs-example-viewer>
+<example name="basic-paginator"></example>
 
 ## Best practices
 
@@ -53,7 +53,7 @@ Set `linkMode` to `true` to replace the paginator buttons with links, giving eac
 
 The paginator sets the page number on the `page` query param by default. Override this with the `queryParam` input.
 
-<daff-docs-example-viewer example="link-paginator"></daff-docs-example-viewer>
+<example name="link-paginator"></example>
 
 ## Accessibility
 

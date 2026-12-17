@@ -4,7 +4,7 @@ Tags are interactive indicators and filters that can be edited or removed, used 
 ## Overview
 Tag supports flexible content projection to allow for various combinations of icons, labels, and interactive elements within a consistent container. Tags can be dismissed to remove a selection or filter, making them well suited for filter chips, applied search criteria, and editable selections.
 
-<daff-docs-example-viewer example="basic-tag"></daff-docs-example-viewer>
+<example name="basic-tag"></example>
 
 ## Usage
 
@@ -43,22 +43,22 @@ A tag is composed of a wrapper, an optional prefix, a label, and an optional clo
 ### Dismissible tags
 Set `dismissible` to `true` to display a close button. The button emits a `closeTag` event when clicked.
 
-<daff-docs-example-viewer example="dismissible-tag"></daff-docs-example-viewer>
+<example name="dismissible-tag"></example>
 
 ### Disabled tags
 Set `disabled` to `true` to disable the tag. Disabled tags cannot be removed.
 
-<daff-docs-example-viewer example="disabled-tag"></daff-docs-example-viewer>
+<example name="disabled-tag"></example>
 
 ### Sizes
 Use the `size` property to control tag dimensions. Supported sizes: `sm`, `md` (default), `lg`.
 
-<daff-docs-example-viewer example="sizable-tag"></daff-docs-example-viewer>
+<example name="sizable-tag"></example>
 
 ### Colors
 Use the `color` property to change the color of a tag. Supported colors: `primary`, `secondary`, `tertiary`, `dark`, `light`, `theme`, `theme-contrast`.
 
-<daff-docs-example-viewer example="colorable-tag"></daff-docs-example-viewer>
+<example name="colorable-tag"></example>
 
 ### Statuses
 Use the `status` property to convey semantic meaning. Supported statuses: `warn`, `critical`, `info`, `success`.
@@ -66,7 +66,7 @@ Use the `status` property to convey semantic meaning. Supported statuses: `warn`
 > [!WARNING]
 > The `status` property is deprecated. Tags are intended for selections, categories, and applied filters, so use the `color` property instead.
 
-<daff-docs-example-viewer example="statusable-tag"></daff-docs-example-viewer>
+<example name="statusable-tag"></example>
 
 ## Accessibility
 

@@ -4,7 +4,7 @@ A list is a stylized container used to vertically group a series of related cont
 ## Overview
 Lists help organize content into a clear, scannable vertical structure. There are two variants: **default** (`daff-list`) for generic content and **navigation** (`daff-nav-list`) for groups of links.
 
-<daff-docs-example-viewer example="basic-list"></daff-docs-example-viewer>
+<example name="basic-list"></example>
 
 ## Best practices
 
@@ -55,7 +55,7 @@ A list is composed of a container and one or more items:
 ### Navigation lists
 Use `<daff-nav-list>` with anchor elements to create a list of links. This is useful for menus, sidebars, and footers.
 
-<daff-docs-example-viewer example="nav-list"></daff-docs-example-viewer>
+<example name="nav-list"></example>
 
 ### Active items
 Use the `active` property to highlight the item in a `<daff-nav-list>` that matches the current page.
@@ -70,12 +70,12 @@ Use the `active` property to highlight the item in a `<daff-nav-list>` that matc
 ### Multi-line lists
 For list items that contain multiple lines of text, use the `[daffListItemTitle]` element to identify the primary title. Additional supporting content can be added using `<div>` or `<p>` elements.
 
-<daff-docs-example-viewer example="multiline-list"></daff-docs-example-viewer>
+<example name="multiline-list"></example>
 
 ### Icon support
 Use the `[daffPrefix]` element to display a leading visual icon for a list item.
 
-<daff-docs-example-viewer example="icon-list"></daff-docs-example-viewer>
+<example name="icon-list"></example>
 
 ## Accessibility
 

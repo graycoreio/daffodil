@@ -4,7 +4,7 @@ Navbar is a flexible and extensible component that provides a container for navi
 ## Overview
 The navbar contains minimal layout styles, allowing the content within it to be fluid and customizable. It utilizes the `flex` display and is customizable with all the flexbox properties. It's required to be used with the native HTML `<nav>` element to ensure an accessible experience by default.
 
-<daff-docs-example-viewer example="basic-navbar"></daff-docs-example-viewer>
+<example name="basic-navbar"></example>
 
 ## Usage
 
@@ -42,21 +42,21 @@ A navbar is a directive applied to a native `<nav>` element:
 ### Elevation
 Use the `elevated` property to add a shadow effect to the navbar.
 
-<daff-docs-example-viewer example="elevated-navbar"></daff-docs-example-viewer>
+<example name="elevated-navbar"></example>
 
 ### Blurred background
 Use the `blurred` property to add a semi-transparent background effect to the navbar, creating a frosted glass appearance.
 
-<daff-docs-example-viewer example="blurred-navbar"></daff-docs-example-viewer>
+<example name="blurred-navbar"></example>
 
 Both `elevated` and `blurred` can be combined for a layered effect:
 
-<daff-docs-example-viewer example="blurred-elevated-navbar"></daff-docs-example-viewer>
+<example name="blurred-and-elevated-navbar"></example>
 
 ### Contained navbar
 A navbar can be contained to a specific width by using the [container](/libs/design/container/README.md) component. The layout styles set on the navbar will automatically be passed down to the container.
 
-<daff-docs-example-viewer example="contained-navbar"></daff-docs-example-viewer>
+<example name="contained-navbar"></example>
 
 ## Accessibility
 

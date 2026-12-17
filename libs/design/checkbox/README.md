@@ -4,7 +4,7 @@ A checkbox lets users turn an option on or off, either on its own or as part of 
 ## Overview
 Users can select zero, one, or any number of checkboxes. They can be used standalone for single selections or grouped within a checkbox set for multiple related options.
 
-<daff-docs-example-viewer example="basic-checkbox"></daff-docs-example-viewer>
+<example name="basic-checkbox"></example>
 
 ## Best practices
 
@@ -65,7 +65,7 @@ A checkbox group contains a label and one or more checkboxes:
 ### Checkbox group
 A checkbox group's value is an array that contains the `value` of each checked checkbox. Give every checkbox in the group a unique `value`.
 
-<daff-docs-example-viewer example="checkbox-group"></daff-docs-example-viewer>
+<example name="checkbox-group"></example>
 
 ### Values
 On its own, a checkbox's value is `true` when it's checked and `false` when it isn't.
@@ -116,40 +116,40 @@ Without a form, use `[(value)]` on the group:
 
 A checkbox group also works with signal forms through `formField`:
 
-<daff-docs-example-viewer example="checkbox-group-with-signal-forms"></daff-docs-example-viewer>
+<example name="checkbox-group-with-signal-forms"></example>
 
 ### Orientation
 Use the `orientation` property on a checkbox group to stack its checkboxes in a `vertical` (default) or `horizontal` direction.
 
-<daff-docs-example-viewer example="checkbox-group-orientations"></daff-docs-example-viewer>
+<example name="checkbox-group-orientations"></example>
 
 ### Required
 Use the `required` property to show a required indicator next to the label of a checkbox or a group. The property only shows the indicator. Validate the value with your form.
 
 With reactive forms, the indicator is also shown when the control has a required validator, so you don't need to set the property.
 
-<daff-docs-example-viewer example="required-checkbox"></daff-docs-example-viewer>
+<example name="required-checkbox"></example>
 
 ### Disabled
 Use the `disabled` property to disable a checkbox, or disable its form control. Disabling a checkbox group disables every checkbox in it.
 
-<daff-docs-example-viewer example="disabled-checkbox"></daff-docs-example-viewer>
+<example name="disabled-checkbox"></example>
 
 ### Hints
 Use `<daff-hint>` to show helper text below a checkbox or a group.
 
-<daff-docs-example-viewer example="checkbox-with-hint"></daff-docs-example-viewer>
+<example name="checkbox-with-hint"></example>
 
-<daff-docs-example-viewer example="checkbox-group-with-hint"></daff-docs-example-viewer>
+<example name="checkbox-group-with-hint"></example>
 
 In a group, place hints in `<daff-checkbox-group>`. Hints inside a checkbox in a group aren't shown.
 
 ### Errors
 Use `<daff-error-message>` to show a validation error below a checkbox or a group.
 
-<daff-docs-example-viewer example="checkbox-with-error"></daff-docs-example-viewer>
+<example name="checkbox-with-error"></example>
 
-<daff-docs-example-viewer example="checkbox-group-with-error"></daff-docs-example-viewer>
+<example name="checkbox-group-with-error"></example>
 
 In a group, place error messages in `<daff-checkbox-group>`. Error messages inside a checkbox in a group aren't shown.
 

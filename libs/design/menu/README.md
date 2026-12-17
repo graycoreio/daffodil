@@ -4,7 +4,7 @@ A menu is a floating panel that displays a list of actions or navigational items
 ## Overview
 Menus appear when users interact with a menu activator button. Use menus for secondary actions or options that don't require immediate access.
 
-<daff-docs-example-viewer example="basic-menu"></daff-docs-example-viewer>
+<example name="basic-menu"></example>
 
 ## Best practices
 
@@ -73,17 +73,17 @@ A menu is composed of an activator, a container, and one or more items:
 ### Menu state
 Use the actiavtor's `isOpen` property to track whether the menu is currently open or closed. Use this to update your UI based on the menu state, such as changing icons or styling.
 
-<daff-docs-example-viewer example="menu-with-icon-toggle"></daff-docs-example-viewer>
+<example name="menu-with-icon-toggle"></example>
 
 ### Custom IDs
 Menus generate a unique id automatically. To set your own, add an `id` to the activator and the menu becomes `{id}-menu`.
 
-<daff-docs-example-viewer example="menu-with-id"></daff-docs-example-viewer>
+<example name="menu-with-id"></example>
 
 ### Customize menu positions
 By default a menu opens below its activator, aligned to its left edge. Set `yPosition` (`below` or `above`) on the activator to control whether it drops down or rises up, and `xPosition` (`after` or `before`) to align the menu's left or right edge with the activator. The menu stays anchored to the activator and scrolls in place when its content is taller than the available space.
 
-<daff-docs-example-viewer example="menu-with-position"></daff-docs-example-viewer>
+<example name="menu-with-position"></example>
 
 ## Accessibility
 Menu follows the [Menu and Menubar WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/menubar/).

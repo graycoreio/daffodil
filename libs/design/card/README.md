@@ -4,7 +4,7 @@ A card is a flexible content container used to group related information and act
 ## Overview
 Cards help organize and present information in a clear and visually appealing way. There are two styles: **default (filled)** and **stroked**, and can include images, text, lists, actions, or even other components.
 
-<daff-docs-example-viewer example="basic-cards"></daff-docs-example-viewer>
+<example name="basic-cards"></example>
 
 ## Best practices
 
@@ -74,19 +74,19 @@ An interactive card turns the entire card into a clickable area that navigates t
 
 To create an interactive card, apply the component selector to an `<a>` element. All card styles support interactive behavior.
 
-<daff-docs-example-viewer example="linkable-card"></daff-docs-example-viewer>
+<example name="linkable-card"></example>
 
 ### Colors
 Cards default to a light gray background. Use the `color` property to change a card's color.
 
-<daff-docs-example-viewer example="card-theming"></daff-docs-example-viewer>
+<example name="card-theming"></example>
 
 ### Elevation
 Use the `elevated` property to add shadows to cards.
 
-<daff-docs-example-viewer example="elevated-card"></daff-docs-example-viewer>
+<example name="elevated-card"></example>
 
 ### Orientation
 Use the `orientation` property to stack card content either `vertical` (default) or `horizontal`. Horizontal cards automatically switch to vertical on smaller screens.
 
-<daff-docs-example-viewer example="card-orientation"></daff-docs-example-viewer>
+<example name="card-orientation"></example>
