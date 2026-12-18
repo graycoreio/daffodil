@@ -7,7 +7,7 @@ import {
   IDaffModelFactory,
 } from '@daffodil/core/testing';
 import {
-  DaffDocsApiDecorator,
+  DaffDocsTsDecorator,
   DaffDocsApiFunctionParam,
   DaffDocsApiTypeMethod,
 } from '@daffodil/docs';
@@ -37,7 +37,7 @@ export class MockDaffDocsApiTypeMethod implements DaffDocsApiTypeMethod {
   parameterDocs = this.paramFactory.createMany(faker.number.int(3));
 
   constructor(
-    protected decoratorFactory: IDaffModelFactory<DaffDocsApiDecorator>,
+    protected decoratorFactory: IDaffModelFactory<DaffDocsTsDecorator>,
     protected paramFactory: IDaffModelFactory<DaffDocsApiFunctionParam>,
   ) {}
 }

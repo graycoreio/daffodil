@@ -19,7 +19,7 @@ import { DaffBreadcrumbFactory } from '../../nav/public_api';
 export class MockDaffApiActionDoc extends MockDaffApiType implements DaffApiActionDoc {
   override role: DaffDocsApiRole.ACTION = DaffDocsApiRole.ACTION;
 
-  type = faker.helpers.arrayElement([
+  actionType = faker.helpers.arrayElement([
     '[Action] Load Items',
     '[Action] Save Item',
     '[Action] Delete Item',

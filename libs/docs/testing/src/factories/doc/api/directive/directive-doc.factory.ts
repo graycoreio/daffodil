@@ -11,7 +11,7 @@ import {
   DaffApiDirectiveInputDoc,
   DaffBreadcrumb,
   DaffDocsApiClassProperty,
-  DaffDocsApiDecorator,
+  DaffDocsTsDecorator,
   DaffDocsApiHostDirective,
   DaffDocsApiRole,
   DaffDocsApiTypeMethod,
@@ -42,7 +42,7 @@ export class MockDaffApiDirective extends MockDaffDocsApiClass implements DaffAp
 
   constructor(
     breadcrumbFactory: IDaffModelFactory<DaffBreadcrumb>,
-    decoratorFactory: IDaffModelFactory<DaffDocsApiDecorator>,
+    decoratorFactory: IDaffModelFactory<DaffDocsTsDecorator>,
     propFactory: IDaffModelFactory<DaffDocsApiClassProperty>,
     methodFactory: IDaffModelFactory<DaffDocsApiTypeMethod>,
     protected inputFactory: IDaffModelFactory<DaffApiDirectiveInputDoc>,

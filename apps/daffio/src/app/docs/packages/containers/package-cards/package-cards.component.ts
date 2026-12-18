@@ -33,7 +33,7 @@ export class DaffioDocsPackageCardsContainer {
   packagesList$: Observable<Array<DaffioPackage>> = useDaffioNavList().list.pipe(
     map((guidesTree) => guidesTree.children.map((p) => ({
       title: p.title,
-      path: `/${getPath(p)}`,
+      path: getPath(p),
       description: '',
     }))),
   );

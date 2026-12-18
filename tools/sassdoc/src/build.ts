@@ -1,9 +1,8 @@
 // @ts-expect-error there are no types for this package
 import sassdoc from 'sassdoc';
 
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
-
 import { SassDocConfig } from './config.type';
+import { DaffDocsSassItem } from './types';
 import { processSassDocData } from './value-parser';
 
 export interface ParsedSassDocResult {

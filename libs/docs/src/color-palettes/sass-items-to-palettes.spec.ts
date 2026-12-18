@@ -5,9 +5,10 @@ import {
   DaffDocsSassParsedPaletteFactory,
   provideDaffDocsSassParsedValueFactories,
 } from '@daffodil/docs/testing';
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
 
 import { sassItemsToPalettes } from './sass-items-to-palettes';
+import { DaffDocsSassItem } from '../sass/public_api';
+
 
 describe('@daffodil/docs-components | sassItemsToPalettes', () => {
   let factory: DaffDocsSassItemFactory;

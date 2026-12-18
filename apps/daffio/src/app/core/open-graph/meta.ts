@@ -1,7 +1,6 @@
 import {
-  DaffApiDocBase,
+  DAFF_DOCS_OG_IMAGE_DEFAULT_PATH,
   DaffBaseDoc,
-  daffDocsGetOgImagePath,
 } from '@daffodil/docs';
 import { DaffSeoMetaDefinition } from '@daffodil/seo';
 
@@ -14,19 +13,18 @@ import { DaffSeoMetaDefinition } from '@daffodil/seo';
  */
 export const daffioGetOgImageMeta = (siteUrl: string, doc: DaffBaseDoc | undefined): DaffSeoMetaDefinition => ({
   property: 'og:image',
-  content: `${siteUrl}/assets/${daffDocsGetOgImagePath(doc)}`,
+  content: `${siteUrl}/assets/${doc?.og?.image ?? DAFF_DOCS_OG_IMAGE_DEFAULT_PATH}`,
 });
 
 /**
  * Builds the title of a page that shows a doc.
  * A doc that belongs to a package gets the package's name after its title, because titles like "Drivers" repeat across packages.
- * The doc of an API symbol has a name instead of a title.
  * Returns `undefined` for other pages.
  *
  * @param doc the doc that the page shows, if any.
  */
 export const daffioGetDocTitle = (doc: DaffBaseDoc | undefined): string | undefined => {
-  const title = doc?.title || (<Partial<DaffApiDocBase>>doc)?.name;
+  const title = doc?.title;
 
   if (!title) {
     return undefined;

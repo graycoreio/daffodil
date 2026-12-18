@@ -7,6 +7,7 @@ import {
   DaffDocsApiRole,
   DaffDocsApiType,
   DaffDocKind,
+  DaffDocType,
 } from '@daffodil/docs';
 
 import { DaffBreadcrumbFactory } from '../../nav/public_api';
@@ -17,7 +18,8 @@ import { MockBaseDoc } from '../base-doc.factory';
  */
 export class MockDaffApiDocBase extends MockBaseDoc implements DaffApiDocBase {
   override kind = DaffDocKind.API;
-  contents = faker.lorem.paragraphs(2);
+  override type: DaffDocType.API = DaffDocType.API;
+  symbolId = `${faker.lorem.word()}/src/${faker.lorem.word()}`;
   tableOfContents = [];
   docType = faker.helpers.arrayElement(Object.values(DaffDocsApiType));
   role = faker.helpers.arrayElement(Object.values(DaffDocsApiRole));

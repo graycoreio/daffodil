@@ -7,14 +7,12 @@ import {
   resource,
   Type,
 } from '@angular/core';
-import { rxResource } from '@angular/core/rxjs-interop';
 
-import { DaffDocsDesignExample } from '@daffodil/docs-utils';
+import { DaffDocsDesignExample } from '@daffodil/docs-compiler/angular-components/contract';
 
 import { DAFF_DOCS_EXAMPLES_CONTENT_COMPONENT_MAP } from './component-map';
 import { DaffDocsExampleViewerCodeComponent } from './example-viewer-code/example-viewer-code.component';
 import { DaffDocsExampleViewerPreviewComponent } from './example-viewer-preview/example-viewer-preview.component';
-import { DAFF_DOCS_EXAMPLE_SERVICE } from './service/example-docs.service';
 
 /**
  * A component that dynamically loads and renders example components.
@@ -34,7 +32,6 @@ import { DAFF_DOCS_EXAMPLE_SERVICE } from './service/example-docs.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DaffDocsExampleViewerComponent {
-  private readonly docsService = inject(DAFF_DOCS_EXAMPLE_SERVICE);
   private readonly components = inject(DAFF_DOCS_EXAMPLES_CONTENT_COMPONENT_MAP);
 
   /**
@@ -50,12 +47,10 @@ export class DaffDocsExampleViewerComponent {
 
 
   /**
-   * The source files of the example.
+   * The source files of the example. The doc that shows the example embeds them.
+   * Without them, the viewer only shows the live example.
    */
-  readonly sourceFiles: Resource<DaffDocsDesignExample | undefined> = rxResource({
-    params: () => ({ example: this.example() }),
-    stream: ({ params }) => this.docsService.get(params.example),
-  });
+  source = input<DaffDocsDesignExample>();
 
 
   /**

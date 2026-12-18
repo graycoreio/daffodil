@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import {
+  DaffDocsDesignGuideNavList ,
   DaffDocsNavList,
-  DaffDocsDesignGuideNavList,
   DaffDocsApiNavList,
 } from '@daffodil/docs';
 

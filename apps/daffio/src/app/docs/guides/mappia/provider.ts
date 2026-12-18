@@ -4,7 +4,7 @@ import { provideDaffDocsExampleContent } from '@daffodil/docs';
 
 /**
  * Lets guides embed the Mappia card with
- * `<example name="mappia" simple>`.
+ * `<example name="mappia" simple></example>`.
  */
 export const provideDaffioMappiaExampleContent = () => makeEnvironmentProviders(provideDaffDocsExampleContent(
   {

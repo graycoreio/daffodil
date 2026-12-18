@@ -20,7 +20,6 @@ import { DaffioRoute } from '../../core/router/route.type';
 import { daffioDocsApiRolesProvider } from '../api/roles/api-roles.provider';
 import { DaffioDocsPageComponent } from '../pages/docs-page/docs-page.component';
 import { DocsResolver } from '../resolvers/docs-resolver.service';
-import { provideDaffioDocsExampleService } from '../services/example.provider';
 
 export const daffioDocsDesignRoutes = <Routes>[
   <DaffioRoute>{
@@ -30,7 +29,6 @@ export const daffioDocsDesignRoutes = <Routes>[
       provideDaffioDocsDesignComponentContentComponent(),
       ...daffioDocsApiRolesProvider(),
       provideDaffioDesignExamplesContent(),
-      provideDaffioDocsExampleService(),
     ],
     resolve: {
       index: daffioDocsDesignIndexResolver,

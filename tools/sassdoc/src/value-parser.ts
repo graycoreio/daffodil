@@ -3,7 +3,7 @@ import {
   DaffDocsSassParsedMap,
   DaffDocsSassParsed,
   DaffDocsSassItem,
-} from '@daffodil/docs-utils';
+} from './types';
 
 function isSassMap(value: string): boolean {
   return value.startsWith('(') && value.endsWith(')') && value.includes(':');

@@ -80,12 +80,6 @@ export default defineDocsConfig({
       path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE]),
       kind: 'GUIDE',
     },
-    {
-      builder: '@daffodil/docs-compiler/markdown',
-      source: 'docs/explanations',
-      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.EXPLANATION]),
-      kind: 'EXPLANATION',
-    },
     /**
      * Each package's README and `guides/` folder become pages.
      * Packages marked `"private": true` are skipped.

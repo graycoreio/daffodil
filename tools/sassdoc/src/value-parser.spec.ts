@@ -4,8 +4,7 @@ import {
   it,
 } from 'node:test';
 
-import { DaffDocsSassType } from '@daffodil/docs-utils';
-
+import { DaffDocsSassType } from './types';
 import { parseValue } from './value-parser';
 
 describe('@daffodil/tools-sassdoc | ValueParser', () => {
