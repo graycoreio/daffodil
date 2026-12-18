@@ -5,10 +5,10 @@ import {
   input,
 } from '@angular/core';
 
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
 
 import { sassItemsToPalettes } from './sass-items-to-palettes';
 import { DAFF_DOCS_COLOR_STRIP_COMPONENTS } from '../color-strip/color-strip';
+import { DaffDocsSassItem } from '../sass/public_api';
 
 /**
  * A component that displays color palettes from sass documentation items.

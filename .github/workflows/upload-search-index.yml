@@ -37,7 +37,7 @@ jobs:
           npm-version: ${{ env.NPM_VERSION }}
           use-stamp-cache: true
 
-      - run: npx nx run tools-dgeni:build
+      - run: npx nx run @daffodil/daffio:docs
 
       - uses: graycoreio/github-actions/upload-algolia-index@main
         with:
@@ -45,4 +45,4 @@ jobs:
           apiKey: ${{ secrets.ALGOLIA_API_KEY }}
           indexName: ${{ github.event_name == 'push' && vars.ALGOLIA_PROD_INDEX || vars.ALGOLIA_NEXT_INDEX }}
           dir: ${{ github.workspace }}/dist/docs-assets/docs
-          glob: '**/search-index/**/*'
+          glob: 'search-index/**/*.json'

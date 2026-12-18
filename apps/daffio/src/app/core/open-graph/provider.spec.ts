@@ -24,10 +24,10 @@ describe('provideDaffioOpenGraph', () => {
             component: TestPageComponent,
             resolve: {
               doc: () => ({
-                id: 'docs/packages/product/drivers',
+                id: '/docs/packages/product/drivers',
                 title: 'Drivers',
                 kind: 'PACKAGE',
-                path: 'docs/packages/product/drivers',
+                path: '/docs/packages/product/drivers',
                 sourcePath: '/libs/product/guides/drivers.md',
                 breadcrumbs: [
                   { label: 'Docs', path: '/docs' },
@@ -35,6 +35,7 @@ describe('provideDaffioOpenGraph', () => {
                   { label: '@daffodil/product', path: '/docs/packages/product' },
                   { label: 'Drivers', path: '/docs/packages/product/drivers' },
                 ],
+                og: { image: 'og/docs/packages/product/drivers.webp' },
               }),
             },
           },
@@ -62,7 +63,7 @@ describe('provideDaffioOpenGraph', () => {
     });
 
     it('should set the image of the doc', () => {
-      expect(meta.getTag('property="og:image"').content).toEqual('https://www.daff.io/assets/og/docs/packages/product/drivers.png');
+      expect(meta.getTag('property="og:image"').content).toEqual('https://www.daff.io/assets/og/docs/packages/product/drivers.webp');
     });
 
     it('should set the title of the doc', () => {
@@ -75,7 +76,7 @@ describe('provideDaffioOpenGraph', () => {
       });
 
       it('should set the default image', () => {
-        expect(meta.getTag('property="og:image"').content).toEqual('https://www.daff.io/assets/og/default.png');
+        expect(meta.getTag('property="og:image"').content).toEqual('https://www.daff.io/assets/og/default.webp');
       });
 
       it('should remove the title of the doc', () => {

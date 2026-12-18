@@ -1,7 +1,4 @@
-import {
-  KeyValuePipe,
-  NgComponentOutlet,
-} from '@angular/common';
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -22,9 +19,9 @@ import {
 import {
   DaffDocsApiRoleSectionLabelPipe,
   DaffDocsDocRendererComponent,
-  DaffApiDoc,
-  DaffDocKind,
   DaffDocTableOfContents,
+  DaffEmbeddedApiDoc,
+  DaffDocType,
   DaffPackageGuideDoc,
 } from '@daffodil/docs';
 
@@ -35,7 +32,6 @@ import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-vie
 import { DaffioDocsDynamicContent } from '../../../dynamic-content/dynamic-content.type';
 import { DaffioDocsTocHeaderDirective } from '../../../toc/header.directive';
 import { DaffioDocsTocService } from '../../../toc/toc.service';
-import { DaffioDocsDesignApiSortSectionLabels } from '../../pipes/sort-api-section-labels.pipe';
 
 @Component({
   selector: 'daffio-docs-design-component-content',
@@ -52,13 +48,9 @@ import { DaffioDocsDesignApiSortSectionLabels } from '../../pipes/sort-api-secti
     DaffDocsApiRoleSectionLabelPipe,
     DaffDocsDocRendererComponent,
   ],
-  providers: [
-    KeyValuePipe,
-    DaffioDocsDesignApiSortSectionLabels,
-  ],
 })
 export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDynamicContent<DaffPackageGuideDoc> {
-  static readonly kind = DaffDocKind.COMPONENT;
+  static readonly type = DaffDocType.COMPONENT;
 
   readonly USAGE_TAB_ID = 'usage-tab';
   readonly API_TAB_ID = 'api-tab';
@@ -66,7 +58,8 @@ export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDyna
   private readonly _tab = signal<string>(this.USAGE_TAB_ID);
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
 
-  readonly sections = computed(() => this.sortSections.transform(<any>this.keyValue.transform(this.doc().api)));
+  // the compiler writes the roles in the order that they are shown
+  readonly sections = computed(() => Object.entries(this.doc().api).map(([key, value]) => ({ key, value })));
   readonly fragmentTocs = computed<{
     [K in keyof DaffPackageGuideDoc['api']]: Array<Array<Signal<DaffDocTableOfContents>>>
   }>(() =>
@@ -110,8 +103,6 @@ export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDyna
   constructor(
     private fragmentsService: DaffioDocsApiDynamicContentFragmentService,
     private tocRegistry: DaffioDocsTocService,
-    private keyValue: KeyValuePipe,
-    private sortSections: DaffioDocsDesignApiSortSectionLabels,
   ) {
     effect((onCleanup) => {
       this.tocRegistry.set(this.toc());
@@ -119,7 +110,7 @@ export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDyna
     });
   }
 
-  getApiComponent(doc: DaffApiDoc) {
+  getApiComponent(doc: DaffEmbeddedApiDoc) {
     return this.fragmentsService.get(doc);
   }
 

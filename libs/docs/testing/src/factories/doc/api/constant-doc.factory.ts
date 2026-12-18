@@ -15,7 +15,7 @@ import { DaffBreadcrumbFactory } from '../../nav/public_api';
  * Mock DaffApiConstant object.
  */
 export class MockDaffApiConstant extends MockDaffApiDocBase implements DaffApiConstant {
-  type = faker.helpers.arrayElement(['string', 'number', 'boolean', 'object', 'Config']);
+  valueType = faker.helpers.arrayElement(['string', 'number', 'boolean', 'object', 'Config']);
 }
 
 /**

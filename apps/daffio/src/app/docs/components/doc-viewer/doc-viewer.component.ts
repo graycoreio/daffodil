@@ -62,7 +62,10 @@ export class DaffioDocViewerComponent {
   @Input() toc: DaffDocTableOfContents = [];
   @Input() breadcrumbs: Array<DaffBreadcrumb> = [];
 
-  sourcePath = input.required<string>();
+  /**
+   * The source file of the page, relative to the repo. A page without one, such as an API package page, has no edit link.
+   */
+  sourcePath = input<string>();
 
   readonly editLink = computed(() => `${GITHUB_LINK}${this.sourcePath()}`);
 

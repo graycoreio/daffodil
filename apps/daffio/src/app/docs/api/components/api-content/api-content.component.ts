@@ -10,8 +10,8 @@ import {
 
 import {
   DaffApiDoc,
-  DaffDocKind,
   DaffDocTableOfContents,
+  DaffDocType,
 } from '@daffodil/docs';
 
 import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-viewer.component';
@@ -29,7 +29,7 @@ import { DaffioDocsApiDynamicContentFragmentService } from '../../dynamic-conten
   ],
 })
 export class DaffioDocsApiContentComponent implements DaffioDocsDynamicContent<DaffApiDoc> {
-  static readonly kind = DaffDocKind.API;
+  static readonly type = DaffDocType.API;
 
   doc = input<DaffApiDoc>();
   fragments = computed(() => this.fragmentsService.get(this.doc()));

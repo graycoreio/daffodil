@@ -8,4 +8,11 @@ export * from './api/role/public_api';
 export * from './example/public_api';
 export * from './example-viewer/public_api';
 
-export * from '@daffodil/docs-utils';
+export * from './sass/public_api';
+export type {
+  DaffDocsItem,
+  DaffPageDoc,
+} from './doc-types';
+
+export * from '@daffodil/docs-compiler/contract';
+export * from '@daffodil/docs-compiler/angular-components/contract';

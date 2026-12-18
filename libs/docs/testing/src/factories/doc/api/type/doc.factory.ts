@@ -9,7 +9,7 @@ import {
   DaffApiTypeDoc,
   DaffApiType,
   DaffDocsApiRole,
-  DaffDocsApiDecorator,
+  DaffDocsTsDecorator,
   DaffDocsApiTypeMethod,
   DaffDocsApiTypeProperty,
   DaffBreadcrumb,
@@ -34,7 +34,7 @@ export class MockDaffApiType<T extends DaffDocsApiTypeProperty = DaffDocsApiType
 
   constructor(
     breadcrumbFactory: IDaffModelFactory<DaffBreadcrumb>,
-    protected decoratorFactory: IDaffModelFactory<DaffDocsApiDecorator>,
+    protected decoratorFactory: IDaffModelFactory<DaffDocsTsDecorator>,
     protected propFactory: IDaffModelFactory<T>,
     protected methodFactory: IDaffModelFactory<DaffDocsApiTypeMethod>,
   ) {
