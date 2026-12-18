@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffDocsSassParsedMapValue,
   DaffDocsSassType,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 /**
  * Mocked DaffDocsSassParsedMapValue object with data that mimics parsed palette objects.

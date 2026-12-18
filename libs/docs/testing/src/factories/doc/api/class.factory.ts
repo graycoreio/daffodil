@@ -12,7 +12,7 @@ import {
   DaffDocsApiDecorator,
   DaffDocsApiType,
   DaffDocsApiTypeMethod,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffDocsApiClassPropertyFactory } from './class-prop.factory';
 import { DaffDocsApiDecoratorFactory } from './decorator.factory';

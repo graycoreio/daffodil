@@ -5,7 +5,7 @@ import {
   DaffDocsNavList,
   DaffDocsDesignGuideNavList,
   DaffDocsApiNavList,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffApiNavDocFactory } from './api-nav-doc.factory';
 import { DaffApiNavPackageDocFactory } from './api-nav-package-doc.factory';
