@@ -13,6 +13,7 @@ import { daffioDocsDesignComponentListResolverFactory } from './resolvers/compon
 import { daffioDocsDesignIndexResolver } from './resolvers/index.resolver';
 import { provideDaffioDocsDesignIndexService } from './services/index.service';
 import {
+  DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
   DAFFIO_DOCS_DESIGN_PATH,
   DAFFIO_DOC_KIND_PATH_SEGMENT_MAP,
 } from '../../../../docs/paths';
@@ -75,14 +76,14 @@ export const daffioDocsDesignRoutes = <Routes>[
         ],
       },
       {
-        path: 'behaviors',
+        path: DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
         children: [
           {
             path: '',
             pathMatch: 'full',
             component: DaffioDocsDesignComponentOverviewPageComponent,
             resolve: {
-              components: daffioDocsDesignComponentListResolverFactory('behaviors'),
+              components: daffioDocsDesignComponentListResolverFactory(DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH),
             },
             title: 'Behaviors',
             data: {
