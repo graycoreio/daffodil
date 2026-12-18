@@ -52,7 +52,7 @@ export class DaffTreeItemDirective {
   private treeNotifier = inject(DaffTreeNotifierService);
 
   /**
-   * The `DaffTreeFlatNode` associated with this specific tree item.
+   * The {@link DaffTreeFlatNode} associated with this specific tree item.
    */
   readonly node = input.required<DaffTreeFlatNode>();
 
