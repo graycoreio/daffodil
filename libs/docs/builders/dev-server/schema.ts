@@ -3,7 +3,7 @@ import type { DevServerBuilderOptions } from '@angular/build';
 /**
  * The options of the `@daffodil/docs:dev-server` builder:
  * the options of `@angular/build:dev-server` and the docs config.
- * The build makes their JSON schema with `../schema/builder-schemas.ts`.
+ * The `build-schemas` target makes their JSON schema with `../schema/builder-schemas.ts`.
  */
 export type DaffDocsDevServerBuilderOptions = DevServerBuilderOptions & {
   /**

@@ -1,0 +1,3 @@
+# Made by the build-schemas target, from the installed @angular/build.
+builders/application/schema.json
+builders/dev-server/schema.json
