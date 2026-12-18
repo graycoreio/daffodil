@@ -111,7 +111,8 @@ export const typescriptEslintConfig = defineConfig([
           types: 'prefer-import',
         },
       ],
-      '@typescript-eslint/unified-signatures': 'error',
+      // Overloads with different JSDoc are kept apart on purpose, e.g. so only one signature is deprecated.
+      '@typescript-eslint/unified-signatures': ['error', { ignoreOverloadsWithDifferentJSDoc: true }],
       'import/no-unresolved': 'off',
       'import/no-duplicates': 'warn',
       'import/export': 'warn',
