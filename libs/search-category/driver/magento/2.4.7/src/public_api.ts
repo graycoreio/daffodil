@@ -6,3 +6,4 @@ export {
 
 export * from './models/public_api';
 export * from './queries/fragments/public_api';
+export * from './category-search.service';
