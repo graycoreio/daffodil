@@ -1,4 +1,5 @@
 import * as fs from 'node:fs';
+import { createRequire } from 'node:module';
 import * as path from 'node:path';
 
 /**
@@ -31,9 +32,10 @@ export interface DaffDocsSchemaExtension {
 
 /**
  * Reads the schema of a builder of `@angular/build`, such as `application`.
+ * `@angular/build` is resolved from the working directory, since this runs both as an ES module and as CommonJS.
  */
 export const daffDocsReadAngularSchema = (builder: string): DaffDocsBuilderSchema => {
-  const angularBuild = path.dirname(require.resolve('@angular/build/package.json'));
+  const angularBuild = path.dirname(createRequire(path.join(process.cwd(), 'index.js')).resolve('@angular/build/package.json'));
   return JSON.parse(fs.readFileSync(path.join(angularBuild, 'src', 'builders', builder, 'schema.json'), 'utf8'));
 };
 

@@ -23,6 +23,6 @@ export interface DaffDocsApplicationDocsOptions {
 /**
  * The options of the `@daffodil/docs:application` builder:
  * the options of `@angular/build:application` and the docs options.
- * The build makes their JSON schema with `../schema/builder-schemas.ts`.
+ * The `build-schemas` target makes their JSON schema with `../schema/builder-schemas.ts`.
  */
 export type DaffDocsApplicationBuilderOptions = ApplicationBuilderOptions & DaffDocsApplicationDocsOptions;

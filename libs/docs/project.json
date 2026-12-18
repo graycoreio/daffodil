@@ -37,6 +37,28 @@
         "{workspaceRoot}/dist/docs"
       ]
     },
+    "build-schemas": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/builders/schema/**/*",
+        "!{projectRoot}/builders/schema/**/*.spec.ts",
+        "sharedGlobals",
+        {
+          "externalDependencies": [
+            "@angular/build"
+          ]
+        }
+      ],
+      "outputs": [
+        "{projectRoot}/builders/application/schema.json",
+        "{projectRoot}/builders/dev-server/schema.json"
+      ],
+      "options": {
+        "command": "node builders/schema/write.ts builders",
+        "cwd": "libs/docs"
+      }
+    },
     "build-builders": {
       "executor": "nx:run-commands",
       "cache": true,
@@ -51,7 +73,8 @@
         }
       ],
       "dependsOn": [
-        "build-lib"
+        "build-lib",
+        "build-schemas"
       ],
       "outputs": [
         "{workspaceRoot}/dist/docs/builders",
@@ -63,7 +86,8 @@
           "shx cp builders.json ../../dist/docs/builders.json",
           "shx cp builders-package.json ../../dist/docs/builders/package.json",
           "shx cp builders/compile/schema.json ../../dist/docs/builders/compile/schema.json",
-          "node ../../dist/docs/builders/schema/write.js ../../dist/docs/builders",
+          "shx cp builders/application/schema.json ../../dist/docs/builders/application/schema.json",
+        "shx cp builders/dev-server/schema.json ../../dist/docs/builders/dev-server/schema.json",
           "shx rm -rf ../../dist/docs/builders/schema"
         ],
         "parallel": false,
