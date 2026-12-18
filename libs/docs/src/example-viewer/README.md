@@ -30,49 +30,6 @@ export const appConfig: ApplicationConfig = {
 };
 ```
 
-## Providing the example service
-
-**`provideDaffDocsExampleService` must be called or the example viewer will error at runtime.**
-
-`provideDaffDocsExampleService` registers an implementation of `DaffDocsExampleServiceInterface`, which supplies the source file content for each example. For example, you can create a service that fetches source files from an API and register it with `provideDaffDocsExampleService`:
-
-```ts
-import {
-  EnvironmentProviders,
-  Injectable,
-  makeEnvironmentProviders,
-} from '@angular/core';
-import { Observable } from 'rxjs';
-
-import {
-  DaffDocsExampleServiceInterface,
-  provideDaffDocsExampleService,
-} from '@daffodil/docs/example-viewer';
-import { DaffDocsDesignExample } from '@daffodil/docs-utils';
-
-@Injectable()
-export class MyDocsExampleService implements DaffDocsExampleServiceInterface {
-  get(example: string): Observable<DaffDocsDesignExample> {
-    // return source file data for the given example ID
-  }
-}
-
-export const provideMyDocsExampleService = (): EnvironmentProviders => makeEnvironmentProviders([
-  MyDocsExampleService,
-  provideDaffDocsExampleService(MyDocsExampleService),
-]);
-```
-
-Then include it in your providers:
-
-```ts
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideMyDocsExampleService(),
-  ],
-};
-```
-
 ## Rendering an example
 
 Use `DaffDocsExampleViewerComponent` in a template by passing the `example` input set to the registered example `id`:
@@ -81,7 +38,17 @@ Use `DaffDocsExampleViewerComponent` in a template by passing the `example` inpu
 <daff-docs-example-viewer example="my-example" />
 ```
 
-The component will render the live preview of the example component, and (unless in simple mode) display its source files below.
+The component renders the live preview of the example component. To show its source files below the preview, pass them as `source`, a `DaffDocsExampleViewerSource`:
+
+```html
+<daff-docs-example-viewer example="my-example" [source]="mySource" />
+```
+
+`DaffDocsDocRendererComponent` does this for the examples in a doc's contents. A doc shows an example with an `example` element in its markdown, such as `<example name="my-example"></example>`, and the renderer replaces each one with a viewer whose `example` is the element's `name`. The `simple` attribute on the element sets `simple` on the viewer. The docs build embeds the source of each example in the doc that shows it, as `exampleSources`, and the renderer takes them with its `exampleSources` input:
+
+```html
+<daff-docs-doc-renderer [contents]="doc.contents" [exampleSources]="doc.exampleSources" />
+```
 
 ## Simple mode
 

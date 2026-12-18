@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { DaffDocsDesignExampleFile } from '@daffodil/docs';
+import { DaffDocsExampleViewerSourceFile } from '@daffodil/docs';
 
 /**
- * Mocked DaffDocsDesignExampleFile object.
+ * Mocked DaffDocsExampleViewerSourceFile object.
  */
-export class MockDocsDesignExampleFile implements DaffDocsDesignExampleFile {
+export class MockDocsExampleViewerSourceFile implements DaffDocsExampleViewerSourceFile {
   private _language = faker.helpers.arrayElement(['typescript', 'html', 'css', '']);
 
   name = this._getFileName();
@@ -43,13 +43,13 @@ export class MockDocsDesignExampleFile implements DaffDocsDesignExampleFile {
 }
 
 /**
- * Factory for creating DaffDocsDesignExampleFile objects.
+ * Factory for creating DaffDocsExampleViewerSourceFile objects.
  */
 @Injectable({
   providedIn: 'root',
 })
-export class DaffDocsDesignExampleFileFactory extends DaffModelFactory<DaffDocsDesignExampleFile, typeof MockDocsDesignExampleFile> {
+export class DaffDocsExampleViewerSourceFileFactory extends DaffModelFactory<DaffDocsExampleViewerSourceFile, typeof MockDocsExampleViewerSourceFile> {
   constructor() {
-    super(MockDocsDesignExampleFile);
+    super(MockDocsExampleViewerSourceFile);
   }
 }

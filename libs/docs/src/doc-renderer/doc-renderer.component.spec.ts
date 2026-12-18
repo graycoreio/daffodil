@@ -8,11 +8,10 @@ import {
   provideRouter,
   Router,
 } from '@angular/router';
-import { of } from 'rxjs';
 
 import { DaffDocsDocRendererComponent } from './doc-renderer.component';
 import { DaffDocsExampleViewerComponent } from '../example-viewer/example-viewer.component';
-import { DAFF_DOCS_EXAMPLE_SERVICE } from '../example-viewer/service/example-docs.service';
+import { DaffDocsExampleViewerSource } from '../example-viewer/source.type';
 
 
 describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
@@ -27,10 +26,6 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
       ],
       providers: [
         provideRouter([]),
-        {
-          provide: DAFF_DOCS_EXAMPLE_SERVICE,
-          useValue: { get: () => of(undefined) },
-        },
       ],
     })
       .compileComponents();
@@ -81,9 +76,9 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
     expect(router.navigateByUrl).not.toHaveBeenCalled();
   });
 
-  describe('when contents contains example placeholders', () => {
-    it('should replace placeholders with example viewer components', () => {
-      const contentWithExample = '<daff-docs-example-viewer example="test-example"></daff-docs-example-viewer>';
+  describe('when contents contains example elements', () => {
+    it('should replace example elements with example viewer components', () => {
+      const contentWithExample = '<example name="test-example"></example>';
       fixture.componentRef.setInput('contents', contentWithExample);
       fixture.detectChanges();
 
@@ -91,8 +86,8 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
       expect(exampleViewer).toBeTruthy();
     });
 
-    it('should pass the example attribute to the example viewer', () => {
-      const contentWithExample = '<daff-docs-example-viewer example="my-example-id"></daff-docs-example-viewer>';
+    it('should pass the name attribute to the example viewer as its example', () => {
+      const contentWithExample = '<example name="my-example-id"></example>';
       fixture.componentRef.setInput('contents', contentWithExample);
       fixture.detectChanges();
 
@@ -100,22 +95,27 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
       expect(exampleViewer.componentInstance.example()).toBe('my-example-id');
     });
 
-    it('should replace multiple example placeholders', () => {
-      const contentWithExamples = `
-        <daff-docs-example-viewer example="example-1"></daff-docs-example-viewer>
-        <daff-docs-example-viewer example="example-2" simple></daff-docs-example-viewer>
-      `;
-      fixture.componentRef.setInput('contents', contentWithExamples);
+    it('should pass the embedded source of the example to the example viewer', () => {
+      const source: DaffDocsExampleViewerSource = {
+        files: [{ name: 'my-example-id.component.ts', content: 'a', language: 'typescript' }],
+      };
+      fixture.componentRef.setInput('exampleSources', { 'my-example-id': source });
+      fixture.componentRef.setInput('contents', '<example name="my-example-id"></example>');
       fixture.detectChanges();
 
-      const exampleViewers = fixture.debugElement.queryAll(By.directive(DaffDocsExampleViewerComponent));
-      expect(exampleViewers.length).toBe(2);
-      expect(exampleViewers[0].componentInstance.example()).toBe('example-1');
-      expect(exampleViewers[1].componentInstance.example()).toBe('example-2');
-      expect(exampleViewers[1].componentInstance.simple()).toBeTrue();
+      const exampleViewer = fixture.debugElement.query(By.directive(DaffDocsExampleViewerComponent));
+      expect(exampleViewer.componentInstance.source()).toEqual(source);
     });
 
-    it('should replace example elements with the example of their name', () => {
+    it('should pass no source to an example viewer whose example the doc does not embed', () => {
+      fixture.componentRef.setInput('contents', '<example name="constructor"></example>');
+      fixture.detectChanges();
+
+      const exampleViewer = fixture.debugElement.query(By.directive(DaffDocsExampleViewerComponent));
+      expect(exampleViewer.componentInstance.source()).toBeUndefined();
+    });
+
+    it('should replace multiple example elements', () => {
       const contentWithExamples = `
         <example name="example-1"></example>
         <example name="example-2" simple></example>
@@ -126,10 +126,23 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
       const exampleViewers = fixture.debugElement.queryAll(By.directive(DaffDocsExampleViewerComponent));
       expect(exampleViewers.length).toBe(2);
       expect(exampleViewers[0].componentInstance.example()).toBe('example-1');
-      expect(exampleViewers[0].componentInstance.simple()).toBeFalse();
       expect(exampleViewers[1].componentInstance.example()).toBe('example-2');
       expect(exampleViewers[1].componentInstance.simple()).toBeTrue();
+    });
+
+    it('should leave the example element out of the rendered content', () => {
+      fixture.componentRef.setInput('contents', '<p><example name="my-example-id"></example></p>');
+      fixture.detectChanges();
+
       expect(fixture.nativeElement.querySelector('example')).toBeNull();
+      expect(fixture.nativeElement.querySelector('p daff-docs-example-viewer')).toBeTruthy();
+    });
+
+    it('should not replace the old daff-docs-example-viewer tag', () => {
+      fixture.componentRef.setInput('contents', '<daff-docs-example-viewer example="my-example-id"></daff-docs-example-viewer>');
+      fixture.detectChanges();
+
+      expect(fixture.debugElement.query(By.directive(DaffDocsExampleViewerComponent))).toBeNull();
     });
   });
 });

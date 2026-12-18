@@ -17,7 +17,8 @@ import {
 } from '@fortawesome/free-regular-svg-icons';
 
 import { DAFF_BUTTON_COMPONENTS } from '@daffodil/design/button';
-import { DaffDocsDesignExample } from '@daffodil/docs-utils';
+
+import { DaffDocsExampleViewerSource } from '../source.type';
 
 export type DaffioExampleViewerTab = 'script' | 'template';
 
@@ -47,7 +48,7 @@ export class DaffDocsExampleViewerCodeComponent implements OnDestroy {
   readonly copied = signal(false);
   readonly tab = signal<DaffioExampleViewerTab>('template');
 
-  source = input.required<DaffDocsDesignExample>();
+  source = input.required<DaffDocsExampleViewerSource>();
 
   readonly templateSource = computed(() =>
     this.source()?.files.find(({ name }) => name.endsWith('.html')),

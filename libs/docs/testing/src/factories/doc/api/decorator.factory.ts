@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { DaffDocsApiDecorator } from '@daffodil/docs';
+import { DaffDocsTsDecorator } from '@daffodil/docs';
 
 /**
- * Mock {@link DaffDocsApiDecorator} object.
+ * Mock {@link DaffDocsTsDecorator} object.
  */
-export class MockDaffDocsApiDecorator implements DaffDocsApiDecorator {
+export class MockDaffDocsApiDecorator implements DaffDocsTsDecorator {
   name = faker.lorem.word();
   accessibility = faker.lorem.word();
   arguments = [faker.lorem.word()];
@@ -16,12 +16,12 @@ export class MockDaffDocsApiDecorator implements DaffDocsApiDecorator {
 }
 
 /**
- * Factory for creating {@link DaffDocsApiDecorator} objects.
+ * Factory for creating {@link DaffDocsTsDecorator} objects.
  */
 @Injectable({
   providedIn: 'root',
 })
-export class DaffDocsApiDecoratorFactory extends DaffModelFactory<DaffDocsApiDecorator, typeof MockDaffDocsApiDecorator> {
+export class DaffDocsApiDecoratorFactory extends DaffModelFactory<DaffDocsTsDecorator, typeof MockDaffDocsApiDecorator> {
   constructor() {
     super(MockDaffDocsApiDecorator);
   }

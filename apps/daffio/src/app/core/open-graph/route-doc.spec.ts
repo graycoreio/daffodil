@@ -9,25 +9,25 @@ describe('daffioGetRouteDoc', () => {
       firstChild: {
         data: {},
         firstChild: {
-          data: { doc: { title: 'Drivers', path: 'docs/guides/essentials/drivers' }},
+          data: { doc: { title: 'Drivers', path: '/docs/guides/essentials/drivers' }},
           firstChild: null,
         },
       },
     };
 
-    expect(daffioGetRouteDoc(root)).toEqual(<any>{ title: 'Drivers', path: 'docs/guides/essentials/drivers' });
+    expect(daffioGetRouteDoc(root)).toEqual(<any>{ title: 'Drivers', path: '/docs/guides/essentials/drivers' });
   });
 
   it('should prefer the doc of the deepest route', () => {
     const root = <ActivatedRouteSnapshot><unknown>{
-      data: { doc: { title: 'Parent', path: 'docs/packages/cart' }},
+      data: { doc: { title: 'Parent', path: '/docs/packages/cart' }},
       firstChild: {
-        data: { doc: { title: 'Child', path: 'docs/packages/cart/usage' }},
+        data: { doc: { title: 'Child', path: '/docs/packages/cart/usage' }},
         firstChild: null,
       },
     };
 
-    expect(daffioGetRouteDoc(root)).toEqual(<any>{ title: 'Child', path: 'docs/packages/cart/usage' });
+    expect(daffioGetRouteDoc(root)).toEqual(<any>{ title: 'Child', path: '/docs/packages/cart/usage' });
   });
 
   it('should return undefined when no route has a doc', () => {

@@ -2,7 +2,10 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { DaffApiPackageDoc } from '@daffodil/docs';
+import {
+  DaffApiPackageDoc,
+  DaffDocType,
+} from '@daffodil/docs';
 
 import { DaffApiNavDocFactory } from './api-nav-doc.factory';
 import { DaffBreadcrumbFactory } from './breadcrumb.factory';
@@ -12,6 +15,7 @@ import { MockBaseDoc } from '../doc/base-doc.factory';
  * Mocked DaffApiPackageDoc object.
  */
 export class MockApiPackageDoc extends MockBaseDoc implements DaffApiPackageDoc {
+  override type: DaffDocType.API_PACKAGE = DaffDocType.API_PACKAGE;
   docType = <const>'package';
   role = undefined;
   description = faker.lorem.paragraph();

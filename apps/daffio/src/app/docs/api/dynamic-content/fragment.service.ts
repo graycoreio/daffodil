@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 
 import {
-  DaffApiDoc,
+  DaffEmbeddedApiDoc,
   DaffDocsApiRole,
   DaffDocTableOfContents,
 } from '@daffodil/docs';
@@ -28,7 +28,7 @@ export class DaffioDocsApiDynamicContentFragmentService {
    *
    * @param child Whether the doc is drawn inside the page of another doc, such as a component page.
    */
-  get(doc: DaffApiDoc, child = false): Array<DaffioDocsApiBoundFragment> {
+  get(doc: DaffEmbeddedApiDoc, child = false): Array<DaffioDocsApiBoundFragment> {
     return this.bind(doc.role, doc, child);
   }
 

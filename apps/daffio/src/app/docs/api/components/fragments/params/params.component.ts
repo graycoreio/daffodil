@@ -11,7 +11,6 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCode } from '@fortawesome/free-solid-svg-icons';
 
 import {
-  DaffApiDocBase,
   DaffDocsApiFunction,
   DaffDocTableOfContents,
 } from '@daffodil/docs';
@@ -19,13 +18,16 @@ import {
 import { DaffioSafeHtmlPipe } from '../../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../../core/router/intercept-navigation.directive';
 import { DaffioDocsTocHeaderDirective } from '../../../../toc/header.directive';
-import { DaffioDocsApiFragment } from '../../../dynamic-content/fragment.type';
+import {
+  DaffioDocsApiFragment,
+  DaffioDocsApiFragmentDoc,
+} from '../../../dynamic-content/fragment.type';
 
 /**
  * A doc that the parameters fragment draws: any API doc, with the parameters of a function when it is one.
  * A helper, for example, can be a class or a function.
  */
-export type DaffioDocsApiParamsFragmentDoc = DaffApiDocBase & Partial<Pick<DaffDocsApiFunction, 'parameterDocs'>>;
+export type DaffioDocsApiParamsFragmentDoc = DaffioDocsApiFragmentDoc & Partial<Pick<DaffDocsApiFunction, 'parameterDocs'>>;
 
 @Component({
   selector: 'daffio-docs-api-params-fragment',

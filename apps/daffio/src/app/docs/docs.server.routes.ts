@@ -3,7 +3,6 @@ import {
   ServerRoute,
 } from '@angular/ssr';
 
-import { DaffDocKind } from '@daffodil/docs';
 
 import { apiServerRoutes } from './api/api.server.routes';
 import { docsDesignServerRoutes } from './design/design.server.routes';
@@ -21,9 +20,9 @@ export const docsServerRoutes = (parent: string): Array<ServerRoute> => [
     path: parent,
     renderMode: RenderMode.Prerender,
   },
-  ...packagesServerRoutes(`${parent}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE]}`),
-  ...guidesServerRoutes(`${parent}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE]}`),
-  ...apiServerRoutes(`${parent}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API]}`),
+  ...packagesServerRoutes(`${parent}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.PACKAGE}`),
+  ...guidesServerRoutes(`${parent}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.GUIDE}`),
+  ...apiServerRoutes(`${parent}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.API}`),
   ...docsDesignServerRoutes(`${parent}/${DAFFIO_DOCS_DESIGN_PATH}`),
   ...docsStorefrontServerRoutes(`${parent}/${DAFFIO_DOCS_STOREFRONT_PATH}`),
 ];

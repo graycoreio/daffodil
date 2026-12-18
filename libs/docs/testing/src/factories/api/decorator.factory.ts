@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { DaffDocsApiDecorator } from '@daffodil/docs';
+import { DaffDocsTsDecorator } from '@daffodil/docs';
 
 /**
- * Mocked DaffDocsApiDecorator object.
+ * Mocked DaffDocsTsDecorator object.
  */
-export class MockDocsApiDecorator implements DaffDocsApiDecorator {
+export class MockDocsApiDecorator implements DaffDocsTsDecorator {
   name = faker.helpers.arrayElement([
     'Component',
     'Injectable',
@@ -40,12 +40,12 @@ export class MockDocsApiDecorator implements DaffDocsApiDecorator {
 }
 
 /**
- * A factory for creating a {@link DaffDocsApiDecorator}.
+ * A factory for creating a {@link DaffDocsTsDecorator}.
  */
 @Injectable({
   providedIn: 'root',
 })
-export class DaffDocsApiDecoratorFactory extends DaffModelFactory<DaffDocsApiDecorator, typeof MockDocsApiDecorator> {
+export class DaffDocsApiDecoratorFactory extends DaffModelFactory<DaffDocsTsDecorator, typeof MockDocsApiDecorator> {
   constructor() {
     super(MockDocsApiDecorator);
   }

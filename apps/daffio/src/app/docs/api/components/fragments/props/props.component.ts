@@ -15,7 +15,10 @@ import {
 } from '@daffodil/docs';
 
 import { DaffioDocsTocHeaderDirective } from '../../../../toc/header.directive';
-import { DaffioDocsApiFragment } from '../../../dynamic-content/fragment.type';
+import {
+  DaffioDocsApiFragment,
+  DaffioDocsApiFragmentDoc,
+} from '../../../dynamic-content/fragment.type';
 import { DaffioDocsApiInterfaceBlockComponent } from '../../interface-block/interface-block.component';
 import { DaffioDocsApiPropertyBlockComponent } from '../../property-block/property-block.component';
 
@@ -30,14 +33,14 @@ import { DaffioDocsApiPropertyBlockComponent } from '../../property-block/proper
     DaffioDocsTocHeaderDirective,
   ],
 })
-export class DaffioDocsApiPropsFragmentComponent implements DaffioDocsApiFragment<DaffApiType> {
+export class DaffioDocsApiPropsFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc<DaffApiType>> {
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
   private readonly _toc = computed(() => this.viewHeaders().reduce((toc, directive) => {
     toc.push(directive.entry());
     return toc;
   }, <DaffDocTableOfContents>[]));
 
-  doc = input.required<DaffApiType>();
+  doc = input.required<DaffioDocsApiFragmentDoc<DaffApiType>>();
   child = input(false);
   toc = input.required<WritableSignal<DaffDocTableOfContents>>();
 
