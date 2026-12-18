@@ -49,10 +49,9 @@ const canActivate = (resolved: DaffCartResolveState): boolean => {
 };
 
 /**
- * A routing guard that will optionally redirect to a given url if the cart is not properly resolved.
+ * A routing guard that will redirect to a given url if the cart is not properly resolved.
  * It will initiate cart resolution.
- * The url has no default and the guard will not redirect if no value is specified.
- * Specify a redirect path with the {@link DaffResolveCartGuardRedirectUrl} injection token.
+ * Specify a redirect path with the {@link DaffResolveCartGuardRedirectUrl} injection token. It defaults to `/`.
  * The guard will wait until the cart has been resolved before performing the check and emitting.
  */
 @Injectable({
