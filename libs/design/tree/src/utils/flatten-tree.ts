@@ -3,17 +3,51 @@ import { collect } from '@daffodil/core';
 import { DaffTreeUi } from '../interfaces/tree-ui';
 
 /**
- * A flattened node of a tree. This is used when translating the tree data
- * structure into an array.
+ * A node of a tree after the {@link DaffTreeComponent} flattens it into a list for rendering.
+ * It is the `node` that the tree passes to the `#daffTreeItemTpl` and `#daffTreeItemWithChildrenTpl` templates,
+ * and that you bind to {@link DaffTreeItemDirective}.
  */
 export interface DaffTreeFlatNode {
+  /**
+   * The ID of the node, prefixed with the IDs of its ancestors and the tree.
+   */
   id: number | string;
+
+  /**
+   * The label displayed for the node.
+   */
   title: string;
+
+  /**
+   * The URL of the node.
+   */
   url: string;
+
+  /**
+   * The depth of the node in the tree. Top-level nodes have a level of `1`.
+   */
   level: number;
+
+  /**
+   * Whether the node has children.
+   */
   hasChildren: boolean;
+
+  /**
+   * The additional data of the node, from {@link DaffTreeData}.
+   */
   data: unknown;
+
+  /**
+   * Whether the node is visible. A node is hidden when one of its ancestors is closed.
+   */
   visible: boolean;
+
+  /**
+   * The node of the internal tree that this node was flattened from.
+   *
+   * @docs-private
+   */
   _treeRef: DaffTreeUi<unknown>;
 }
 
