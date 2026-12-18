@@ -104,10 +104,6 @@
   - changed-files:
       - any-glob-to-any-file: libs/docs-compiler/**
 
-'package: docs-utils':
-  - changed-files:
-      - any-glob-to-any-file: libs/docs-utils/**
-
 'package: driver':
   - changed-files:
       - any-glob-to-any-file: libs/driver/**
@@ -212,10 +208,6 @@
 'package: builders':
   - changed-files:
       - any-glob-to-any-file: tools/builders/**
-
-'tools: dgeni':
-  - changed-files:
-      - any-glob-to-any-file: tools/dgeni/**
 
 # Platforms
 'platform: in-memory':
