@@ -40,6 +40,37 @@
         }
       ]
     },
+    "test-docs": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/docs.config.ts",
+        "{projectRoot}/docs/**/*",
+        {
+          "input": "production",
+          "projects": [
+            "@daffodil/docs-compiler"
+          ]
+        },
+        "sharedGlobals"
+      ],
+      "dependsOn": [
+        {
+          "projects": [
+            "@daffodil/docs-compiler"
+          ],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "commands": [
+          "tsc --noEmit -p tsconfig.json",
+          "vitest run"
+        ],
+        "parallel": false,
+        "cwd": "apps/daffio/docs"
+      }
+    },
     "build-app": {
       "executor": "@angular/build:application",
       "options": {
@@ -184,7 +215,25 @@
       }
     },
     "test": {
+      "executor": "nx:noop",
+      "dependsOn": [
+        "test-app",
+        "test-docs"
+      ]
+    },
+    "test-app": {
       "executor": "@angular/build:karma",
+      "cache": true,
+      "inputs": [
+        "default",
+        "notMarkdownExcludingReadme",
+        "notReadMe",
+        "sharedGlobals",
+        "^productionExcludingReadme"
+      ],
+      "dependsOn": [
+        "build"
+      ],
       "options": {
         "codeCoverage": true,
         "polyfills": [
