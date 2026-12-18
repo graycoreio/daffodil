@@ -1,0 +1,19 @@
+{
+  "builders": {
+    "compile": {
+      "implementation": "./builders/compile/builder",
+      "schema": "./builders/compile/schema.json",
+      "description": "Compiles the docs of a docs config, once or in watch mode."
+    },
+    "dev-server": {
+      "implementation": "./builders/dev-server/builder",
+      "schema": "./builders/dev-server/schema.json",
+      "description": "Compiles the docs, watches their sources and runs the Angular dev server."
+    },
+    "application": {
+      "implementation": "./builders/application/builder",
+      "schema": "./builders/application/schema.json",
+      "description": "Compiles the docs, then builds the app with @angular/build:application, with the docs as assets."
+    }
+  }
+}

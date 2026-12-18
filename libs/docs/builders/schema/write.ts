@@ -1,0 +1,17 @@
+// Writes the schema.json of each docs builder that wraps an Angular builder.
+// The build runs it with the folder of the built builders: node schema/write.js <dir>
+
+import * as fs from 'node:fs';
+import * as path from 'node:path';
+
+import { daffDocsBuilderSchemas } from './builder-schemas.ts';
+
+const outDir = process.argv[2];
+if (!outDir) {
+  throw new Error('Pass the folder of the built builders.');
+}
+
+Object.entries(daffDocsBuilderSchemas()).forEach(([builder, schema]) => {
+  fs.mkdirSync(path.join(outDir, builder), { recursive: true });
+  fs.writeFileSync(path.join(outDir, builder, 'schema.json'), `${JSON.stringify(schema, null, 2)}\n`);
+});
