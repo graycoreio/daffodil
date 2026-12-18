@@ -15,13 +15,13 @@ import {
   DaffTreeData,
   DAFF_TREE_COMPONENTS,
 } from '@daffodil/design/tree';
-import {
-  DAFF_DOCS_DESIGN_PATH,
-  DAFF_DOCS_PATH,
-  DAFF_DOCS_STOREFRONT_PATH,
-} from '@daffodil/docs';
 import { DaffRouterDataService } from '@daffodil/router';
 
+import {
+  DAFFIO_DOCS_DESIGN_PATH,
+  DAFFIO_DOCS_PATH,
+  DAFFIO_DOCS_STOREFRONT_PATH,
+} from '../../../../../docs/paths';
 import { DaffioRouteWithNavLinks } from '../link/route.type';
 import { DaffioNavLink } from '../link/type';
 
@@ -61,20 +61,20 @@ export class DaffioNavSidebarBodyComponent implements OnInit {
         if (isComponent(link)) {
           return {
             title: 'Design',
-            url: `/${DAFF_DOCS_PATH}/${DAFF_DOCS_DESIGN_PATH}`,
+            url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOCS_DESIGN_PATH}`,
             id: `design`,
             data: {},
             items: [
               {
                 title: 'Components',
-                url: `/${DAFF_DOCS_PATH}/${DAFF_DOCS_DESIGN_PATH}`,
+                url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOCS_DESIGN_PATH}`,
                 id: 'design-components',
                 data: {},
                 items: [],
               },
               {
                 title: 'Storefront UI',
-                url: `/${DAFF_DOCS_PATH}/${DAFF_DOCS_STOREFRONT_PATH}`,
+                url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOCS_STOREFRONT_PATH}`,
                 id: 'design-storefront-ui',
                 data: {},
                 items: [],
