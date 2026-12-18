@@ -15,7 +15,7 @@ export interface DaffProductCompositeRoutingConfig {
    */
   compositeSelectionQueryParam?: string;
   /**
-   * The function used to decode the value of the {@link DaffProductCompositeStateConfig#compositeSelectionQueryParam}
+   * The function used to decode the value of the `compositeSelectionQueryParam`
    * into a {@link DaffProductCompositeSelectionPayload}.
    *
    * Defaults to `(queryParam: string) => JSON.parse(atob(queryParam))`.
