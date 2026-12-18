@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { DaffBreadcrumb } from '@daffodil/docs-utils';
+import { DaffBreadcrumb } from '@daffodil/docs';
 
 /**
  * Mocked DaffBreadcrumb object.

@@ -10,7 +10,7 @@ import {
   DaffDocsApiDecorator,
   DaffDocsApiFunctionParam,
   DaffDocsApiTypeMethod,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffDocsApiDecoratorFactory } from '../decorator.factory';
 import { DaffDocsApiFunctionParamFactory } from '../function-param.factory';

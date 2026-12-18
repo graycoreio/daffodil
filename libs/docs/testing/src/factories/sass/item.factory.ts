@@ -12,7 +12,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffDocsSassItem,
   DaffDocsSassParsed,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 
 export const {

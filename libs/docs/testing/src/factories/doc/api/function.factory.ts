@@ -10,7 +10,7 @@ import {
   DaffDocsApiType,
   DaffDocsApiFunctionParam,
   DaffBreadcrumb,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { MockDaffApiDocBase } from './base.factory';
 import { DaffDocsApiFunctionParamFactory } from './function-param.factory';

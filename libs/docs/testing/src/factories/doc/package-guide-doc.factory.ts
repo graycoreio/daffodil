@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffPackageGuideDoc,
   DaffDocsApiRole,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { MockDoc } from './doc.factory';
 import { DaffBreadcrumbFactory } from '../nav/breadcrumb.factory';

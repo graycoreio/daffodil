@@ -13,7 +13,7 @@ import {
   DaffDocsApiTypeMethod,
   DaffDocsApiTypeProperty,
   DaffBreadcrumb,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffBreadcrumbFactory } from '../../../nav/public_api';
 import { MockDaffApiDocBase } from '../base.factory';

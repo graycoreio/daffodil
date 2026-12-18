@@ -15,7 +15,7 @@ import {
   DaffDocsApiHostDirective,
   DaffDocsApiRole,
   DaffDocsApiTypeMethod,
-} from '@daffodil/docs-utils';
+} from '@daffodil/docs';
 
 import { DaffBreadcrumbFactory } from '../../../nav/public_api';
 import { DaffDocsApiClassPropertyFactory } from '../class-prop.factory';
