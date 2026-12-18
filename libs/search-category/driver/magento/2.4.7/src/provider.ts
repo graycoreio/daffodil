@@ -13,7 +13,7 @@ import { DaffSearchCategoryMagentoDriver } from './category-search.service';
 import { DAFF_MAGENTO_SEARCH_FOR_CATEGORIES_QUERY_NAME } from './queries/category-search';
 
 /**
- * Provides the `DaffSearchCategoryMagentoDriver` as a federated search driver
+ * Provides the {@link DaffSearchCategoryMagentoDriver} as a federated search driver
  * and the category search query as a cacheable network operation.
  */
 export const provideDaffSearchCategoryMagentoDriver = (): EnvironmentProviders => makeEnvironmentProviders([
@@ -22,7 +22,7 @@ export const provideDaffSearchCategoryMagentoDriver = (): EnvironmentProviders =
 ]);
 
 /**
- * Provides the `DaffSearchCategoryMagentoDriver` as a federated search driver with `useClass`,
+ * Provides the {@link DaffSearchCategoryMagentoDriver} as a federated search driver with `useClass`,
  * creating a new instance of the driver in the current injector,
  * and the category search query as a cacheable network operation.
  */
