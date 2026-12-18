@@ -4,6 +4,7 @@ import { daffDocsDaffodilApiRoles } from '@daffodil/docs-compiler/daffodil-api';
 
 import driverSupport from './docs/driver-support';
 import {
+  DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
   DAFFIO_DOCS_DESIGN_PATH,
   DAFFIO_DOCS_PATH,
   DAFFIO_DOCS_STOREFRONT_PATH,
@@ -126,7 +127,7 @@ export default defineDocsConfig({
       kind: 'COMPONENT',
       groups: [
         { title: 'Components', path: componentsPath, source: '*' },
-        { title: 'Behaviors', path: 'behaviors', source: 'src/core/*' },
+        { title: 'Behaviors', path: DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH, source: 'src/core/*' },
       ],
     },
     {
