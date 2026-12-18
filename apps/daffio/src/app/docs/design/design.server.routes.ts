@@ -1,14 +1,12 @@
 import { ServerRoute } from '@angular/ssr';
 
-import {
-  DAFF_DOC_KIND_PATH_SEGMENT_MAP,
-  DaffDocKind,
-} from '@daffodil/docs';
+import { DaffDocKind } from '@daffodil/docs';
 
+import { DAFFIO_DOC_KIND_PATH_SEGMENT_MAP } from '../../../../docs/paths';
 import { daffioDocsServerRoutes } from '../routing/server-routes';
 
 const DESIGN_CHILD_SECTIONS = [
-  DAFF_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
+  DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
   'behaviors',
 ];
 

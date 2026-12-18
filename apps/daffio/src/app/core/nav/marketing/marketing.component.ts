@@ -24,10 +24,10 @@ import {
   DaffButtonComponent,
   DaffIconButtonComponent,
 } from '@daffodil/design/button';
-import { DAFF_DOCS_PATH } from '@daffodil/docs';
 import { DaffRouterDataService } from '@daffodil/router';
 import { DaffSfThemeToggleComponent } from '@daffodil/storefront/theme-toggle';
 
+import { DAFFIO_DOCS_PATH } from '../../../../../docs/paths';
 import { DaffioHeaderComponent } from '../../header/components/header/header.component';
 import { DaffioHeaderItemDirective } from '../../header/components/header-item/header-item.directive';
 import { DaffioRoute } from '../../router/route.type';
@@ -57,7 +57,7 @@ import { DaffioNavLink } from '../link/type';
 export class DaffioMarketingNavContainer implements OnInit {
   readonly isComponent = isComponent;
   faBars = faBars;
-  docsLink = DAFF_DOCS_PATH;
+  docsLink = DAFFIO_DOCS_PATH;
 
   links$: Observable<Array<DaffioNavLink | Type<unknown>>>;
 

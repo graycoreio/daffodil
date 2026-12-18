@@ -7,12 +7,12 @@ import {
 import { Observable } from 'rxjs';
 
 import { createSingleInjectionToken } from '@daffodil/core';
-import {
-  DAFF_DOCS_DESIGN_PATH,
-  DAFF_DOCS_PATH,
-  DaffDocsDesignGuideNavList,
-} from '@daffodil/docs';
+import { DaffDocsDesignGuideNavList } from '@daffodil/docs';
 
+import {
+  DAFFIO_DOCS_DESIGN_PATH,
+  DAFFIO_DOCS_PATH,
+} from '../../../../../docs/paths';
 import {
   DaffioAssetFetchService,
   DaffioAssetFetchServiceInterface,
@@ -22,7 +22,7 @@ import { DAFFIO_DOCS_PATH_TOKEN } from '../../services/docs-path.token';
 export const {
   token: DAFFIO_DOCS_DESIGN_SECTION,
   provider: provideDaffioDocsDesignSection,
-} = createSingleInjectionToken<string>('DAFFIO_DOCS_DESIGN_SECTION', { factory: () => DAFF_DOCS_DESIGN_PATH });
+} = createSingleInjectionToken<string>('DAFFIO_DOCS_DESIGN_SECTION', { factory: () => DAFFIO_DOCS_DESIGN_PATH });
 
 @Injectable()
 export class DaffioDocsDesignIndexService<T extends DaffDocsDesignGuideNavList = DaffDocsDesignGuideNavList> {
@@ -35,7 +35,7 @@ export class DaffioDocsDesignIndexService<T extends DaffDocsDesignGuideNavList =
   ) {}
 
   getList(): Observable<T> {
-    return this.fetchAsset.fetch<T>(`${this.docsPath}/${DAFF_DOCS_PATH}/${this.section}/index.json`, this._key);
+    return this.fetchAsset.fetch<T>(`${this.docsPath}/${DAFFIO_DOCS_PATH}/${this.section}/index.json`, this._key);
   }
 }
 
