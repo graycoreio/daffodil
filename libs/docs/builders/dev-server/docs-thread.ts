@@ -71,10 +71,6 @@ export interface DaffDocsThread {
  */
 export interface DaffDocsThreadOptions {
   /**
-   * The folder to write the docs to instead of the `outDir` of the config, relative to the workspace root.
-   */
-  outDir?: string;
-  /**
    * Whether to build the docs first even if they are up to date.
    */
   force?: boolean;
@@ -95,7 +91,6 @@ export type DaffDocsStartDocs = (location: DaffDocsBuilderConfigLocation, events
  */
 export interface DaffDocsWorkerData {
   location: DaffDocsBuilderConfigLocation;
-  outDir?: string;
   force?: boolean;
   waitForServed: boolean;
 }
@@ -204,7 +199,6 @@ interface DocsWorker {
 export const daffDocsStartDocsWorker: DaffDocsStartDocs = (location, events, options = {}) => {
   const data: DaffDocsWorkerData = {
     location,
-    outDir: options.outDir,
     force: options.force,
     waitForServed: options.waitForServed ?? true,
   };

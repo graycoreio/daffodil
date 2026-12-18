@@ -56,9 +56,8 @@ export const daffDocsBuilderConfigLocation = async (file: string | undefined, co
  * Loads the docs config at a location.
  *
  * @param location where the config file is.
- * @param outDir the folder to write the docs to instead of the `outDir` of the config, relative to the workspace root.
  */
-export const daffDocsBuilderLoadConfigAt = async (location: DaffDocsBuilderConfigLocation, outDir: string | undefined): Promise<DaffDocsBuilderConfig> => {
+export const daffDocsBuilderLoadConfigAt = async (location: DaffDocsBuilderConfigLocation): Promise<DaffDocsBuilderConfig> => {
   const loaded = await daffDocsLoadConfig(location.file, location.cwd);
   const root = path.resolve(location.workspaceRoot, loaded.root ?? '.');
   return {
@@ -66,7 +65,7 @@ export const daffDocsBuilderLoadConfigAt = async (location: DaffDocsBuilderConfi
     config: {
       ...loaded,
       root,
-      outDir: outDir ? path.resolve(location.workspaceRoot, outDir) : path.resolve(root, loaded.outDir),
+      outDir: path.resolve(root, loaded.outDir),
     },
   };
 };
@@ -76,15 +75,13 @@ export const daffDocsBuilderLoadConfigAt = async (location: DaffDocsBuilderConfi
  *
  * @param file the config file, relative to the workspace root.
  * If it is left out, the config file is looked for in the root of the project that the builder runs for.
- * @param outDir the folder to write the docs to instead of the `outDir` of the config, relative to the workspace root.
  * @param context the context of the builder.
  */
 export const daffDocsBuilderLoadConfig = async (
   file: string | undefined,
-  outDir: string | undefined,
   context: BuilderContext,
 ): Promise<DaffDocsBuilderConfig> =>
-  daffDocsBuilderLoadConfigAt(await daffDocsBuilderConfigLocation(file, context), outDir);
+  daffDocsBuilderLoadConfigAt(await daffDocsBuilderConfigLocation(file, context));
 
 /**
  * Returns the message of an error, or the error as a string.

@@ -37,7 +37,7 @@ export async function* daffDocsApplicationBuilder(
 ): AsyncIterable<BuilderOutput> {
   let loaded: DaffDocsBuilderConfig;
   try {
-    loaded = await daffDocsBuilderLoadConfig(options.docsConfig, undefined, context);
+    loaded = await daffDocsBuilderLoadConfig(options.docsConfig, context);
     await daffDocsBuilderCompile(loaded);
   } catch (error) {
     context.logger.error(daffDocsErrorMessage(error));

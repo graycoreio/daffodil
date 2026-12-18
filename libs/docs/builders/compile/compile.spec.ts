@@ -83,16 +83,6 @@ describe('daffDocsCompileBuilder', () => {
     expect(daffDocsRenderOgImages).not.toHaveBeenCalled();
   });
 
-  it('writes to outDir instead of the outDir of the config', async () => {
-    vi.mocked(daffDocsLoadConfig).mockResolvedValue({ root: '/work', outDir: 'dist/docs', collections: []});
-    compile.mockResolvedValue(<DaffDocsBuildResult><unknown>{ written: []});
-    const context = <BuilderContext><unknown>{ workspaceRoot: '/work', logger: { error: vi.fn() }};
-
-    await firstValueFrom(daffDocsCompileBuilder({ config: 'docs.config.ts', outDir: 'tmp/out' }, context));
-
-    expect(daffDocsCreateCompiler).toHaveBeenCalledWith({ root: '/work', outDir: '/work/tmp/out', collections: []}, { force: false });
-  });
-
   it('compiles the docs even if they are up to date with force', async () => {
     vi.mocked(daffDocsLoadConfig).mockResolvedValue({ root: '/work', outDir: 'dist/docs', collections: []});
     compile.mockResolvedValue(<DaffDocsBuildResult><unknown>{ written: []});
@@ -126,14 +116,14 @@ describe('daffDocsCompileBuilder', () => {
     });
     const context = <BuilderContext><unknown>{ workspaceRoot: '/work', logger: { error: vi.fn() }};
 
-    const outputs = await firstValueFrom(daffDocsCompileBuilder({ config: 'docs.config.ts', watch: true, outDir: 'dist/other', force: true }, context, startDocs)
+    const outputs = await firstValueFrom(daffDocsCompileBuilder({ config: 'docs.config.ts', watch: true, force: true }, context, startDocs)
       .pipe(take(4), toArray()));
 
     expect(outputs).toEqual(<Array<BuilderOutput>>[{ success: true }, { success: false }, { success: false }, { success: true }]);
     expect(startDocs).toHaveBeenCalledWith(
       { file: 'docs.config.ts', cwd: '/work', workspaceRoot: '/work' },
       expect.anything(),
-      { outDir: 'dist/other', force: true, waitForServed: false },
+      { force: true, waitForServed: false },
     );
     expect(compile).not.toHaveBeenCalled();
     expect(daffDocsLogBuild).toHaveBeenCalledTimes(2);

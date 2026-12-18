@@ -28,7 +28,7 @@ describe('daffDocsBuilderLoadConfig', () => {
       getProjectMetadata: vi.fn(),
     };
 
-    const result = await daffDocsBuilderLoadConfig('apps/site/docs.config.ts', undefined, context);
+    const result = await daffDocsBuilderLoadConfig('apps/site/docs.config.ts', context);
 
     expect(daffDocsLoadConfig).toHaveBeenCalledWith('apps/site/docs.config.ts', '/work');
     expect(context.getProjectMetadata).not.toHaveBeenCalled();
@@ -46,24 +46,11 @@ describe('daffDocsBuilderLoadConfig', () => {
       getProjectMetadata: vi.fn().mockResolvedValue({ root: 'apps/site' }),
     };
 
-    const result = await daffDocsBuilderLoadConfig(undefined, undefined, context);
+    const result = await daffDocsBuilderLoadConfig(undefined, context);
 
     expect(context.getProjectMetadata).toHaveBeenCalledWith('site');
     expect(daffDocsLoadConfig).toHaveBeenCalledWith(undefined, '/work/apps/site');
     expect(result.config.outDir).toEqual('/work/apps/site/out');
-  });
-
-  it('writes to the outDir that it is given, relative to the workspace root', async () => {
-    vi.mocked(daffDocsLoadConfig).mockResolvedValue({ root: '/work', outDir: 'dist/docs-assets', collections: []});
-    const context = <BuilderContext><unknown>{
-      workspaceRoot: '/work',
-      target: { project: 'site', target: 'docs' },
-      getProjectMetadata: vi.fn(),
-    };
-
-    const result = await daffDocsBuilderLoadConfig('docs.config.ts', 'tmp/docs', context);
-
-    expect(result.config.outDir).toEqual('/work/tmp/docs');
   });
 
   it('uses the workspace root when the config has no root', async () => {
@@ -74,7 +61,7 @@ describe('daffDocsBuilderLoadConfig', () => {
       getProjectMetadata: vi.fn(),
     };
 
-    const result = await daffDocsBuilderLoadConfig('docs.config.json', undefined, context);
+    const result = await daffDocsBuilderLoadConfig('docs.config.json', context);
 
     expect(result).toEqual({
       root: '/work',

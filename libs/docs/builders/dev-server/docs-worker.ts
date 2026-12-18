@@ -77,8 +77,8 @@ port.on('message', (message: { type: string }) => {
   }
 });
 
-const { location, outDir, force, waitForServed } = workerData as DaffDocsWorkerData;
-watcher = daffDocsBuilderLoadConfigAt(location, outDir)
+const { location, force, waitForServed } = workerData as DaffDocsWorkerData;
+watcher = daffDocsBuilderLoadConfigAt(location)
   .then(async ({ config }) => {
     post({ type: 'config', config: { outDir: config.outDir, routesFile: config.routesFile }, files: daffDocsConfigFiles(config) });
     await started;

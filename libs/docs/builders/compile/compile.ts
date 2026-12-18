@@ -28,7 +28,7 @@ import { daffDocsStatusLine } from '../shared/status-line.ts';
  */
 const compileOnce = async (options: DaffDocsCompileBuilderOptions, context: BuilderContext): Promise<BuilderOutput> => {
   try {
-    await daffDocsBuilderCompile(await daffDocsBuilderLoadConfig(options.config, options.outDir, context), options.skipOgImages, options.force);
+    await daffDocsBuilderCompile(await daffDocsBuilderLoadConfig(options.config, context), options.skipOgImages, options.force);
     return { success: true };
   } catch (error) {
     context.logger.error(daffDocsErrorMessage(error));
@@ -65,7 +65,7 @@ const compileAndWatch = (options: DaffDocsCompileBuilderOptions, context: Builde
             subscriber.next({ success: false });
           },
           onNotice: (level, message) => context.logger[level](message),
-        }, { outDir: options.outDir, force: options.force, waitForServed: false });
+        }, { force: options.force, waitForServed: false });
       })
       .catch((error) => {
         context.logger.error(daffDocsErrorMessage(error));

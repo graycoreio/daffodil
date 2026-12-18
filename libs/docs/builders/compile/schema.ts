@@ -13,10 +13,6 @@ export interface DaffDocsCompileBuilderOptions {
    */
   watch?: boolean;
   /**
-   * The folder to write the docs to, relative to the workspace root, instead of the `outDir` of the config.
-   */
-  outDir?: string;
-  /**
    * Whether to skip the Open Graph images. They are only rendered when `watch` is off.
    */
   skipOgImages?: boolean;

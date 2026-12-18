@@ -13,10 +13,6 @@
       "description": "Compile again when a source file changes.",
       "default": false
     },
-    "outDir": {
-      "type": "string",
-      "description": "The folder to write the docs to, relative to the workspace root, instead of the outDir of the config."
-    },
     "skipOgImages": {
       "type": "boolean",
       "description": "Don't render the Open Graph images. They are only rendered when watch is off.",
