@@ -4,8 +4,7 @@ import {
 } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DaffDocsDriverSupportMatrix } from '@daffodil/docs';
-
+import { DaffioDriverSupportMatrix } from '../../../../../../docs/driver-support/type';
 import {
   DaffioAssetFetchService,
   DaffioAssetFetchServiceInterface,
@@ -27,8 +26,8 @@ export class DaffioDriverSupportService {
   private fetchAsset: DaffioAssetFetchServiceInterface = inject(DaffioAssetFetchService);
   private docsPath = inject(DAFFIO_DOCS_PATH_TOKEN);
 
-  get(): Observable<DaffDocsDriverSupportMatrix> {
-    return this.fetchAsset.fetch<DaffDocsDriverSupportMatrix>(
+  get(): Observable<DaffioDriverSupportMatrix> {
+    return this.fetchAsset.fetch<DaffioDriverSupportMatrix>(
       `${this.docsPath}/${DAFFIO_DRIVER_SUPPORT_LOCATION}.json`,
       DAFFIO_DRIVER_SUPPORT_LOCATION,
     );

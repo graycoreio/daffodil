@@ -5,19 +5,18 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 
-import { DaffDocsDriverSupportComponent } from '@daffodil/docs';
-
 import { DaffioDriverSupportService } from './service/driver-support.service';
+import { DaffioDriverSupportTableComponent } from './table/driver-support-table.component';
 
 /**
- * A container that fetches the driver support matrix and renders it with {@link DaffDocsDriverSupportComponent}.
+ * A container that fetches the driver support matrix and renders it with {@link DaffioDriverSupportTableComponent}.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DaffDocsDriverSupportComponent],
+  imports: [DaffioDriverSupportTableComponent],
   template: `
 		@if (matrix.hasValue()) {
-			<daff-docs-driver-support [matrix]="matrix.value()"></daff-docs-driver-support>
+			<daffio-driver-support-table [matrix]="matrix.value()"></daffio-driver-support-table>
 		}
 	`,
 })

@@ -1,9 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
-import { DaffDocsDriverSupportMatrix } from '@daffodil/docs';
-
 import { DaffioDriverSupportService } from './driver-support.service';
+import { DaffioDriverSupportMatrix } from '../../../../../../docs/driver-support/type';
 import {
   DaffioAssetFetchService,
   DaffioAssetFetchServiceInterface,
@@ -28,7 +27,7 @@ describe('@daffodil/daffio | DaffioDriverSupportService', () => {
   });
 
   it('should fetch the generated matrix', (done) => {
-    const matrix: DaffDocsDriverSupportMatrix = {
+    const matrix: DaffioDriverSupportMatrix = {
       platforms: [{ id: 'magento', label: 'Magento', selected: true }],
       areas: [{ label: 'Cart', packages: [{ name: '@daffodil/cart', path: '/docs/packages/cart', platforms: ['magento']}]}],
     };
