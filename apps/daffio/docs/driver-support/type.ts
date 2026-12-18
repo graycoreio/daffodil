@@ -1,4 +1,5 @@
-// The format of daff.io's driver support file.
+// The format of the driver support file that this builder writes.
+// The daffio app imports these types too, so this file imports nothing: no Node.js modules and no Angular.
 
 /**
  * A platform that Daffodil packages can have drivers for.
@@ -63,4 +64,14 @@ export interface DaffioDriverSupportMatrix {
    * The areas, in display order.
    */
   areas: DaffioDriverSupportArea[];
+}
+
+/**
+ * The driver support file that the docs build writes.
+ */
+export interface DaffioDriverSupportFile extends DaffioDriverSupportMatrix {
+  /**
+   * The title of the file. daff.io does not show it.
+   */
+  title: string;
 }
