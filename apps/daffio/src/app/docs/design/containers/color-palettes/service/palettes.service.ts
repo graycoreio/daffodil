@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 
 import {
   crossOsFilename,
-  DaffDocsSassItem,
+  DaffDocsColorPalette,
 } from '@daffodil/docs';
 
 import {
@@ -16,13 +16,12 @@ import {
 import { DAFFIO_DOCS_PATH_TOKEN } from '../../../../services/docs-path.token';
 
 /**
- * The relative path to the sassdoc output file containing color palette definitions.
+ * The relative path to the file of the design system's color palettes, which the docs build writes.
  */
 export const DOCS_LOCATION = 'sassdoc/color-palettes';
 
 /**
- * A service that fetches color palette documentation from the sassdoc output.
- * Used to display available design system color palettes in the documentation site.
+ * A service that fetches the color palettes of the design system.
  */
 @Injectable({
   providedIn: 'root',
@@ -34,11 +33,9 @@ export class DaffioColorPaletteService {
   ) {}
 
   /**
-   * Fetches the color palette documentation items.
-   *
-   * @returns Sass documentation items describing available color palettes.
+   * Fetches the color palettes.
    */
-  get(): Observable<Array<DaffDocsSassItem>> {
-    return this.fetchAsset.fetch<Array<DaffDocsSassItem>>(`${this.docsPath}/${crossOsFilename(DOCS_LOCATION)}.json`, DOCS_LOCATION);
+  get(): Observable<Array<DaffDocsColorPalette>> {
+    return this.fetchAsset.fetch<Array<DaffDocsColorPalette>>(`${this.docsPath}/${crossOsFilename(DOCS_LOCATION)}.json`, DOCS_LOCATION);
   }
 }

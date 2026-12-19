@@ -1,21 +1,20 @@
-import assert from 'node:assert';
 import {
   describe,
+  expect,
   it,
-} from 'node:test';
+} from 'vitest';
 
-import { DaffDocsSassType } from '@daffodil/docs-utils';
-
+import { DaffDocsSassType } from './type.enum';
 import { parseValue } from './value-parser';
 
-describe('@daffodil/tools-sassdoc | ValueParser', () => {
+describe('parseValue', () => {
   it('should parse a sass map', () => {
     const result = parseValue(` (
 			key1: "value1",
 			key2: "value2",
 		 ) `);
-    assert.strictEqual(result.type, DaffDocsSassType.MAP);
-    assert.deepStrictEqual(result.parsed, {
+    expect(result.type).toEqual(DaffDocsSassType.MAP);
+    expect(result.parsed).toEqual({
       key1: 'value1',
       key2: 'value2',
     });
@@ -29,8 +28,8 @@ describe('@daffodil/tools-sassdoc | ValueParser', () => {
 				key: "value"
 			 )
 		)`);
-    assert.strictEqual(result.type, DaffDocsSassType.MAP);
-    assert.deepStrictEqual(result.parsed, {
+    expect(result.type).toEqual(DaffDocsSassType.MAP);
+    expect(result.parsed).toEqual({
       key1: 'value1',
       key2: 'value2',
       nested: {
@@ -41,25 +40,25 @@ describe('@daffodil/tools-sassdoc | ValueParser', () => {
 
   it('should parse a sass color', () => {
     const result = parseValue(' #ffffff');
-    assert.strictEqual(result.type, DaffDocsSassType.COLOR);
-    assert.deepStrictEqual(result.parsed, '#ffffff');
+    expect(result.type).toEqual(DaffDocsSassType.COLOR);
+    expect(result.parsed).toEqual('#ffffff');
   });
 
   it('should parse a sass string', () => {
     const result = parseValue(' " hello"');
-    assert.strictEqual(result.type, DaffDocsSassType.STRING);
-    assert.deepStrictEqual(result.parsed, ' hello');
+    expect(result.type).toEqual(DaffDocsSassType.STRING);
+    expect(result.parsed).toEqual(' hello');
   });
 
   it('should parse a sass variable', () => {
     const result = parseValue(' $taco ');
-    assert.strictEqual(result.type, DaffDocsSassType.VARIABLE);
-    assert.deepStrictEqual(result.parsed, '$taco');
+    expect(result.type).toEqual(DaffDocsSassType.VARIABLE);
+    expect(result.parsed).toEqual('$taco');
   });
 
   it('should parse something unknown', () => {
     const result = parseValue(' iamverysmart ');
-    assert.strictEqual(result.type, DaffDocsSassType.UNKNOWN);
-    assert.deepStrictEqual(result.parsed, 'iamverysmart');
+    expect(result.type).toEqual(DaffDocsSassType.UNKNOWN);
+    expect(result.parsed).toEqual('iamverysmart');
   });
 });

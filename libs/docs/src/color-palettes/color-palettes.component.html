@@ -1,10 +1,10 @@
-@for (palette of palettes(); track palette.internal_name) {
-	<div class="daff-docs-color-palette daff-docs-color-palette__brand-{{palette.internal_name}}">
-		<div class="daff-docs-color-palette__name">{{ palette.friendly_name }}</div>
+@for (palette of views(); track palette.id) {
+	<div class="daff-docs-color-palette daff-docs-color-palette__brand-{{palette.id}}">
+		<div class="daff-docs-color-palette__name">{{ palette.label }}</div>
 		@for (shade of palette.shades; track shade.step) {
-			<daff-docs-color-strip [background]="shade.hex">
+			<daff-docs-color-strip [background]="shade.color">
 				<div daffDocsColorStripStep>{{shade.step}}</div>
-				<div daffDocsColorStripHex>{{shade.hex}}</div>
+				<div daffDocsColorStripHex>{{shade.color}}</div>
 			</daff-docs-color-strip>
 		}
 	</div>

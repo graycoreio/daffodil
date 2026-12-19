@@ -5,15 +5,12 @@ import {
   input,
 } from '@angular/core';
 
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
+import { DaffDocsColorPalette } from '@daffodil/docs-compiler/color-palettes/contract';
 
-import { sassItemsToPalettes } from './sass-items-to-palettes';
 import { DAFF_DOCS_COLOR_STRIP_COMPONENTS } from '../color-strip/color-strip';
 
 /**
- * A component that displays color palettes from sass documentation items.
- * Filters the provided items to only show those belonging to the 'color-palettes' group
- * and renders them with their shades.
+ * A component that displays color palettes with their shades.
  */
 @Component({
   selector: 'daff-docs-color-palettes',
@@ -26,13 +23,17 @@ import { DAFF_DOCS_COLOR_STRIP_COMPONENTS } from '../color-strip/color-strip';
 })
 export class DaffDocsColorPalettesComponent {
   /**
-   * The sass documentation items to display.
+   * The color palettes to display.
    */
-  readonly items = input<Array<DaffDocsSassItem>>([]);
+  readonly palettes = input<Array<DaffDocsColorPalette>>([]);
 
   /**
-   * Computed list of items filtered to only include color palettes,
-   * mapped to the ColorPalette view model.
+   * The palettes with the class name and the label that the template shows.
+   * The label leaves out the `daff-` prefix of the name.
    */
-  readonly palettes = computed(() => sassItemsToPalettes(this.items()));
+  protected readonly views = computed(() => this.palettes().map((palette) => ({
+    id: palette.name.toLowerCase(),
+    label: palette.name.replace('daff-', ''),
+    shades: palette.shades,
+  })));
 }

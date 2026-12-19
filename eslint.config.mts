@@ -69,11 +69,13 @@ export default defineConfig([
               target: [
                 './libs/docs-compiler/src/contract',
                 './libs/docs-compiler/src/builders/angular-components/contract',
+                './libs/docs-compiler/src/builders/color-palettes/contract',
               ],
               from: '.',
               except: [
                 './libs/docs-compiler/src/contract',
                 './libs/docs-compiler/src/builders/angular-components/contract',
+                './libs/docs-compiler/src/builders/color-palettes/contract',
               ],
               message: 'The contract entry points run in the browser. Import only their own files.',
             },

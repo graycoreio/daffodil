@@ -51,6 +51,16 @@
       "import": "./builders/angular-components/contract/index.mjs",
       "require": "./builders/angular-components/contract/index.js"
     },
+    "./color-palettes": {
+      "types": "./builders/color-palettes/index.d.ts",
+      "import": "./builders/color-palettes/index.mjs",
+      "require": "./builders/color-palettes/index.js"
+    },
+    "./color-palettes/contract": {
+      "types": "./builders/color-palettes/contract/index.d.ts",
+      "import": "./builders/color-palettes/contract/index.mjs",
+      "require": "./builders/color-palettes/contract/index.js"
+    },
     "./package.json": "./package.json"
   },
   "description": "Compiles markdown into the docs that a Daffodil docs site renders. Part of the Daffodil ecommerce framework.",

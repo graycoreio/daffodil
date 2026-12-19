@@ -42,13 +42,6 @@
         "command": "eslint . --fix",
         "cwd": "tools/sassdoc"
       }
-    },
-    "test": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "tsx src/value-parser.spec.ts",
-        "cwd": "tools/sassdoc"
-      }
     }
   }
 }

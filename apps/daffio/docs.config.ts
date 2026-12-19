@@ -1,5 +1,6 @@
 import {
   daffDocsAngularComponents,
+  daffDocsColorPalettes,
   daffDocsDaffodilApi,
   daffDocsMarkdown,
   daffDocsOutput,
@@ -142,5 +143,9 @@ export default defineDocsConfig({
      * This is the only builder that is specific to Daffodil, so it lives in daffio.
      */
     daffDocsOutput(docsUrl('driver-support.json'), daffDocsSource(driverSupport, { source: 'libs/*' })),
+    /**
+     * The color palettes of the design library, from its Sass maps documented with `@group color-palettes`.
+     */
+    daffDocsOutput('/sassdoc/color-palettes.json', daffDocsColorPalettes({ source: 'libs/design/scss' })),
   ],
 });

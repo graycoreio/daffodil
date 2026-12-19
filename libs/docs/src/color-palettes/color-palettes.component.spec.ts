@@ -9,18 +9,13 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import {
-  DaffDocsSassItemFactory,
-  DaffDocsSassParsedPaletteFactory,
-  provideDaffDocsSassParsedValueFactories,
-} from '@daffodil/docs/testing';
-import { DaffDocsSassItem } from '@daffodil/docs-utils';
+import { DaffDocsColorPalette } from '@daffodil/docs-compiler/color-palettes/contract';
 
 import { DaffDocsColorPalettesComponent } from './color-palettes.component';
 
 @Component({
   template: `
-		<daff-docs-color-palettes [items]="itemsValue"></daff-docs-color-palettes>
+		<daff-docs-color-palettes [palettes]="palettesValue"></daff-docs-color-palettes>
 	`,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
@@ -28,36 +23,26 @@ import { DaffDocsColorPalettesComponent } from './color-palettes.component';
   ],
 })
 class WrapperComponent {
-  itemsValue: Array<DaffDocsSassItem> | undefined = [];
+  palettesValue: Array<DaffDocsColorPalette> = [];
 }
 
 describe('@daffodil/docs-components | DaffDocsColorPalettesComponent', () => {
   let component: DaffDocsColorPalettesComponent;
   let fixture: ComponentFixture<WrapperComponent>;
   let wrapper: WrapperComponent;
-  let factory: DaffDocsSassItemFactory;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
         WrapperComponent,
       ],
-      providers: [
-        provideDaffDocsSassParsedValueFactories<DaffDocsSassParsedPaletteFactory>(
-          DaffDocsSassParsedPaletteFactory,
-        ),
-      ],
     })
       .compileComponents();
   }));
 
   beforeEach(() => {
-    factory = TestBed.inject(DaffDocsSassItemFactory);
     fixture = TestBed.createComponent(WrapperComponent);
     wrapper = fixture.componentInstance;
-    wrapper.itemsValue = factory.createMany(3);
-    wrapper.itemsValue[0].group.push('color-palettes');
-    wrapper.itemsValue[1].group.push('color-palettes');
     fixture.detectChanges();
     component = fixture.debugElement.query(By.directive(DaffDocsColorPalettesComponent)).componentInstance;
   });
@@ -66,23 +51,20 @@ describe('@daffodil/docs-components | DaffDocsColorPalettesComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render a palette for each color', () => {
-    if(!wrapper.itemsValue) {
-      console.error('Test misconfiguration.');
-      fail();
-      return;
-    }
-    wrapper.itemsValue.slice(0, 2).forEach((color) => {
-      const palette = fixture.debugElement.query(By.css(`.daff-docs-color-palette.daff-docs-color-palette__brand-${color.context.name.toLowerCase()}`));
-      expect(palette).toBeTruthy();
-      Object.keys(color.context.parsedValue.parsed).forEach((shade) => {
-        expect((<HTMLElement>palette.nativeElement).innerHTML).toContain(shade);
-      });
-    });
+  it('should render each palette with its shades, labeled without the daff- prefix', () => {
+    wrapper.palettesValue = [
+      { name: 'daff-Blue', shades: [{ step: 10, color: '#e6f0ff' }, { step: 20, color: '#b3d1ff' }]},
+      { name: 'daff-red', shades: [{ step: 10, color: '#ffe6e6' }]},
+    ];
+    fixture.detectChanges();
+
+    const blue = fixture.debugElement.query(By.css('.daff-docs-color-palette.daff-docs-color-palette__brand-daff-blue'));
+    expect(blue.query(By.css('.daff-docs-color-palette__name')).nativeElement.textContent.trim()).toEqual('Blue');
+    expect(blue.queryAll(By.css('[daffDocsColorStripHex]')).map((hex) => hex.nativeElement.textContent)).toEqual(['#e6f0ff', '#b3d1ff']);
+    expect(fixture.debugElement.query(By.css('.daff-docs-color-palette__brand-daff-red'))).toBeTruthy();
   });
 
-  it('should not throw an error when items is undefined', () => {
-    const f = TestBed.createComponent(DaffDocsColorPalettesComponent);
-    expect(() => f.detectChanges()).not.toThrow();
+  it('should render nothing without palettes', () => {
+    expect(fixture.debugElement.queryAll(By.css('.daff-docs-color-palette'))).toEqual([]);
   });
 });
