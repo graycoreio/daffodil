@@ -8,9 +8,9 @@ import type {
   DaffDocsBuilderContext,
   DaffDocsBuilderNav,
   DaffDocsBuilderResult,
-  DaffDocsSiteConfig,
-  DaffDocsSourceConfig,
-} from './section';
+} from './builder';
+import type { DaffDocsSiteConfig } from './site';
+import type { DaffDocsSourceConfig } from './source';
 import { daffDocsWithTypeScript } from './typescript';
 import type {
   DaffDocsConfig,

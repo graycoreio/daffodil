@@ -9,15 +9,13 @@ import {
   it,
 } from 'vitest';
 
+import { type DaffDocsBuilder } from './builder';
 import {
   daffDocsFindRoot,
   daffDocsResolveBuilder,
   daffDocsResolveConfig,
 } from './resolve';
-import {
-  type DaffDocsBuilder,
-  daffDocsSource,
-} from './section';
+import { daffDocsSource } from './source';
 import { daffDocsGlob } from '../fs/glob';
 import type { DaffDocsPlugin } from '../model/public_api';
 

@@ -1,7 +1,5 @@
-import type {
-  DaffDocsBuilder,
-  DaffDocsSiteConfig,
-} from './section';
+import type { DaffDocsBuilder } from './builder';
+import type { DaffDocsSiteConfig } from './site';
 import type { daffDocsAngularApiBuilder } from '../builders/angular-api/builder';
 import type { daffDocsAngularComponentsBuilder } from '../builders/angular-components/builder';
 import type { daffDocsDaffodilApiBuilder } from '../builders/daffodil-api/builder';

@@ -4,11 +4,9 @@ import * as path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as typescript from 'typescript';
 
+import type { DaffDocsBuilder } from '../config/builder';
 import { daffDocsResolveConfigWithBuilders } from '../config/resolve';
-import type {
-  DaffDocsBuilder,
-  DaffDocsSiteConfig,
-} from '../config/section';
+import type { DaffDocsSiteConfig } from '../config/site';
 import {
   daffDocsFindTsconfig,
   type DaffDocsModuleLog,

@@ -11,7 +11,7 @@ import {
 } from 'vitest';
 
 import { daffDocsResolveConfig } from '../../../config/resolve';
-import type { DaffDocsSourceConfig } from '../../../config/section';
+import type { DaffDocsSourceConfig } from '../../../config/source';
 import { daffDocsCreateCompiler } from '../../../pipeline/compile';
 
 describe('the roles of API docs', () => {

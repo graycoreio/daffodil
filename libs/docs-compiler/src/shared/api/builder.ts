@@ -1,7 +1,7 @@
 import * as path from 'node:path';
 
 import { apiDocs } from './plugin';
-import type { DaffDocsBuilder } from '../../config/section';
+import type { DaffDocsBuilder } from '../../config/builder';
 import type {
   DaffApiDoc,
   DaffApiNavDoc,

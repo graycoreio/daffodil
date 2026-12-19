@@ -6,7 +6,7 @@ import type {
 } from './contract';
 import { exampleCollections } from './examples/collections';
 import { examples } from './examples/plugin';
-import type { DaffDocsBuilder } from '../../config/section';
+import type { DaffDocsBuilder } from '../../config/builder';
 import type {
   DaffDocKind ,
   DaffDocsNavIndex,

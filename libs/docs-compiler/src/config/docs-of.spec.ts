@@ -4,16 +4,18 @@ import {
   it,
 } from 'vitest';
 
+import { defineDocsBuilder } from './builder';
 import type { DaffDocsOf } from './docs-of';
+import {
+  daffDocsOutput,
+  daffDocsTree,
+  defineDocsConfig,
+} from './site';
 import {
   daffDocsDaffodilApi,
   daffDocsMarkdown,
-  daffDocsOutput,
   daffDocsSource,
-  daffDocsTree,
-  defineDocsBuilder,
-  defineDocsConfig,
-} from './section';
+} from './source';
 import type {
   DaffApiDoc,
   DaffApiNavDoc,

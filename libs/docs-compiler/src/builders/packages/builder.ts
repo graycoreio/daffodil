@@ -1,4 +1,4 @@
-import type { DaffDocsBuilder } from '../../config/section';
+import type { DaffDocsBuilder } from '../../config/builder';
 import type {
   DaffDocKind ,
   DaffArticleDoc,

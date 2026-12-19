@@ -12,7 +12,7 @@ import {
   it,
 } from 'vitest';
 
-import type { DaffDocsSiteConfig } from '../../src/config/section';
+import type { DaffDocsSiteConfig } from '../../src/config/site';
 import { daffDocsWithTypeScript } from '../../src/config/typescript';
 import { daffDocsCreateCompiler } from '../../src/pipeline/compile';
 import { daffDocsLoadConfig } from '../../src/watch/load-config';
