@@ -20,11 +20,18 @@ jobs:
   release-please:
     if: github.event_name != 'workflow_dispatch' || inputs.release-mode != 'stable'
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
     steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GRAYBOT_APP_CLIENT_ID }}
+
       - uses: googleapis/release-please-action@v5
         id: release-please
         with:
-          token: ${{ secrets.GRAYCORE_GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
           config-file: ${{ inputs.release-mode == 'rc' && 'release-please-config.rc.json' || 'release-please-config.json' }}
           target-branch: develop
 
@@ -32,7 +39,7 @@ jobs:
         if: steps.release-please.outputs.prs_created == 'true'
         with:
           ref: ${{ fromJSON(steps.release-please.outputs.pr).headBranchName }}
-          token: ${{ secrets.GRAYCORE_GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Add Packages to README
         if: steps.release-please.outputs.prs_created == 'true'
@@ -63,11 +70,17 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      id-token: write
     steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GRAYBOT_APP_CLIENT_ID }}
+
       - uses: actions/checkout@v6
         with:
           ref: ${{ github.event.repository.default_branch }}
-          token: ${{ secrets.GRAYCORE_GITHUB_TOKEN }}
+          token: ${{ steps.app-token.outputs.token }}
 
       - name: Compute graduate version
         id: graduate
@@ -84,7 +97,7 @@ jobs:
       - name: Open graduate PR
         env:
           GRAYBOT_GPG_KEY: ${{ secrets.GRAYBOT_GPG_KEY }}
-          GH_TOKEN: ${{ secrets.GRAYCORE_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           CURRENT: ${{ steps.graduate.outputs.CURRENT }}
           STABLE: ${{ steps.graduate.outputs.STABLE }}
         run: |
