@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
-import { DaffDocsSassItem } from '@daffodil/docs';
+import { DaffDocsColorPalette } from '@daffodil/docs';
 
 import {
   DaffioColorPaletteService,
@@ -37,12 +37,12 @@ describe('@daffodil/daffio | DaffioColorPaletteService', () => {
   });
 
   describe('and the get method', () => {
-    it('should return sass docs items', (done) => {
-      const mockSassItems: Array<DaffDocsSassItem> = [];
-      fetchAssetServiceSpy.fetch.and.returnValue(of(mockSassItems));
+    it('should return the color palettes', (done) => {
+      const palettes: Array<DaffDocsColorPalette> = [{ name: 'daff-blue', shades: [{ step: 10, color: '#e6f0ff' }]}];
+      fetchAssetServiceSpy.fetch.and.returnValue(of(palettes));
 
       service.get().subscribe((resp) => {
-        expect(resp).toEqual(mockSassItems);
+        expect(resp).toEqual(palettes);
         expect(fetchAssetServiceSpy.fetch).toHaveBeenCalledWith(
           `/assets/${DOCS_LOCATION}.json`,
           DOCS_LOCATION,

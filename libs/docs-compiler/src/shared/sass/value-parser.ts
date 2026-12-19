@@ -1,9 +1,9 @@
-import {
-  DaffDocsSassType,
+import type { DaffDocsSassItem } from './item.type';
+import type {
   DaffDocsSassParsedMap,
   DaffDocsSassParsed,
-  DaffDocsSassItem,
-} from '@daffodil/docs-utils';
+} from './parsed.type';
+import { DaffDocsSassType } from './type.enum';
 
 function isSassMap(value: string): boolean {
   return value.startsWith('(') && value.endsWith(')') && value.includes(':');
@@ -101,10 +101,10 @@ function parseSassMap(value: string): DaffDocsSassParsedMap | null {
       const val = currentValue.trim();
 
       const parsedKey = key.replace(/^['"]|['"]$/g, '');
-      let parsedValue: any = val;
+      let parsedValue: string | DaffDocsSassParsedMap = val;
 
       if (isSassMap(val)) {
-        parsedValue = parseSassMap(val);
+        parsedValue = parseSassMap(val) || val;
       } else if (isColor(val)) {
         parsedValue = val.trim();
       } else {
@@ -126,12 +126,13 @@ export function parseValue(value: string): DaffDocsSassParsed {
   const type = getType(trimmed);
 
   switch (type) {
-    case DaffDocsSassType.MAP:
-      return {
-        raw: value,
-        type,
-        parsed: parseSassMap(trimmed),
-      };
+    case DaffDocsSassType.MAP: {
+      const parsed = parseSassMap(trimmed);
+      // a map that can't be parsed is kept as it is written
+      return parsed
+        ? { raw: value, type, parsed }
+        : { raw: value, type: DaffDocsSassType.UNKNOWN, parsed: trimmed };
+    }
 
     case DaffDocsSassType.STRING:
     case DaffDocsSassType.UNKNOWN:

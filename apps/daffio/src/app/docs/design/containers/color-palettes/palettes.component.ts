@@ -8,31 +8,31 @@ import {
 import { Observable } from 'rxjs';
 
 import {
+  DaffDocsColorPalette,
   DaffDocsColorPalettesComponent,
-  DaffDocsSassItem,
 } from '@daffodil/docs';
 
 import { DaffioColorPaletteService } from './service/palettes.service';
 
 /**
  * A container component that displays the design system's color palettes.
- * Fetches color palette documentation from {@link DaffioColorPaletteService} and
+ * Fetches the color palettes from {@link DaffioColorPaletteService} and
  * renders them using {@link DaffDocsColorPalettesComponent}.
  */
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DaffDocsColorPalettesComponent, AsyncPipe],
   template: `
-		<daff-docs-color-palettes [items]="(colorPalettes$ | async) || []"></daff-docs-color-palettes>
+		<daff-docs-color-palettes [palettes]="(colorPalettes$ | async) || []"></daff-docs-color-palettes>
 	`,
 })
 export class DaffioColorPalettesComponent implements OnInit {
   private service = inject(DaffioColorPaletteService);
 
   /**
-   * Observable stream of color palette sass documentation items.
+   * The color palettes of the design system.
    */
-  colorPalettes$: Observable<Array<DaffDocsSassItem>>;
+  colorPalettes$: Observable<Array<DaffDocsColorPalette>>;
 
   ngOnInit(): void {
     this.colorPalettes$ = this.service.get();

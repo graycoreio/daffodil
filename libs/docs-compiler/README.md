@@ -50,6 +50,7 @@ For every option, with an example of each, refer to the [docs config guide](/lib
 | [`@daffodil/docs-compiler/angular-api`](/libs/docs-compiler/guides/builders/angular-api.md)               | API docs of Angular packages                              |
 | [`@daffodil/docs-compiler/daffodil-api`](/libs/docs-compiler/guides/builders/daffodil-api.md)             | API docs of packages in the Daffodil ecosystem            |
 | [`@daffodil/docs-compiler/angular-components`](/libs/docs-compiler/guides/builders/angular-components.md) | An Angular component library, with one page per component |
+| [`@daffodil/docs-compiler/color-palettes`](/libs/docs-compiler/guides/builders/color-palettes.md)         | The color palettes of Sass files, as one JSON file        |
 
 To build something that they don't, [write a builder](/libs/docs-compiler/guides/write-a-builder.md).
 
@@ -91,7 +92,7 @@ The compiler deletes the files of docs that you removed, and leaves the files of
 import { daffDocsGetAssetPath } from '@daffodil/docs-compiler/contract';
 ```
 
-The `angular-components` builder has types of its own, for its component pages. They are in `@daffodil/docs-compiler/angular-components/contract`.
+The `angular-components` builder has types of its own, for its component pages. They are in `@daffodil/docs-compiler/angular-components/contract`. The `color-palettes` builder has types for the palettes it writes, in `@daffodil/docs-compiler/color-palettes/contract`.
 
 `DaffDocsOf` gives the types of the files that your config writes. Refer to [Type the docs in your site](/libs/docs-compiler/guides/docs-config.md#type-the-docs-in-your-site).
 

@@ -4,6 +4,7 @@ import {
   daffDocsAngularComponentsBuilder,
   type DaffDocsAngularComponentsOptions,
 } from '../builders/angular-components/builder';
+import { daffDocsColorPalettesBuilder } from '../builders/color-palettes/builder';
 import { daffDocsDaffodilApiBuilder } from '../builders/daffodil-api/builder';
 import { daffDocsMarkdownBuilder } from '../builders/markdown/builder';
 import { daffDocsPackagesBuilder } from '../builders/packages/builder';
@@ -84,3 +85,10 @@ export const daffDocsDaffodilApi = (options: DaffDocsSourceBase & DaffDocsApiOpt
  */
 export const daffDocsAngularComponents = (options: DaffDocsSourceBase & DaffDocsAngularComponentsOptions) =>
   daffDocsSource(daffDocsAngularComponentsBuilder, options);
+
+/**
+ * Creates a source of the color palettes of a folder of `.scss` files, with the {@link daffDocsColorPalettesBuilder}.
+ * Use it as an output, whose path is the path of the JSON file it writes.
+ */
+export const daffDocsColorPalettes = (options: DaffDocsSourceBase) =>
+  daffDocsSource(daffDocsColorPalettesBuilder, options);

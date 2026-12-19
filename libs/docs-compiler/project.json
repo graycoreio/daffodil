@@ -48,7 +48,9 @@
           "libs/docs-compiler/src/builders/angular-api/index.ts",
           "libs/docs-compiler/src/builders/daffodil-api/index.ts",
           "libs/docs-compiler/src/builders/angular-components/index.ts",
-          "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
+          "libs/docs-compiler/src/builders/angular-components/contract/index.ts",
+          "libs/docs-compiler/src/builders/color-palettes/index.ts",
+          "libs/docs-compiler/src/builders/color-palettes/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",
         "tsConfig": "libs/docs-compiler/tsconfig.lib.json",
@@ -96,7 +98,9 @@
           "libs/docs-compiler/src/builders/angular-api/index.ts",
           "libs/docs-compiler/src/builders/daffodil-api/index.ts",
           "libs/docs-compiler/src/builders/angular-components/index.ts",
-          "libs/docs-compiler/src/builders/angular-components/contract/index.ts"
+          "libs/docs-compiler/src/builders/angular-components/contract/index.ts",
+          "libs/docs-compiler/src/builders/color-palettes/index.ts",
+          "libs/docs-compiler/src/builders/color-palettes/contract/index.ts"
         ],
         "outputPath": "dist/docs-compiler",
         "deleteOutputPath": false,

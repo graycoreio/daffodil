@@ -280,6 +280,7 @@ Create a source with the function of its builder. The function checks the builde
 | `daffDocsAngularApi`        | [`@daffodil/docs-compiler/angular-api`](/libs/docs-compiler/guides/builders/angular-api.md)               | API docs of Angular packages                              |
 | `daffDocsDaffodilApi`       | [`@daffodil/docs-compiler/daffodil-api`](/libs/docs-compiler/guides/builders/daffodil-api.md)             | API docs of packages in the Daffodil ecosystem            |
 | `daffDocsAngularComponents` | [`@daffodil/docs-compiler/angular-components`](/libs/docs-compiler/guides/builders/angular-components.md) | An Angular component library, with one page per component |
+| `daffDocsColorPalettes`     | [`@daffodil/docs-compiler/color-palettes`](/libs/docs-compiler/guides/builders/color-palettes.md)         | The color palettes of Sass files, as one JSON file        |
 | `daffDocsSource`            | A builder of your own                                                                                     | Anything else                                             |
 
 Each builder guide has an example, its options, and what it writes. For anything else, [write a builder](/libs/docs-compiler/guides/write-a-builder.md).
