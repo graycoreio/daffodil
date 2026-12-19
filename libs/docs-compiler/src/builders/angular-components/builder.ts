@@ -93,6 +93,18 @@ const FIRST_ENTRY_POINTS = [
 ];
 
 /**
+ * The entry points of a library that the builder reads, relative to its source.
+ * A component's entry point is `<component>/src/index.ts`. One nested at any depth in a component's folder,
+ * such as `article/mermaid/src/index.ts`, is read too, and its docs are shown on the page of the component it is nested in.
+ */
+export const ANGULAR_COMPONENTS_ENTRY_POINTS: ReadonlyArray<string> = [
+  ...FIRST_ENTRY_POINTS,
+  '*/src/index.ts',
+  '*/*/**/src/index.ts',
+  'src/index.ts',
+];
+
+/**
  * Builds an Angular component library, such as `libs/design`: one page per component folder.
  *
  * - A component folder is a folder that a group's glob matches and that has a README. Its README is a component page
@@ -126,7 +138,7 @@ export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularCo
       basePath: folder,
       libsPath: path.posix.dirname(folder),
       scope: daffDocsPackageScope(packageName),
-      include: [...FIRST_ENTRY_POINTS, '*/src/index.ts', 'src/index.ts'],
+      include: [...ANGULAR_COMPONENTS_ENTRY_POINTS],
       apiPath: `${input.path}/api`,
       removeDuplicates: true,
       packageName: (id) => id === library ? packageName : `${packageName}/${id}`,

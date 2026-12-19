@@ -18,6 +18,7 @@ import {
   type ApiDocsResult,
   runApiPipelines,
 } from './run';
+import { ANGULAR_COMPONENTS_ENTRY_POINTS } from '../../../builders/angular-components/builder';
 
 /**
  * What the build takes from a result, to compare the results of two runs.
@@ -179,6 +180,35 @@ describe('runApiPipelines', () => {
 
     expect(output(second)).toEqual(output(runApiPipelines(ts, configs, libraries, root)));
     expect(second.links.routes).toContain('/docs/api/cart/state/DaffCartState');
+  });
+
+  it('should show the docs of the entry points nested at any depth in a component folder on the page of the component', () => {
+    configs[0].include = [...ANGULAR_COMPONENTS_ENTRY_POINTS];
+    fs.mkdirSync(path.join(root, 'libs/design/article/src'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'libs/design/article/mermaid/src'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'libs/design/article/mermaid/theme/src'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'libs/design/article/node_modules/mermaid/src'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'libs/design/article/README.md'), '# Article\n');
+    fs.writeFileSync(
+      path.join(root, 'libs/design/article/src/index.ts'),
+      '/**\n * An article.\n */\nexport interface DaffArticle {\n  title: string;\n}\n',
+    );
+    fs.writeFileSync(
+      path.join(root, 'libs/design/article/mermaid/src/index.ts'),
+      '/**\n * Renders diagrams.\n */\nexport function withMermaid(): string {\n  return \'mermaid\';\n}\n',
+    );
+    fs.writeFileSync(
+      path.join(root, 'libs/design/article/mermaid/theme/src/index.ts'),
+      '/**\n * Themes diagrams.\n */\nexport function withMermaidTheme(): string {\n  return \'theme\';\n}\n',
+    );
+    fs.writeFileSync(
+      path.join(root, 'libs/design/article/node_modules/mermaid/src/index.ts'),
+      '/**\n * A dependency.\n */\nexport function render(): string {\n  return \'svg\';\n}\n',
+    );
+
+    const result = runApiPipelines(ts, configs, libraries, root);
+
+    expect(result.embedded.get('/docs/design:article')?.map((doc) => doc.name).sort()).toEqual(['DaffArticle', 'withMermaid', 'withMermaidTheme']);
   });
 
   it('should generate the docs of a clean run after a component README appears and goes away', () => {
