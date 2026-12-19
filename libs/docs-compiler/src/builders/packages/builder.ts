@@ -17,11 +17,11 @@ import { pageFields } from '../../shared/serialize';
 import { transformPackageDoc } from '../../shared/transforms';
 
 /**
- * The options of a packages section.
+ * The options of a packages source.
  */
 export interface DaffDocsPackagesOptions {
   /**
-   * The `kind` of the section's pages, which a site can use to tell its sections apart. Left out, the pages have none.
+   * The `kind` of the source's pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
    */
   kind?: `${DaffDocKind}`;
 }
@@ -60,7 +60,7 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<DaffDocsPackagesOptions, D
     });
     const names = collections.map((collection) => collection.name);
     if (!collections.length) {
-      throw new Error(`The section ${section.path} found no packages that aren't private in its source, ${[section.source].flat().join(', ')}`);
+      throw new Error(`The source of ${section.path} found no packages that aren't private in its source, ${[section.source].flat().join(', ')}`);
     }
 
     const crumbs = context.shared('breadcrumbs', breadcrumbs);

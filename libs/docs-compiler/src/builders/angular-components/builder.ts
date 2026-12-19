@@ -33,7 +33,7 @@ import { pageFields } from '../../shared/serialize';
 import { transformComponentDoc } from '../../shared/transforms';
 
 /**
- * A group of the component pages of an angular-components section, which is a folder of its navigation index.
+ * A group of the component pages of an angular-components source, which is a folder of its tree's navigation index.
  */
 export interface DaffDocsAngularComponentsGroup {
   /**
@@ -41,17 +41,17 @@ export interface DaffDocsAngularComponentsGroup {
    */
   title: string;
   /**
-   * The folder of the group's pages under the section's path, such as `components`.
+   * The folder of the group's pages under the tree's path, such as `components`.
    */
   path: string;
   /**
-   * The glob of the group's component folders, relative to the section's source, such as `*` or `src/core/*`.
+   * The glob of the group's component folders, relative to the `source`, such as `*` or `src/core/*`.
    */
   source: string;
 }
 
 /**
- * The options of an angular-components section.
+ * The options of an angular-components source.
  */
 export interface DaffDocsAngularComponentsOptions extends DaffDocsApiOptions {
   /**
@@ -73,13 +73,13 @@ export interface DaffDocsAngularComponentsOptions extends DaffDocsApiOptions {
    */
   groups?: Array<DaffDocsAngularComponentsGroup>;
   /**
-   * The `kind` of the component pages, which a site can use to tell its sections apart. Left out, the pages have none.
+   * The `kind` of the component pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
    */
   kind?: `${DaffDocKind}`;
 }
 
 /**
- * The group of an angular-components section without `groups`: every folder, at its path in the source.
+ * The group of an angular-components source without `groups`: every folder, at its path in the source.
  */
 const DEFAULT_GROUPS: ReadonlyArray<ComponentGroup> = [{ path: '', source: '**' }];
 
@@ -109,15 +109,15 @@ const FIRST_ENTRY_POINTS = [
  * - Each page embeds the examples that it shows, from the examples folder.
  * - The navigation index lists a folder for each group that has a path.
  *
- * The library's other markdown, such as its guides, is a markdown section with the same path.
- * The sections then share one navigation index.
+ * The library's other markdown, such as its guides, is a markdown source in the same tree.
+ * The sources then share one navigation index.
  */
 export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularComponentsOptions, DaffPackageGuideDoc | DaffDocsNavIndex<DaffDesignGuideNavDoc>> = {
   name: 'angular-components',
   cacheable: true,
   setup: (section, context) => {
     if (typeof section.source !== 'string') {
-      throw new Error(`The angular-components section ${section.path} needs one folder as its source`);
+      throw new Error(`The angular-components source of ${section.path} needs one folder as its source`);
     }
     const name = context.name;
     const groups: ReadonlyArray<ComponentGroup> = section.groups ?? DEFAULT_GROUPS;

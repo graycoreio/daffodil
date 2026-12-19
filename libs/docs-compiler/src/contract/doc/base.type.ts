@@ -19,7 +19,7 @@ export interface DaffBaseDoc {
   breadcrumbs: Array<DaffBreadcrumb>;
   /**
    * The section of the site that the page is in.
-   * The site's docs config gives it to a section. A page of a section without one has none.
+   * The site's docs config gives it to a source. A page of a source without one has none.
    */
   kind?: DaffDocKind;
   /**

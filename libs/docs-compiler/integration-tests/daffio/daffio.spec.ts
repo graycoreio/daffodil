@@ -48,10 +48,14 @@ describe('the docs of daff.io', () => {
     const site = await daffDocsWithTypeScript(CONFIG, async (): Promise<DaffDocsSiteConfig> => (await import(pathToFileURL(CONFIG).href)).default);
     const config = await daffDocsLoadConfig(CONFIG, ROOT);
     await daffDocsCreateCompiler({ ...config, outDir }, { force: true }).build();
+    // the checker checks each source's files at the path of its tree, and an output's file at its path
     const layout: OutputLayout = {
-      sections: site.sections.map((section) => ({
-        path: section.path,
-        output: typeof section.builder === 'string' ? FORMATS[section.builder] : undefined,
+      sections: [
+        ...site.trees.flatMap((tree) => tree.sources.map((source) => ({ path: tree.path, builder: source.builder }))),
+        ...(site.outputs ?? []).map((output) => ({ path: output.path, builder: output.builder })),
+      ].map(({ path: urlPath, builder }) => ({
+        path: urlPath,
+        output: typeof builder === 'string' ? FORMATS[builder] : undefined,
       })),
       routesFile: config.routesFile,
     };

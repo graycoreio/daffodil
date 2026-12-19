@@ -9,18 +9,18 @@ import {
 import type { DaffodilDocRecord } from '../record';
 
 /**
- * The breadcrumbs plugin, which every section that writes pages adds.
+ * The breadcrumbs plugin, which every source that writes pages adds.
  */
 export interface BreadcrumbsPlugin extends DaffDocsPlugin {
   /**
    * Adds a section, whose pages get the breadcrumbs of the folders of its path.
-   * Call it while the sections are set up.
+   * Call it while the sources are set up.
    *
    * @param title the label of the section's own breadcrumb. Defaults to the last segment of the path, capitalized.
    */
   addSection: (name: string, path: string, title?: string) => void;
   /**
-   * Adds a folder below the path of a section, such as a group of an angular-components section,
+   * Adds a folder below the path of a section, such as a group of an angular-components source,
    * whose breadcrumb the pages in it get.
    */
   addFolder: (path: string, title: string) => void;

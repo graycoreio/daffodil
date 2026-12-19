@@ -1,34 +1,33 @@
 # Docs config
 
-A docs config lists the sections of your docs, and the options of the whole site. This guide explains every option, with an example of each. To learn what sections and builders are, start with the [architecture guide](/libs/docs-compiler/guides/architecture.md).
+A docs config lists the trees of your docs, and the options of the whole site. A tree is the docs served at one URL path, with one navigation. One or more sources fill it, and each source has a builder that reads it. This guide explains every option, with an example of each. To learn how trees, sources, and builders work together, start with the [architecture guide](/libs/docs-compiler/guides/architecture.md).
 
 Create a config with `defineDocsConfig`, in a file such as `docs.config.ts`:
 
 ```ts
-import { defineDocsConfig } from '@daffodil/docs-compiler';
+import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
-  sections: [
-    {
-      builder: '@daffodil/docs-compiler/markdown',
-      source: 'docs/guides',
+  trees: [
+    daffDocsTree({
       path: '/docs/guides',
-    },
+      sources: [daffDocsMarkdown({ source: 'docs/guides' })],
+    }),
   ],
 });
 ```
 
-Only `outDir` and `sections` are required:
+Only `outDir` and `trees` are required:
 
 | Option                      | Description                                         | Default                     |
 | --------------------------- | --------------------------------------------------- | --------------------------- |
 | [`outDir`](#outdir)         | Where the docs are written                          | Required                    |
-| [`sections`](#sections)     | The parts of the docs                               | Required                    |
+| [`trees`](#trees)           | The parts of the docs, each with its own navigation | Required                    |
+| [`outputs`](#outputs)       | Files that are not pages, such as JSON data         | None                        |
 | [`root`](#root)             | The folder that other paths are relative to         | The folder of the workspace |
 | [`deadLinks`](#deadlinks)   | What to do with a link that leads nowhere           | `warn`                      |
 | [`linkBases`](#linkbases)   | Where links in files from another site lead         | None                        |
-| [`appPages`](#apppages)     | Pages to list in the navigation that have no doc    | None                        |
 | [`routesFile`](#routesfile) | The file that lists the URL path of every page      | `docs/renderableRoutes.txt` |
 | [`openGraph`](#opengraph)   | The images of pages that are shared on social sites | No images                   |
 
@@ -44,18 +43,32 @@ outDir: 'dist/docs-assets',
 
 With this option, the page `/docs/guides/intro` is written to `dist/docs-assets/docs/guides/intro.json`.
 
-### `sections`
+### `trees`
 
-The parts of the docs, each with a builder that writes it:
+The parts of the docs. Create each one with `daffDocsTree`:
 
 ```ts
-sections: [
-  { builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/docs/guides' },
-  { builder: '@daffodil/docs-compiler/packages', source: 'libs/*', path: '/docs/packages' },
+trees: [
+  daffDocsTree({ path: '/docs/guides', sources: [daffDocsMarkdown({ source: 'docs/guides' })] }),
+  daffDocsTree({ path: '/docs/packages', sources: [daffDocsPackages({ source: 'libs/*' })] }),
 ],
 ```
 
-For the keys of a section, refer to [Section keys](#section-keys). For what each builder does, refer to [Built-in builders](#built-in-builders). The order rarely matters. Refer to [The order of sections](/libs/docs-compiler/guides/architecture.md#the-order-of-sections).
+No two trees can have the same path. To put the docs of more than one source in one navigation, list them all in the `sources` of one tree. For the keys of a tree, refer to [Tree keys](#tree-keys). The order of the trees rarely matters. Refer to [The order of sources](/libs/docs-compiler/guides/architecture.md#the-order-of-sources).
+
+### `outputs`
+
+Sources whose builders write files that are not pages, such as a JSON file that your site reads. An output has no navigation. Create each one with `daffDocsOutput`, the path that its builder writes to, and a source:
+
+```ts
+import driverSupport from './docs/driver-support';
+
+outputs: [
+  daffDocsOutput('/docs/driver-support.json', daffDocsSource(driverSupport, { source: 'libs/*' })),
+],
+```
+
+The path of an output can't be the path of a tree or another output. A builder that adds a navigation index fails the build as an output. Put its source in a tree instead.
 
 ### `root`
 
@@ -89,31 +102,11 @@ Some sources have root-relative links that point at another site, like the descr
 export default defineDocsConfig({
   outDir: 'dist/docs',
   linkBases: [{ files: 'libs/driver/shopify/src/codegen/generated-shopify-types.ts', url: 'https://shopify.dev' }],
-  sections: [],
+  trees: [],
 });
 ```
 
 With this config, a link to `/docs/api/storefront` in the JSDoc of that file links to `https://shopify.dev/docs/api/storefront`. The file of an API doc is the TypeScript file that declares it.
-
-### `appPages`
-
-A site can render some pages itself, such as the landing page of a component library, and still list them in the navigation index of a section. `appPages` lists them by the path of the section whose navigation index they go in. A section with that path must have a navigation index, or the build fails.
-
-```ts
-export default defineDocsConfig({
-  outDir: 'dist/docs',
-  appPages: {
-    '/docs/design': [{ id: 'overview', title: 'Overview', path: '/docs/design' }],
-  },
-  sections: [],
-});
-```
-
-| Key     | Description                                                                       |
-| ------- | --------------------------------------------------------------------------------- |
-| `id`    | The id of the page in the navigation index, which `index.json` files order it by. |
-| `title` | The title of the page in the navigation index.                                    |
-| `path`  | The URL path of the page. Links to it resolve, like links to a page.              |
 
 ### `routesFile`
 
@@ -155,10 +148,10 @@ import { DAFF_DOCS_OG_IMAGE_DEFAULT_PATH } from '@daffodil/docs-compiler/contrac
 const image = doc.og?.image ?? DAFF_DOCS_OG_IMAGE_DEFAULT_PATH;
 ```
 
-If you set the `kind` option of a section, its pages only get their own images if it is `GUIDE`, `PACKAGE`, or `COMPONENT`.
+If you set the `kind` option of a source, its pages only get their own images if it is `GUIDE`, `PACKAGE`, or `COMPONENT`.
 
 > [!WARNING]
-> Each build replaces the `og` folder. Don't give a section the path `/og`.
+> Each build replaces the `og` folder. Don't give a tree the path `/og`.
 
 ```ts
 export default defineDocsConfig({
@@ -170,7 +163,7 @@ export default defineDocsConfig({
     fonts: [{ name: 'Inter', file: 'node_modules/@fontsource/inter/files/inter-latin-700-normal.woff', weight: 700 }],
     card: './docs/og-card',
   },
-  sections: [],
+  trees: [],
 });
 ```
 
@@ -206,109 +199,155 @@ The default card shows the logo, the context, and the title in dark text on whit
 
 `daffDocsRenderOgImages(options, root, outDir, routesFile)` renders the images of a build that is already written.
 
-## Section keys
+## Tree keys
 
-Every section has these keys. A builder can add options of its own.
-
-| Key                   | Description                                     |
-| --------------------- | ----------------------------------------------- |
-| [`builder`](#builder) | The module that builds the section              |
-| [`source`](#source)   | Where the docs are read from                    |
-| [`path`](#path)       | The URL path of the section                     |
-| [`title`](#title)     | Optional. The label of the section's breadcrumb |
-
-### `builder`
-
-The module that builds the section:
-
-```ts
-sections: [
-  // a built-in builder
-  { builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/docs/guides' },
-  // a builder of your own, relative to the config file
-  { builder: './docs/package-list', source: 'libs/*', path: '/docs/package-list.json' },
-  // a builder from a package, resolved from the folder of the config file
-  { builder: '@acme/docs-builder', source: 'docs/recipes', path: '/docs/recipes' },
-],
-```
-
-To write your own, refer to [Write a builder](/libs/docs-compiler/guides/write-a-builder.md).
-
-### `source`
-
-Where the docs are read from, relative to `root`. The `markdown` and `angular-components` builders take one folder:
-
-```ts
-source: 'docs/guides',
-```
-
-The `packages` builder and the API builders take a glob, or a list of globs. A glob that starts with `!` leaves out what it matches:
-
-```ts
-source: ['libs/*', 'tools/*', '!libs/design'],
-```
+| Key                   | Description                                                 |
+| --------------------- | ----------------------------------------------------------- |
+| [`path`](#path)       | The URL path of the tree                                    |
+| [`sources`](#sources) | What fills the tree                                         |
+| [`title`](#title)     | Optional. The label of the tree's breadcrumb                |
+| [`pages`](#pages)     | Optional. Pages of your site that the tree's navigation has |
 
 ### `path`
 
-The URL path of the section. Its files are written to the same path in `outDir`, so this section is written to `docs/guides`:
+The URL path of the tree. Its files are written to the same path in `outDir`, so this tree is written to `docs/guides`:
 
 ```ts
 path: '/docs/guides',
 ```
 
-Sections can share a path. The guides of a component library and its component pages are two sections at the same path:
+### `sources`
+
+What fills the tree. Each source has a builder that reads it. The docs of all of the sources share the tree's navigation. The guides of a component library and its component pages are two sources of one tree:
 
 ```ts
-sections: [
-  { builder: '@daffodil/docs-compiler/markdown', source: 'libs/design/guides', path: '/docs/design' },
-  { builder: '@daffodil/docs-compiler/angular-components', source: 'libs/design', path: '/docs/design' },
-],
+daffDocsTree({
+  path: '/docs/design',
+  sources: [
+    daffDocsMarkdown({ source: 'libs/design/guides' }),
+    daffDocsAngularComponents({ source: 'libs/design' }),
+  ],
+}),
 ```
 
-They get one navigation index, which lists the pages of both. To order it, refer to [Navigation order](/libs/docs-compiler/guides/builders/angular-components.md#navigation-order).
+The tree gets one navigation index, which lists the pages of both. To order it, refer to [Navigation order](/libs/docs-compiler/guides/builders/angular-components.md#navigation-order). For how to create a source, refer to [Source functions](#source-functions).
 
 ### `title`
 
-The label of the section's breadcrumb. Defaults to the last segment of `path`, capitalized, so `/docs/guides` is `Guides`. Set it when that isn't the label you want:
+The label of the tree's breadcrumb. Defaults to the last segment of `path`, capitalized, so `/docs/guides` is `Guides`. Set it when that isn't the label you want:
 
 ```ts
-sections: [
-  { builder: '@daffodil/docs-compiler/typescript-api', source: 'libs/*', path: '/docs/api', title: 'API' },
-],
+daffDocsTree({
+  path: '/docs/api',
+  title: 'API',
+  sources: [daffDocsTypeScriptApi({ source: 'libs/*' })],
+}),
 ```
 
-A page of a built-in builder gets a breadcrumb for each folder of its section's path, and then for each [group](/libs/docs-compiler/guides/builders/angular-components.md#groups) that holds the page. The breadcrumbs of a page in the section above start with `Docs` and `API`.
+A page of a built-in builder gets a breadcrumb for each folder of its tree's path, and then for each [group](/libs/docs-compiler/guides/builders/angular-components.md#groups) that holds the page. The breadcrumbs of a page in the tree above start with `Docs` and `API`.
 
-## Built-in builders
+### `pages`
 
-Each builder has a guide with an example, its options, and what it writes:
+A site can render some pages itself, such as the landing page of a component library, and still list them in the navigation of a tree. `pages` lists them. At least one source of the tree must have a navigation index, or the build fails.
 
-| Builder                                                                                                   | Builds                                                    |
-| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [`@daffodil/docs-compiler/markdown`](/libs/docs-compiler/guides/builders/markdown.md)                     | A folder of markdown pages                                |
-| [`@daffodil/docs-compiler/packages`](/libs/docs-compiler/guides/builders/packages.md)                     | The READMEs and guides of packages                        |
-| [`@daffodil/docs-compiler/typescript-api`](/libs/docs-compiler/guides/builders/typescript-api.md)         | API docs of TypeScript packages                           |
-| [`@daffodil/docs-compiler/angular-api`](/libs/docs-compiler/guides/builders/angular-api.md)               | API docs of Angular packages                              |
-| [`@daffodil/docs-compiler/daffodil-api`](/libs/docs-compiler/guides/builders/daffodil-api.md)             | API docs of packages in the Daffodil ecosystem            |
-| [`@daffodil/docs-compiler/angular-components`](/libs/docs-compiler/guides/builders/angular-components.md) | An Angular component library, with one page per component |
+```ts
+daffDocsTree({
+  path: '/docs/design',
+  pages: [{ id: 'overview', title: 'Overview', path: '/docs/design' }],
+  sources: [daffDocsMarkdown({ source: 'libs/design/guides' })],
+}),
+```
 
-For anything else, [write a builder](/libs/docs-compiler/guides/write-a-builder.md).
+| Key     | Description                                                                       |
+| ------- | --------------------------------------------------------------------------------- |
+| `id`    | The id of the page in the navigation index, which `index.json` files order it by. |
+| `title` | The title of the page in the navigation index.                                    |
+| `path`  | The URL path of the page. Links to it resolve, like links to a page.              |
 
-A section of a built-in builder that finds no docs in its `source` fails the build, so that a wrong folder doesn't go unnoticed.
+## Source functions
+
+Create a source with the function of its builder. The function checks the builder's options, and your editor shows their docs:
+
+| Function                    | Builder                                                                                                   | Builds                                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `daffDocsMarkdown`          | [`@daffodil/docs-compiler/markdown`](/libs/docs-compiler/guides/builders/markdown.md)                     | A folder of markdown pages                                |
+| `daffDocsPackages`          | [`@daffodil/docs-compiler/packages`](/libs/docs-compiler/guides/builders/packages.md)                     | The READMEs and guides of packages                        |
+| `daffDocsTypeScriptApi`     | [`@daffodil/docs-compiler/typescript-api`](/libs/docs-compiler/guides/builders/typescript-api.md)         | API docs of TypeScript packages                           |
+| `daffDocsAngularApi`        | [`@daffodil/docs-compiler/angular-api`](/libs/docs-compiler/guides/builders/angular-api.md)               | API docs of Angular packages                              |
+| `daffDocsDaffodilApi`       | [`@daffodil/docs-compiler/daffodil-api`](/libs/docs-compiler/guides/builders/daffodil-api.md)             | API docs of packages in the Daffodil ecosystem            |
+| `daffDocsAngularComponents` | [`@daffodil/docs-compiler/angular-components`](/libs/docs-compiler/guides/builders/angular-components.md) | An Angular component library, with one page per component |
+| `daffDocsSource`            | A builder of your own                                                                                     | Anything else                                             |
+
+Each builder guide has an example, its options, and what it writes. For anything else, [write a builder](/libs/docs-compiler/guides/write-a-builder.md).
+
+A source of a built-in builder that finds no docs in its `source` fails the build, so that a wrong folder doesn't go unnoticed.
+
+### `source`
+
+Every source has a `source`: where its docs are read from, relative to `root`. The `markdown` and `angular-components` builders take one folder:
+
+```ts
+daffDocsMarkdown({ source: 'docs/guides' }),
+```
+
+The `packages` builder and the API builders take a glob, or a list of globs. A glob that starts with `!` leaves out what it matches:
+
+```ts
+daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design'] }),
+```
+
+### A builder of your own
+
+Import your builder and give it to `daffDocsSource` with its options. The options are checked against the ones that your builder declares:
+
+```ts
+import changelog from './docs/changelog';
+
+daffDocsTree({
+  path: '/changelog',
+  sources: [daffDocsSource(changelog, { source: 'CHANGELOG.md' })],
+}),
+```
+
+To write your own, refer to [Write a builder](/libs/docs-compiler/guides/write-a-builder.md).
+
+### Sources without the functions
+
+A source is an object with a `builder` and the builder's options. The functions only create it. A built-in builder is named by its module:
+
+```ts
+{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', kind: 'GUIDE' }
+```
+
+In a TypeScript config, the functions are the better choice. TypeScript checks the builder name and the values of the options of an object that you write out, but not keys that the builder doesn't have, and your editor shows no docs for its keys.
+
+A JSON config writes the objects out. A JavaScript or JSON config can also name a builder of your own by its module: a name that starts with `.` is relative to the config file, and any other name is resolved from the folder of the config file, like a package:
+
+```json
+{
+  "outDir": "dist/docs-assets",
+  "trees": [
+    {
+      "path": "/docs/recipes",
+      "sources": [{ "builder": "./docs/recipes-builder", "source": "docs/recipes" }]
+    }
+  ]
+}
+```
 
 ## What the compiler adds
 
-The compiler writes what spans the sections, so no section has to:
+The compiler writes what spans the trees, so no builder has to:
 
-- `index.json` in the folder of each section path that has a navigation index.
+- `index.json` in the folder of each tree that has a navigation index.
 - The search index, one file per page, with the same layout as the pages, in a `search-index` folder in the first folder of the page's path. The entry of `/docs/guides/intro` is `docs/search-index/guides/intro.json`.
 - The [routes file](#routesfile).
 
-A link to the `path` of a section, or to a folder that a section lists in its navigation, like a [group](/libs/docs-compiler/guides/builders/angular-components.md#groups), isn't a dead link. The site serves an index there, so the link is kept as written.
+A link to the `path` of a tree or an output, or to a folder that a tree lists in its navigation, like a [group](/libs/docs-compiler/guides/builders/angular-components.md#groups), isn't a dead link. The site serves an index there, so the link is kept as written.
 
 ## Type the docs in your site
 
-`DaffDocsOf` is the type of every file that your config writes. It comes from the builders of your sections. Import the type of your config in your site:
+`DaffDocsOf` is the type of every file that your config writes. It comes from the builders of your sources and outputs. Import the type of your config in your site:
 
 ```ts
 import type { DaffDocsOf } from '@daffodil/docs-compiler';
@@ -318,7 +357,7 @@ import type config from '../docs.config';
 type Doc = DaffDocsOf<typeof config>;
 ```
 
-For the config at the top of this guide, `Doc` is `DaffArticleDoc | DaffDocsNavIndex`: the pages of the markdown section, and its navigation index. Add a `@daffodil/docs-compiler/typescript-api` section and `Doc` also has its API docs. Remove it and they are gone, so your site can't check for a doc that it never gets.
+For the config at the top of this guide, `Doc` is `DaffArticleDoc | DaffDocsNavIndex`: the pages of the markdown source, and its navigation index. Add a `daffDocsTypeScriptApi` source and `Doc` also has its API docs. Remove it and they are gone, so your site can't check for a doc that it never gets.
 
 Each built-in builder writes these types:
 
@@ -330,20 +369,7 @@ Each built-in builder writes these types:
 
 A builder of your own adds the type that it declares. Refer to [Type what your builder writes](/libs/docs-compiler/guides/write-a-builder.md#type-what-your-builder-writes).
 
-Create the config with `defineDocsConfig`. It keeps the builder of each section in the type of the config. Without it, TypeScript forgets which builder each section has, and `Doc` doesn't match your config.
-
-A section that names its builder by a module, such as `./docs/changelog`, adds nothing to `Doc`, because TypeScript can't see what the module writes. Import the builder and give it to the section instead:
-
-```ts
-import { defineDocsConfig } from '@daffodil/docs-compiler';
-
-import changelog from './docs/changelog';
-
-export default defineDocsConfig({
-  outDir: 'dist/docs-assets',
-  sections: [{ builder: changelog, source: 'CHANGELOG.md', path: '/changelog' }],
-});
-```
+Create the config with `defineDocsConfig`. It keeps the builder of each source in the type of the config. Without it, TypeScript forgets which builder each source has, and `Doc` doesn't match your config. A source that names a builder of your own by its module adds nothing to `Doc`, because TypeScript can't see what the module writes. Import the builder and use `daffDocsSource` instead.
 
 > [!NOTE]
 > `import type` adds no code to your site. TypeScript still checks the config file, and the files it imports, with the `tsconfig` of your site. If they import Node.js modules, your site's `tsconfig` needs the Node.js types.

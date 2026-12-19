@@ -21,7 +21,7 @@ import { breadcrumbs } from '../plugins/breadcrumbs';
 import { requireSources } from '../require-sources';
 
 /**
- * The options that every builder of API docs adds to its sections.
+ * The options that every builder of API docs adds to its sources.
  */
 export interface DaffDocsApiOptions {
   /**
@@ -34,10 +34,10 @@ export interface DaffDocsApiOptions {
  * Creates a builder of API docs, from the JSDoc of the entry points of packages, every `src/index.ts` in a package folder.
  *
  * `source` lists package folders that are in the same folder, such as `libs/*`. Private packages are left out.
- * Each export gets a page at the section's path, and `index.json` in the section's folder lists the packages.
+ * Each export gets a page at the tree's path, and `index.json` in the tree's folder lists the packages.
  * The imports of other packages with the same npm scope are read from the sources in that folder.
  *
- * The API docs of every section that reads them are generated together, see {@link apiDocs}.
+ * The API docs of every source that reads them are generated together, see {@link apiDocs}.
  *
  * @param roles the roles that the docs get, besides those of any TypeScript code.
  */
@@ -47,10 +47,10 @@ export const daffDocsApiBuilder = (name: string, roles: ReadonlyArray<DaffDocsAp
   setup: (section, context) => {
     const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(section.source, context.root));
     if (!groups.size) {
-      throw new Error(`The section ${section.path} found no packages that aren't private in its source, ${[section.source].flat().join(', ')}`);
+      throw new Error(`The source of ${section.path} found no packages that aren't private in its source, ${[section.source].flat().join(', ')}`);
     }
     if (groups.size !== 1) {
-      throw new Error(`The API section ${section.path} needs package folders that are all in one folder, but its source matches ${groups.size} folders`);
+      throw new Error(`The API source of ${section.path} needs package folders that are all in one folder, but its source matches ${groups.size} folders`);
     }
     const [[base, packages]] = groups;
     const scope = daffDocsPackageScope(packages.find((pkg) => pkg.packageJson?.name)?.packageJson?.name);

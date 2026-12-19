@@ -14,11 +14,11 @@ import {
 } from '../../shared/transforms';
 
 /**
- * The options of a markdown section.
+ * The options of a markdown source.
  */
 export interface DaffDocsMarkdownOptions {
   /**
-   * The `kind` of the section's pages, which a site can use to tell its sections apart. Left out, the pages have none.
+   * The `kind` of the source's pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
    */
   kind?: `${DaffDocKind}`;
 }
@@ -26,15 +26,15 @@ export interface DaffDocsMarkdownOptions {
 /**
  * Builds a folder of markdown pages, such as `docs/guides`.
  *
- * Each markdown file is a page at the section's path, without `src/`, `docs/`, `guides/` and its extension.
- * The `index.json` files order the pages of their folder in the section's navigation index.
+ * Each markdown file is a page at the tree's path, without `src/`, `docs/`, `guides/` and its extension.
+ * The `index.json` files order the pages of their folder in the tree's navigation index.
  */
 export const daffDocsMarkdownBuilder: DaffDocsBuilder<DaffDocsMarkdownOptions, DaffArticleDoc | DaffDocsNavIndex> = {
   name: 'markdown',
   cacheable: true,
   setup: (section, context) => {
     if (typeof section.source !== 'string') {
-      throw new Error(`The markdown section ${section.path} needs one folder as its source`);
+      throw new Error(`The markdown source of ${section.path} needs one folder as its source`);
     }
     requireSources(section, context.root, '.md files', { include: ['**/*.md'], cwd: section.source });
     const name = context.name;

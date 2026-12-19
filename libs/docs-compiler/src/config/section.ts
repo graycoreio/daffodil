@@ -14,11 +14,11 @@ import type { DaffDocsLinkBase } from '../plugins/link-bases';
 import type { DaffDocsApiOptions } from '../shared/api/builder';
 
 /**
- * The keys of every section other than its builder.
+ * The keys of every source, whatever its builder.
  */
-export interface DaffDocsSectionBase {
+export interface DaffDocsSourceBase {
   /**
-   * Where the section's docs are read from, relative to `root`.
+   * Where the source's docs are read from, relative to `root`.
    * A list of globs leaves out what a glob that starts with `!` matches.
    *
    * @example Every package but one
@@ -27,48 +27,102 @@ export interface DaffDocsSectionBase {
    * ```
    */
   source: string | Array<string>;
-  /**
-   * The URL path that the section is served at, such as `/guides`.
-   * Its files are written to the same path in `outDir`.
-   */
-  path: string;
-  /**
-   * The label of the section's breadcrumb.
-   * Defaults to the last segment of `path`, capitalized, such as `Guides` for `/guides`.
-   */
-  title?: string;
 }
 
 /**
- * A part of the docs that one builder writes.
+ * One builder's part of a tree: the builder and where it reads from.
  *
  * @typeParam Builder the type of its `builder`.
  */
-export interface DaffDocsSection<Builder extends string | DaffDocsBuilder<any> = string | DaffDocsBuilder<any>> extends DaffDocsSectionBase {
+export interface DaffDocsSource<Builder extends string | DaffDocsBuilder<any> = string | DaffDocsBuilder<any>> extends DaffDocsSourceBase {
   /**
-   * The builder that reads the section's sources and writes its docs, or the module that default-exports it.
-   * The built-ins are `@daffodil/docs-compiler/markdown`, `/packages`, `/typescript-api`, `/angular-api`,
-   * `/daffodil-api` and `/angular-components`.
+   * The builder that reads the source and writes its docs.
+   * A built-in builder is named by its module, such as `@daffodil/docs-compiler/markdown`.
+   * A builder of your own is imported, or in a JavaScript or JSON config, named by its module.
    * A name that starts with `.` is relative to the config file.
    */
   builder: Builder;
 }
 
 /**
- * A section of a docs config, with the options of its builder.
- * The sections of the built-in builders are typed by their `builder` name. Other sections can have any keys.
+ * A source of a tree, with the options of its builder.
+ * Create one with the function of its builder, such as {@link daffDocsMarkdown}, or {@link daffDocsSource} for a builder of your own,
+ * which check its options and show their docs.
+ * A source written out as an object gets its builder's name and the values of its options checked, but not unknown keys.
  */
-export type DaffDocsSectionConfig =
-  | (DaffDocsSection<'@daffodil/docs-compiler/markdown'> & DaffDocsMarkdownOptions)
-  | (DaffDocsSection<'@daffodil/docs-compiler/packages'> & DaffDocsPackagesOptions)
-  | (DaffDocsSection<'@daffodil/docs-compiler/typescript-api' | '@daffodil/docs-compiler/angular-api' | '@daffodil/docs-compiler/daffodil-api'> & DaffDocsApiOptions)
-  | (DaffDocsSection<'@daffodil/docs-compiler/angular-components'> & DaffDocsAngularComponentsOptions)
-  | (DaffDocsSection & Record<string, unknown>);
+export type DaffDocsSourceConfig =
+  | (DaffDocsSource<'@daffodil/docs-compiler/markdown'> & DaffDocsMarkdownOptions)
+  | (DaffDocsSource<'@daffodil/docs-compiler/packages'> & DaffDocsPackagesOptions)
+  | (DaffDocsSource<'@daffodil/docs-compiler/typescript-api' | '@daffodil/docs-compiler/angular-api' | '@daffodil/docs-compiler/daffodil-api'> & DaffDocsApiOptions)
+  | (DaffDocsSource<'@daffodil/docs-compiler/angular-components'> & DaffDocsAngularComponentsOptions)
+  | DaffDocsSource<DaffDocsBuilder<any>>;
 
 /**
- * A docs config made of sections.
+ * The docs served at one URL path, with one navigation index, filled by one or more sources.
+ * The docs of every source can link to the docs of any tree of the site.
+ * Create one with {@link daffDocsTree}.
+ *
+ * @typeParam Source the type of its sources.
  */
-export interface DaffDocsSiteConfig {
+export interface DaffDocsTree<Source extends DaffDocsSourceConfig = DaffDocsSourceConfig> {
+  /**
+   * The URL path that the tree is served at, such as `/docs/guides`.
+   * Its files are written to the same path in `outDir`. No two trees or outputs can have the same path.
+   */
+  path: string;
+  /**
+   * The label of the tree's breadcrumb.
+   * Defaults to the last segment of `path`, capitalized, such as `Guides` for `/guides`.
+   */
+  title?: string;
+  /**
+   * Pages that the site renders itself, without a doc, listed in the tree's navigation index.
+   * The `index.json` files of the tree order them like its docs.
+   *
+   * @example The overview page of a component library
+   * ```ts
+   * pages: [{ id: 'overview', title: 'Overview', path: '/docs/design' }],
+   * ```
+   */
+  pages?: Array<DaffDocsAppPage>;
+  /**
+   * What fills the tree. Their docs share its navigation index, in the order that its `index.json` files give.
+   *
+   * @example The guides and component pages of a component library
+   * ```ts
+   * sources: [
+   *   daffDocsMarkdown({ source: 'libs/design/guides' }),
+   *   daffDocsAngularComponents({ source: 'libs/design' }),
+   * ],
+   * ```
+   */
+  sources: Array<Source>;
+}
+
+/**
+ * A source whose builder writes files that are not pages, such as a JSON file that a site reads, at a path of its own.
+ * Create one with {@link daffDocsOutput}.
+ *
+ * @typeParam Source the type of its source.
+ */
+export type DaffDocsOutput<Source extends DaffDocsSourceConfig = DaffDocsSourceConfig> = Source & {
+  /**
+   * The URL path that the builder writes to, such as `/docs/driver-support.json`.
+   * No two trees or outputs can have the same path.
+   */
+  path: string;
+};
+
+/**
+ * A docs config made of trees.
+ *
+ * @typeParam Tree the type of its trees, which {@link DaffDocsOf} reads the builders from.
+ * @typeParam Output the type of its outputs, likewise.
+ */
+export interface DaffDocsSiteConfig<
+  Tree extends DaffDocsTree = DaffDocsTree,
+  Output extends DaffDocsOutput = DaffDocsOutput,
+> {
   /**
    * The folder that all other paths are relative to.
    * Defaults to the nearest folder above the config file that has an `nx.json` or a `.git`.
@@ -79,9 +133,13 @@ export interface DaffDocsSiteConfig {
    */
   outDir: string;
   /**
-   * The sections of the docs, each with its builder and the builder's options.
+   * The trees of the site. Each is served at its own path, with its own navigation index.
    */
-  sections: Array<DaffDocsSectionConfig>;
+  trees: Array<Tree>;
+  /**
+   * The sources whose builders write files that are not pages, each at its own path.
+   */
+  outputs?: Array<Output>;
   /**
    * What to do with a link that doesn't resolve to a doc. Defaults to `warn`.
    */
@@ -106,23 +164,10 @@ export interface DaffDocsSiteConfig {
    * Defaults to `docs/renderableRoutes.txt`.
    */
   routesFile?: string;
-  /**
-   * Pages that the site renders itself, listed in the navigation index of a section.
-   * The key is the path of the section whose navigation index lists them.
-   * The `index.json` files of the section order them like its docs.
-   *
-   * @example The overview page of a component library
-   * ```ts
-   * appPages: {
-   *   '/docs/design': [{ id: 'overview', title: 'Overview', path: '/docs/design' }],
-   * },
-   * ```
-   */
-  appPages?: Record<string, Array<DaffDocsAppPage>>;
 }
 
 /**
- * A page that the site renders itself, without a doc, that a navigation index lists.
+ * A page that the site renders itself, without a doc, that the navigation index of a tree lists.
  */
 export interface DaffDocsAppPage {
   /**
@@ -140,7 +185,22 @@ export interface DaffDocsAppPage {
 }
 
 /**
- * What a builder can use when it sets up a section.
+ * What a builder gets of a source: its keys without `builder`, and the path and title of its tree,
+ * or the path of its output.
+ */
+export interface DaffDocsBuilderInput extends DaffDocsSourceBase {
+  /**
+   * The URL path of the source's tree or output.
+   */
+  path: string;
+  /**
+   * The title of the source's tree, if it has one.
+   */
+  title?: string;
+}
+
+/**
+ * What a builder can use when it sets up a source.
  */
 export interface DaffDocsBuilderContext {
   /**
@@ -148,25 +208,26 @@ export interface DaffDocsBuilderContext {
    */
   root: string;
   /**
-   * The folder of the section's files, relative to the output folder, such as `docs/guides`.
+   * The folder of the source's files, relative to the output folder, such as `docs/guides`.
+   * The sources of a tree share its folder.
    */
   outputFolder: string;
   /**
-   * A name for the section that no other section of the build has, for the names of its collections.
-   * It is the section's path, followed by `#2`, `#3` and so on for the later sections with the same path.
+   * A name for the source that no other source of the build has, for the names of its collections.
+   * It is the path of its tree or output, followed by `#2`, `#3` and so on for the later sources of the same tree.
    */
   name: string;
   /**
    * Returns the value stored under a key, and creates it the first time.
-   * Every section of a build gets the same value, so builders can share a plugin and its state.
-   * The compiler adds a plugin that more than one section returns only once.
+   * Every source of a build gets the same value, so builders can share a plugin and its state.
+   * The compiler adds a plugin that more than one source returns only once.
    */
   shared: <T>(key: string, create: () => T) => T;
 }
 
 /**
- * The navigation index of a section, which the compiler writes to `index.json` in the section's folder.
- * Sections with the same path share one index, which lists the items of all of them.
+ * What a source adds to the navigation index of its tree, which the compiler writes to `index.json` in the tree's folder.
+ * The index lists the items of every source of the tree.
  */
 export interface DaffDocsBuilderNav {
   /**
@@ -184,32 +245,33 @@ export interface DaffDocsBuilderNav {
 }
 
 /**
- * What a section adds to a build.
+ * What a source adds to a build.
  */
 export interface DaffDocsBuilderResult {
   /**
-   * The collections of source files that the section reads.
+   * The collections of source files that the source reads.
    */
   collections?: Array<DaffDocsCollection<any>>;
   /**
-   * The plugins that do the section's work.
+   * The plugins that do the source's work.
    */
   plugins?: Array<DaffDocsPlugin>;
   /**
-   * The section's navigation index. Left out, the section has none.
+   * What the source adds to the navigation index of its tree. Left out, it adds nothing.
+   * The sources of an output have no navigation index, so this is left out for them.
    */
   nav?: DaffDocsBuilderNav;
   /**
-   * More routes that the section serves, like the pages that a plugin writes.
+   * More routes that the source serves, like the pages that a plugin writes.
    * They are listed before the pages of the collections. Read after the build's setup.
    */
   routes?: () => Array<string>;
 }
 
 /**
- * Builds one kind of section, such as a folder of markdown pages.
+ * Builds one kind of source, such as a folder of markdown pages.
  *
- * @typeParam Options the options that the builder adds to its sections.
+ * @typeParam Options the options that the builder adds to its sources.
  * @typeParam Doc the type of the files that the builder writes, for {@link DaffDocsOf}. Left out, they are unknown.
  */
 export interface DaffDocsBuilder<Options extends object = object, Doc = unknown> {
@@ -227,9 +289,9 @@ export interface DaffDocsBuilder<Options extends object = object, Doc = unknown>
    */
   cacheable?: boolean;
   /**
-   * Returns what the section adds to the build, from the section's keys and the context.
+   * Returns what the source adds to the build, from the source's keys and the context.
    */
-  setup: (section: DaffDocsSection & Options, context: DaffDocsBuilderContext) => DaffDocsBuilderResult;
+  setup: (source: DaffDocsBuilderInput & Options, context: DaffDocsBuilderContext) => DaffDocsBuilderResult;
   /**
    * Never set. It carries the type of the files that the builder writes, its `Doc` type parameter.
    */
@@ -237,10 +299,70 @@ export interface DaffDocsBuilder<Options extends object = object, Doc = unknown>
 }
 
 /**
- * Types a docs config made of sections.
- * It keeps the builder of each section in the type of the config, so that {@link DaffDocsOf} can tell which docs it writes.
+ * Types a docs config made of trees.
+ * It keeps the builders of the sources in the type of the config, so that {@link DaffDocsOf} can tell which docs it writes.
+ * Only the types of the trees and outputs are inferred, so every key written in the config shows its docs.
  */
-export const defineDocsConfig = <const Config extends DaffDocsSiteConfig>(config: Config): Config => config;
+export const defineDocsConfig = <Tree extends DaffDocsTree, Output extends DaffDocsOutput = never>(
+  config: DaffDocsSiteConfig<Tree, Output>,
+): DaffDocsSiteConfig<Tree, Output> => config;
+
+/**
+ * Creates a tree. Only the type of its sources is inferred, so the keys written in the tree show their docs.
+ */
+export const daffDocsTree = <Source extends DaffDocsSourceConfig>(tree: DaffDocsTree<Source>): DaffDocsTree<Source> => tree;
+
+/**
+ * Creates an output from a source, at the path that its builder writes to.
+ */
+export const daffDocsOutput = <Source extends DaffDocsSourceConfig>(path: string, source: Source): DaffDocsOutput<Source> => ({ ...source, path });
+
+/**
+ * Creates a source with a builder of your own, whose options are checked against the builder's.
+ */
+export const daffDocsSource = <Options extends object, Doc>(
+  builder: DaffDocsBuilder<Options, Doc>,
+  options: DaffDocsSourceBase & Options,
+): DaffDocsSource<DaffDocsBuilder<Options, Doc>> & Options => ({ ...options, builder });
+
+/**
+ * Creates a source of markdown pages, such as `docs/guides`, with the `@daffodil/docs-compiler/markdown` builder.
+ */
+export const daffDocsMarkdown = (options: DaffDocsSourceBase & DaffDocsMarkdownOptions): DaffDocsSource<'@daffodil/docs-compiler/markdown'> & DaffDocsMarkdownOptions =>
+  ({ ...options, builder: '@daffodil/docs-compiler/markdown' });
+
+/**
+ * Creates a source of the README and `guides/` folder of each package, with the `@daffodil/docs-compiler/packages` builder.
+ */
+export const daffDocsPackages = (options: DaffDocsSourceBase & DaffDocsPackagesOptions): DaffDocsSource<'@daffodil/docs-compiler/packages'> & DaffDocsPackagesOptions =>
+  ({ ...options, builder: '@daffodil/docs-compiler/packages' });
+
+/**
+ * Creates a source of the API docs of TypeScript packages, with the `@daffodil/docs-compiler/typescript-api` builder.
+ */
+export const daffDocsTypeScriptApi = (options: DaffDocsSourceBase & DaffDocsApiOptions): DaffDocsSource<'@daffodil/docs-compiler/typescript-api'> & DaffDocsApiOptions =>
+  ({ ...options, builder: '@daffodil/docs-compiler/typescript-api' });
+
+/**
+ * Creates a source of the API docs of Angular packages, with the `@daffodil/docs-compiler/angular-api` builder.
+ */
+export const daffDocsAngularApi = (options: DaffDocsSourceBase & DaffDocsApiOptions): DaffDocsSource<'@daffodil/docs-compiler/angular-api'> & DaffDocsApiOptions =>
+  ({ ...options, builder: '@daffodil/docs-compiler/angular-api' });
+
+/**
+ * Creates a source of the API docs of Daffodil packages, with the `@daffodil/docs-compiler/daffodil-api` builder.
+ */
+export const daffDocsDaffodilApi = (options: DaffDocsSourceBase & DaffDocsApiOptions): DaffDocsSource<'@daffodil/docs-compiler/daffodil-api'> & DaffDocsApiOptions =>
+  ({ ...options, builder: '@daffodil/docs-compiler/daffodil-api' });
+
+/**
+ * Creates a source of one page per component README of an Angular component library,
+ * with the `@daffodil/docs-compiler/angular-components` builder.
+ */
+export const daffDocsAngularComponents = (
+  options: DaffDocsSourceBase & DaffDocsAngularComponentsOptions,
+): DaffDocsSource<'@daffodil/docs-compiler/angular-components'> & DaffDocsAngularComponentsOptions =>
+  ({ ...options, builder: '@daffodil/docs-compiler/angular-components' });
 
 /**
  * Types a builder.

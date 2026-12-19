@@ -4,8 +4,8 @@ import { daffDocsCapitalize } from '../nav/capitalize';
 /**
  * Returns the breadcrumbs of the folders above a doc.
  * Each folder of its section's path gets one, and then each folder below that path that holds the doc and has a title,
- * such as a group of an angular-components section.
- * A folder's label is the title that a section or a group gives it, or else its last segment, capitalized.
+ * such as a group of an angular-components source.
+ * A folder's label is the title that a tree or a group gives it, or else its last segment, capitalized.
  *
  * @param titles the titles of folders, by URL path.
  * @param sectionPath the URL path of the doc's section.
