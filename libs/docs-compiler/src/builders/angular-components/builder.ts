@@ -94,13 +94,13 @@ const FIRST_ENTRY_POINTS = [
 
 /**
  * The entry points of a library that the builder reads, relative to its source.
- * A component's entry point is `<component>/src/index.ts`, and one nested in a component's folder,
- * such as `article/mermaid/src/index.ts`, is read too. Its docs are shown on the page of the component it is nested in.
+ * A component's entry point is `<component>/src/index.ts`. One nested at any depth in a component's folder,
+ * such as `article/mermaid/src/index.ts`, is read too, and its docs are shown on the page of the component it is nested in.
  */
 export const ANGULAR_COMPONENTS_ENTRY_POINTS: ReadonlyArray<string> = [
   ...FIRST_ENTRY_POINTS,
   '*/src/index.ts',
-  '*/*/src/index.ts',
+  '*/*/**/src/index.ts',
   'src/index.ts',
 ];
 

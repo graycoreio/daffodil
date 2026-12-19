@@ -23,13 +23,18 @@ import type {
 } from '../ts/typescript';
 
 /**
+ * The folders that no entry point is listed from.
+ */
+const ENTRY_POINT_IGNORE = ['**/node_modules/**'];
+
+/**
  * Lists the entry points of a pipeline. Each glob's matches are sorted like Dgeni sorted them,
- * and a file that matches more than one glob is listed each time.
+ * and a file that matches more than one glob is listed each time. Files in `node_modules` are never listed.
  */
 export const listEntryPoints = (config: ApiPipelineConfig): Array<string> =>
   config.include.flatMap((pattern) => {
-    const matches = globSync(pattern, { cwd: config.basePath, onlyFiles: true });
-    daffDocsLogGlob({ cwd: config.basePath, patterns: [pattern], ignore: [], directories: false }, matches);
+    const matches = globSync(pattern, { cwd: config.basePath, onlyFiles: true, ignore: ENTRY_POINT_IGNORE });
+    daffDocsLogGlob({ cwd: config.basePath, patterns: [pattern], ignore: ENTRY_POINT_IGNORE, directories: false }, matches);
     return matches.sort((a, b) => a.localeCompare(b, 'en'));
   });
 
