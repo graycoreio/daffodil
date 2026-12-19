@@ -4,6 +4,7 @@ import * as path from 'node:path';
 import {
   DAFF_DOCS_FINGERPRINT_FILE,
   DAFF_DOCS_MANIFEST_FILE,
+  DAFF_DOCS_OG_IMAGES_FILE,
   DAFF_DOCS_ROUTES_FILE,
   type DaffDocsConfig,
 } from '@daffodil/docs-compiler';
@@ -51,7 +52,7 @@ export const daffDocsApplicationOptions = (
         glob: '**/*',
         input: fromWorkspace(workspaceRoot, config.outDir),
         output: docsAssetsOutput,
-        ignore: [DAFF_DOCS_MANIFEST_FILE, `${DAFF_DOCS_FINGERPRINT_FILE}*`, ...docsAssetsIgnore],
+        ignore: [DAFF_DOCS_MANIFEST_FILE, `${DAFF_DOCS_FINGERPRINT_FILE}*`, DAFF_DOCS_OG_IMAGES_FILE, ...docsAssetsIgnore],
       },
     ],
     ...!applicationOptions.outputMode && prerender

@@ -26,6 +26,7 @@ vi.mock('@daffodil/docs-compiler', () => ({
   DAFF_DOCS_ROUTES_FILE: 'docs/renderableRoutes.txt',
   DAFF_DOCS_FINGERPRINT_FILE: '.docs-compiler-fingerprint.json',
   DAFF_DOCS_MANIFEST_FILE: '.docs-compiler.json',
+  DAFF_DOCS_OG_IMAGES_FILE: '.docs-compiler-og.json',
   daffDocsLoadConfig: vi.fn(),
   daffDocsCreateCompiler: vi.fn(),
   daffDocsLogBuild: vi.fn(),
@@ -58,6 +59,7 @@ describe('daffDocsApplicationBuilder', () => {
     });
     vi.mocked(daffDocsRenderOgImages).mockImplementation(async () => {
       calls.push('og');
+      return { rendered: [], reused: 0, removed: []};
     });
     const build = vi.fn(async function* (options: ApplicationBuilderOptions): AsyncIterable<BuilderOutput> {
       calls.push('build');
@@ -82,7 +84,7 @@ describe('daffDocsApplicationBuilder', () => {
     expect(build).toHaveBeenCalledWith(
       {
         tsConfig: 'apps/site/tsconfig.app.json',
-        assets: [{ glob: '**/*', input: 'dist/docs', output: '/assets', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*', 'docs/search-index/**']}],
+        assets: [{ glob: '**/*', input: 'dist/docs', output: '/assets', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*', '.docs-compiler-og.json', 'docs/search-index/**']}],
       },
       context,
     );

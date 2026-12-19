@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+// before any other import, see the file
+// eslint-disable-next-line import/no-unassigned-import
+import './og/thread-pool';
+
 import * as path from 'node:path';
 
 import { DAFF_DOCS_ROUTES_FILE } from './config/resolve';

@@ -150,10 +150,10 @@ import { DAFF_DOCS_OG_IMAGE_DEFAULT_PATH } from '@daffodil/docs-compiler/contrac
 const image = doc.og?.image ?? DAFF_DOCS_OG_IMAGE_DEFAULT_PATH;
 ```
 
-Every page with a title gets its own image, except API pages, which use the default image.
+A build only renders the images whose text, card, fonts, or logo changed, and deletes the images of pages that are gone. It keeps track of the images in `.docs-compiler-og.json` in `outDir`. Without that file, the build empties `og` and renders every image. The images are rendered on all CPUs, unless the compiler runs in an Angular builder, which renders 4 at a time.
 
 > [!WARNING]
-> Each build replaces the `og` folder. Don't give a tree the path `/og`.
+> The compiler deletes files in `og`. Don't give a tree the path `/og`.
 
 ```ts
 import acmeCard from './docs/og-card';

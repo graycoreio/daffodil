@@ -27,6 +27,6 @@ A site has one tree, with the pages `guides/intro.md` and `guides/setup.md`. Aft
 - Don't edit the file, and don't commit it. It belongs to the `outDir`, like the docs.
 - Don't delete only this file. The compiler then no longer knows which files are its own, so the pages of docs that you remove before the next build stay. To start over, delete the whole `outDir`.
 - Give each docs config its own `outDir`. Two configs with the same one share the list, so each build deletes the files of the other.
-- The [Open Graph images](/libs/docs-compiler/guides/docs-config.md#opengraph) aren't in the list. The compiler replaces their folder, `og`, each time it renders them.
+- The [Open Graph images](/libs/docs-compiler/guides/docs-config.md#opengraph) aren't in the list. The compiler keeps track of them in `.docs-compiler-og.json`.
 
 The `outDir` also has a `.docs-compiler-fingerprint.json`. That file is for [skipping builds](/libs/docs-compiler/guides/caching.md#skipped-builds), not for deleting files.

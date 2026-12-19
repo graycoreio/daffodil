@@ -31,6 +31,7 @@ vi.mock('@daffodil/docs-compiler', () => ({
   DAFF_DOCS_ROUTES_FILE: 'docs/renderableRoutes.txt',
   DAFF_DOCS_FINGERPRINT_FILE: '.docs-compiler-fingerprint.json',
   DAFF_DOCS_MANIFEST_FILE: '.docs-compiler.json',
+  DAFF_DOCS_OG_IMAGES_FILE: '.docs-compiler-og.json',
   daffDocsLogBuild: vi.fn(),
 }));
 
@@ -247,7 +248,7 @@ describe('daffDocsDevServerBuilder', () => {
         tsConfig: 'apps/site/tsconfig.app.json',
         assets: [
           'apps/site/src/favicon.ico',
-          { glob: '**/*', input: 'dist/docs', output: '/assets', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*', 'docs/search-index/**']},
+          { glob: '**/*', input: 'dist/docs', output: '/assets', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*', '.docs-compiler-og.json', 'docs/search-index/**']},
         ],
       },
       { tsConfig: 'apps/other/tsconfig.app.json' },
