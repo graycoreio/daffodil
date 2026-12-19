@@ -11,10 +11,10 @@ import { daffDocsGetSearchEntryPath } from './search-entry-path';
 
 /**
  * The fields that daff.io needs on a component page besides the ones that the compiler writes:
- * its long description, its API docs and the examples that it shows.
+ * its long description, its API docs and the sources of the examples that it shows.
  * They are at the top level of the page, where daff.io reads them.
  */
-export type DaffodilPageFields = Partial<Pick<DaffPackageGuideDoc, 'longDescription' | 'api' | 'examples'>>;
+export type DaffodilPageFields = Partial<Pick<DaffPackageGuideDoc, 'longDescription' | 'api' | 'exampleSources'>>;
 
 /**
  * Returns the fields that daff.io adds to the page of a markdown doc. A page that isn't a component's has none.
@@ -31,7 +31,7 @@ export const pageFields = (record: DaffodilDocRecord): DaffodilPageFields => {
   return {
     longDescription: page.longDescription,
     api: page.api,
-    ...page.examples ? { examples: page.examples } : {},
+    ...page.exampleSources ? { exampleSources: page.exampleSources } : {},
   };
 };
 

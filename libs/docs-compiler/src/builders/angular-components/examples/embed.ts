@@ -8,14 +8,14 @@ import {
   sourceExampleIds,
 } from './references';
 import type { ExampleSection } from './section';
+import type { DaffDocExampleSources } from '../../../contract';
 import type { DaffDocsRecord } from '../../../model/public_api';
-import type { DaffDocsDesignExamples } from '../contract';
 
 /**
  * A component page whose contents show the source of examples, with those examples.
  */
 export interface DocWithExamples extends DaffDocsRecord {
-  examples?: DaffDocsDesignExamples;
+  exampleSources?: DaffDocExampleSources;
 }
 
 /**
@@ -47,16 +47,16 @@ export const embedExamples = (records: ReadonlyArray<DaffDocsRecord>, sections: 
     const own = sections.filter((section) => section.docs === record.collection);
     const libraries = (own.length ? own : sections)
       .map((section) => bySection.get(section.collection) ?? new Map<string, ExampleRecord>());
-    const examples: DaffDocsDesignExamples = {};
+    const exampleSources: DaffDocExampleSources = {};
     ids.forEach((id) => {
       const example = libraries.map((library) => library.get(id)).find((found) => found !== undefined);
       if (example) {
-        examples[id] = example.example;
+        exampleSources[id] = example.example;
       } else {
         missing.push(`${record.sourcePath ?? record.id} shows the example "${id}", which does not exist`);
       }
     });
-    return own.length ? <DocWithExamples>{ ...record, examples } : record;
+    return own.length ? <DocWithExamples>{ ...record, exampleSources } : record;
   });
 
   const errors = [

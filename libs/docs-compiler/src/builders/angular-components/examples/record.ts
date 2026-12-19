@@ -1,8 +1,8 @@
-import type { DaffDocsRecord } from '../../../model/public_api';
 import type {
-  DaffDocsDesignExample,
-  DaffDocsDesignExampleFile,
-} from '../contract';
+  DaffDocExampleSource,
+  DaffDocExampleSourceFile,
+} from '../../../contract';
+import type { DaffDocsRecord } from '../../../model/public_api';
 
 /**
  * The record type of one source file of an example.
@@ -24,7 +24,7 @@ export interface ExampleFileRecord extends DaffDocsRecord {
    * The name of the example that the file belongs to, which is its folder name.
    */
   example: string;
-  file: DaffDocsDesignExampleFile;
+  file: DaffDocExampleSourceFile;
 }
 
 /**
@@ -32,7 +32,7 @@ export interface ExampleFileRecord extends DaffDocsRecord {
  */
 export interface ExampleRecord extends DaffDocsRecord {
   type: typeof EXAMPLE_TYPE;
-  example: DaffDocsDesignExample;
+  example: DaffDocExampleSource;
 }
 
 export const isExampleFile = (record: DaffDocsRecord): record is ExampleFileRecord =>

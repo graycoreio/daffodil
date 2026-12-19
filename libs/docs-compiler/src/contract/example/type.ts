@@ -20,3 +20,32 @@ export interface DaffDocExample {
    */
   body: DaffDocsRenderedContent;
 }
+
+/**
+ * One source file of an example, highlighted as HTML.
+ */
+export interface DaffDocExampleSourceFile {
+  name: string;
+  content: DaffDocsRenderedContent;
+  // TODO: extract into enum
+  language: 'typescript' | 'html' | 'css' | '';
+}
+
+/**
+ * The source of a live example, which an `example` element in a page's contents shows.
+ * It has no page of its own. The pages whose contents show it embed it in their `exampleSources`.
+ */
+export interface DaffDocExampleSource {
+  /**
+   * The id of the example, which is the name of its folder and the `name` attribute of its `example` element.
+   */
+  id: string;
+  name: string;
+  element: string;
+  files: Array<DaffDocExampleSourceFile>;
+}
+
+/**
+ * The sources of the examples that a page shows, by id.
+ */
+export type DaffDocExampleSources = Record<string, DaffDocExampleSource>;

@@ -1,4 +1,4 @@
-import type { DaffDocsDesignExampleFile } from '../contract';
+import type { DaffDocExampleSourceFile } from '../../../contract';
 
 /**
  * Matches the path of an example file relative to its library, such as
@@ -18,7 +18,7 @@ export const exampleName = (relativePath: string): string | undefined =>
  * Returns the language that daff.io highlights a file in, from its extension.
  * Styles are shown as CSS. Any other kind of file has no language.
  */
-export const exampleFileLanguage = (fileName: string): DaffDocsDesignExampleFile['language'] => {
+export const exampleFileLanguage = (fileName: string): DaffDocExampleSourceFile['language'] => {
   switch (fileName.slice(fileName.lastIndexOf('.') + 1)) {
     case 'ts':
       return 'typescript';
