@@ -24,7 +24,7 @@ describe('pageFields', () => {
       title: 'Button',
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
-      section: 'design',
+      sourceName: 'design',
       kind: DaffDocKind.COMPONENT,
       contents: '<p>Hi</p>',
       tableOfContents: [{ content: 'Button', slug: 'button', lvl: 1 }],
@@ -48,14 +48,14 @@ describe('pageFields', () => {
       title: '@daffodil/cart',
       path: '/docs/packages/cart',
       sourcePath: '/libs/cart/README.md',
-      section: 'packages',
+      sourceName: 'packages',
       kind: DaffDocKind.PACKAGE,
       tableOfContents: [],
       longDescription: 'Carts.',
     })).toEqual({ kind: 'PACKAGE' });
   });
 
-  it('should write no kind for a page of a section without one', () => {
+  it('should write no kind for a page of a source without one', () => {
     const fields = pageFields({
       collection: '/handbook',
       type: 'article',
@@ -63,7 +63,7 @@ describe('pageFields', () => {
       title: 'Intro',
       path: '/handbook/intro',
       sourcePath: '/content/handbook/intro.md',
-      section: '/handbook',
+      sourceName: '/handbook',
       tableOfContents: [],
     });
 
@@ -78,7 +78,7 @@ describe('pageFields', () => {
       title: 'Button',
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
-      section: 'design',
+      sourceName: 'design',
       kind: DaffDocKind.COMPONENT,
       tableOfContents: [],
       longDescription: 'Buttons.',
@@ -105,7 +105,7 @@ describe('searchIndexEntry', () => {
       id: 'cart',
       title: '@daffodil/cart',
       path: '/docs/packages/cart',
-      section: 'packages',
+      sourceName: 'packages',
       kind: DaffDocKind.PACKAGE,
       contents: '<p>Cart</p>',
       tableOfContents: [],
@@ -122,7 +122,7 @@ describe('searchIndexEntry', () => {
       id: 'components/button',
       title: 'Button',
       path: '/docs/design/components/button',
-      section: 'design',
+      sourceName: 'design',
       kind: DaffDocKind.COMPONENT,
       contents: '<p>Buttons</p>',
       tableOfContents: [],
@@ -149,7 +149,7 @@ describe('searchIndexPath', () => {
       id: 'README',
       title: '@daffodil/design',
       path: '/docs/design/README',
-      section: 'design',
+      sourceName: 'design',
       kind: DaffDocKind.PACKAGE,
       tableOfContents: [],
     })).toEqual('docs/search-index/design/r_e_a_d_m_e_.json');

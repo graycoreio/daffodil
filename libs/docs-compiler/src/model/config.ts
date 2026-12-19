@@ -47,8 +47,8 @@ export interface DaffDocsCollection<Fields extends object = object> {
 export type DaffDocsDeadLinkPolicy = 'error' | 'warn' | 'ignore';
 
 /**
- * What the compiler runs: the collections and plugins that the builders of every section returned.
- * {@link daffDocsLoadConfig} makes it from a docs config. A site writes sections, and not this.
+ * What the compiler runs: the collections and plugins that the builders of every source returned.
+ * {@link daffDocsLoadConfig} makes it from a docs config. A site writes trees, and not this.
  */
 export interface DaffDocsConfig {
   /**

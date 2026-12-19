@@ -3,23 +3,23 @@ import { daffDocsCapitalize } from '../nav/capitalize';
 
 /**
  * Returns the breadcrumbs of the folders above a doc.
- * Each folder of its section's path gets one, and then each folder below that path that holds the doc and has a title,
- * such as a group of an angular-components section.
- * A folder's label is the title that a section or a group gives it, or else its last segment, capitalized.
+ * Each folder of its tree's path gets one, and then each folder below that path that holds the doc and has a title,
+ * such as a group of an angular-components source.
+ * A folder's label is the title that a tree or a group gives it, or else its last segment, capitalized.
  *
  * @param titles the titles of folders, by URL path.
- * @param sectionPath the URL path of the doc's section.
+ * @param treePath the URL path of the doc's tree.
  * @param docPath the URL path of the doc.
  */
-export const folderBreadcrumbs = (titles: ReadonlyMap<string, string>, sectionPath: string, docPath: string): Array<DaffDocsBreadcrumb> => {
-  const segments = sectionPath.split('/').filter(Boolean);
+export const folderBreadcrumbs = (titles: ReadonlyMap<string, string>, treePath: string, docPath: string): Array<DaffDocsBreadcrumb> => {
+  const segments = treePath.split('/').filter(Boolean);
   return [
     ...segments.map((segment, i) => {
       const path = `/${segments.slice(0, i + 1).join('/')}`;
       return { label: titles.get(path) ?? daffDocsCapitalize(segment), path };
     }),
     ...Array.from(titles)
-      .filter(([path]) => path.startsWith(`${sectionPath}/`) && docPath.startsWith(`${path}/`))
+      .filter(([path]) => path.startsWith(`${treePath}/`) && docPath.startsWith(`${path}/`))
       .sort(([a], [b]) => a.length - b.length)
       .map(([path, label]) => ({ label, path })),
   ];

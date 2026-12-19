@@ -14,6 +14,16 @@ import { DaffDocsWatcher } from './watch';
 import { daffDocsCreateCompiler } from '../pipeline/compile';
 import type { DaffDocsBuildResult } from '../pipeline/compile';
 
+/**
+ * The import of a builder of the compiler as `builder`, by the folder of the builder, for a config that a test writes.
+ * A builder that loads as CommonJS, as it does when the CLI runs with tsx, has its exports in `default`.
+ */
+const importBuilder = (name: 'markdown' | 'typescript-api'): string => {
+  const exported = name === 'markdown' ? 'daffDocsMarkdownBuilder' : 'daffDocsTypeScriptApiBuilder';
+  const file = JSON.stringify(new URL(`../builders/${name}/builder.ts`, import.meta.url).href);
+  return `import * as module from ${file};\nconst builder = module.${exported} ?? module.default.${exported};\n`;
+};
+
 type WatchEvent = { type: 'build'; result: DaffDocsBuildResult } | { type: 'error'; error: unknown };
 
 describe('compiler.watch', () => {
@@ -256,7 +266,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/state.md'), '# State\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        importBuilder('markdown') + `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder, source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       await daffDocsCreateCompiler(config).build();
@@ -278,7 +288,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/drivers.md'), '# Drivers\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        importBuilder('markdown') + `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder, source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       await daffDocsCreateCompiler(config).build();
@@ -299,7 +309,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/drivers.md'), '# Drivers\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        importBuilder('markdown') + `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder, source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       await daffDocsCreateCompiler(config).build();
@@ -318,7 +328,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/state.md'), '# State\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        importBuilder('markdown') + `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder, source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       let served: () => void = () => undefined;
@@ -341,7 +351,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/drivers.md'), '# Drivers\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        importBuilder('markdown') + `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder, source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
 

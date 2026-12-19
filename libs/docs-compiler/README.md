@@ -6,7 +6,7 @@ This is a private package for contributors to the Daffodil docs.
 
 ## Overview
 
-To learn what sections, builders, and plugins are and how they fit together, start with the [architecture guide](/libs/docs-compiler/guides/architecture.md). To set up your docs, read the [docs config guide](/libs/docs-compiler/guides/docs-config.md). To learn what each stage of a build does, read [Build stages](/libs/docs-compiler/guides/build-stages.md). To write a plugin, read [Plugin hooks](/libs/docs-compiler/guides/plugin-hooks.md).
+To learn what trees, sources, builders, and plugins are and how they fit together, start with the [architecture guide](/libs/docs-compiler/guides/architecture.md). To set up your docs, read the [docs config guide](/libs/docs-compiler/guides/docs-config.md). To learn what each stage of a build does, read [Build stages](/libs/docs-compiler/guides/build-stages.md). To write a plugin, read [Plugin hooks](/libs/docs-compiler/guides/plugin-hooks.md).
 
 A build has three stages:
 
@@ -18,24 +18,22 @@ The compiler skips the build if nothing changed, and reuses its work between the
 
 ## Docs config
 
-A docs config lists the sections of your docs. Each section names a builder, which reads the section's sources and writes its docs:
+A docs config lists the trees of your docs. A tree is the docs served at one URL path, with one navigation. One or more sources fill it, and the builder of each source reads it and writes its docs:
 
 ```ts
-import { defineDocsConfig } from '@daffodil/docs-compiler';
+import { daffDocsMarkdown, daffDocsTree, daffDocsTypeScriptApi, defineDocsConfig } from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
-  sections: [
-    {
-      builder: '@daffodil/docs-compiler/markdown',
-      source: 'docs/guides',
+  trees: [
+    daffDocsTree({
       path: '/docs/guides',
-    },
-    {
-      builder: '@daffodil/docs-compiler/typescript-api',
-      source: 'libs/*',
+      sources: [daffDocsMarkdown({ source: 'docs/guides' })],
+    }),
+    daffDocsTree({
       path: '/docs/api',
-    },
+      sources: [daffDocsTypeScriptApi({ source: 'libs/*' })],
+    }),
   ],
 });
 ```
@@ -72,7 +70,7 @@ Links with a scheme, like `https:` or `mailto:`, and protocol-relative links sta
 
 Links in the JSDoc of the API docs, such as `[the guide](/libs/cart/guides/drivers.md)`, resolve the same way. The API docs are rendered before the other docs, so a link to a page that isn't an API doc is resolved after the link stage, and a dead one is listed with the TypeScript file that has it.
 
-A `{@link}` in JSDoc to a symbol that no section has is also a dead link. It isn't kept as written: only its text stays.
+A `{@link}` in JSDoc to a symbol that no source has is also a dead link. It isn't kept as written: only its text stays.
 
 > [!WARNING]
 > Links in files that come from another site can lead there instead. Refer to [`linkBases`](/libs/docs-compiler/guides/docs-config.md#linkbases).
@@ -135,35 +133,26 @@ daff-docs-compiler watch
 - `build` builds the docs once. If the config has [`openGraph`](/libs/docs-compiler/guides/docs-config.md#opengraph), it also renders the images.
 - `watch` builds the docs again each time a source file changes. Refer to [Watch mode](/libs/docs-compiler/guides/watch.md).
 
-| Option             | Description                                                                               |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| `--config <file>`  | The config file. Defaults to `docs.config.ts` or `docs.config.json` in the current folder |
-| `--out-dir <dir>`  | Where to write the docs, instead of the `outDir` of the config                            |
-| `--force`          | Build even if [nothing changed](/libs/docs-compiler/guides/caching.md#skipped-builds)     |
-| `--skip-og-images` | Don't render the Open Graph images. Only for `build`                                      |
+| Option             | Description                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `--config <file>`  | The config file. Defaults to `docs.config.ts` or `docs.config.js` in the current folder |
+| `--out-dir <dir>`  | Where to write the docs, instead of the `outDir` of the config                          |
+| `--force`          | Build even if [nothing changed](/libs/docs-compiler/guides/caching.md#skipped-builds)   |
+| `--skip-og-images` | Don't render the Open Graph images. Only for `build`                                    |
 
 ### Config files
 
-The config is a TypeScript or a JSON file. Use TypeScript if you want type checking, or if an option is a function.
+The config is a TypeScript or a JavaScript file that default-exports the config. Use TypeScript if you want type checking.
 
 `docs.config.ts`:
 
 ```ts
-import { defineDocsConfig } from '@daffodil/docs-compiler';
+import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs',
-  sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/docs/guides' }],
+  trees: [daffDocsTree({ path: '/docs/guides', sources: [daffDocsMarkdown({ source: 'docs/guides' })] })],
 });
-```
-
-`docs.config.json`:
-
-```json
-{
-  "outDir": "dist/docs",
-  "sections": [{ "builder": "@daffodil/docs-compiler/markdown", "source": "docs/guides", "path": "/docs/guides" }]
-}
 ```
 
 JavaScript works too, in `docs.config.mjs` or `docs.config.js`. You don't need to compile a TypeScript config or builder first.

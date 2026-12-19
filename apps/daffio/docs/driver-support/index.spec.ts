@@ -14,7 +14,7 @@ const root = fileURLToPath(new URL('../../../../', import.meta.url));
  */
 const emitDriverSupport = () => {
   const result = driverSupportBuilder.setup(
-    { builder: './docs/driver-support', source: 'libs/*', path: '/docs/driver-support.json' },
+    { source: 'libs/*', path: '/docs/driver-support.json' },
     { root, outputFolder: 'docs/driver-support.json', name: '/docs/driver-support.json', shared: (_, create) => create() },
   );
   return (result.plugins ?? []).flatMap((plugin) => plugin.emit?.(<never>{}, <never>{ root }) ?? []);

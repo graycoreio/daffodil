@@ -1,24 +1,18 @@
 import * as fs from 'node:fs';
-import { createRequire } from 'node:module';
 import * as path from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 import type {
   DaffDocsBuilder,
   DaffDocsBuilderContext,
   DaffDocsBuilderNav,
   DaffDocsBuilderResult,
-  DaffDocsSiteConfig,
-} from './section';
-import { daffDocsWithTypeScript } from './typescript';
+} from './builder';
+import type { DaffDocsSiteConfig } from './site';
+import type { DaffDocsSource } from './source';
 import type {
   DaffDocsConfig,
   DaffDocsPlugin,
 } from '../model/public_api';
-import type {
-  DaffDocsOpenGraphOptions,
-  DaffOgImageTemplate,
-} from '../og/type';
 import { daffDocsIndexPaths } from '../plugins/index-paths';
 import { daffDocsLinkBases } from '../plugins/link-bases';
 import {
@@ -33,20 +27,7 @@ import {
 } from '../shared/serialize';
 
 /**
- * The built-in builders, by the name a config uses for them.
- * They are imported from the compiler itself, so they work from the sources, from a build and when installed.
- */
-const BUILT_IN_BUILDERS: Record<string, () => Promise<{ default: DaffDocsBuilder<any> }>> = {
-  '@daffodil/docs-compiler/markdown': () => import('../builders/markdown/index'),
-  '@daffodil/docs-compiler/packages': () => import('../builders/packages/index'),
-  '@daffodil/docs-compiler/typescript-api': () => import('../builders/typescript-api/index'),
-  '@daffodil/docs-compiler/angular-api': () => import('../builders/angular-api/index'),
-  '@daffodil/docs-compiler/daffodil-api': () => import('../builders/daffodil-api/index'),
-  '@daffodil/docs-compiler/angular-components': () => import('../builders/angular-components/index'),
-};
-
-/**
- * The default file that the routes of every section are written to, relative to the `outDir` of the config.
+ * The default file that the routes of every page are written to, relative to the `outDir` of the config.
  * It lists the URL path of every page, one per line. The `routesFile` option of a config changes it.
  */
 export const DAFF_DOCS_ROUTES_FILE = 'docs/renderableRoutes.txt';
@@ -70,59 +51,8 @@ export const daffDocsFindRoot = (from: string): string => {
 };
 
 /**
- * Returns the default export of a module.
- */
-const defaultExport = (module: any): unknown =>
-  // a CommonJS module that sets `exports.default` is wrapped in another `default`
-  module.default?.default ?? module.default;
-
-/**
- * Imports the default export of a module that a config names: a path that starts with `.`,
- * relative to the config file, or a module, resolved from the folder of the config file.
- * The module can be TypeScript.
- */
-const importDefault = async (name: string, configFile: string): Promise<unknown> =>
-  daffDocsWithTypeScript(configFile, async () =>
-    defaultExport(await import(pathToFileURL(createRequire(configFile).resolve(name)).href)));
-
-/**
- * Loads the card template that the `openGraph` options name, if they name one.
- *
- * @param configFile the absolute path of the config file, which relative names and modules are resolved from.
- */
-export const daffDocsResolveOpenGraph = async (options: DaffDocsOpenGraphOptions, configFile: string): Promise<DaffDocsOpenGraphOptions> => {
-  if (typeof options.card !== 'string') {
-    return options;
-  }
-  const card = await importDefault(options.card, configFile);
-  if (typeof card !== 'function') {
-    throw new Error(`The card ${options.card} has no default export that is a function`);
-  }
-  return { ...options, card: <DaffOgImageTemplate>card };
-};
-
-/**
- * Loads the builder that a section names.
- *
- * @param configFile the absolute path of the config file, which relative names and modules are resolved from.
- */
-export const daffDocsResolveBuilder = async (builder: string | DaffDocsBuilder<any>, configFile: string): Promise<DaffDocsBuilder<any>> => {
-  if (typeof builder !== 'string') {
-    return builder;
-  }
-  const builtIn = BUILT_IN_BUILDERS[builder];
-  const resolved = builtIn
-    ? defaultExport(await builtIn())
-    : await importDefault(builder, configFile);
-  if (!isBuilder(resolved)) {
-    throw new Error(`The builder ${builder} has no default export with a setup function`);
-  }
-  return resolved;
-};
-
-/**
- * Merges the navigation indexes of the sections that share a path into one.
- * It lists the roots of all of them first, then their records, each mapped by the `item` of its own section.
+ * Merges what the sources of a tree add to its navigation index into one index.
+ * It lists the roots of all of them first, then their records, each mapped by the `item` of its own source.
  */
 const mergeNavs = (navs: ReadonlyArray<DaffDocsBuilderNav>, output: string): DaffDocsNavIndexOptions => {
   if (navs.length === 1) {
@@ -140,7 +70,12 @@ const mergeNavs = (navs: ReadonlyArray<DaffDocsBuilderNav>, output: string): Daf
 };
 
 /**
- * Resolves a config made of sections like {@link daffDocsResolveConfig}, and also returns the builder of each section.
+ * The folder in the output that a tree or output is written to, its path without the leading slash.
+ */
+const pathFolder = (urlPath: string): string => urlPath.replace(/^\/+/, '');
+
+/**
+ * Resolves a config made of trees like {@link daffDocsResolveConfig}, and also returns the builder of each source.
  */
 export const daffDocsResolveConfigWithBuilders = async (
   config: DaffDocsSiteConfig,
@@ -156,39 +91,62 @@ export const daffDocsResolveConfigWithBuilders = async (
     return <T>shared.get(key);
   };
 
-  const results: Array<DaffDocsBuilderResult> = [];
-  const outputFolders: Array<string> = [];
-  const builders: Array<DaffDocsBuilder<any>> = [];
-  for (const section of config.sections) {
-    const builder = await daffDocsResolveBuilder(section.builder, configFile);
-    builders.push(builder);
-    const outputFolder = section.path.replace(/^\/+/, '');
-    const earlier = outputFolders.filter((folder) => folder === outputFolder).length;
-    const name = earlier ? `${section.path}#${earlier + 1}` : section.path;
-    const context: DaffDocsBuilderContext = { root, outputFolder, name, shared: sharedValue };
-    results.push(builder.setup(section, context));
-    outputFolders.push(outputFolder);
+  const outputs = config.outputs ?? [];
+  const paths = new Set<string>();
+  for (const urlPath of [...config.trees.map((tree) => tree.path), ...outputs.map((output) => output.path)]) {
+    if (paths.has(pathFolder(urlPath))) {
+      throw new Error(`Two trees or outputs have the path ${urlPath}. Put the sources of a tree in its sources.`);
+    }
+    paths.add(pathFolder(urlPath));
   }
 
-  const appPages = Object.entries(config.appPages ?? {}).map(([sectionPath, pages]) => {
-    const folder = sectionPath.replace(/^\/+/, '');
-    if (!results.some((result, i) => outputFolders[i] === folder && result.nav)) {
-      throw new Error(`The app pages of ${sectionPath} have no navigation index to be listed in: no section at that path has one`);
+  const builders: Array<DaffDocsBuilder<any>> = [];
+  const setup = async (
+    { builder, ...source }: DaffDocsSource,
+    urlPath: string,
+    title: string | undefined,
+    index: number,
+  ): Promise<DaffDocsBuilderResult> => {
+    if (!isBuilder(builder)) {
+      throw new Error(`The builder of a source of ${urlPath} has no setup function. Import the builder, or create the source with its function, such as daffDocsMarkdown.`);
     }
-    return { folder, pages };
-  });
+    builders.push(builder);
+    const context: DaffDocsBuilderContext = {
+      root,
+      outputFolder: pathFolder(urlPath),
+      name: index ? `${urlPath}#${index + 1}` : urlPath,
+      shared: sharedValue,
+    };
+    return builder.setup({ ...source, path: urlPath, ...title ? { title } : {}}, context);
+  };
+
+  const results: Array<DaffDocsBuilderResult> = [];
+  const navIndexes: Array<DaffDocsPlugin> = [];
+  for (const tree of config.trees) {
+    const treeResults: Array<DaffDocsBuilderResult> = [];
+    for (const [index, source] of tree.sources.entries()) {
+      treeResults.push(await setup(source, tree.path, tree.title, index));
+    }
+    results.push(...treeResults);
+    const navs = treeResults.map((result) => result.nav).filter((nav) => nav !== undefined);
+    if (tree.pages?.length && !navs.length) {
+      throw new Error(`The pages of the tree ${tree.path} have no navigation index to be listed in: none of its sources has one`);
+    }
+    if (navs.length) {
+      const folder = pathFolder(tree.path);
+      navIndexes.push(daffDocsNavIndex(mergeNavs(tree.pages?.length ? [...navs, { collections: [], roots: tree.pages }] : navs, `${folder}/index.json`)));
+    }
+  }
+  for (const output of outputs) {
+    const { path: urlPath, ...source } = output;
+    const result = await setup(<DaffDocsSource>source, urlPath, undefined, 0);
+    if (result.nav) {
+      throw new Error(`The output ${urlPath} has a navigation index. Put its source in a tree.`);
+    }
+    results.push(result);
+  }
 
   const plugins = Array.from(new Set(results.flatMap((result) => result.plugins ?? [])));
-  const navIndexes: Array<DaffDocsPlugin> = Array.from(new Set(outputFolders)).flatMap((folder) => {
-    const navs = results
-      .filter((result, i) => outputFolders[i] === folder && result.nav)
-      .map((result) => <DaffDocsBuilderNav>result.nav);
-    const roots = appPages.filter((entry) => entry.folder === folder).flatMap((entry) => entry.pages);
-    return navs.length
-      ? [daffDocsNavIndex(mergeNavs(roots.length ? [...navs, { collections: [], roots }] : navs, `${folder}/index.json`))]
-      : [];
-  });
-
   const routesFile = config.routesFile ?? DAFF_DOCS_ROUTES_FILE;
 
   const resolved: DaffDocsConfig = {
@@ -196,7 +154,7 @@ export const daffDocsResolveConfigWithBuilders = async (
     outDir: config.outDir,
     routesFile,
     deadLinks: config.deadLinks ?? 'warn',
-    ...(config.openGraph ? { openGraph: await daffDocsResolveOpenGraph(config.openGraph, configFile) } : {}),
+    ...(config.openGraph ? { openGraph: config.openGraph } : {}),
     collections: results.flatMap((result) => result.collections ?? []),
     plugins: [
       ...plugins,
@@ -207,9 +165,10 @@ export const daffDocsResolveConfigWithBuilders = async (
         extra: () => results.flatMap((result) => result.routes?.() ?? []),
       }),
       daffDocsIndexPaths([
-        ...config.sections.map((section) => section.path),
+        ...config.trees.map((tree) => tree.path),
+        ...outputs.map((output) => output.path),
         ...results.flatMap((result) => result.nav?.roots ?? []).map((item) => item.path).filter((item) => item !== undefined),
-        ...appPages.flatMap((entry) => entry.pages).map((page) => page.path),
+        ...config.trees.flatMap((tree) => tree.pages ?? []).map((page) => page.path),
       ]),
       ...config.linkBases?.length ? [daffDocsLinkBases(config.linkBases)] : [],
     ],
@@ -218,17 +177,17 @@ export const daffDocsResolveConfigWithBuilders = async (
 };
 
 /**
- * Turns a config made of sections into the config that the compiler runs.
+ * Turns a config made of trees into the config that the compiler runs.
  *
- * Each section's builder adds its collections and plugins, in the order of the sections.
- * A plugin that more than one section adds is added once.
- * The compiler then adds what spans the sections: a navigation index for each section path that has one,
+ * The builder of each source adds its collections and plugins, in the order of the trees and their sources, then of the outputs.
+ * A plugin that more than one source adds is added once.
+ * The compiler then adds what spans the sources: a navigation index for each tree that has one,
+ * which lists the items of all of its sources and its `pages`,
  * the search index in `docs/search-index`, and the routes file, `routesFile` or {@link DAFF_DOCS_ROUTES_FILE}.
- * Links to the path of a section, or of a folder that a section lists in its navigation, like a group of an
- * `angular-components` section, resolve, since the site serves an index there. So do links to the `appPages` of the config,
- * which are listed in the navigation index of the section whose path is their key.
+ * Links to the path of a tree or output, or of a folder that a source lists in its tree's navigation, like a group of an
+ * `angular-components` source, resolve, since the site serves an index there. So do links to the `pages` of a tree.
  *
- * @param configFile the absolute path of the config file, which builders and the default root are resolved from.
+ * @param configFile the absolute path of the config file, which the default root is resolved from.
  */
 export const daffDocsResolveConfig = async (config: DaffDocsSiteConfig, configFile: string): Promise<DaffDocsConfig> =>
   (await daffDocsResolveConfigWithBuilders(config, configFile)).config;

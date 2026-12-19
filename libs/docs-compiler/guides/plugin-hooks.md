@@ -17,7 +17,7 @@ A plugin changes what happens to docs during a build. It is an object with a `na
 
 ## Examples
 
-Each example is a whole plugin. To use one, return it from a [builder](/libs/docs-compiler/guides/write-a-builder.md) of your own, and list the builder as a section of your docs config. This builder reads the `.txt` files of its section, and returns the plugin of the [`extractors`](#extractors) example:
+Each example is a whole plugin. To use one, return it from a [builder](/libs/docs-compiler/guides/write-a-builder.md) of your own, and give the builder to a source of your docs config with `daffDocsSource`. This builder reads the `.txt` files of its source, and returns the plugin of the [`extractors`](#extractors) example:
 
 ```ts
 import type { DaffDocsBuilder } from '@daffodil/docs-compiler';
@@ -26,8 +26,8 @@ import { textPages } from './text-pages';
 
 const textBuilder: DaffDocsBuilder = {
   name: 'text',
-  setup: (section, context) => ({
-    collections: [{ name: context.name, base: <string>section.source, include: ['**/*.txt'] }],
+  setup: (input, context) => ({
+    collections: [{ name: context.name, base: <string>input.source, include: ['**/*.txt'] }],
     plugins: [textPages],
   }),
 };
@@ -35,7 +35,7 @@ const textBuilder: DaffDocsBuilder = {
 export default textBuilder;
 ```
 
-A plugin gets the records of every section, not only of the section that added it. To change the records of one section, check `record.collection`. For a `markdown` or `angular-components` section, it is the section's path, such as `/docs/guides`. For a `packages` section, the folder of the packages follows, such as `/docs/packages:libs`.
+A plugin gets the records of every source, not only of the source that added it. To change the records of one source, check `record.collection`. For a `markdown` or `angular-components` source, it is the name of the source: the path of its tree, such as `/docs/guides`, followed by `#2`, `#3`, and so on for the later sources of the same tree. For a `packages` source, the folder of the packages follows, such as `/docs/packages:libs`.
 
 ### `setup`
 
@@ -82,7 +82,7 @@ export const textPages: DaffDocsPlugin = {
         return [
           {
             collection: file.collection,
-            section: file.collection,
+            sourceName: file.collection,
             type: file.type,
             id,
             title,
@@ -102,7 +102,7 @@ export const textPages: DaffDocsPlugin = {
 
 The `aliases` are the link targets that lead to the page. Without them, a link to the `.txt` file is a dead link.
 
-Every page needs a `section`, a `path`, and a `tableOfContents`, because the search index reads them. The build fails without one of them.
+Every page needs a `sourceName`, a `path`, and a `tableOfContents`. The breadcrumbs of a page are found by its `sourceName`, the name of the source that it belongs to, and the search index reads the `path` and the `tableOfContents`. The build fails without one of them.
 
 ### `transform`
 

@@ -12,7 +12,7 @@ import {
 } from './transforms';
 
 describe('transformGuide', () => {
-  it('should place a guide in its section with an id without a leading slash', () => {
+  it('should place a guide in its tree with an id without a leading slash', () => {
     const transform = transformGuide({ name: 'guides', path: '/docs/guides', kind: DaffDocKind.GUIDE });
 
     const record = transform({
@@ -35,7 +35,7 @@ describe('transformGuide', () => {
       outputPath: 'docs/guides/essentials/drivers.json',
       sourcePath: '/docs/guides/essentials/drivers.md',
       relativePath: 'essentials/drivers.md',
-      section: 'guides',
+      sourceName: 'guides',
       kind: 'GUIDE',
     });
   });
@@ -66,7 +66,7 @@ describe('transformGuide', () => {
 });
 
 describe('transformGuide without a kind', () => {
-  it('should place a guide of any folder at the section path, with no kind', () => {
+  it('should place a guide of any folder at the path of its tree, with no kind', () => {
     const transform = transformGuide({ name: '/handbook', path: '/handbook' });
 
     const record = transform({
@@ -78,7 +78,7 @@ describe('transformGuide without a kind', () => {
       relativePath: 'setup/install.md',
     });
 
-    expect(record).toEqual(expect.objectContaining({ id: 'setup/install', path: '/handbook/setup/install', section: '/handbook' }));
+    expect(record).toEqual(expect.objectContaining({ id: 'setup/install', path: '/handbook/setup/install', sourceName: '/handbook' }));
     expect(record.kind).toBeUndefined();
   });
 });

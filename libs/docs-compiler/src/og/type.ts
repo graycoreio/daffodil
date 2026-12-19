@@ -95,9 +95,7 @@ export interface DaffDocsOpenGraphOptions {
    */
   logo?: string;
   /**
-   * The card template, or the module that default-exports it.
-   * A name that starts with `.` is relative to the config file.
-   * Defaults to a plain card with the context and the title.
+   * The card template. Defaults to a plain card with the context and the title.
    */
-  card?: string | DaffOgImageTemplate;
+  card?: DaffOgImageTemplate;
 }

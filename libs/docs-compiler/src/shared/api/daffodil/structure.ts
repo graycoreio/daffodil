@@ -40,7 +40,7 @@ const truncateLabel = (label: string, parent: string | undefined): string => lab
 const getParents = (doc: ApiDoc): Array<ApiDoc> => doc.parent ? [...getParents(doc.parent), doc.parent] : [];
 
 /**
- * Returns the breadcrumbs of an API doc: the folders of its section, then its packages.
+ * Returns the breadcrumbs of an API doc: the folders of its tree, then its packages.
  */
 const getBreadcrumbs = (doc: ApiDoc, folders: ReadonlyArray<Breadcrumb>): Array<Breadcrumb> => {
   const breadcrumbs: Array<Breadcrumb> = [...folders];

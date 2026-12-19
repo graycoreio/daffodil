@@ -38,9 +38,6 @@ export async function daffDocsRenderOgImages(
   outDir: string,
   routesFile: string,
 ): Promise<void> {
-  if (typeof options.card === 'string') {
-    throw new Error(`The card ${options.card} was not loaded. Load the config with daffDocsLoadConfig.`);
-  }
   const template: DaffOgImageTemplate = options.card ?? daffDocsOgDefaultTemplate;
   const render = createOgImageRenderer({ root, fonts: options.fonts, logo: options.logo, template });
   const cards: Array<[string, DaffOgImageCard]> = [

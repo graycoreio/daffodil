@@ -4,10 +4,21 @@
 
 ## Example
 
+Create a source of this builder with `daffDocsDaffodilApi`:
+
 ```ts
-sections: [
-  { builder: '@daffodil/docs-compiler/daffodil-api', source: ['libs/*', '!libs/design'], path: '/docs/api', title: 'API' },
-],
+import { daffDocsDaffodilApi, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/api',
+      title: 'API',
+      sources: [daffDocsDaffodilApi({ source: ['libs/*', '!libs/design'] })],
+    }),
+  ],
+});
 ```
 
 ## Roles
@@ -29,9 +40,9 @@ Other symbols have the [roles of Angular](/libs/docs-compiler/guides/builders/an
 
 ## Options
 
-| Option                                                                      | Type                    | Default                                 | Description                                                                     |
-| --------------------------------------------------------------------------- | ----------------------- | --------------------------------------- | ------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source)                | `string` or `string[]`  | Required                                | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
-| [`path`](/libs/docs-compiler/guides/docs-config.md#path)                    | `string`                | Required                                | The URL path of the section.                                                    |
-| [`title`](/libs/docs-compiler/guides/docs-config.md#title)                  | `string`                | The last segment of `path`, capitalized | The label of the section's breadcrumb.                                          |
-| [`roles`](/libs/docs-compiler/guides/builders/typescript-api.md#add-a-role) | `DaffDocsApiRoleRule[]` | None                                    | Roles of your own, tried before those of the builder.                           |
+| Option                                                                      | Type                    | Default  | Description                                                                     |
+| --------------------------------------------------------------------------- | ----------------------- | -------- | ------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source)                | `string` or `string[]`  | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
+| [`roles`](/libs/docs-compiler/guides/builders/typescript-api.md#add-a-role) | `DaffDocsApiRoleRule[]` | None     | Roles of your own, tried before those of the builder.                           |
+
+The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

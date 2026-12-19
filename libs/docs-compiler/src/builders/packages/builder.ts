@@ -1,4 +1,4 @@
-import type { DaffDocsBuilder } from '../../config/section';
+import type { DaffDocsBuilder } from '../../config/builder';
 import type {
   DaffDocKind ,
   DaffArticleDoc,
@@ -17,11 +17,11 @@ import { pageFields } from '../../shared/serialize';
 import { transformPackageDoc } from '../../shared/transforms';
 
 /**
- * The options of a packages section.
+ * The options of a packages source.
  */
 export interface DaffDocsPackagesOptions {
   /**
-   * The `kind` of the section's pages, which a site can use to tell its sections apart. Left out, the pages have none.
+   * The `kind` of the source's pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
    */
   kind?: `${DaffDocKind}`;
 }
@@ -37,9 +37,9 @@ export interface DaffDocsPackagesOptions {
 export const daffDocsPackagesBuilder: DaffDocsBuilder<DaffDocsPackagesOptions, DaffArticleDoc | DaffDocsNavIndex> = {
   name: 'packages',
   cacheable: true,
-  setup: (section, context) => {
-    const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(section.source, context.root));
-    const docsSection = { name: context.name, path: section.path, kind: <DaffDocKind | undefined>section.kind };
+  setup: (input, context) => {
+    const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(input.source, context.root));
+    const docsSource = { name: context.name, path: input.path, kind: <DaffDocKind | undefined>input.kind };
 
     const collections = Array.from(groups, ([base, packages]): DaffDocsCollection => {
       const scopes = new Map(packages.map((pkg) => [pkg.name, daffDocsPackageScope(pkg.packageJson?.name)]));
@@ -54,17 +54,17 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<DaffDocsPackagesOptions, D
           `${folders}/guides/**/index.json`,
         ],
         exclude: ['**/node_modules/**'],
-        transform: transformPackageDoc(docsSection, (folder) => [scopes.get(folder), folder].filter(Boolean).join('/')),
+        transform: transformPackageDoc(docsSource, (folder) => [scopes.get(folder), folder].filter(Boolean).join('/')),
         fields: pageFields,
       };
     });
     const names = collections.map((collection) => collection.name);
     if (!collections.length) {
-      throw new Error(`The section ${section.path} found no packages that aren't private in its source, ${[section.source].flat().join(', ')}`);
+      throw new Error(`The source of ${input.path} found no packages that aren't private in its source, ${[input.source].flat().join(', ')}`);
     }
 
     const crumbs = context.shared('breadcrumbs', breadcrumbs);
-    crumbs.addSection(context.name, section.path, section.title);
+    crumbs.addSource(context.name, input.path, input.title);
 
     return {
       collections,

@@ -639,7 +639,7 @@ describe('validateRoutes', () => {
 
 describe('classifyOutputFile', () => {
   const layout: OutputLayout = {
-    sections: [
+    folders: [
       { path: '/docs/guides', output: 'pages' },
       { path: '/docs/design', output: 'pages' },
       { path: '/docs/design', output: 'pages' },
@@ -651,7 +651,7 @@ describe('classifyOutputFile', () => {
     routesFile: 'docs/renderableRoutes.txt',
   };
 
-  it('should classify each kind of output file by the section that holds it', () => {
+  it('should classify each kind of output file by the folder that holds it', () => {
     expect(classifyOutputFile('docs/renderableRoutes.txt', layout)).toEqual('routes');
     expect(classifyOutputFile('docs/guides/index.json', layout)).toEqual('nav-index');
     expect(classifyOutputFile('docs/design/index.json', layout)).toEqual('nav-index');
@@ -666,8 +666,8 @@ describe('classifyOutputFile', () => {
   });
 
   it('should take the routes file from the layout', () => {
-    expect(classifyOutputFile('routes.txt', { sections: [], routesFile: 'routes.txt' })).toEqual('routes');
-    expect(classifyOutputFile('docs/renderableRoutes.txt', { sections: [], routesFile: 'routes.txt' })).toBeUndefined();
+    expect(classifyOutputFile('routes.txt', { folders: [], routesFile: 'routes.txt' })).toEqual('routes');
+    expect(classifyOutputFile('docs/renderableRoutes.txt', { folders: [], routesFile: 'routes.txt' })).toBeUndefined();
   });
 
   it('should classify nothing else', () => {
@@ -681,7 +681,7 @@ describe('classifyOutputFile', () => {
 
 describe('isOwnFormatFile', () => {
   const layout: OutputLayout = {
-    sections: [
+    folders: [
       { path: '/docs/guides', output: 'pages' },
       { path: '/docs/matrix.json' },
       { path: '/docs/custom' },
@@ -690,13 +690,13 @@ describe('isOwnFormatFile', () => {
     routesFile: 'docs/renderableRoutes.txt',
   };
 
-  it('should find the files of sections without an output', () => {
+  it('should find the files of folders without an output', () => {
     expect(isOwnFormatFile('docs/matrix.json', layout)).toBe(true);
     expect(isOwnFormatFile('docs/custom/a.json', layout)).toBe(true);
     expect(isOwnFormatFile('docs/custom/nested/a.txt', layout)).toBe(true);
   });
 
-  it('should leave out the files of sections with an output, the routes file, the search entries and files outside every section', () => {
+  it('should leave out the files of folders with an output, the routes file, the search entries and files outside every folder', () => {
     expect(isOwnFormatFile('docs/guides/intro.json', layout)).toBe(false);
     expect(isOwnFormatFile('docs/custom/pages/intro.json', layout)).toBe(false);
     expect(isOwnFormatFile('docs/renderableRoutes.txt', layout)).toBe(false);
