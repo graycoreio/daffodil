@@ -1,4 +1,3 @@
-import type { DaffDocsDesignExamples } from './example.type';
 import type {
   DaffDoc,
   DaffDocType,
@@ -21,12 +20,6 @@ export interface DaffPackageGuideDoc extends DaffDoc {
    * A description of the package. This is renderable HTML.
    */
   longDescription: string;
-  /**
-   * The examples that the `example` elements in `contents` show the source of, by id.
-   * Only a page that shows the source of an example has them.
-   */
-  examples?: DaffDocsDesignExamples;
-
   /**
    * The package that contains this guide.
    * The docs build does not write it for component docs.

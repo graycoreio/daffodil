@@ -8,8 +8,6 @@ import {
 } from './shape';
 import type {
   DaffDesignGuideNavDoc,
-  DaffDocsDesignExample,
-  DaffDocsDesignExampleFile,
   DaffPackageGuideDoc,
 } from '../../src/builders/angular-components/contract';
 import { sourceExampleIds } from '../../src/builders/angular-components/examples/references';
@@ -25,6 +23,8 @@ import {
   DaffArticleDoc,
   DaffBreadcrumb,
   DaffDocExample,
+  DaffDocExampleSource,
+  DaffDocExampleSourceFile,
   DaffDocOpenGraph,
   DaffDocsApiClass,
   DaffDocsApiClassProperty,
@@ -96,7 +96,7 @@ const articleDocShape: Shape<DaffArticleDoc> = {
 
 const componentDocShape: Shape<DaffPackageGuideDoc> = {
   required: { ...articleDocShape.required, longDescription: 'string', api: 'object' },
-  optional: { ...articleDocShape.optional, package: 'string', examples: 'object' },
+  optional: { ...articleDocShape.optional, package: 'string', exampleSources: 'object' },
   nested: articleDocShape.nested,
 };
 
@@ -331,15 +331,15 @@ const apiSearchEntryShape: Shape<Omit<ApiSearchEntry, 'id' | 'title'>> = {
   optional: { selector: 'string', hostDirectives: 'array' },
 };
 
-const exampleFileShape: Shape<DaffDocsDesignExampleFile> = {
+const exampleSourceFileShape: Shape<DaffDocExampleSourceFile> = {
   required: { name: 'string', content: 'string', language: 'string' },
   optional: {},
 };
 
-const designExampleShape: Shape<DaffDocsDesignExample> = {
-  required: { id: 'string', docType: 'string', name: 'string', element: 'string', files: 'array' },
+const exampleSourceShape: Shape<DaffDocExampleSource> = {
+  required: { id: 'string', name: 'string', element: 'string', files: 'array' },
   optional: {},
-  nested: { files: exampleFileShape },
+  nested: { files: exampleSourceFileShape },
 };
 
 const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
@@ -351,24 +351,23 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
 const hasKey = (value: unknown, key: string): boolean => isRecord(value) && Object.hasOwn(value, key);
 
 /**
- * Checks the examples that a component page embeds.
- * Each one is a `DaffDocsDesignExample` under its own id. The page embeds exactly the examples
+ * Checks the example sources that a component page embeds.
+ * Each one is a `DaffDocExampleSource` under its own id. The page embeds exactly the examples
  * whose source the `example` elements in its contents show, so that the page needs no other request.
  */
 export const validatePageExamples = (json: unknown): Array<string> => {
   if (!isRecord(json) || typeof json.contents !== 'string') {
     return [];
   }
-  const embedded = isRecord(json.examples) ? json.examples : {};
+  const embedded = isRecord(json.exampleSources) ? json.exampleSources : {};
   const shown = sourceExampleIds(json.contents);
   return [
     ...Object.entries(embedded).flatMap(([id, example]) => [
-      ...checkShape(example, designExampleShape, `examples.${id}`),
-      ...isRecord(example) && example.id !== id ? [`examples.${id}: expected the id ${JSON.stringify(id)}, got ${JSON.stringify(example.id)}`] : [],
-      ...isRecord(example) && example.docType !== 'design-example' ? [`examples.${id}.docType: expected design-example, got ${JSON.stringify(example.docType)}`] : [],
-      ...shown.includes(id) ? [] : [`examples.${id}: embedded, but no example element in contents shows its source`],
+      ...checkShape(example, exampleSourceShape, `exampleSources.${id}`),
+      ...isRecord(example) && example.id !== id ? [`exampleSources.${id}: expected the id ${JSON.stringify(id)}, got ${JSON.stringify(example.id)}`] : [],
+      ...shown.includes(id) ? [] : [`exampleSources.${id}: embedded, but no example element in contents shows its source`],
     ]),
-    ...shown.filter((id) => !Object.hasOwn(embedded, id)).map((id) => `examples: missing the example ${JSON.stringify(id)} that contents shows`),
+    ...shown.filter((id) => !Object.hasOwn(embedded, id)).map((id) => `exampleSources: missing the example ${JSON.stringify(id)} that contents shows`),
   ];
 };
 

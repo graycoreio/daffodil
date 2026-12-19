@@ -36,7 +36,6 @@ describe('deriveExamples', () => {
       title: 'basic-modal',
       example: {
         id: 'basic-modal',
-        docType: 'design-example',
         name: 'basic-modal',
         element: 'basic-modal-example',
         files: [

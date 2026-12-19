@@ -76,10 +76,9 @@ describe('validatePageDoc', () => {
       tableOfContents: [],
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
-      examples: {
+      exampleSources: {
         'basic-button': {
           id: 'basic-button',
-          docType: 'design-example',
           name: 'basic-button',
           element: 'basic-button-example',
           files: [{ name: 'basic-button.component.ts', content: 'a', language: 'typescript' }],
@@ -100,7 +99,7 @@ describe('validatePageDoc', () => {
       tableOfContents: [],
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
-    })).toEqual(['examples: missing the example "basic-button" that contents shows']);
+    })).toEqual(['exampleSources: missing the example "basic-button" that contents shows']);
   });
 
   it('should accept a guide that shows an example, which it does not embed', () => {
@@ -128,27 +127,24 @@ describe('validatePageDoc', () => {
       tableOfContents: [],
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
-      examples: {
+      exampleSources: {
         'basic-button': {
           id: 'other-button',
-          docType: 'design-example',
           name: 'basic-button',
           element: 'basic-button-example',
           files: [{ name: 'basic-button.component.ts', language: 'typescript' }],
         },
         'unused-button': {
           id: 'unused-button',
-          docType: 'example',
           name: 'unused-button',
           element: 'unused-button-example',
           files: [],
         },
       },
     })).toEqual([
-      'examples.basic-button.files[0].content: missing required key',
-      'examples.basic-button: expected the id "basic-button", got "other-button"',
-      'examples.unused-button.docType: expected design-example, got "example"',
-      'examples.unused-button: embedded, but no example element in contents shows its source',
+      'exampleSources.basic-button.files[0].content: missing required key',
+      'exampleSources.basic-button: expected the id "basic-button", got "other-button"',
+      'exampleSources.unused-button: embedded, but no example element in contents shows its source',
     ]);
   });
 

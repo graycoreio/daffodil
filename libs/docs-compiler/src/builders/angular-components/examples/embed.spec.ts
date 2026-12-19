@@ -21,14 +21,14 @@ describe('embedExamples', () => {
         type: 'example',
         id: 'basic-button',
         title: 'basic-button',
-        example: { id: 'basic-button', docType: 'design-example', name: 'basic-button', element: 'basic-button-example', files: []},
+        example: { id: 'basic-button', name: 'basic-button', element: 'basic-button-example', files: []},
       },
       {
         collection: 'design-examples',
         type: 'example',
         id: 'disabled-button',
         title: 'disabled-button',
-        example: { id: 'disabled-button', docType: 'design-example', name: 'disabled-button', element: 'disabled-button-example', files: []},
+        example: { id: 'disabled-button', name: 'disabled-button', element: 'disabled-button-example', files: []},
       },
     ], [{ collection: 'design-examples', base: 'libs/design-examples', docs: 'design' }]);
 
@@ -38,12 +38,12 @@ describe('embedExamples', () => {
       id: '/docs/design/components/button',
       title: 'Button',
       contents: '<example name="disabled-button"></example><example name="basic-button"></example>',
-      examples: {
-        'disabled-button': { id: 'disabled-button', docType: 'design-example', name: 'disabled-button', element: 'disabled-button-example', files: []},
-        'basic-button': { id: 'basic-button', docType: 'design-example', name: 'basic-button', element: 'basic-button-example', files: []},
+      exampleSources: {
+        'disabled-button': { id: 'disabled-button', name: 'disabled-button', element: 'disabled-button-example', files: []},
+        'basic-button': { id: 'basic-button', name: 'basic-button', element: 'basic-button-example', files: []},
       },
     });
-    expect(Object.keys(<object>records[0].examples)).toEqual(['disabled-button', 'basic-button']);
+    expect(Object.keys(<object>records[0].exampleSources)).toEqual(['disabled-button', 'basic-button']);
   });
 
   it('should leave a doc alone that shows no source', () => {
@@ -71,7 +71,7 @@ describe('embedExamples', () => {
       type: 'example',
       id: 'basic-button',
       title: 'basic-button',
-      example: { id: 'basic-button', docType: 'design-example', name: 'basic-button', element: 'basic-button-example', files: []},
+      example: { id: 'basic-button', name: 'basic-button', element: 'basic-button-example', files: []},
     };
 
     expect(embedExamples([guide, example], [{ collection: 'design-examples', base: 'libs/design-examples', docs: 'design' }])[0]).toEqual(guide);
@@ -113,7 +113,7 @@ describe('embedExamples', () => {
         type: 'example',
         id: 'basic-button',
         title: 'basic-button',
-        example: { id: 'basic-button', docType: 'design-example', name: 'basic-button', element: 'basic-button-example', files: []},
+        example: { id: 'basic-button', name: 'basic-button', element: 'basic-button-example', files: []},
       },
     ], [
       { collection: 'design-examples', base: 'libs/design-examples', docs: 'design' },

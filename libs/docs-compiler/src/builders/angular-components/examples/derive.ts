@@ -19,7 +19,6 @@ const buildExample = (section: ExampleSection, name: string, files: Array<Exampl
   title: name,
   example: {
     id: name,
-    docType: 'design-example',
     name,
     element: `${name}-example`,
     // the order that daff.io has always shown, which is how Dgeni's glob sorted the paths

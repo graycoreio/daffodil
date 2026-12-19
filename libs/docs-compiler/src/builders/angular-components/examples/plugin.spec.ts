@@ -40,17 +40,16 @@ describe('examples', () => {
       root,
       outDir: 'dist',
       collections: [
-        { name: 'design', base: 'libs/design', include: ['**/*.md'], fields: (record) => ({ examples: record.examples }) },
+        { name: 'design', base: 'libs/design', include: ['**/*.md'], fields: (record) => ({ exampleSources: record.exampleSources }) },
         ...exampleCollections(sections),
       ],
       plugins: [examples(sections)],
     }).build();
 
     expect(result.written).toEqual(['design/button.json']);
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/design/button.json'), 'utf8')).examples).toEqual({
+    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/design/button.json'), 'utf8')).exampleSources).toEqual({
       'basic-button': {
         id: 'basic-button',
-        docType: 'design-example',
         name: 'basic-button',
         element: 'basic-button-example',
         files: [
@@ -118,7 +117,7 @@ describe('examples', () => {
       root,
       outDir: 'dist',
       collections: [
-        { name: 'design', base: 'libs/design', include: ['**/*.md'], fields: (record) => ({ examples: record.examples }) },
+        { name: 'design', base: 'libs/design', include: ['**/*.md'], fields: (record) => ({ exampleSources: record.exampleSources }) },
         ...exampleCollections(sections),
       ],
       plugins: [examples(sections)],
