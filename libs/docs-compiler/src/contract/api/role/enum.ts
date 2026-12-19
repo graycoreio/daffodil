@@ -1,5 +1,5 @@
 /**
- * The roles that the built-in builders give to symbols. A site can add roles of its own, so a doc can have another role.
+ * The roles that the built-in builders give to symbols. A builder made with `daffDocsApiBuilder` can add roles of its own, so a doc can have another role.
  */
 export enum DaffDocsApiRole {
   /**
@@ -79,7 +79,7 @@ export enum DaffDocsApiRole {
    */
   ENUM = 'enum',
   /**
-   * A type alias. In the docs of Daffodil, also an interface or an enum.
+   * A type alias. In the docs of Daffodil, also an interface.
    */
   TYPE = 'type',
   /**

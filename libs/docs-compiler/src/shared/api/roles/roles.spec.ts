@@ -16,6 +16,7 @@ import { daffDocsTypeScriptApiBuilder } from '../../../builders/typescript-api/b
 import { daffDocsResolveConfig } from '../../../config/resolve';
 import type { DaffDocsSource } from '../../../config/source';
 import { daffDocsCreateCompiler } from '../../../pipeline/compile';
+import { daffDocsApiBuilder } from '../builder';
 
 describe('the roles of API docs', () => {
   let root: string;
@@ -155,16 +156,15 @@ describe('the roles of API docs', () => {
       cartReducer: 'reducer',
       isCart: 'helper',
       Cart: 'type',
-      CartKind: 'type',
+      CartKind: 'enum',
     });
     expect(docs.CartFacade.providedIn).toEqual('\'root\'');
     expect(console.warn).toHaveBeenCalledTimes(1);
   });
 
-  it('should try the roles of the source first', async () => {
+  it('should try the roles of the builder before those of TypeScript', async () => {
     const docs = await build({
-      builder: daffDocsTypeScriptApiBuilder,
-      roles: [{ role: 'validator', matches: ({ name }: { name: string }) => name.endsWith('Validator') }],
+      builder: daffDocsApiBuilder('acme-api', [{ role: 'validator', matches: ({ name }) => name.endsWith('Validator') }]),
     }, `
       export class EmailValidator {}
       export class Email {}

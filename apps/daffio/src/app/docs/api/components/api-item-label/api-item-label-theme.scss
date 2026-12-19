@@ -84,7 +84,9 @@
 				@include type-theming(daff-color($red, 90));
 			}
 
-			&.type {
+			&.type,
+			&.interface,
+			&.enum {
 				@include type-theming(daff-color($yellow, 90));
 			}
 
@@ -92,7 +94,9 @@
 				@include type-theming(daff-color($green, 90));
 			}
 
-			&.helper {
+			&.helper,
+			&.function,
+			&.class {
 				@include type-theming(daff-color($yellow, 100));
 			}
 
@@ -181,7 +185,9 @@
 				@include type-theming(daff-color($red, 20), 0.1);
 			}
 
-			&.type {
+			&.type,
+			&.interface,
+			&.enum {
 				@include type-theming(daff-color($yellow, 20), 0.1);
 			}
 
@@ -189,7 +195,9 @@
 				@include type-theming(daff-color($green, 20), 0.1);
 			}
 
-			&.helper {
+			&.helper,
+			&.function,
+			&.class {
 				@include type-theming(daff-color($yellow, 10), 0.1);
 			}
 

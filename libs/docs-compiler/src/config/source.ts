@@ -9,7 +9,6 @@ import { daffDocsDaffodilApiBuilder } from '../builders/daffodil-api/builder';
 import { daffDocsMarkdownBuilder } from '../builders/markdown/builder';
 import { daffDocsPackagesBuilder } from '../builders/packages/builder';
 import { daffDocsTypeScriptApiBuilder } from '../builders/typescript-api/builder';
-import type { DaffDocsApiOptions } from '../shared/api/builder';
 
 /**
  * The keys of every source, whatever its builder.
@@ -64,19 +63,19 @@ export const daffDocsPackages = (options: DaffDocsSourceBase) =>
 /**
  * Creates a source of the API docs of TypeScript packages, with the {@link daffDocsTypeScriptApiBuilder}.
  */
-export const daffDocsTypeScriptApi = (options: DaffDocsSourceBase & DaffDocsApiOptions) =>
+export const daffDocsTypeScriptApi = (options: DaffDocsSourceBase) =>
   daffDocsSource(daffDocsTypeScriptApiBuilder, options);
 
 /**
  * Creates a source of the API docs of Angular packages, with the {@link daffDocsAngularApiBuilder}.
  */
-export const daffDocsAngularApi = (options: DaffDocsSourceBase & DaffDocsApiOptions) =>
+export const daffDocsAngularApi = (options: DaffDocsSourceBase) =>
   daffDocsSource(daffDocsAngularApiBuilder, options);
 
 /**
  * Creates a source of the API docs of Daffodil packages, with the {@link daffDocsDaffodilApiBuilder}.
  */
-export const daffDocsDaffodilApi = (options: DaffDocsSourceBase & DaffDocsApiOptions) =>
+export const daffDocsDaffodilApi = (options: DaffDocsSourceBase) =>
   daffDocsSource(daffDocsDaffodilApiBuilder, options);
 
 /**

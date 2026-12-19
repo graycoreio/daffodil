@@ -37,7 +37,7 @@ const position = (role: string | undefined): number => {
 
 /**
  * Returns the docs in the order of their roles. Docs with the same role keep their order,
- * and docs without a role or with a role that a site added are last.
+ * and docs without a role or with a role that a builder added are last.
  */
 export const sortByRole = <Doc extends { role?: string }>(docs: ReadonlyArray<Doc>): Array<Doc> =>
   Array.from(docs).sort((a, b) => position(a.role) - position(b.role));

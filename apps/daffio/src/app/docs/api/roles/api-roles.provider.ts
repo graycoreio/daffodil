@@ -10,6 +10,9 @@ export const daffioDocsApiRolesProvider = () => [
   ...provideDaffioDocsApiDynamicMultiRoleFragment(
     DAFFIO_DOCS_API_TYPE_FRAGMENTS,
     DaffDocsApiRole.TYPE,
+    DaffDocsApiRole.INTERFACE,
+    DaffDocsApiRole.ENUM,
+    DaffDocsApiRole.CLASS,
     DaffDocsApiRole.MODULE,
     DaffDocsApiRole.SERVICE,
     DaffDocsApiRole.PIPE,
@@ -27,6 +30,7 @@ export const daffioDocsApiRolesProvider = () => [
   ...provideDaffioDocsApiDynamicMultiRoleFragment(
     DAFFIO_DOCS_API_FUNCTION_FRAGMENTS,
     DaffDocsApiRole.HELPER,
+    DaffDocsApiRole.FUNCTION,
     DaffDocsApiRole.REDUCER,
     DaffDocsApiRole.PROVIDER,
   ),

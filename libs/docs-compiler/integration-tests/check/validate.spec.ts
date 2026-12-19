@@ -450,7 +450,7 @@ describe('validateApiDoc', () => {
     })).toEqual(['providedIn: missing required key']);
   });
 
-  it('should report an unknown doc type, but not a role that a site added', () => {
+  it('should report an unknown doc type, but not a role that a builder added', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [],

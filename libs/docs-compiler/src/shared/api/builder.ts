@@ -21,16 +21,6 @@ import { breadcrumbs } from '../plugins/breadcrumbs';
 import { requireSources } from '../require-sources';
 
 /**
- * The options that every builder of API docs adds to its sources.
- */
-export interface DaffDocsApiOptions {
-  /**
-   * Roles of your own, which are tried before the roles of the builder.
-   */
-  roles?: ReadonlyArray<DaffDocsApiRoleRule>;
-}
-
-/**
  * Creates a builder of API docs, from the JSDoc of the entry points of packages, every `src/index.ts` in a package folder.
  *
  * `source` lists package folders that are in the same folder, such as `libs/*`. Private packages are left out.
@@ -41,7 +31,7 @@ export interface DaffDocsApiOptions {
  *
  * @param roles the roles that the docs get, besides those of any TypeScript code.
  */
-export const daffDocsApiBuilder = (name: string, roles: ReadonlyArray<DaffDocsApiRoleRule> = []): DaffDocsBuilder<DaffDocsApiOptions, DaffApiDoc | DaffApiPackageDoc | DaffDocsNavIndex<DaffApiNavDoc | DaffApiNavPackageDoc>> => ({
+export const daffDocsApiBuilder = (name: string, roles: ReadonlyArray<DaffDocsApiRoleRule> = []): DaffDocsBuilder<object, DaffApiDoc | DaffApiPackageDoc | DaffDocsNavIndex<DaffApiNavDoc | DaffApiNavPackageDoc>> => ({
   name,
   cacheable: true,
   setup: (input, context) => {
@@ -73,7 +63,7 @@ export const daffDocsApiBuilder = (name: string, roles: ReadonlyArray<DaffDocsAp
       packageName: (id) => [scope, id].filter(Boolean).join('/'),
       breadcrumbs: () => folderBreadcrumbs(crumbs.titles(), input.path, input.path),
       pages: true,
-      roles: [...input.roles ?? [], ...roles],
+      roles,
     });
 
     return {

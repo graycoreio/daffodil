@@ -21,7 +21,7 @@ describe('sortByRole', () => {
     ]);
   });
 
-  it('should list docs without a role, or with a role that a site added, last', () => {
+  it('should list docs without a role, or with a role that a builder added, last', () => {
     expect(sortByRole([
       { name: 'testing' },
       { name: 'EmailValidator', role: 'validator' },

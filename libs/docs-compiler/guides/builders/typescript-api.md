@@ -49,26 +49,28 @@ A `@role` tag in the JSDoc of a symbol sets its role, whatever the builder would
 
 ## Options
 
-| Option                                                       | Type                    | Default  | Description                                                                     |
-| ------------------------------------------------------------ | ----------------------- | -------- | ------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]`  | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
-| [`roles`](#add-a-role)                                       | `DaffDocsApiRoleRule[]` | None     | Roles of your own, tried before those of the builder.                           |
+| Option                                                       | Type                   | Default  | Description                                                                     |
+| ------------------------------------------------------------ | ---------------------- | -------- | ------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]` | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).
 
-### Add a role
+## Add a role
 
-Each entry has a `role` and a `matches` function. A symbol gets the role of the first entry that matches it, and your entries are tried before those of the builder:
+The roles of a source come from its builder. To add roles, make a builder with `daffDocsApiBuilder`. Its roles are tried in order, before those of TypeScript, and a symbol gets the role of the first one that matches it:
 
 ```ts
+import { daffDocsAngularApiRoles, daffDocsApiBuilder } from '@daffodil/docs-compiler';
 import { DaffDocsApiType } from '@daffodil/docs-compiler/contract';
 
-roles: [
+export const acmeApiBuilder = daffDocsApiBuilder('acme-api', [
   {
     role: 'validator',
     matches: (symbol) => symbol.docType === DaffDocsApiType.CLASS && symbol.name.endsWith('Validator'),
   },
-],
+  // keep the roles of Angular, after your own
+  ...daffDocsAngularApiRoles,
+]);
 ```
 
 | Key       | Description                                                                                                                                                                                     |
@@ -77,10 +79,10 @@ roles: [
 | `matches` | Whether a symbol has the role. Without it, only symbols with the role in their `@role` tag have it.                                                                                             |
 | `fields`  | Which fields are written: `type`, `class`, `service`, `directive`, `function`, or `constant`. Without it, they follow from what the symbol is. `service` and `directive` only apply to classes. |
 
-To use the same roles in several sites, make a builder with them:
+Give the builder to a source with `daffDocsSource`:
 
 ```ts
-import { daffDocsApiBuilder } from '@daffodil/docs-compiler';
+import { daffDocsSource } from '@daffodil/docs-compiler';
 
-export default daffDocsApiBuilder('acme-api', [{ role: 'validator', matches: ({ name }) => name.endsWith('Validator') }]);
+daffDocsSource(acmeApiBuilder, { source: 'libs/*' }),
 ```

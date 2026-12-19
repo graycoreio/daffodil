@@ -33,16 +33,15 @@ export default defineDocsConfig({
 | `reducer`       | Functions with a name that ends in `Reducer`                                                                 |
 | `selector`      | Symbols with `@role selector`                                                                                |
 | `operator`      | Symbols with `@role operator`                                                                                |
-| `type`          | Interfaces, type aliases, and enums                                                                          |
+| `type`          | Interfaces and type aliases                                                                                  |
 | `helper`        | Other functions and classes. The build warns about the classes, since they usually need a more specific role |
 
 Other symbols have the [roles of Angular](/libs/docs-compiler/guides/builders/angular-api.md#roles).
 
 ## Options
 
-| Option                                                                      | Type                    | Default  | Description                                                                     |
-| --------------------------------------------------------------------------- | ----------------------- | -------- | ------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source)                | `string` or `string[]`  | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
-| [`roles`](/libs/docs-compiler/guides/builders/typescript-api.md#add-a-role) | `DaffDocsApiRoleRule[]` | None     | Roles of your own, tried before those of the builder.                           |
+| Option                                                       | Type                   | Default  | Description                                                                     |
+| ------------------------------------------------------------ | ---------------------- | -------- | ------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]` | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

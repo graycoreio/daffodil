@@ -11,7 +11,7 @@ import {
   type DaffDocsApiRoleRule,
 } from '../../shared/api/roles/public_api';
 
-const TYPES: ReadonlyArray<string> = [DaffDocsApiType.INTERFACE, DaffDocsApiType.TYPE_ALIAS, DaffDocsApiType.ENUM];
+const TYPES: ReadonlyArray<string> = [DaffDocsApiType.INTERFACE, DaffDocsApiType.TYPE_ALIAS];
 
 /**
  * The roles of packages in the Daffodil ecosystem, from the names and base types that Daffodil uses for them.
