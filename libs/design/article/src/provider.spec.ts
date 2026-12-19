@@ -2,7 +2,7 @@ import { InjectionToken } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import {
-  makeDaffArticleFeature,
+  ɵmakeDaffArticleFeature,
   provideDaffArticle,
 } from './provider';
 
@@ -14,8 +14,8 @@ describe('@daffodil/design/article | provideDaffArticle', () => {
     TestBed.configureTestingModule({
       providers: [
         provideDaffArticle(
-          makeDaffArticleFeature('first', [{ provide: first, useValue: 'one' }]),
-          makeDaffArticleFeature('second', [{ provide: second, useValue: 'two' }]),
+          ɵmakeDaffArticleFeature('first', [{ provide: first, useValue: 'one' }]),
+          ɵmakeDaffArticleFeature('second', [{ provide: second, useValue: 'two' }]),
         ),
       ],
     });

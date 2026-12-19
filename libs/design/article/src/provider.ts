@@ -14,8 +14,11 @@ export interface DaffArticleFeature {
 
 /**
  * Creates an article feature for {@link provideDaffArticle}.
+ * It is exported for the article's own features, such as `withMermaid`, and is not part of the public API.
+ *
+ * @docs-private
  */
-export function makeDaffArticleFeature(
+export function ɵmakeDaffArticleFeature(
   kind: string,
   providers: Array<Provider | EnvironmentProviders>,
 ): DaffArticleFeature {
