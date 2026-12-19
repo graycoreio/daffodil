@@ -22,7 +22,6 @@ export const DAFFIO_DOCS_STOREFRONT_PATH = 'storefront';
  */
 export const DAFFIO_DOC_KIND_PATH_SEGMENT_MAP = <const>{
   GUIDE: 'guides',
-  EXPLANATION: 'explanations',
   PACKAGE: 'packages',
   API: 'api',
   EXAMPLE: 'examples',
