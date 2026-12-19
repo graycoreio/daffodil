@@ -10,7 +10,8 @@ export const OG_IMAGE_FOLDER = 'og';
 
 /**
  * Returns the path of a page's own Open Graph image, relative to the output folder.
- * Every page with a title has one. A page without a title gets `undefined`, and the default image.
+ * Every page with a title has one, except API pages, which the API builders write without one.
+ * A page without a title gets `undefined`, and the default image.
  * The image has the file name of the page's own file, see `daffDocsGetAssetPath`, with `.webp`,
  * so `/handbook/intro` has `og/handbook/intro.webp` and `/docs/api/cart/DaffCart` has `og/docs/api/cart/d_affc_art.webp`.
  * Two pages whose paths differ only in case have different images on case-insensitive file systems.

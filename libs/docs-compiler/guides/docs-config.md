@@ -150,7 +150,7 @@ import { DAFF_DOCS_OG_IMAGE_DEFAULT_PATH } from '@daffodil/docs-compiler/contrac
 const image = doc.og?.image ?? DAFF_DOCS_OG_IMAGE_DEFAULT_PATH;
 ```
 
-Every page with a title gets its own image, API pages included.
+Every page with a title gets its own image, except API pages, which use the default image.
 
 > [!WARNING]
 > Each build replaces the `og` folder. Don't give a tree the path `/og`.

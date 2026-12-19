@@ -37,7 +37,7 @@ describe('the Open Graph values of a page', () => {
     expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/guides/drivers.json'), 'utf8')).og).toEqual({ image: 'og/guides/drivers.webp' });
   });
 
-  it('should have the path of its image on an API page', async () => {
+  it('should be left out of an API page', async () => {
     fs.mkdirSync(path.join(root, 'libs/kit/src'), { recursive: true });
     fs.writeFileSync(path.join(root, 'libs/kit/package.json'), '{ "name": "@acme/kit" }');
     fs.writeFileSync(path.join(root, 'libs/kit/src/index.ts'), '/**\n * A parser.\n */\nexport class Parser {}\n');
@@ -48,8 +48,8 @@ describe('the Open Graph values of a page', () => {
       openGraph: { title: 'Acme', fonts: []},
     }, path.join(root, 'docs.config.ts'))).build();
 
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/api/kit/p_arser.json'), 'utf8')).og).toEqual({ image: 'og/api/kit/p_arser.webp' });
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/api/kit.json'), 'utf8')).og).toEqual({ image: 'og/api/kit.webp' });
+    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/api/kit/p_arser.json'), 'utf8')).og).toBeUndefined();
+    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/api/kit.json'), 'utf8')).og).toBeUndefined();
   });
 
   it('should be left out if the config has no openGraph', async () => {
