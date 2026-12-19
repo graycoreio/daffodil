@@ -116,6 +116,7 @@ describe('createApiPipeline', () => {
     expect(Object.keys(page.methods[0])).not.toContain('docType');
     expect(Object.keys(page.methods[0])).not.toContain('sourcePath');
     expect(JSON.parse(files[0].content).description).toEqual('The cart.');
+    expect(JSON.parse(files[0].content).sourcePath).toEqual('/libs/cart/src/index.ts');
     expect(files[2].content.endsWith('\n}')).toBe(true);
 
     expect(links.routes).toEqual(['/docs/api/cart', '/docs/api/cart/DaffCart', '/docs/api/cart/DaffCartItem']);

@@ -285,6 +285,7 @@ const apiPackageShape: Shape<ApiDocContents<DaffApiPackageDoc>> = {
     description: 'string',
     breadcrumbs: 'array',
     children: 'array',
+    sourcePath: 'string',
   },
   optional: { role: 'string', og: 'object' },
   nested: { breadcrumbs: breadcrumbShape, children: apiNavNodeShape },
@@ -445,12 +446,12 @@ const isPackageDoc = (json: unknown): boolean => isRecord(json) && json.docType 
  * Checks the fields of an API doc other than `type`.
  * `docType` says which shape it has. `package` is a package doc, anything else an export doc with a role.
  * The id of an API doc is its path. Export docs keep the id of their symbol in `symbolId`.
- * API docs have no `contents`, and package docs have no `sourcePath`.
+ * API docs have no `contents`.
  */
 const validateApiDocContents = (json: unknown): Array<string> => {
   const path = [...checkUrlPath(json, 'path'), ...checkSameValue(json, 'id', 'path'), ...checkAbsent(json, 'contents')];
   if (isPackageDoc(json)) {
-    return [...checkShape(json, apiPackageShape), ...path, ...checkAbsent(json, 'sourcePath')];
+    return [...checkShape(json, apiPackageShape), ...path];
   }
   const docType = checkOneOf(json, 'docType', [...EXPORT_DOC_TYPES, DaffDocsApiType.PACKAGE]);
   const shape = isRecord(json) ? exportDocShape(json) : apiBaseShape;

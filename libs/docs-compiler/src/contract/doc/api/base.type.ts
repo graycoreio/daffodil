@@ -11,7 +11,6 @@ import { DaffDocsRenderedContent } from '../rendered-content.type';
  */
 export interface DaffApiDocBase extends DaffBaseDoc {
   type: DaffDocType.API;
-  sourcePath: string;
   tableOfContents: DaffDocTableOfContents;
   /**
    * The id of the documented symbol, the path of its source folder and its name, such as `cart/src/DaffCart`.

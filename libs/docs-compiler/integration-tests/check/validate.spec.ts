@@ -417,6 +417,7 @@ describe('validateApiDoc', () => {
       path: '/docs/api/cart',
       description: 'The cart.',
       title: '@daffodil/cart',
+      sourcePath: '/libs/cart/src/index.ts',
       children: [{ id: 'cart/src/DaffCart', title: 'DaffCart', path: '/docs/api/cart/DaffCart', docType: 'interface', role: 'type', children: []}],
     })).toEqual([]);
   });
@@ -487,6 +488,7 @@ describe('validateApiDoc', () => {
       path: '/docs/api/cart',
       description: 'The cart.',
       title: 7,
+      sourcePath: '/libs/cart/src/index.ts',
     })).toEqual(['title: expected string, got number', 'children: missing required key']);
   });
 
@@ -500,10 +502,11 @@ describe('validateApiDoc', () => {
       description: 'The cart.',
       title: '@daffodil/cart',
       children: [],
+      sourcePath: '/libs/cart/src/index.ts',
     })).toEqual(['type: expected one of api-package, got "api"']);
   });
 
-  it('should report an export doc with contents and a package doc with a source path', () => {
+  it('should report an export doc with contents and a package doc without a source path', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [],
@@ -534,8 +537,7 @@ describe('validateApiDoc', () => {
       description: 'The cart.',
       title: '@daffodil/cart',
       children: [],
-      sourcePath: '/libs/cart/src/index.ts',
-    })).toEqual(['sourcePath: expected no sourcePath, got "/libs/cart/src/index.ts"']);
+    })).toEqual(['sourcePath: missing required key']);
   });
 });
 

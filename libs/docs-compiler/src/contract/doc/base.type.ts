@@ -23,9 +23,9 @@ export interface DaffBaseDoc {
   /**
    * The path to the source file for this doc, relative to the repo root.
    * The path will start with a leading slash.
-   * A doc that is not written from one source file, such as an API package doc, has none.
+   * The source of an API package doc is its entry point, such as `/libs/cart/src/index.ts`.
    */
-  sourcePath?: string;
+  sourcePath: string;
   /**
    * The Open Graph values of the page. Only a page with an image of its own has them.
    * For any other page, use {@link DAFF_DOCS_OG_IMAGE_DEFAULT_PATH}.
