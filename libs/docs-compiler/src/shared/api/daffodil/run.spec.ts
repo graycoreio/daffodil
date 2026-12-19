@@ -18,6 +18,7 @@ import {
   type ApiDocsResult,
   runApiPipelines,
 } from './run';
+import { ANGULAR_COMPONENTS_ENTRY_POINTS } from '../../../builders/angular-components/builder';
 
 /**
  * What the build takes from a result, to compare the results of two runs.
@@ -179,6 +180,25 @@ describe('runApiPipelines', () => {
 
     expect(output(second)).toEqual(output(runApiPipelines(ts, configs, libraries, root)));
     expect(second.links.routes).toContain('/docs/api/cart/state/DaffCartState');
+  });
+
+  it('should show the docs of an entry point nested in a component folder on the page of the component', () => {
+    configs[0].include = [...ANGULAR_COMPONENTS_ENTRY_POINTS];
+    fs.mkdirSync(path.join(root, 'libs/design/article/src'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'libs/design/article/mermaid/src'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'libs/design/article/README.md'), '# Article\n');
+    fs.writeFileSync(
+      path.join(root, 'libs/design/article/src/index.ts'),
+      '/**\n * An article.\n */\nexport interface DaffArticle {\n  title: string;\n}\n',
+    );
+    fs.writeFileSync(
+      path.join(root, 'libs/design/article/mermaid/src/index.ts'),
+      '/**\n * Renders diagrams.\n */\nexport function withMermaid(): string {\n  return \'mermaid\';\n}\n',
+    );
+
+    const result = runApiPipelines(ts, configs, libraries, root);
+
+    expect(result.embedded.get('/docs/design:article')?.map((doc) => doc.name).sort()).toEqual(['DaffArticle', 'withMermaid']);
   });
 
   it('should generate the docs of a clean run after a component README appears and goes away', () => {
