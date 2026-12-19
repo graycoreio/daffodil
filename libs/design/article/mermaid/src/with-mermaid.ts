@@ -2,7 +2,7 @@ import {
   DAFF_ARTICLE_MERMAID_OPTIONS,
   DaffArticleFeature,
   DaffArticleMermaidOptions,
-  makeDaffArticleFeature,
+  ɵmakeDaffArticleFeature,
 } from '@daffodil/design/article';
 
 /**
@@ -28,7 +28,7 @@ import {
  * };
  * ```
  */
-export const withMermaid = (): DaffArticleFeature => makeDaffArticleFeature('mermaid', [
+export const withMermaid = (): DaffArticleFeature => ɵmakeDaffArticleFeature('mermaid', [
   {
     provide: DAFF_ARTICLE_MERMAID_OPTIONS,
     useValue: <DaffArticleMermaidOptions>{

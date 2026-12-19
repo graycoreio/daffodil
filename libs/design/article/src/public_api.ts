@@ -11,6 +11,6 @@ export {
 } from './article-mermaid/mermaid';
 export {
   DaffArticleFeature,
-  makeDaffArticleFeature,
+  ɵmakeDaffArticleFeature,
   provideDaffArticle,
 } from './provider';
