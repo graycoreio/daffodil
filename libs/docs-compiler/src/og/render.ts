@@ -16,12 +16,17 @@ import {
 /**
  * The WebP quality of the images, from 1 to 100. It is high because the cards are mostly text, and compression shows at the edges of text.
  */
-const OG_IMAGE_QUALITY = 90;
+export const OG_IMAGE_QUALITY = 90;
 
 /**
- * Renders Open Graph images as WebP files.
+ * Renders Open Graph images in two steps: the SVG of a card, which is quick and runs on the main thread,
+ * then the WebP image of the SVG, which is slow and runs on the thread pool of Node.js.
+ * The SVG has the text as paths and the logo inline, so it is all that the image depends on.
  */
-export type DaffOgImageRenderer = (card: DaffOgImageCard) => Promise<Buffer>;
+export interface DaffOgImageRenderer {
+  svg: (card: DaffOgImageCard) => Promise<string>;
+  encode: (svg: string) => Promise<Buffer>;
+}
 
 /**
  * What a renderer needs. Paths are relative to `root`.
@@ -64,14 +69,13 @@ export const createOgImageRenderer = (options: DaffOgImageRendererOptions): Daff
     height: DAFF_DOCS_OG_IMAGE_HEIGHT,
   };
 
-  return async (card) => {
-    const svg = await satori(<any>options.template(card, assets), {
+  return {
+    // satori turns text into paths, so the image doesn't depend on the system's fonts.
+    svg: (card) => satori(<any>options.template(card, assets), {
       width: DAFF_DOCS_OG_IMAGE_WIDTH,
       height: DAFF_DOCS_OG_IMAGE_HEIGHT,
       fonts,
-    });
-
-    // satori turns text into paths, so the image doesn't depend on the system's fonts.
-    return sharp(Buffer.from(svg)).webp({ quality: OG_IMAGE_QUALITY }).toBuffer();
+    }),
+    encode: (svg) => sharp(Buffer.from(svg)).webp({ quality: OG_IMAGE_QUALITY }).toBuffer(),
   };
 };

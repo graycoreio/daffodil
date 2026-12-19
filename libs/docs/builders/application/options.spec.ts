@@ -7,6 +7,7 @@ import {
 import {
   DAFF_DOCS_FINGERPRINT_FILE,
   DAFF_DOCS_MANIFEST_FILE,
+  DAFF_DOCS_OG_IMAGES_FILE,
 } from '@daffodil/docs-compiler';
 
 import { daffDocsApplicationOptions } from './options.ts';
@@ -28,7 +29,7 @@ describe('daffDocsApplicationOptions', () => {
       tsConfig: 'apps/site/tsconfig.app.json',
       assets: [
         'apps/site/src/favicon.ico',
-        { glob: '**/*', input: 'dist/docs-assets', output: '/assets', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*', 'docs/search-index/**']},
+        { glob: '**/*', input: 'dist/docs-assets', output: '/assets', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*', '.docs-compiler-og.json', 'docs/search-index/**']},
       ],
     });
   });
@@ -45,9 +46,9 @@ describe('daffDocsApplicationOptions', () => {
       '/work',
     );
 
-    expect(without.assets).toEqual([{ glob: '**/*', input: 'dist/docs-assets', output: '/assets', ignore: [DAFF_DOCS_MANIFEST_FILE, `${DAFF_DOCS_FINGERPRINT_FILE}*`]}]);
+    expect(without.assets).toEqual([{ glob: '**/*', input: 'dist/docs-assets', output: '/assets', ignore: [DAFF_DOCS_MANIFEST_FILE, `${DAFF_DOCS_FINGERPRINT_FILE}*`, DAFF_DOCS_OG_IMAGES_FILE]}]);
     expect(withIgnore.assets).toEqual([
-      { glob: '**/*', input: 'dist/docs-assets', output: '/assets', ignore: [DAFF_DOCS_MANIFEST_FILE, `${DAFF_DOCS_FINGERPRINT_FILE}*`, 'docs/search-index/**']},
+      { glob: '**/*', input: 'dist/docs-assets', output: '/assets', ignore: [DAFF_DOCS_MANIFEST_FILE, `${DAFF_DOCS_FINGERPRINT_FILE}*`, DAFF_DOCS_OG_IMAGES_FILE, 'docs/search-index/**']},
     ]);
   });
 
@@ -58,7 +59,7 @@ describe('daffDocsApplicationOptions', () => {
       '/work',
     );
 
-    expect(options.assets).toEqual([{ glob: '**/*', input: 'site/docs-out', output: '/', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*']}]);
+    expect(options.assets).toEqual([{ glob: '**/*', input: 'site/docs-out', output: '/', ignore: ['.docs-compiler.json', '.docs-compiler-fingerprint.json*', '.docs-compiler-og.json']}]);
   });
 
   it('adds the routes file of the docs to the prerendered routes', () => {

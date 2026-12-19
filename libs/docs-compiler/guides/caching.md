@@ -117,3 +117,7 @@ docs: 4 written, 0 removed, 1 of 3 files read, 3 rendered in 3ms
 The first build reads two guides. Before the second, one guide changed. Before the third, a guide was added, so only that file is read, but all three are rendered.
 
 In your own script, the caches belong to the compiler that `daffDocsCreateCompiler` returns. To use them, call `build` or `watch` on the same compiler again.
+
+## Open Graph images
+
+The [Open Graph images](/libs/docs-compiler/guides/docs-config.md#opengraph) have a cache of their own, which outlasts the process. `.docs-compiler-og.json` in the `outDir` has the hash of each image, so a build only renders the images whose text, card, fonts, or logo changed. `--force` doesn't render the other images again. To render every image, delete `.docs-compiler-og.json`.
