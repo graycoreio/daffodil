@@ -381,7 +381,7 @@ export const validatePageExamples = (json: unknown): Array<string> => {
 };
 
 /**
- * Checks the navigation index of a markdown section, such as `docs/guides/index.json`.
+ * Checks the navigation index of a tree of pages, such as `docs/guides/index.json`.
  */
 export const validateNavIndex = (json: unknown): Array<string> => checkShape(json, navIndexShape);
 
@@ -538,7 +538,7 @@ export const validateApiDoc = (json: unknown): Array<string> => [
 ];
 
 /**
- * Checks the navigation list of an API section, such as `docs/api/index.json`.
+ * Checks the navigation list of a tree of API docs, such as `docs/api/index.json`.
  */
 export const validateApiNavList = (json: unknown): Array<string> => checkShape(json, apiNavListShape);
 
@@ -561,25 +561,25 @@ export type OutputFamily =
   | 'routes';
 
 /**
- * A format that the files of a section have.
+ * A format that the files of a folder of the output have.
  *
- * - `pages`: page docs, and the navigation index in `index.json` in the section's folder.
- * - `api`: API docs, and the list of packages in `index.json` in the section's folder.
+ * - `pages`: page docs, and the navigation index in `index.json` in the folder.
+ * - `api`: API docs, and the list of packages in `index.json` in the folder.
  */
-export type SectionFormat = 'pages' | 'api';
+export type FolderFormat = 'pages' | 'api';
 
 /**
- * Where the files of a section are and what they are.
+ * A folder of the output, or a file, and what its files are.
  */
-export interface OutputSection {
+export interface OutputFolder {
   /**
-   * The URL path of the section, such as `/docs/guides`.
+   * The URL path of the folder, such as `/docs/guides`, or of a file, such as `/docs/matrix.json`.
    */
   path: string;
   /**
-   * The format of the section's files. Leave it out for a section that writes a format of its own, which isn't checked.
+   * The format of the files. Leave it out for a folder or file of a builder that writes a format of its own, which isn't checked.
    */
-  output?: SectionFormat;
+  output?: FolderFormat;
 }
 
 /**
@@ -587,9 +587,9 @@ export interface OutputSection {
  */
 export interface OutputLayout {
   /**
-   * The sections of the config that the build used, with the format of their files.
+   * The folders and files that the trees and outputs of the config wrote, with the format of their files.
    */
-  sections: ReadonlyArray<OutputSection>;
+  folders: ReadonlyArray<OutputFolder>;
   /**
    * The routes file, relative to the output folder.
    */
@@ -597,23 +597,23 @@ export interface OutputLayout {
 }
 
 /**
- * Returns the folder of a section path in the output folder, such as `docs/guides` for `/docs/guides`.
+ * Returns the folder of a URL path in the output folder, such as `docs/guides` for `/docs/guides`.
  */
-const sectionFolder = (sectionPath: string): string => sectionPath.replace(/^\/+|\/+$/g, '');
+const pathFolder = (urlPath: string): string => urlPath.replace(/^\/+|\/+$/g, '');
 
 /**
- * The top folders of the output that a layout writes to: the first folder of each section's path and of the routes file.
+ * The top folders of the output that a layout writes to: the first folder of each path of the layout and of the routes file.
  * Each one holds a `search-index` folder for the search entries of its pages.
  */
 export const outputTopFolders = (layout: OutputLayout): Array<string> => Array.from(new Set([
-  ...layout.sections.map((section) => sectionFolder(section.path).split('/')[0]),
+  ...layout.folders.map((folder) => pathFolder(folder.path).split('/')[0]),
   ...layout.routesFile?.includes('/') ? [layout.routesFile.split('/')[0]] : [],
 ].filter(Boolean)));
 
 /**
- * Returns the family of a file in the folder of a section.
+ * Returns the family of a file in a folder of the layout, by the folder's format.
  */
-const sectionFamily = (output: SectionFormat, relativePath: string): OutputFamily | undefined => {
+const folderFamily = (output: FolderFormat, relativePath: string): OutputFamily | undefined => {
   switch (output) {
     case 'pages':
       return relativePath === 'index.json' ? 'nav-index' : relativePath.endsWith('.json') ? 'page' : undefined;
@@ -623,12 +623,12 @@ const sectionFamily = (output: SectionFormat, relativePath: string): OutputFamil
 };
 
 /**
- * Returns the section whose folder holds a file, the deepest one if folders are nested.
- * A section whose path is a file holds only that file.
+ * Returns the folder of the layout that holds a file, the deepest one if folders are nested.
+ * A path of the layout that is a file holds only that file.
  */
-const sectionOfFile = (relativePath: string, layout: OutputLayout): { output?: SectionFormat; folder: string } | undefined =>
-  layout.sections
-    .map((candidate) => ({ output: candidate.output, folder: sectionFolder(candidate.path) }))
+const folderOfFile = (relativePath: string, layout: OutputLayout): { output?: FolderFormat; folder: string } | undefined =>
+  layout.folders
+    .map((candidate) => ({ output: candidate.output, folder: pathFolder(candidate.path) }))
     .filter(({ folder }) => relativePath === folder || relativePath.startsWith(`${folder}/`))
     .sort((a, b) => b.folder.length - a.folder.length)[0];
 
@@ -637,8 +637,8 @@ const sectionOfFile = (relativePath: string, layout: OutputLayout): { output?: S
  * or `undefined` for a file that belongs to no family.
  *
  * The routes file and the search entries in the `search-index` folder of a top folder have their own families.
- * Any other file belongs to the section whose folder holds it, the deepest one if folders are nested,
- * and the section's `output` says its family.
+ * Any other file belongs to the folder of the layout that holds it, the deepest one if folders are nested,
+ * and the folder's `output` says its family.
  */
 export const classifyOutputFile = (relativePath: string, layout: OutputLayout): OutputFamily | undefined => {
   if (relativePath === layout.routesFile) {
@@ -647,12 +647,12 @@ export const classifyOutputFile = (relativePath: string, layout: OutputLayout): 
   if (outputTopFolders(layout).some((top) => relativePath.startsWith(`${top}/search-index/`))) {
     return relativePath.endsWith('.json') ? 'search-entry' : undefined;
   }
-  const section = sectionOfFile(relativePath, layout);
-  return section?.output ? sectionFamily(section.output, relativePath.slice(section.folder.length + 1)) : undefined;
+  const owner = folderOfFile(relativePath, layout);
+  return owner?.output ? folderFamily(owner.output, relativePath.slice(owner.folder.length + 1)) : undefined;
 };
 
 /**
- * Whether a file belongs to a section whose builder writes its own format, which the section leaves out of `output`.
+ * Whether a file belongs to a folder of a builder that writes its own format, which the folder leaves out of `output`.
  * The check leaves such files alone, since the compiler doesn't know what they should contain.
  * The routes file and the search entries are never such files.
  */
@@ -660,8 +660,8 @@ export const isOwnFormatFile = (relativePath: string, layout: OutputLayout): boo
   if (relativePath === layout.routesFile || outputTopFolders(layout).some((top) => relativePath.startsWith(`${top}/search-index/`))) {
     return false;
   }
-  const section = sectionOfFile(relativePath, layout);
-  return !!section && !section.output;
+  const owner = folderOfFile(relativePath, layout);
+  return !!owner && !owner.output;
 };
 
 /**

@@ -19,7 +19,7 @@ describe('checkOutput', () => {
   let outDir: string;
   let docs: string;
   const layout: OutputLayout = {
-    sections: [{ path: '/docs/guides', output: 'pages' }],
+    folders: [{ path: '/docs/guides', output: 'pages' }],
     routesFile: 'docs/renderableRoutes.txt',
   };
 
@@ -57,13 +57,13 @@ describe('checkOutput', () => {
     expect(check.unclassified).toEqual(['docs/notes.txt']);
   });
 
-  it('should leave the files of a section without an output alone and still report a file outside every section', () => {
+  it('should leave the files of a folder without an output alone and still report a file outside every folder', () => {
     fs.writeFileSync(path.join(docs, 'matrix.json'), 'not JSON');
     fs.writeFileSync(path.join(docs, 'renderableRoutes.txt'), '/docs/guides/intro\n');
     fs.writeFileSync(path.join(docs, 'notes.txt'), 'hi');
 
     const check = checkOutput(outDir, {
-      sections: [{ path: '/docs/guides', output: 'pages' }, { path: '/docs/matrix.json' }],
+      folders: [{ path: '/docs/guides', output: 'pages' }, { path: '/docs/matrix.json' }],
       routesFile: 'docs/renderableRoutes.txt',
     });
 
@@ -96,14 +96,14 @@ describe('checkOutput', () => {
     expect(formatOutputCheck(checkOutput(outDir, layout))).toEqual('routes: 1\n0 problems, 0 unclassified files');
   });
 
-  it('should check the folders of the sections of the layout, and a routes file in the output folder', () => {
+  it('should check the folders of the layout, and a routes file in the output folder', () => {
     fs.mkdirSync(path.join(outDir, 'handbook'));
     fs.writeFileSync(path.join(outDir, 'handbook/index.json'), '{"children":[]}');
     fs.writeFileSync(path.join(outDir, 'routes.txt'), '/handbook/intro\n');
     fs.mkdirSync(path.join(outDir, 'other'));
     fs.writeFileSync(path.join(outDir, 'other/notes.txt'), 'hi');
 
-    const check = checkOutput(outDir, { sections: [{ path: '/handbook', output: 'pages' }], routesFile: 'routes.txt' });
+    const check = checkOutput(outDir, { folders: [{ path: '/handbook', output: 'pages' }], routesFile: 'routes.txt' });
 
     expect(check.counts).toEqual({ 'nav-index': 1, routes: 1 });
     expect(check.problems).toEqual([]);

@@ -19,13 +19,13 @@ import { daffDocsLoadConfig } from '../../src/watch/load-config';
 import { checkOutput } from '../check/check';
 import type {
   OutputLayout,
-  SectionFormat,
+  FolderFormat,
 } from '../check/validate';
 
 /**
  * The format of the files of each built-in builder.
  */
-const FORMATS: Readonly<Record<string, SectionFormat>> = {
+const FORMATS: Readonly<Record<string, FolderFormat>> = {
   '@daffodil/docs-compiler/markdown': 'pages',
   '@daffodil/docs-compiler/packages': 'pages',
   '@daffodil/docs-compiler/angular-components': 'pages',
@@ -48,9 +48,9 @@ describe('the docs of daff.io', () => {
     const site = await daffDocsWithTypeScript(CONFIG, async (): Promise<DaffDocsSiteConfig> => (await import(pathToFileURL(CONFIG).href)).default);
     const config = await daffDocsLoadConfig(CONFIG, ROOT);
     await daffDocsCreateCompiler({ ...config, outDir }, { force: true }).build();
-    // the checker checks each source's files at the path of its tree, and an output's file at its path
+    // the files of each source are in the folder of its tree, and the file of an output is at its path
     const layout: OutputLayout = {
-      sections: [
+      folders: [
         ...site.trees.flatMap((tree) => tree.sources.map((source) => ({ path: tree.path, builder: source.builder }))),
         ...(site.outputs ?? []).map((output) => ({ path: output.path, builder: output.builder })),
       ].map(({ path: urlPath, builder }) => ({
