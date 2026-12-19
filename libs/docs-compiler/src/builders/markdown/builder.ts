@@ -32,22 +32,22 @@ export interface DaffDocsMarkdownOptions {
 export const daffDocsMarkdownBuilder: DaffDocsBuilder<DaffDocsMarkdownOptions, DaffArticleDoc | DaffDocsNavIndex> = {
   name: 'markdown',
   cacheable: true,
-  setup: (section, context) => {
-    if (typeof section.source !== 'string') {
-      throw new Error(`The markdown source of ${section.path} needs one folder as its source`);
+  setup: (input, context) => {
+    if (typeof input.source !== 'string') {
+      throw new Error(`The markdown source of ${input.path} needs one folder as its source`);
     }
-    requireSources(section, context.root, '.md files', { include: ['**/*.md'], cwd: section.source });
+    requireSources(input, context.root, '.md files', { include: ['**/*.md'], cwd: input.source });
     const name = context.name;
 
     const crumbs = context.shared('breadcrumbs', breadcrumbs);
-    crumbs.addSection(context.name, section.path, section.title);
+    crumbs.addSource(context.name, input.path, input.title);
 
     return {
       collections: [{
         name,
-        base: section.source,
+        base: input.source,
         include: MARKDOWN_AND_ORDER,
-        transform: transformGuide({ name, path: section.path, kind: <DaffDocKind | undefined>section.kind }),
+        transform: transformGuide({ name, path: input.path, kind: <DaffDocKind | undefined>input.kind }),
         fields: pageFields,
       }],
       plugins: [crumbs],

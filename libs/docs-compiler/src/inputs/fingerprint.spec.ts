@@ -131,7 +131,7 @@ describe('the fingerprint of a build', () => {
     expect(result.written.length).toBeGreaterThan(0);
   });
 
-  it('should build when a file that a glob of a section matches was added', async () => {
+  it('should build when a file that a glob of a source matches was added', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
       'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
@@ -369,16 +369,16 @@ describe('the fingerprint of a build', () => {
           + 'export default {\n'
           + '  name: \'local\',\n'
           + '  cacheable: true,\n'
-          + '  setup: (section) => ({ collections: [{ name: \'docs\', base: section.source, include: [\'**/*.md\'], transform }] }),\n'
+          + '  setup: (input) => ({ collections: [{ name: \'docs\', base: input.source, include: [\'**/*.md\'], transform }] }),\n'
           + '};\n',
-        'transform.mjs': 'export const transform = (record) => ({ ...record, section: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'One\' });\n',
+        'transform.mjs': 'export const transform = (record) => ({ ...record, sourceName: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'One\' });\n',
         'docs/a.md': '# A\n\nSome text.\n',
       });
       build();
       expect(build()).toContain('docs: up to date');
 
       write(root, {
-        'transform.mjs': 'export const transform = (record) => ({ ...record, section: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'Two\' });\n',
+        'transform.mjs': 'export const transform = (record) => ({ ...record, sourceName: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'Two\' });\n',
       });
 
       expect(build()).not.toContain('docs: up to date');

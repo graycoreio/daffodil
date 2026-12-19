@@ -44,23 +44,23 @@ export interface DaffDocsApiOptions {
 export const daffDocsApiBuilder = (name: string, roles: ReadonlyArray<DaffDocsApiRoleRule> = []): DaffDocsBuilder<DaffDocsApiOptions, DaffApiDoc | DaffApiPackageDoc | DaffDocsNavIndex<DaffApiNavDoc | DaffApiNavPackageDoc>> => ({
   name,
   cacheable: true,
-  setup: (section, context) => {
-    const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(section.source, context.root));
+  setup: (input, context) => {
+    const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(input.source, context.root));
     if (!groups.size) {
-      throw new Error(`The source of ${section.path} found no packages that aren't private in its source, ${[section.source].flat().join(', ')}`);
+      throw new Error(`The source of ${input.path} found no packages that aren't private in its source, ${[input.source].flat().join(', ')}`);
     }
     if (groups.size !== 1) {
-      throw new Error(`The API source of ${section.path} needs package folders that are all in one folder, but its source matches ${groups.size} folders`);
+      throw new Error(`The API source of ${input.path} needs package folders that are all in one folder, but its source matches ${groups.size} folders`);
     }
     const [[base, packages]] = groups;
     const scope = daffDocsPackageScope(packages.find((pkg) => pkg.packageJson?.name)?.packageJson?.name);
     const include = [`${daffDocsNamesGlob(packages.map((pkg) => pkg.name))}/**/src/index.ts`];
-    requireSources(section, context.root, 'src/index.ts files', { include, cwd: base });
+    requireSources(input, context.root, 'src/index.ts files', { include, cwd: base });
     const libsPath = path.posix.join(context.root.replaceAll('\\', '/'), base);
     const plugin = context.shared('api-docs', () => apiDocs());
     // the API docs get their breadcrumbs themselves, so the plugin is not added
     const crumbs = context.shared('breadcrumbs', breadcrumbs);
-    crumbs.addSection(context.name, section.path, section.title);
+    crumbs.addSource(context.name, input.path, input.title);
 
     plugin.addPipeline({
       name: context.name,
@@ -68,12 +68,12 @@ export const daffDocsApiBuilder = (name: string, roles: ReadonlyArray<DaffDocsAp
       libsPath,
       scope,
       include,
-      apiPath: section.path,
+      apiPath: input.path,
       removeDuplicates: false,
       packageName: (id) => [scope, id].filter(Boolean).join('/'),
-      breadcrumbs: () => folderBreadcrumbs(crumbs.titles(), section.path, section.path),
+      breadcrumbs: () => folderBreadcrumbs(crumbs.titles(), input.path, input.path),
       pages: true,
-      roles: [...section.roles ?? [], ...roles],
+      roles: [...input.roles ?? [], ...roles],
     });
 
     return {

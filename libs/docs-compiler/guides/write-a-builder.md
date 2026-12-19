@@ -24,7 +24,7 @@ const recipes: DaffDocsBuilder = {
         transform: (record) => {
           const path = `${input.path}/${record.id}`;
 
-          return { ...record, section: context.name, path, outputPath: daffDocsGetAssetPath(path) };
+          return { ...record, sourceName: context.name, path, outputPath: daffDocsGetAssetPath(path) };
         },
       },
     ],
@@ -55,7 +55,7 @@ export default defineDocsConfig({
 
 The file `docs/recipes/soup.md` is now the page `/docs/recipes/soup`. It is in the tree's navigation index, the search index, and the routes file, and the docs of other trees can link to it. The tree can have other sources too, such as a `daffDocsMarkdown` source, and their pages share its navigation.
 
-The `transform` gives each page its URL path and its `section`, the name of its source. The build fails if a page has no `section`, `path`, or `tableOfContents`, because the search index reads them. The markdown extractor adds the `tableOfContents`.
+The `transform` gives each page its URL path and its `sourceName`, the name of its source, which its breadcrumbs are found by. The build fails if a page has no `sourceName`, `path`, or `tableOfContents`. The search index reads the `path` and the `tableOfContents`, and the markdown extractor adds the `tableOfContents`.
 
 ## Write a file of your own format
 

@@ -82,7 +82,7 @@ export const textPages: DaffDocsPlugin = {
         return [
           {
             collection: file.collection,
-            section: file.collection,
+            sourceName: file.collection,
             type: file.type,
             id,
             title,
@@ -102,7 +102,7 @@ export const textPages: DaffDocsPlugin = {
 
 The `aliases` are the link targets that lead to the page. Without them, a link to the `.txt` file is a dead link.
 
-Every page needs a `section`, a `path`, and a `tableOfContents`, because the search index reads them. The build fails without one of them.
+Every page needs a `sourceName`, a `path`, and a `tableOfContents`. The breadcrumbs of a page are found by its `sourceName`, the name of the source that it belongs to, and the search index reads the `path` and the `tableOfContents`. The build fails without one of them.
 
 ### `transform`
 

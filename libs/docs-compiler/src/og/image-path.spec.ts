@@ -16,7 +16,7 @@ describe('ogImagePath', () => {
     expect(ogImagePath({ kind: DaffDocKind.COMPONENT, path: '/docs/design/components/button', title: 'Button' })).toEqual('og/docs/design/components/button.webp');
   });
 
-  it('should mirror the path of a page whose section gives it no kind', () => {
+  it('should mirror the path of a page whose source gives it no kind', () => {
     expect(ogImagePath({ path: '/handbook/intro', title: 'Intro' })).toEqual('og/handbook/intro.webp');
   });
 

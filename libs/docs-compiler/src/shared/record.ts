@@ -9,19 +9,20 @@ import type {
 } from '../model/public_api';
 
 /**
- * A part of the docs site, with its own URL path, navigation index and search index folder.
+ * Where a transform places the docs of a source.
  */
-export interface DocsSection {
+export interface DocsSource {
   /**
-   * The name of the section's search index folder, such as `guides`.
+   * The name of the source, which no other source of the build has, such as `/docs/guides`.
+   * It is the `name` of the builder's context.
    */
   name: string;
   /**
-   * The URL path of the section, such as `/docs/guides`.
+   * The URL path of the source's tree, such as `/docs/guides`.
    */
   path: string;
   /**
-   * The kind of the section's pages, from the `kind` option of the section. Left out, the pages have none.
+   * The kind of the source's pages, from its `kind` option. Left out, the pages have none.
    */
   kind?: DaffDocKind;
 }
@@ -31,16 +32,16 @@ export interface DocsSection {
  */
 export interface DaffodilDocRecord extends DaffDocsRecord {
   /**
-   * The name of the section that the doc belongs to.
-   * Breadcrumbs only look up parents in the same section.
+   * The name of the source that the doc belongs to, the `name` of its builder's context.
+   * The breadcrumbs plugin finds the path of the doc's tree by it, and only looks up parents in the same source.
    */
-  section?: string;
+  sourceName?: string;
   /**
-   * The doc kind, such as `GUIDE`, from the `kind` option of the doc's section.
+   * The doc kind, such as `GUIDE`, from the `kind` option of the doc's source.
    */
   kind?: DaffDocKind;
   /**
-   * Whether the breadcrumbs of the doc list the docs above it in the same section, such as the overview of its package.
+   * Whether the breadcrumbs of the doc list the docs above it in the same source, such as the overview of its package.
    */
   nestedBreadcrumbs?: boolean;
   /**
@@ -73,7 +74,7 @@ export interface DaffodilDocRecord extends DaffDocsRecord {
  * A markdown doc that its collection's transform has placed, so it has everything its page doc is written from.
  */
 export interface DaffodilPageRecord extends DaffodilDocRecord {
-  section: string;
+  sourceName: string;
   path: string;
   tableOfContents: Array<DaffDocsTableOfContentsEntry>;
 }
@@ -83,9 +84,9 @@ export interface DaffodilPageRecord extends DaffodilDocRecord {
  * Throws for a record that has no page, since that is a bug in a transform.
  */
 export const pageRecord = (record: DaffodilDocRecord): DaffodilPageRecord => {
-  const { section, path, tableOfContents } = record;
-  if (section === undefined || path === undefined || tableOfContents === undefined) {
-    throw new Error(`The doc ${record.sourcePath ?? record.id} has no section, path or table of contents.`);
+  const { sourceName, path, tableOfContents } = record;
+  if (sourceName === undefined || path === undefined || tableOfContents === undefined) {
+    throw new Error(`The doc ${record.sourcePath ?? record.id} has no sourceName, path or table of contents.`);
   }
-  return { ...record, section, path, tableOfContents };
+  return { ...record, sourceName, path, tableOfContents };
 };

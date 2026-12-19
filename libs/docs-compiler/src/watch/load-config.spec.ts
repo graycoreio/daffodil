@@ -64,7 +64,7 @@ describe('daffDocsLoadConfig', () => {
       path.join(cwd, 'builder', 'index.ts'),
       'import { Kind, Options } from \'./kind\';\n'
       + 'class Builder {\n  constructor(private readonly kind: Kind) {}\n'
-      + '  setup = (section: Options) => ({ routes: () => [`/${this.kind}/${section.name}`] });\n}\n'
+      + '  setup = (input: Options) => ({ routes: () => [`/${this.kind}/${input.name}`] });\n}\n'
       + 'export default new Builder(Kind.Page);\n',
     );
     fs.writeFileSync(
