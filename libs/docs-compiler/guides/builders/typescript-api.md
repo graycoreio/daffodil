@@ -7,13 +7,18 @@
 Create a source of this builder with `daffDocsTypeScriptApi`:
 
 ```ts
-trees: [
-  daffDocsTree({
-    path: '/docs/api',
-    title: 'API',
-    sources: [daffDocsTypeScriptApi({ source: 'libs/*' })],
-  }),
-],
+import { daffDocsTree, daffDocsTypeScriptApi, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/api',
+      title: 'API',
+      sources: [daffDocsTypeScriptApi({ source: 'libs/*' })],
+    }),
+  ],
+});
 ```
 
 With this source, an export `Cart` of `libs/cart/src/index.ts` is the page `/docs/api/cart/Cart`.

@@ -7,12 +7,17 @@
 Create a source of this builder with `daffDocsPackages`:
 
 ```ts
-trees: [
-  daffDocsTree({
-    path: '/docs/packages',
-    sources: [daffDocsPackages({ source: ['libs/*', '!libs/design'], kind: 'PACKAGE' })],
-  }),
-],
+import { daffDocsPackages, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/packages',
+      sources: [daffDocsPackages({ source: ['libs/*', '!libs/design'], kind: 'PACKAGE' })],
+    }),
+  ],
+});
 ```
 
 ## Pages

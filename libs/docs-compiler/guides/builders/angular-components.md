@@ -7,18 +7,23 @@
 Create a source of this builder with `daffDocsAngularComponents`:
 
 ```ts
-trees: [
-  daffDocsTree({
-    path: '/docs/design',
-    sources: [
-      daffDocsAngularComponents({
-        source: 'libs/design',
-        kind: 'COMPONENT',
-        groups: [{ title: 'Components', path: 'components', source: '*' }],
-      }),
-    ],
-  }),
-],
+import { daffDocsAngularComponents, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/design',
+      sources: [
+        daffDocsAngularComponents({
+          source: 'libs/design',
+          kind: 'COMPONENT',
+          groups: [{ title: 'Components', path: 'components', source: '*' }],
+        }),
+      ],
+    }),
+  ],
+});
 ```
 
 With this source, `libs/design/button/README.md` is the page `/docs/design/components/button`.
@@ -40,19 +45,26 @@ The API docs of every source are read together, so the docs of one source can li
 The builder lists the components by their folder names, and the groups in the order of [`groups`](#groups). To order the groups among the library's guides, add a [`markdown`](/libs/docs-compiler/guides/builders/markdown.md#navigation-order) source to the same tree:
 
 ```ts
-daffDocsTree({
-  path: '/docs/design',
-  sources: [
-    daffDocsMarkdown({ source: 'libs/design/guides' }),
-    daffDocsAngularComponents({
-      source: 'libs/design',
-      groups: [
-        { title: 'Components', path: 'components', source: '*' },
-        { title: 'Behaviors', path: 'behaviors', source: 'src/core/*' },
+import { daffDocsAngularComponents, daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/design',
+      sources: [
+        daffDocsMarkdown({ source: 'libs/design/guides' }),
+        daffDocsAngularComponents({
+          source: 'libs/design',
+          groups: [
+            { title: 'Components', path: 'components', source: '*' },
+            { title: 'Behaviors', path: 'behaviors', source: 'src/core/*' },
+          ],
+        }),
       ],
     }),
   ],
-}),
+});
 ```
 
 The sources share the tree's navigation index, so `libs/design/guides/index.json` lists the guides, and the groups by their `path`:

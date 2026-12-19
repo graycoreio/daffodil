@@ -7,13 +7,18 @@
 Create a source of this builder with `daffDocsDaffodilApi`:
 
 ```ts
-trees: [
-  daffDocsTree({
-    path: '/docs/api',
-    title: 'API',
-    sources: [daffDocsDaffodilApi({ source: ['libs/*', '!libs/design'] })],
-  }),
-],
+import { daffDocsDaffodilApi, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/api',
+      title: 'API',
+      sources: [daffDocsDaffodilApi({ source: ['libs/*', '!libs/design'] })],
+    }),
+  ],
+});
 ```
 
 ## Roles

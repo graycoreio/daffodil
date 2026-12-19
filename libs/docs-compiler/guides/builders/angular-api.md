@@ -7,13 +7,18 @@
 Create a source of this builder with `daffDocsAngularApi`:
 
 ```ts
-trees: [
-  daffDocsTree({
-    path: '/docs/api',
-    title: 'API',
-    sources: [daffDocsAngularApi({ source: 'libs/*' })],
-  }),
-],
+import { daffDocsAngularApi, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/api',
+      title: 'API',
+      sources: [daffDocsAngularApi({ source: 'libs/*' })],
+    }),
+  ],
+});
 ```
 
 ## Roles

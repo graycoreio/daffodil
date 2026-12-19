@@ -7,12 +7,17 @@
 Create a source of this builder with `daffDocsMarkdown`:
 
 ```ts
-trees: [
-  daffDocsTree({
-    path: '/docs/guides',
-    sources: [daffDocsMarkdown({ source: 'docs/guides', kind: 'GUIDE' })],
-  }),
-],
+import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/guides',
+      sources: [daffDocsMarkdown({ source: 'docs/guides', kind: 'GUIDE' })],
+    }),
+  ],
+});
 ```
 
 With this source, `docs/guides/intro.md` is the page `/docs/guides/intro`.
