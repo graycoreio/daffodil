@@ -157,7 +157,7 @@ The file is now:
 
 Without `scope`, it is `["cart", "order"]` as before.
 
-`daffDocsSource` checks the options of a source against this type, so a misspelled option, or one of the wrong type, fails the type check of the config. A JavaScript or JSON config isn't type-checked, so if your builder can't work without an option, also throw an error in `setup` when it is missing.
+`daffDocsSource` checks the options of a source against this type, so a misspelled option, or one of the wrong type, fails the type check of the config. A JavaScript config isn't type-checked, so if your builder can't work without an option, also throw an error in `setup` when it is missing.
 
 ## Type what your builder writes
 

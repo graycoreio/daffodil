@@ -28,7 +28,7 @@ import type { DaffDocsConfig } from '../model/public_api';
 /**
  * The config files that are looked for when none is given, in order.
  */
-export const DAFF_DOCS_CONFIG_FILES = ['docs.config.ts', 'docs.config.mts', 'docs.config.mjs', 'docs.config.js', 'docs.config.json'];
+export const DAFF_DOCS_CONFIG_FILES = ['docs.config.ts', 'docs.config.mts', 'docs.config.mjs', 'docs.config.js'];
 
 /**
  * The lockfiles of the package managers, which stand in for the files in `node_modules` in the inputs of a build.
@@ -36,12 +36,9 @@ export const DAFF_DOCS_CONFIG_FILES = ['docs.config.ts', 'docs.config.mts', 'doc
 const LOCKFILES = ['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'bun.lock', 'bun.lockb'];
 
 /**
- * Returns the default export of a config file, or the contents of a JSON file.
+ * Returns the default export of a config file.
  */
 const importConfig = async (file: string): Promise<any> => {
-  if (path.extname(file) === '.json') {
-    return JSON.parse(fs.readFileSync(file, 'utf8'));
-  }
   const module = await import(pathToFileURL(file).href);
   // a CommonJS module that sets `exports.default` is wrapped in another `default`
   return module.default?.default ?? module.default;
@@ -172,8 +169,8 @@ export const daffDocsConfigFiles = (loaded: unknown): Array<string> => {
  * Loads a docs config, from `defineDocsConfig`, and returns the config that the compiler runs:
  * the collections and plugins that the builders of its sources return.
  *
- * A config can be TypeScript, and so can the builders and the card that it names by path.
- * They are compiled while they load, and the `paths` of the nearest `tsconfig.json` to the config file are applied to their imports.
+ * A config can be TypeScript, and so can the modules that it imports, such as its builders.
+ * They are compiled while they load, and the `paths` of the nearest `tsconfig.json` to the config file are applied to the imports.
  * Node.js does not need a loader flag for this.
  *
  * The compiler remembers what loading the config read, such as the modules that it imported,

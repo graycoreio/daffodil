@@ -51,13 +51,7 @@ describe('daffDocsLoadConfig', () => {
     expect(await daffDocsLoadConfig(undefined, cwd)).toMatchObject({ outDir: 'mts' });
   });
 
-  it('should read a JSON config', async () => {
-    fs.writeFileSync(path.join(cwd, 'docs.config.json'), '{ "outDir": "json", "trees": [] }\n');
-
-    expect(await daffDocsLoadConfig(undefined, cwd)).toMatchObject({ outDir: 'json' });
-  });
-
-  it('should load a TypeScript builder that a TypeScript config names by relative path', async () => {
+  it('should load a TypeScript builder that a TypeScript config imports', async () => {
     fs.mkdirSync(path.join(cwd, 'builder'));
     fs.writeFileSync(path.join(cwd, 'builder', 'kind.ts'), 'export enum Kind { Page = \'page\' }\nexport interface Options { name: string }\n');
     fs.writeFileSync(
@@ -69,8 +63,9 @@ describe('daffDocsLoadConfig', () => {
     );
     fs.writeFileSync(
       path.join(cwd, 'docs.config.ts'),
-      'const outDir: string = \'out\';\n'
-      + 'export default { outDir, trees: [{ path: \'/docs\', sources: [{ builder: \'./builder\', source: \'src\', name: \'one\' }] }] };\n',
+      'import builder from \'./builder\';\n'
+      + 'const outDir: string = \'out\';\n'
+      + 'export default { outDir, trees: [{ path: \'/docs\', sources: [{ builder, source: \'src\', name: \'one\' }] }] };\n',
     );
 
     const config = await daffDocsLoadConfig(undefined, cwd);

@@ -12,6 +12,7 @@ import { DaffDocKind } from '@daffodil/docs-compiler/contract';
 import { daffDocsDaffodilApiRoles } from '@daffodil/docs-compiler/daffodil-api';
 
 import driverSupport from './docs/driver-support';
+import daffioOgImageCard from './docs/og-card';
 import {
   DAFFIO_DOCS_DESIGN_PATH,
   DAFFIO_DOCS_PATH,
@@ -58,7 +59,7 @@ export default defineDocsConfig({
       { name: 'Noto Sans', file: 'node_modules/@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff', weight: 700 },
       { name: 'Noto Sans Mono', file: 'node_modules/@fontsource/noto-sans-mono/files/noto-sans-mono-latin-400-normal.woff', weight: 400 },
     ],
-    card: './docs/og-card',
+    card: daffioOgImageCard,
   },
   /**
    * The Shopify types are generated from Shopify's schema, whose descriptions link to shopify.dev from its root.
@@ -149,7 +150,6 @@ export default defineDocsConfig({
     /**
      * The table of which drivers each package supports.
      * This is the only builder that is specific to Daffodil, so it lives in daffio.
-     * It is imported rather than named by its module, so that `DaffDocsOf` has its file.
      */
     daffDocsOutput(docsUrl('driver-support.json'), daffDocsSource(driverSupport, { source: 'libs/*' })),
   ],

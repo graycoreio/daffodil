@@ -61,7 +61,7 @@ describe('daffDocsBuilderLoadConfig', () => {
       getProjectMetadata: vi.fn(),
     };
 
-    const result = await daffDocsBuilderLoadConfig('docs.config.json', context);
+    const result = await daffDocsBuilderLoadConfig('docs.config.ts', context);
 
     expect(result).toEqual({
       root: '/work',

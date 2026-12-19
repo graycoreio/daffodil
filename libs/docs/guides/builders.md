@@ -35,7 +35,7 @@ Add targets that use them to `angular.json`, or to `project.json` with Nx:
 }
 ```
 
-Paths in the options are relative to the workspace root. Without `config` or `docsConfig`, the builder looks for `docs.config.ts`, `docs.config.mts`, `docs.config.mjs`, `docs.config.js`, and then `docs.config.json` in the root of the project.
+Paths in the options are relative to the workspace root. Without `config` or `docsConfig`, the builder looks for `docs.config.ts`, `docs.config.mts`, `docs.config.mjs`, and then `docs.config.js` in the root of the project.
 
 ## `@daffodil/docs:compile`
 

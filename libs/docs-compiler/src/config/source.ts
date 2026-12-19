@@ -1,7 +1,19 @@
 import type { DaffDocsBuilder } from './builder';
-import type { DaffDocsAngularComponentsOptions } from '../builders/angular-components/builder';
-import type { DaffDocsMarkdownOptions } from '../builders/markdown/builder';
-import type { DaffDocsPackagesOptions } from '../builders/packages/builder';
+import { daffDocsAngularApiBuilder } from '../builders/angular-api/builder';
+import {
+  daffDocsAngularComponentsBuilder,
+  type DaffDocsAngularComponentsOptions,
+} from '../builders/angular-components/builder';
+import { daffDocsDaffodilApiBuilder } from '../builders/daffodil-api/builder';
+import {
+  daffDocsMarkdownBuilder,
+  type DaffDocsMarkdownOptions,
+} from '../builders/markdown/builder';
+import {
+  daffDocsPackagesBuilder,
+  type DaffDocsPackagesOptions,
+} from '../builders/packages/builder';
+import { daffDocsTypeScriptApiBuilder } from '../builders/typescript-api/builder';
 import type { DaffDocsApiOptions } from '../shared/api/builder';
 
 /**
@@ -21,32 +33,18 @@ export interface DaffDocsSourceBase {
 }
 
 /**
- * One builder's part of a tree: the builder and where it reads from.
+ * One builder's part of a tree: the builder, where it reads from, and the builder's options.
+ * Create one with the function of its builder, such as {@link daffDocsMarkdown}, or {@link daffDocsSource} for a builder of your own,
+ * which check its options and show their docs.
  *
  * @typeParam Builder the type of its `builder`.
  */
-export interface DaffDocsSource<Builder extends string | DaffDocsBuilder<any> = string | DaffDocsBuilder<any>> extends DaffDocsSourceBase {
+export interface DaffDocsSource<Builder extends DaffDocsBuilder<any> = DaffDocsBuilder<any>> extends DaffDocsSourceBase {
   /**
    * The builder that reads the source and writes its docs.
-   * A built-in builder is named by its module, such as `@daffodil/docs-compiler/markdown`.
-   * A builder of your own is imported, or in a JavaScript or JSON config, named by its module.
-   * A name that starts with `.` is relative to the config file.
    */
   builder: Builder;
 }
-
-/**
- * A source of a tree, with the options of its builder.
- * Create one with the function of its builder, such as {@link daffDocsMarkdown}, or {@link daffDocsSource} for a builder of your own,
- * which check its options and show their docs.
- * A source written out as an object gets its builder's name and the values of its options checked, but not unknown keys.
- */
-export type DaffDocsSourceConfig =
-  | (DaffDocsSource<'@daffodil/docs-compiler/markdown'> & DaffDocsMarkdownOptions)
-  | (DaffDocsSource<'@daffodil/docs-compiler/packages'> & DaffDocsPackagesOptions)
-  | (DaffDocsSource<'@daffodil/docs-compiler/typescript-api' | '@daffodil/docs-compiler/angular-api' | '@daffodil/docs-compiler/daffodil-api'> & DaffDocsApiOptions)
-  | (DaffDocsSource<'@daffodil/docs-compiler/angular-components'> & DaffDocsAngularComponentsOptions)
-  | DaffDocsSource<DaffDocsBuilder<any>>;
 
 /**
  * Creates a source with a builder of your own, whose options are checked against the builder's.
@@ -57,40 +55,38 @@ export const daffDocsSource = <Options extends object, Doc>(
 ): DaffDocsSource<DaffDocsBuilder<Options, Doc>> & Options => ({ ...options, builder });
 
 /**
- * Creates a source of markdown pages, such as `docs/guides`, with the `@daffodil/docs-compiler/markdown` builder.
+ * Creates a source of markdown pages, such as `docs/guides`, with the {@link daffDocsMarkdownBuilder}.
  */
-export const daffDocsMarkdown = (options: DaffDocsSourceBase & DaffDocsMarkdownOptions): DaffDocsSource<'@daffodil/docs-compiler/markdown'> & DaffDocsMarkdownOptions =>
-  ({ ...options, builder: '@daffodil/docs-compiler/markdown' });
+export const daffDocsMarkdown = (options: DaffDocsSourceBase & DaffDocsMarkdownOptions) =>
+  daffDocsSource(daffDocsMarkdownBuilder, options);
 
 /**
- * Creates a source of the README and `guides/` folder of each package, with the `@daffodil/docs-compiler/packages` builder.
+ * Creates a source of the README and `guides/` folder of each package, with the {@link daffDocsPackagesBuilder}.
  */
-export const daffDocsPackages = (options: DaffDocsSourceBase & DaffDocsPackagesOptions): DaffDocsSource<'@daffodil/docs-compiler/packages'> & DaffDocsPackagesOptions =>
-  ({ ...options, builder: '@daffodil/docs-compiler/packages' });
+export const daffDocsPackages = (options: DaffDocsSourceBase & DaffDocsPackagesOptions) =>
+  daffDocsSource(daffDocsPackagesBuilder, options);
 
 /**
- * Creates a source of the API docs of TypeScript packages, with the `@daffodil/docs-compiler/typescript-api` builder.
+ * Creates a source of the API docs of TypeScript packages, with the {@link daffDocsTypeScriptApiBuilder}.
  */
-export const daffDocsTypeScriptApi = (options: DaffDocsSourceBase & DaffDocsApiOptions): DaffDocsSource<'@daffodil/docs-compiler/typescript-api'> & DaffDocsApiOptions =>
-  ({ ...options, builder: '@daffodil/docs-compiler/typescript-api' });
+export const daffDocsTypeScriptApi = (options: DaffDocsSourceBase & DaffDocsApiOptions) =>
+  daffDocsSource(daffDocsTypeScriptApiBuilder, options);
 
 /**
- * Creates a source of the API docs of Angular packages, with the `@daffodil/docs-compiler/angular-api` builder.
+ * Creates a source of the API docs of Angular packages, with the {@link daffDocsAngularApiBuilder}.
  */
-export const daffDocsAngularApi = (options: DaffDocsSourceBase & DaffDocsApiOptions): DaffDocsSource<'@daffodil/docs-compiler/angular-api'> & DaffDocsApiOptions =>
-  ({ ...options, builder: '@daffodil/docs-compiler/angular-api' });
+export const daffDocsAngularApi = (options: DaffDocsSourceBase & DaffDocsApiOptions) =>
+  daffDocsSource(daffDocsAngularApiBuilder, options);
 
 /**
- * Creates a source of the API docs of Daffodil packages, with the `@daffodil/docs-compiler/daffodil-api` builder.
+ * Creates a source of the API docs of Daffodil packages, with the {@link daffDocsDaffodilApiBuilder}.
  */
-export const daffDocsDaffodilApi = (options: DaffDocsSourceBase & DaffDocsApiOptions): DaffDocsSource<'@daffodil/docs-compiler/daffodil-api'> & DaffDocsApiOptions =>
-  ({ ...options, builder: '@daffodil/docs-compiler/daffodil-api' });
+export const daffDocsDaffodilApi = (options: DaffDocsSourceBase & DaffDocsApiOptions) =>
+  daffDocsSource(daffDocsDaffodilApiBuilder, options);
 
 /**
  * Creates a source of one page per component README of an Angular component library,
- * with the `@daffodil/docs-compiler/angular-components` builder.
+ * with the {@link daffDocsAngularComponentsBuilder}.
  */
-export const daffDocsAngularComponents = (
-  options: DaffDocsSourceBase & DaffDocsAngularComponentsOptions,
-): DaffDocsSource<'@daffodil/docs-compiler/angular-components'> & DaffDocsAngularComponentsOptions =>
-  ({ ...options, builder: '@daffodil/docs-compiler/angular-components' });
+export const daffDocsAngularComponents = (options: DaffDocsSourceBase & DaffDocsAngularComponentsOptions) =>
+  daffDocsSource(daffDocsAngularComponentsBuilder, options);

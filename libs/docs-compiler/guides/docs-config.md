@@ -1,6 +1,8 @@
 # Docs config
 
-A docs config lists the trees of your docs, and the options of the whole site. A tree is the docs served at one URL path, with one navigation. One or more sources fill it, and each source has a builder that reads it. This guide explains every option, with an example of each. To learn how trees, sources, and builders work together, start with the [architecture guide](/libs/docs-compiler/guides/architecture.md).
+A docs config lists the trees of your docs, and the options of the whole site.
+
+A tree is the model of the docs served underneath one URL path. A tree will also generate, alongside the docs which fulfill that tree, a file which contains the necessary information to navigate that tree. The docs compiler reads your trees, and generates the associated files. This guide explains every option, with an example of each. To learn how trees, sources, and builders work together, start with the [architecture guide](/libs/docs-compiler/guides/architecture.md).
 
 Create a config with `defineDocsConfig`, in a file such as `docs.config.ts`:
 
@@ -154,6 +156,8 @@ If you set the `kind` option of a source, its pages only get their own images if
 > Each build replaces the `og` folder. Don't give a tree the path `/og`.
 
 ```ts
+import acmeCard from './docs/og-card';
+
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
   openGraph: {
@@ -161,7 +165,7 @@ export default defineDocsConfig({
     description: 'The docs of the Acme packages',
     logo: 'assets/logo.svg',
     fonts: [{ name: 'Inter', file: 'node_modules/@fontsource/inter/files/inter-latin-700-normal.woff', weight: 700 }],
-    card: './docs/og-card',
+    card: acmeCard,
   },
   trees: [],
 });
@@ -173,13 +177,13 @@ export default defineDocsConfig({
 | `description` | The line above the title of the default image. Defaults to none.                                                             |
 | `fonts`       | Required. The fonts of the images: `name`, `file` relative to `root`, `weight` (default 400) and `style` (default `normal`). |
 | `logo`        | An SVG file, relative to `root`, that the card shows. Defaults to none.                                                      |
-| `card`        | The card template. A name that starts with `.` is resolved from the config file, like a builder. Defaults to a plain card.   |
+| `card`        | The card template. Defaults to a plain card.                                                                                 |
 
 The images are laid out by [satori](https://github.com/vercel/satori), which reads TTF, OTF, and WOFF fonts, but not WOFF2 or variable fonts. A card that sets no `fontFamily` uses the first font.
 
 The image of a page shows its title. The line above the title, its context, shows where the page lives, because titles like "Drivers" repeat across packages. For a page of a package, it is the package's name, such as `@acme/cart`. For any other page, it is the folders of its path, such as "Guides / Essentials".
 
-A card template is a module that default-exports a function. It gets the card text, `{ title, context: { text, isPackage } }`, and the assets, `{ logo, fonts, width, height }`, where `logo` is a data URI and `fonts` are the family names. It returns the element tree that satori lays out, with the shape of a React element:
+A card template is a function. It gets the card text, `{ title, context: { text, isPackage } }`, and the assets, `{ logo, fonts, width, height }`, where `logo` is a data URI and `fonts` are the family names. It returns the element tree that satori lays out, with the shape of a React element:
 
 ```ts
 import type { DaffOgImageTemplate } from '@daffodil/docs-compiler';
@@ -218,7 +222,7 @@ path: '/docs/guides',
 
 ### `sources`
 
-What fills the tree. Each source has a builder that reads it. The docs of all of the sources share the tree's navigation. The guides of a component library and its component pages are two sources of one tree:
+These are the files that fill out the tree. Each source has a builder that reads files. The docs of all of the sources combine together to form the tree's navigation output. For example, the guides of a component library and its component pages are two sources of one tree:
 
 ```ts
 daffDocsTree({
@@ -230,7 +234,7 @@ daffDocsTree({
 }),
 ```
 
-The tree gets one navigation index, which lists the pages of both. To order it, refer to [Navigation order](/libs/docs-compiler/guides/builders/angular-components.md#navigation-order). For how to create a source, refer to [Source functions](#source-functions).
+The resulting tree output gets one navigation index, which lists the pages of both. To order it, refer to [Navigation order](/libs/docs-compiler/guides/builders/angular-components.md#navigation-order). For how to create a source, refer to [Source functions](#source-functions).
 
 ### `title`
 
@@ -313,37 +317,15 @@ To write your own, refer to [Write a builder](/libs/docs-compiler/guides/write-a
 
 ### Sources without the functions
 
-A source is an object with a `builder` and the builder's options. The functions only create it. A built-in builder is named by its module:
+A source is an object with a `builder` and the builder's options. The functions only create it. Each built-in builder is exported from its entry point, such as `daffDocsMarkdownBuilder` from `@daffodil/docs-compiler/markdown`:
 
 ```ts
-{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', kind: 'GUIDE' }
+import { daffDocsMarkdownBuilder } from '@daffodil/docs-compiler/markdown';
+
+const guides = { builder: daffDocsMarkdownBuilder, source: 'docs/guides', kind: 'GUIDE' };
 ```
 
-In a TypeScript config, the functions are the better choice. TypeScript checks the builder name and the values of the options of an object that you write out, but not keys that the builder doesn't have, and your editor shows no docs for its keys.
-
-A JSON config writes the objects out. A JavaScript or JSON config can also name a builder of your own by its module: a name that starts with `.` is relative to the config file, and any other name is resolved from the folder of the config file, like a package:
-
-```json
-{
-  "outDir": "dist/docs-assets",
-  "trees": [
-    {
-      "path": "/docs/recipes",
-      "sources": [{ "builder": "./docs/recipes-builder", "source": "docs/recipes" }]
-    }
-  ]
-}
-```
-
-## What the compiler adds
-
-The compiler writes what spans the trees, so no builder has to:
-
-- `index.json` in the folder of each tree that has a navigation index.
-- The search index, one file per page, with the same layout as the pages, in a `search-index` folder in the first folder of the page's path. The entry of `/docs/guides/intro` is `docs/search-index/guides/intro.json`.
-- The [routes file](#routesfile).
-
-A link to the `path` of a tree or an output, or to a folder that a tree lists in its navigation, like a [group](/libs/docs-compiler/guides/builders/angular-components.md#groups), isn't a dead link. The site serves an index there, so the link is kept as written.
+Use the functions instead when you can. TypeScript doesn't check the options of an object that you write out, and your editor shows no docs for its keys.
 
 ## Type the docs in your site
 
@@ -369,7 +351,7 @@ Each built-in builder writes these types:
 
 A builder of your own adds the type that it declares. Refer to [Type what your builder writes](/libs/docs-compiler/guides/write-a-builder.md#type-what-your-builder-writes).
 
-Create the config with `defineDocsConfig`. It keeps the builder of each source in the type of the config. Without it, TypeScript forgets which builder each source has, and `Doc` doesn't match your config. A source that names a builder of your own by its module adds nothing to `Doc`, because TypeScript can't see what the module writes. Import the builder and use `daffDocsSource` instead.
+Create the config with `defineDocsConfig`. It keeps the builder of each source in the type of the config. Without it, TypeScript forgets which builder each source has, and `Doc` doesn't match your config.
 
 > [!NOTE]
 > `import type` adds no code to your site. TypeScript still checks the config file, and the files it imports, with the `tsconfig` of your site. If they import Node.js modules, your site's `tsconfig` needs the Node.js types.

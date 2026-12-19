@@ -1,5 +1,5 @@
 import type { DaffDocsOf } from './docs-of';
-import type { DaffDocsSourceConfig } from './source';
+import type { DaffDocsSource } from './source';
 import type { DaffDocsDeadLinkPolicy } from '../model/public_api';
 import type { DaffDocsOpenGraphOptions } from '../og/type';
 import type { DaffDocsLinkBase } from '../plugins/link-bases';
@@ -11,7 +11,7 @@ import type { DaffDocsLinkBase } from '../plugins/link-bases';
  *
  * @typeParam Source the type of its sources.
  */
-export interface DaffDocsTree<Source extends DaffDocsSourceConfig = DaffDocsSourceConfig> {
+export interface DaffDocsTree<Source extends DaffDocsSource = DaffDocsSource> {
   /**
    * The URL path that the tree is served at, such as `/docs/guides`.
    * Its files are written to the same path in `outDir`. No two trees or outputs can have the same path.
@@ -52,7 +52,7 @@ export interface DaffDocsTree<Source extends DaffDocsSourceConfig = DaffDocsSour
  *
  * @typeParam Source the type of its source.
  */
-export type DaffDocsOutput<Source extends DaffDocsSourceConfig = DaffDocsSourceConfig> = Source & {
+export type DaffDocsOutput<Source extends DaffDocsSource = DaffDocsSource> = Source & {
   /**
    * The URL path that the builder writes to, such as `/docs/driver-support.json`.
    * No two trees or outputs can have the same path.
@@ -143,9 +143,9 @@ export const defineDocsConfig = <Tree extends DaffDocsTree, Output extends DaffD
 /**
  * Creates a tree. Only the type of its sources is inferred, so the keys written in the tree show their docs.
  */
-export const daffDocsTree = <Source extends DaffDocsSourceConfig>(tree: DaffDocsTree<Source>): DaffDocsTree<Source> => tree;
+export const daffDocsTree = <Source extends DaffDocsSource>(tree: DaffDocsTree<Source>): DaffDocsTree<Source> => tree;
 
 /**
  * Creates an output from a source, at the path that its builder writes to.
  */
-export const daffDocsOutput = <Source extends DaffDocsSourceConfig>(path: string, source: Source): DaffDocsOutput<Source> => ({ ...source, path });
+export const daffDocsOutput = <Source extends DaffDocsSource>(path: string, source: Source): DaffDocsOutput<Source> => ({ ...source, path });

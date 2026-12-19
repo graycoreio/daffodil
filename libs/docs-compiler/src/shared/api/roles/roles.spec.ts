@@ -10,8 +10,11 @@ import {
   vi,
 } from 'vitest';
 
+import { daffDocsAngularApiBuilder } from '../../../builders/angular-api/builder';
+import { daffDocsDaffodilApiBuilder } from '../../../builders/daffodil-api/builder';
+import { daffDocsTypeScriptApiBuilder } from '../../../builders/typescript-api/builder';
 import { daffDocsResolveConfig } from '../../../config/resolve';
-import type { DaffDocsSourceConfig } from '../../../config/source';
+import type { DaffDocsSource } from '../../../config/source';
 import { daffDocsCreateCompiler } from '../../../pipeline/compile';
 
 describe('the roles of API docs', () => {
@@ -32,12 +35,12 @@ describe('the roles of API docs', () => {
   /**
    * Builds a tree with one source from the sources in `libs/kit`, and returns the page of each symbol by its name.
    */
-  const build = async (options: Pick<DaffDocsSourceConfig, 'builder'> & Record<string, unknown>, source: string): Promise<Record<string, any>> => {
+  const build = async (options: Pick<DaffDocsSource, 'builder'> & Record<string, unknown>, source: string): Promise<Record<string, any>> => {
     fs.writeFileSync(path.join(root, 'libs/kit/src/index.ts'), source);
     await daffDocsCreateCompiler(await daffDocsResolveConfig({
       root,
       outDir: 'out',
-      trees: [{ path: '/api', sources: [<DaffDocsSourceConfig>{ source: 'libs/*', ...options }]}],
+      trees: [{ path: '/api', sources: [<DaffDocsSource>{ source: 'libs/*', ...options }]}],
     }, path.join(root, 'docs.config.ts'))).build();
     const folder = path.join(root, 'out/api/kit');
     return Object.fromEntries(fs.readdirSync(folder)
@@ -49,7 +52,7 @@ describe('the roles of API docs', () => {
     Object.fromEntries(Object.entries(docs).map(([name, doc]) => [name, doc.role]));
 
   it('should give TypeScript symbols the role of what they are, whatever their names are', async () => {
-    const docs = await build({ builder: '@daffodil/docs-compiler/typescript-api' }, `
+    const docs = await build({ builder: daffDocsTypeScriptApiBuilder }, `
       export class Parser {}
       export class ParserFactory {}
       export class ParseError extends Error {}
@@ -78,7 +81,7 @@ describe('the roles of API docs', () => {
   });
 
   it('should give Angular symbols the roles of Angular, and the others the roles of TypeScript', async () => {
-    const docs = await build({ builder: '@daffodil/docs-compiler/angular-api' }, `
+    const docs = await build({ builder: daffDocsAngularApiBuilder }, `
       import { Component, Directive, Injectable, NgModule, Pipe } from '@angular/core';
       class InjectionToken<T> { constructor(name: string) {} }
       @Component({ selector: 'acme-card', template: '' })
@@ -122,7 +125,7 @@ describe('the roles of API docs', () => {
   });
 
   it('should give symbols of the Daffodil ecosystem the roles of Daffodil', async () => {
-    const docs = await build({ builder: '@daffodil/docs-compiler/daffodil-api' }, `
+    const docs = await build({ builder: daffDocsDaffodilApiBuilder }, `
       import { Injectable } from '@angular/core';
       interface Action { type: string }
       @Injectable({ providedIn: 'root' })
@@ -158,9 +161,9 @@ describe('the roles of API docs', () => {
     expect(console.warn).toHaveBeenCalledTimes(1);
   });
 
-  it('should try the roles of the section first', async () => {
+  it('should try the roles of the source first', async () => {
     const docs = await build({
-      builder: '@daffodil/docs-compiler/typescript-api',
+      builder: daffDocsTypeScriptApiBuilder,
       roles: [{ role: 'validator', matches: ({ name }: { name: string }) => name.endsWith('Validator') }],
     }, `
       export class EmailValidator {}
@@ -171,7 +174,7 @@ describe('the roles of API docs', () => {
   });
 
   it('should use the role of a @role tag, also when no rule has it', async () => {
-    const docs = await build({ builder: '@daffodil/docs-compiler/typescript-api' }, `
+    const docs = await build({ builder: daffDocsTypeScriptApiBuilder }, `
       /**
        * An entity.
        *

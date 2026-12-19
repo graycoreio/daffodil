@@ -7,7 +7,7 @@ import {
 
 const docsConfig = {
   type: 'string',
-  description: 'The docs config file, relative to the workspace root. Defaults to a docs.config.ts, .mts, .mjs, .js or .json in the root of the project.',
+  description: 'The docs config file, relative to the workspace root. Defaults to a docs.config.ts, .mts, .mjs or .js in the root of the project.',
 };
 
 /**

@@ -1,7 +1,5 @@
 import * as fs from 'node:fs';
-import { createRequire } from 'node:module';
 import * as path from 'node:path';
-import { pathToFileURL } from 'node:url';
 
 import type {
   DaffDocsBuilder,
@@ -10,16 +8,11 @@ import type {
   DaffDocsBuilderResult,
 } from './builder';
 import type { DaffDocsSiteConfig } from './site';
-import type { DaffDocsSourceConfig } from './source';
-import { daffDocsWithTypeScript } from './typescript';
+import type { DaffDocsSource } from './source';
 import type {
   DaffDocsConfig,
   DaffDocsPlugin,
 } from '../model/public_api';
-import type {
-  DaffDocsOpenGraphOptions,
-  DaffOgImageTemplate,
-} from '../og/type';
 import { daffDocsIndexPaths } from '../plugins/index-paths';
 import { daffDocsLinkBases } from '../plugins/link-bases';
 import {
@@ -32,19 +25,6 @@ import {
   searchIndexEntry,
   searchIndexPath,
 } from '../shared/serialize';
-
-/**
- * The built-in builders, by the name a config uses for them.
- * They are imported from the compiler itself, so they work from the sources, from a build and when installed.
- */
-const BUILT_IN_BUILDERS: Record<string, () => Promise<{ default: DaffDocsBuilder<any> }>> = {
-  '@daffodil/docs-compiler/markdown': () => import('../builders/markdown/index'),
-  '@daffodil/docs-compiler/packages': () => import('../builders/packages/index'),
-  '@daffodil/docs-compiler/typescript-api': () => import('../builders/typescript-api/index'),
-  '@daffodil/docs-compiler/angular-api': () => import('../builders/angular-api/index'),
-  '@daffodil/docs-compiler/daffodil-api': () => import('../builders/daffodil-api/index'),
-  '@daffodil/docs-compiler/angular-components': () => import('../builders/angular-components/index'),
-};
 
 /**
  * The default file that the routes of every page are written to, relative to the `outDir` of the config.
@@ -68,57 +48,6 @@ export const daffDocsFindRoot = (from: string): string => {
       return path.resolve(from);
     }
   }
-};
-
-/**
- * Returns the default export of a module.
- */
-const defaultExport = (module: any): unknown =>
-  // a CommonJS module that sets `exports.default` is wrapped in another `default`
-  module.default?.default ?? module.default;
-
-/**
- * Imports the default export of a module that a config names: a path that starts with `.`,
- * relative to the config file, or a module, resolved from the folder of the config file.
- * The module can be TypeScript.
- */
-const importDefault = async (name: string, configFile: string): Promise<unknown> =>
-  daffDocsWithTypeScript(configFile, async () =>
-    defaultExport(await import(pathToFileURL(createRequire(configFile).resolve(name)).href)));
-
-/**
- * Loads the card template that the `openGraph` options name, if they name one.
- *
- * @param configFile the absolute path of the config file, which relative names and modules are resolved from.
- */
-export const daffDocsResolveOpenGraph = async (options: DaffDocsOpenGraphOptions, configFile: string): Promise<DaffDocsOpenGraphOptions> => {
-  if (typeof options.card !== 'string') {
-    return options;
-  }
-  const card = await importDefault(options.card, configFile);
-  if (typeof card !== 'function') {
-    throw new Error(`The card ${options.card} has no default export that is a function`);
-  }
-  return { ...options, card: <DaffOgImageTemplate>card };
-};
-
-/**
- * Loads the builder that a source names.
- *
- * @param configFile the absolute path of the config file, which relative names and modules are resolved from.
- */
-export const daffDocsResolveBuilder = async (builder: string | DaffDocsBuilder<any>, configFile: string): Promise<DaffDocsBuilder<any>> => {
-  if (typeof builder !== 'string') {
-    return builder;
-  }
-  const builtIn = BUILT_IN_BUILDERS[builder];
-  const resolved = builtIn
-    ? defaultExport(await builtIn())
-    : await importDefault(builder, configFile);
-  if (!isBuilder(resolved)) {
-    throw new Error(`The builder ${builder} has no default export with a setup function`);
-  }
-  return resolved;
 };
 
 /**
@@ -173,12 +102,14 @@ export const daffDocsResolveConfigWithBuilders = async (
 
   const builders: Array<DaffDocsBuilder<any>> = [];
   const setup = async (
-    { builder: name, ...source }: DaffDocsSourceConfig,
+    { builder, ...source }: DaffDocsSource,
     urlPath: string,
     title: string | undefined,
     index: number,
   ): Promise<DaffDocsBuilderResult> => {
-    const builder = await daffDocsResolveBuilder(name, configFile);
+    if (!isBuilder(builder)) {
+      throw new Error(`The builder of a source of ${urlPath} has no setup function. Import the builder, or create the source with its function, such as daffDocsMarkdown.`);
+    }
     builders.push(builder);
     const context: DaffDocsBuilderContext = {
       root,
@@ -208,7 +139,7 @@ export const daffDocsResolveConfigWithBuilders = async (
   }
   for (const output of outputs) {
     const { path: urlPath, ...source } = output;
-    const result = await setup(<DaffDocsSourceConfig>source, urlPath, undefined, 0);
+    const result = await setup(<DaffDocsSource>source, urlPath, undefined, 0);
     if (result.nav) {
       throw new Error(`The output ${urlPath} has a navigation index. Put its source in a tree.`);
     }
@@ -223,7 +154,7 @@ export const daffDocsResolveConfigWithBuilders = async (
     outDir: config.outDir,
     routesFile,
     deadLinks: config.deadLinks ?? 'warn',
-    ...(config.openGraph ? { openGraph: await daffDocsResolveOpenGraph(config.openGraph, configFile) } : {}),
+    ...(config.openGraph ? { openGraph: config.openGraph } : {}),
     collections: results.flatMap((result) => result.collections ?? []),
     plugins: [
       ...plugins,
@@ -256,7 +187,7 @@ export const daffDocsResolveConfigWithBuilders = async (
  * Links to the path of a tree or output, or of a folder that a source lists in its tree's navigation, like a group of an
  * `angular-components` source, resolve, since the site serves an index there. So do links to the `pages` of a tree.
  *
- * @param configFile the absolute path of the config file, which builders and the default root are resolved from.
+ * @param configFile the absolute path of the config file, which the default root is resolved from.
  */
 export const daffDocsResolveConfig = async (config: DaffDocsSiteConfig, configFile: string): Promise<DaffDocsConfig> =>
   (await daffDocsResolveConfigWithBuilders(config, configFile)).config;

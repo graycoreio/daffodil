@@ -133,16 +133,16 @@ daff-docs-compiler watch
 - `build` builds the docs once. If the config has [`openGraph`](/libs/docs-compiler/guides/docs-config.md#opengraph), it also renders the images.
 - `watch` builds the docs again each time a source file changes. Refer to [Watch mode](/libs/docs-compiler/guides/watch.md).
 
-| Option             | Description                                                                               |
-| ------------------ | ----------------------------------------------------------------------------------------- |
-| `--config <file>`  | The config file. Defaults to `docs.config.ts` or `docs.config.json` in the current folder |
-| `--out-dir <dir>`  | Where to write the docs, instead of the `outDir` of the config                            |
-| `--force`          | Build even if [nothing changed](/libs/docs-compiler/guides/caching.md#skipped-builds)     |
-| `--skip-og-images` | Don't render the Open Graph images. Only for `build`                                      |
+| Option             | Description                                                                             |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| `--config <file>`  | The config file. Defaults to `docs.config.ts` or `docs.config.js` in the current folder |
+| `--out-dir <dir>`  | Where to write the docs, instead of the `outDir` of the config                          |
+| `--force`          | Build even if [nothing changed](/libs/docs-compiler/guides/caching.md#skipped-builds)   |
+| `--skip-og-images` | Don't render the Open Graph images. Only for `build`                                    |
 
 ### Config files
 
-The config is a TypeScript or a JSON file. Use TypeScript if you want type checking, or if an option is a function.
+The config is a TypeScript or a JavaScript file that default-exports the config. Use TypeScript if you want type checking.
 
 `docs.config.ts`:
 
@@ -153,15 +153,6 @@ export default defineDocsConfig({
   outDir: 'dist/docs',
   trees: [daffDocsTree({ path: '/docs/guides', sources: [daffDocsMarkdown({ source: 'docs/guides' })] })],
 });
-```
-
-`docs.config.json`:
-
-```json
-{
-  "outDir": "dist/docs",
-  "trees": [{ "path": "/docs/guides", "sources": [{ "builder": "@daffodil/docs-compiler/markdown", "source": "docs/guides" }] }]
-}
 ```
 
 JavaScript works too, in `docs.config.mjs` or `docs.config.js`. You don't need to compile a TypeScript config or builder first.

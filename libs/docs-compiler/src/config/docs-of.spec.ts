@@ -16,6 +16,7 @@ import {
   daffDocsMarkdown,
   daffDocsSource,
 } from './source';
+import { daffDocsDaffodilApiBuilder } from '../builders/daffodil-api/builder';
 import type {
   DaffApiDoc,
   DaffApiNavDoc,
@@ -64,7 +65,7 @@ describe('DaffDocsOf', () => {
     const config = defineDocsConfig({
       outDir: 'dist',
       trees: [
-        { path: '/api', sources: [{ builder: '@daffodil/docs-compiler/daffodil-api', source: 'libs/*' }]},
+        { path: '/api', sources: [{ builder: daffDocsDaffodilApiBuilder, source: 'libs/*' }]},
         { path: '/changes', sources: [daffDocsSource(changelog, { source: 'CHANGELOG.md', since: '1.0.0' })]},
       ],
     });
@@ -96,17 +97,8 @@ describe('the sources of a config', () => {
     daffDocsMarkdown({ source: 'docs', path: '/docs' });
     defineDocsConfig({
       outDir: 'dist',
-      // @ts-expect-error a kind that is not a doc kind, in a source that is written out
-      trees: [{ path: '/docs', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs', kind: 'NOPE' }]}],
-    });
-    defineDocsConfig({
-      outDir: 'dist',
-      trees: [{ path: '/docs', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs', kind: 'GUIDE' }]}],
-    });
-    defineDocsConfig({
-      outDir: 'dist',
-      // @ts-expect-error a misspelled built-in builder
-      trees: [{ path: '/docs', sources: [{ builder: '@daffodil/docs-compiler/markdwn', source: 'docs' }]}],
+      // @ts-expect-error a builder named by its module
+      trees: [{ path: '/docs', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs' }]}],
     });
   });
 
