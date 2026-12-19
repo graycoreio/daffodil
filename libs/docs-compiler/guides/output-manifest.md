@@ -4,7 +4,7 @@
 
 ## Sample
 
-A site has one section, with the pages `guides/intro.md` and `guides/setup.md`. After a build, `.docs-compiler.json` is:
+A site has one tree, with the pages `guides/intro.md` and `guides/setup.md`. After a build, `.docs-compiler.json` is:
 
 <!-- prettier-ignore -->
 ```json

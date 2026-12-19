@@ -1,7 +1,7 @@
 import type { DaffDocsPlugin } from '../model/public_api';
 
 /**
- * Resolves links to URL paths that a site serves without a page of their own, such as the path of a section
+ * Resolves links to URL paths that a site serves without a page of their own, such as the path of a tree
  * or of a folder of its navigation. A link to one of them is kept as written and is not a dead link.
  * Links that a page or another plugin resolves are resolved by those first.
  *

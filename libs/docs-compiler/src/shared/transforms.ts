@@ -17,7 +17,7 @@ import {
 import { extractLongDescription } from './long-description';
 import type {
   DaffodilDocRecord,
-  DocsSection,
+  DocsSource,
 } from './record';
 import { DaffDocsRecord } from '../model/public_api';
 import { DAFF_DOCS_NAV_ORDER_TYPE } from '../plugins/nav-index';
@@ -32,15 +32,15 @@ export const MARKDOWN_AND_ORDER = ['**/*.md', '**/index.json'];
  * The output file is the one that `daffDocsGetAssetPath` gives for the page's path, the file that a site fetches,
  * so a page at `/docs/guides/FAQ` is written to `docs/guides/f_a_q_.json`.
  */
-const placeDoc = (record: DaffDocsRecord, section: DocsSection, id: string): DaffodilDocRecord => {
-  const path = `${section.path}/${id}`;
+const placeDoc = (record: DaffDocsRecord, source: DocsSource, id: string): DaffodilDocRecord => {
+  const path = `${source.path}/${id}`;
   return {
     ...record,
     id,
     path,
     outputPath: daffDocsGetAssetPath(path),
-    section: section.name,
-    kind: section.kind,
+    sourceName: source.name,
+    kind: source.kind,
   };
 };
 
@@ -55,10 +55,10 @@ const orderRecord = (record: DaffDocsRecord): DaffDocsRecord => ({
 /**
  * Transforms the records of a guides or explanations collection.
  */
-export const transformGuide = (section: DocsSection) => (record: DaffDocsRecord): DaffodilDocRecord =>
+export const transformGuide = (source: DocsSource) => (record: DaffDocsRecord): DaffodilDocRecord =>
   record.type === DAFF_DOCS_NAV_ORDER_TYPE
     ? orderRecord(record)
-    : placeDoc(record, section, sanitizeId(<string>record.relativePath, DOC_ID_SEGMENTS));
+    : placeDoc(record, source, sanitizeId(<string>record.relativePath, DOC_ID_SEGMENTS));
 
 /**
  * Transforms the records of a packages collection, whose base holds one folder per package.
@@ -66,13 +66,13 @@ export const transformGuide = (section: DocsSection) => (record: DaffDocsRecord)
  *
  * @param packageName returns the name of the package in a folder of the base, such as `@daffodil/cart` for `cart`.
  */
-export const transformPackageDoc = (section: DocsSection, packageName: (folder: string) => string) => (record: DaffDocsRecord): DaffodilDocRecord => {
+export const transformPackageDoc = (source: DocsSource, packageName: (folder: string) => string) => (record: DaffDocsRecord): DaffodilDocRecord => {
   if (record.type === DAFF_DOCS_NAV_ORDER_TYPE) {
     return orderRecord(record);
   }
   const [pkg] = (<string>record.relativePath).split('/');
   return {
-    ...placeDoc(record, section, sanitizeId(<string>record.relativePath, DOC_ID_SEGMENTS)),
+    ...placeDoc(record, source, sanitizeId(<string>record.relativePath, DOC_ID_SEGMENTS)),
     package: packageName(pkg),
     nestedBreadcrumbs: true,
   };
@@ -83,7 +83,7 @@ export const transformPackageDoc = (section: DocsSection, packageName: (folder: 
  * The README of each component folder is a page of type `component` at the id that its group gives it,
  * with a long description and the key of its package in the API docs.
  */
-export const transformComponentDoc = (section: DocsSection, groups: ReadonlyArray<ComponentGroup>) =>
+export const transformComponentDoc = (source: DocsSource, groups: ReadonlyArray<ComponentGroup>) =>
   (record: DaffDocsRecord): DaffodilDocRecord | null => {
     const folder = posix.dirname(<string>record.relativePath);
     const id = componentPageId(groups, folder);
@@ -93,10 +93,10 @@ export const transformComponentDoc = (section: DocsSection, groups: ReadonlyArra
 
     const { longDescription, markdown } = extractLongDescription(<string>record.markdown, <string>record.sourcePath);
     return {
-      ...placeDoc(record, section, id),
+      ...placeDoc(record, source, id),
       type: DaffDocType.COMPONENT,
       markdown,
       longDescriptionMarkdown: longDescription,
-      apiPackage: componentKey(section.path, folder),
+      apiPackage: componentKey(source.path, folder),
     };
   };

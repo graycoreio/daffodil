@@ -31,11 +31,11 @@ export interface OutputCheck {
   counts: Partial<Record<OutputFamily, number>>;
   problems: Array<OutputProblem>;
   /**
-   * Files of sections whose builders write a format of their own. They are not checked.
+   * Files of folders whose builders write a format of their own. They are not checked.
    */
   ownFormat: Array<string>;
   /**
-   * Files that belong to no family and to no section of their own format. Each one is a failure, since nothing says what it should contain.
+   * Files that belong to no family and to no folder of their own format. Each one is a failure, since nothing says what it should contain.
    */
   unclassified: Array<string>;
 }
@@ -50,9 +50,9 @@ const listFiles = (folder: string, base: string = folder): Array<string> =>
 
 /**
  * Checks the files of a build against the contract of their family.
- * The layout says where the sections of the build wrote their files and what they are.
- * Every file in the top folders of the sections, such as `docs` for `/docs/guides`, is checked,
- * except the files of sections that write a format of their own, which have no `output`.
+ * The layout says where the trees and outputs of the build wrote their files and what they are.
+ * Every file in the top folders of the layout, such as `docs` for `/docs/guides`, is checked,
+ * except the files of folders that a builder writes in a format of its own, which have no `output`.
  *
  * @param outDir the output folder of the build.
  * @param projectRoot the absolute path of the repo. A file that contains it depends on the machine that built it.

@@ -1,8 +1,8 @@
 # Write a builder
 
-Write a builder when no [built-in builder](/libs/docs-compiler/guides/docs-config.md#built-in-builders) can read your docs, or when you need a file in a format of your own. To only change docs that a built-in builder already makes, write a [plugin](/libs/docs-compiler/guides/plugin-hooks.md), and return it from a small builder.
+Write a builder when no [built-in builder](/libs/docs-compiler/guides/docs-config.md#source-functions) can read your docs, or when you need a file in a format of your own. To only change docs that a built-in builder already makes, write a [plugin](/libs/docs-compiler/guides/plugin-hooks.md), and return it from a small builder.
 
-A builder is a module that default-exports an object with a `name` and a `setup` function. `setup` runs once, when the config loads. It gets the section from the config, and returns what the section adds to the build.
+A builder is a module that default-exports an object with a `name` and a `setup` function. `setup` runs once for each source that uses the builder, when the config loads. It gets the source from the config, with the path of its tree, and returns what the source adds to the build.
 
 ## Build pages
 
@@ -15,16 +15,16 @@ import { daffDocsGetAssetPath } from '@daffodil/docs-compiler/contract';
 const recipes: DaffDocsBuilder = {
   name: 'recipes',
   cacheable: true,
-  setup: (section, context) => ({
+  setup: (input, context) => ({
     collections: [
       {
         name: context.name,
-        base: <string>section.source,
+        base: <string>input.source,
         include: ['**/*.md'],
         transform: (record) => {
-          const path = `${section.path}/${record.id}`;
+          const path = `${input.path}/${record.id}`;
 
-          return { ...record, section: context.name, path, outputPath: daffDocsGetAssetPath(path) };
+          return { ...record, sourceName: context.name, path, outputPath: daffDocsGetAssetPath(path) };
         },
       },
     ],
@@ -35,17 +35,27 @@ const recipes: DaffDocsBuilder = {
 export default recipes;
 ```
 
-Then name it in a section:
+Then import it in your config, and give it to a source of a tree with `daffDocsSource`:
 
 ```ts
-sections: [
-  { builder: './docs/recipes-builder', source: 'docs/recipes', path: '/docs/recipes' },
-],
+import { daffDocsSource, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+import recipes from './docs/recipes-builder';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/recipes',
+      sources: [daffDocsSource(recipes, { source: 'docs/recipes' })],
+    }),
+  ],
+});
 ```
 
-The file `docs/recipes/soup.md` is now the page `/docs/recipes/soup`. It is in the navigation index, the search index, and the routes file, and the docs of other sections can link to it.
+The file `docs/recipes/soup.md` is now the page `/docs/recipes/soup`. It is in the tree's navigation index, the search index, and the routes file, and the docs of other trees can link to it. The tree can have other sources too, such as a `daffDocsMarkdown` source, and their pages share its navigation.
 
-The `transform` gives each page its URL path and its `section`. The build fails if a page has no `section`, `path`, or `tableOfContents`, because the search index reads them. The markdown extractor adds the `tableOfContents`.
+The `transform` gives each page its URL path and its `sourceName`, the name of its source, which its breadcrumbs are found by. The build fails if a page has no `sourceName`, `path`, or `tableOfContents`. The search index reads the `path` and the `tableOfContents`, and the markdown extractor adds the `tableOfContents`.
 
 ## Write a file of your own format
 
@@ -57,7 +67,7 @@ import { type DaffDocsBuilder, daffDocsPackageFolders } from '@daffodil/docs-com
 const packageList: DaffDocsBuilder = {
   name: 'package-list',
   cacheable: true,
-  setup: (section, context) => ({
+  setup: (input, context) => ({
     plugins: [
       {
         name: 'package-list',
@@ -65,7 +75,7 @@ const packageList: DaffDocsBuilder = {
         emit: (_, buildContext) => [
           {
             path: context.outputFolder,
-            content: JSON.stringify(daffDocsPackageFolders(section.source, buildContext.root).map((pkg) => pkg.name)),
+            content: JSON.stringify(daffDocsPackageFolders(input.source, buildContext.root).map((pkg) => pkg.name)),
           },
         ],
       },
@@ -76,13 +86,15 @@ const packageList: DaffDocsBuilder = {
 export default packageList;
 ```
 
-`daffDocsPackageFolders` lists the folders that a section's `source` matches, without the private packages.
+`daffDocsPackageFolders` lists the folders that a source's `source` matches, without the private packages.
 
-Save it as `docs/package-list.ts`, and name it in a section:
+Save it as `docs/package-list.ts`. The file is not a page and has no navigation, so it is an output, with the path that the builder writes to:
 
 ```ts
-sections: [
-  { builder: './docs/package-list', source: 'libs/*', path: '/docs/package-list.json' },
+import packageList from './docs/package-list';
+
+outputs: [
+  daffDocsOutput('/docs/package-list.json', daffDocsSource(packageList, { source: 'libs/*' })),
 ],
 ```
 
@@ -96,15 +108,13 @@ With the packages `libs/cart` and `libs/order`, the build writes this to `docs/p
 
 An option is a setting that the docs config passes to your builder, so that you can change what it does without changing its code. For example, the package list above has the names of folders, like `cart`. One site may want the npm names instead, like `@acme/cart`.
 
-You choose the name of the option. Here it is `scope`, and the config sets it on the section, next to `source` and `path`:
+You choose the name of the option. Here it is `scope`, and the config sets it on the source, next to `source`:
 
 ```ts
-sections: [
-  { builder: './docs/package-list', source: 'libs/*', path: '/docs/package-list.json', scope: '@acme' },
-],
+daffDocsOutput('/docs/package-list.json', daffDocsSource(packageList, { source: 'libs/*', scope: '@acme' })),
 ```
 
-`setup` gets the whole section as its first argument, so the builder reads the option from `section.scope`. To tell TypeScript about the option, add its type to `DaffDocsBuilder`:
+`setup` gets the whole source as its first argument, so the builder reads the option from `input.scope`. To tell TypeScript about the option, add its type to `DaffDocsBuilder`:
 
 ```ts
 import { type DaffDocsBuilder, daffDocsPackageFolders } from '@daffodil/docs-compiler';
@@ -116,8 +126,8 @@ interface PackageListOptions {
 const packageList: DaffDocsBuilder<PackageListOptions> = {
   name: 'package-list',
   cacheable: true,
-  setup: (section, context) => {
-    const prefix = section.scope ? `${section.scope}/` : '';
+  setup: (input, context) => {
+    const prefix = input.scope ? `${input.scope}/` : '';
 
     return {
       plugins: [
@@ -127,7 +137,7 @@ const packageList: DaffDocsBuilder<PackageListOptions> = {
           emit: (_, buildContext) => [
             {
               path: context.outputFolder,
-              content: JSON.stringify(daffDocsPackageFolders(section.source, buildContext.root).map((pkg) => `${prefix}${pkg.name}`)),
+              content: JSON.stringify(daffDocsPackageFolders(input.source, buildContext.root).map((pkg) => `${prefix}${pkg.name}`)),
             },
           ],
         },
@@ -147,7 +157,7 @@ The file is now:
 
 Without `scope`, it is `["cart", "order"]` as before.
 
-The type only helps inside the builder. The docs config accepts any key on a section with a builder of your own, so a misspelled option is ignored without an error. If your builder can't work without an option, throw an error in `setup` when it is missing.
+`daffDocsSource` checks the options of a source against this type, so a misspelled option, or one of the wrong type, fails the type check of the config. A JavaScript or JSON config isn't type-checked, so if your builder can't work without an option, also throw an error in `setup` when it is missing.
 
 ## Type what your builder writes
 
@@ -167,16 +177,17 @@ const packageList: DaffDocsBuilder<PackageListOptions, PackageList> = {
 };
 ```
 
-`DaffDocsOf` of a config with a section of this builder now has `PackageList`. The section has to give the builder itself, not its module name:
+`DaffDocsOf` of a config with a source or output of this builder now has `PackageList`. The config has to give the builder itself, not its module name:
 
 ```ts
-import { defineDocsConfig } from '@daffodil/docs-compiler';
+import { daffDocsOutput, daffDocsSource, defineDocsConfig } from '@daffodil/docs-compiler';
 
 import packageList from './docs/package-list';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
-  sections: [{ builder: packageList, source: 'libs/*', path: '/docs/package-list.json' }],
+  trees: [],
+  outputs: [daffDocsOutput('/docs/package-list.json', daffDocsSource(packageList, { source: 'libs/*' }))],
 });
 ```
 
@@ -186,12 +197,14 @@ A builder without the type parameter adds nothing to `DaffDocsOf`.
 
 Every field is optional:
 
-| Field         | Description                                                                                         |
-| ------------- | --------------------------------------------------------------------------------------------------- |
-| `collections` | The [collections](#collections) of source files that the section reads.                             |
-| `plugins`     | The [plugins](/libs/docs-compiler/guides/plugin-hooks.md) that do the section's work.               |
-| `nav`         | The collections that the section's navigation index lists, with an `item` mapper and fixed `roots`. |
-| `routes`      | Returns the URL paths of pages that a plugin writes as files.                                       |
+| Field         | Description                                                                                                   |
+| ------------- | ------------------------------------------------------------------------------------------------------------- |
+| `collections` | The [collections](#collections) of source files that the source reads.                                        |
+| `plugins`     | The [plugins](/libs/docs-compiler/guides/plugin-hooks.md) that do the source's work.                          |
+| `nav`         | The collections that the source adds to its tree's navigation index, with an `item` mapper and fixed `roots`. |
+| `routes`      | Returns the URL paths of pages that a plugin writes as files.                                                 |
+
+An output has no navigation index, so a builder that returns `nav` fails the build when it is used as an output.
 
 ### Collections
 
@@ -261,7 +274,7 @@ The fields stay at the top level, and are not nested in an object of their own, 
 
 ## What `setup` gets
 
-`setup` gets the section, with the builder's own options, and a context. The context has the absolute `root`, the section's `outputFolder` relative to `outDir`, a `name` that no other section of the build has, and `shared`. Use `name` to name the section's collections, since sections can share a path. `shared(key, create)` returns the same value to every section of a build. Use it to share a plugin and its state between sections. A plugin that more than one section returns is added once.
+`setup` gets the source, without its `builder`, with the builder's own options, and with the `path` and `title` of its tree, or the `path` of its output. It also gets a context. The context has the absolute `root`, the `outputFolder` of the tree or output relative to `outDir`, a `name` that no other source of the build has, and `shared`. Use `name` to name the source's collections, since the sources of a tree share its path. `shared(key, create)` returns the same value to every source of a build. Use it to share a plugin and its state between sources. A plugin that more than one source returns is added once.
 
 ## Test your builder
 
@@ -290,7 +303,8 @@ it('should list the packages', async () => {
     {
       root,
       outDir: 'out',
-      sections: [{ builder: packageList, source: 'libs/*', path: '/docs/package-list.json' }],
+      trees: [],
+      outputs: [{ path: '/docs/package-list.json', builder: packageList, source: 'libs/*' }],
     },
     join(root, 'docs.config.ts'),
   );
@@ -326,7 +340,7 @@ import { type DaffDocsBuilder, daffDocsReadInput } from '@daffodil/docs-compiler
 const authors: DaffDocsBuilder = {
   name: 'authors',
   cacheable: true,
-  setup: (section, context) => ({
+  setup: (input, context) => ({
     plugins: [
       {
         name: 'authors',
@@ -334,7 +348,7 @@ const authors: DaffDocsBuilder = {
         emit: (_, { root }) => [
           {
             path: context.outputFolder,
-            content: daffDocsReadInput(join(root, <string>section.source)) ?? '[]',
+            content: daffDocsReadInput(join(root, <string>input.source)) ?? '[]',
           },
         ],
       },
@@ -352,7 +366,7 @@ What happens depends on whether you set `cacheable`, and how you read files:
 | `cacheable` | Files are read with      | Result                                                                                                            |
 | ----------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
 | `true`      | The compiler's functions | Builds are skipped when nothing changed.                                                                          |
-| Not set     | Anything                 | The docs are right, but every build runs in full, also for the other sections.                                    |
+| Not set     | Anything                 | The docs are right, but every build runs in full, also for the other sources.                                     |
 | `true`      | `node:fs`                | The docs can be out of date. If you add an author, the build is skipped and the old list stays, without an error. |
 
 Set it on the builder for what `setup` reads, and on each plugin for what its hooks read. If one of them doesn't have it, no build is skipped. Leave it out if your output depends on something other than files, such as the date or a web request.

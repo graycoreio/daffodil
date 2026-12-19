@@ -26,33 +26,33 @@ describe('daffDocsLoadConfig', () => {
   });
 
   it('should load the default export of the given file', async () => {
-    fs.writeFileSync(path.join(cwd, 'my.config.mjs'), 'export default { outDir: \'custom\', sections: [] };\n');
+    fs.writeFileSync(path.join(cwd, 'my.config.mjs'), 'export default { outDir: \'custom\', trees: [] };\n');
 
     expect(await daffDocsLoadConfig('my.config.mjs', cwd)).toMatchObject({ outDir: 'custom' });
   });
 
   it('should find docs.config.mjs if no file is given', async () => {
-    fs.writeFileSync(path.join(cwd, 'docs.config.mjs'), 'export default { outDir: \'mjs\', sections: [] };\n');
-    fs.writeFileSync(path.join(cwd, 'docs.config.js'), 'module.exports = { outDir: \'js\', sections: [] };\n');
+    fs.writeFileSync(path.join(cwd, 'docs.config.mjs'), 'export default { outDir: \'mjs\', trees: [] };\n');
+    fs.writeFileSync(path.join(cwd, 'docs.config.js'), 'module.exports = { outDir: \'js\', trees: [] };\n');
 
     expect(await daffDocsLoadConfig(undefined, cwd)).toMatchObject({ outDir: 'mjs' });
   });
 
   it('should use a default export that is nested by CommonJS interop', async () => {
-    fs.writeFileSync(path.join(cwd, 'docs.config.cjs'), 'exports.default = { outDir: \'cjs\', sections: [] };\n');
+    fs.writeFileSync(path.join(cwd, 'docs.config.cjs'), 'exports.default = { outDir: \'cjs\', trees: [] };\n');
 
     expect(await daffDocsLoadConfig('docs.config.cjs', cwd)).toMatchObject({ outDir: 'cjs' });
   });
 
   it('should find docs.config.mts before docs.config.mjs', async () => {
-    fs.writeFileSync(path.join(cwd, 'docs.config.mts'), 'const outDir: string = \'mts\';\nexport default { outDir, sections: [] };\n');
-    fs.writeFileSync(path.join(cwd, 'docs.config.mjs'), 'export default { outDir: \'mjs\', sections: [] };\n');
+    fs.writeFileSync(path.join(cwd, 'docs.config.mts'), 'const outDir: string = \'mts\';\nexport default { outDir, trees: [] };\n');
+    fs.writeFileSync(path.join(cwd, 'docs.config.mjs'), 'export default { outDir: \'mjs\', trees: [] };\n');
 
     expect(await daffDocsLoadConfig(undefined, cwd)).toMatchObject({ outDir: 'mts' });
   });
 
   it('should read a JSON config', async () => {
-    fs.writeFileSync(path.join(cwd, 'docs.config.json'), '{ "outDir": "json", "sections": [] }\n');
+    fs.writeFileSync(path.join(cwd, 'docs.config.json'), '{ "outDir": "json", "trees": [] }\n');
 
     expect(await daffDocsLoadConfig(undefined, cwd)).toMatchObject({ outDir: 'json' });
   });
@@ -64,13 +64,13 @@ describe('daffDocsLoadConfig', () => {
       path.join(cwd, 'builder', 'index.ts'),
       'import { Kind, Options } from \'./kind\';\n'
       + 'class Builder {\n  constructor(private readonly kind: Kind) {}\n'
-      + '  setup = (section: Options) => ({ routes: () => [`/${this.kind}/${section.name}`] });\n}\n'
+      + '  setup = (input: Options) => ({ routes: () => [`/${this.kind}/${input.name}`] });\n}\n'
       + 'export default new Builder(Kind.Page);\n',
     );
     fs.writeFileSync(
       path.join(cwd, 'docs.config.ts'),
       'const outDir: string = \'out\';\n'
-      + 'export default { outDir, sections: [{ builder: \'./builder\', source: \'src\', path: \'/docs\', name: \'one\' }] };\n',
+      + 'export default { outDir, trees: [{ path: \'/docs\', sources: [{ builder: \'./builder\', source: \'src\', name: \'one\' }] }] };\n',
     );
 
     const config = await daffDocsLoadConfig(undefined, cwd);
@@ -79,10 +79,10 @@ describe('daffDocsLoadConfig', () => {
     expect(config.root).toEqual(cwd);
   });
 
-  it('should fail if the config has no sections', async () => {
+  it('should fail if the config has no trees', async () => {
     fs.writeFileSync(path.join(cwd, 'docs.config.mjs'), 'export default { outDir: \'out\', collections: [] };\n');
 
-    await expect(daffDocsLoadConfig(undefined, cwd)).rejects.toThrowError('docs.config.mjs has no sections');
+    await expect(daffDocsLoadConfig(undefined, cwd)).rejects.toThrowError('docs.config.mjs has no trees');
   });
 
   it('should fail if no config file is found', async () => {
@@ -97,7 +97,7 @@ describe('daffDocsLoadConfig', () => {
   it('should list the config file, the tsconfig and the lockfile as the files of the config', async () => {
     fs.writeFileSync(path.join(cwd, 'tsconfig.json'), '{ "compilerOptions": {} }\n');
     fs.writeFileSync(path.join(cwd, 'package-lock.json'), '{ "lockfileVersion": 3 }\n');
-    fs.writeFileSync(path.join(cwd, 'docs.config.ts'), 'const outDir: string = \'out\';\nexport default { outDir, sections: [] };\n');
+    fs.writeFileSync(path.join(cwd, 'docs.config.ts'), 'const outDir: string = \'out\';\nexport default { outDir, trees: [] };\n');
 
     const config = await daffDocsLoadConfig(undefined, cwd);
 

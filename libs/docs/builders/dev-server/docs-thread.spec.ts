@@ -55,7 +55,7 @@ describe('daffDocsStartDocsWorker', () => {
     fs.writeFileSync(path.join(root, 'docs/a.md'), '# A\n\nSome text.\n');
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
 
     docs = daffDocsStartDocsWorker({ file: 'docs.config.mjs', cwd: root, workspaceRoot: root }, events);
@@ -84,7 +84,7 @@ describe('daffDocsStartDocsWorker', () => {
     fs.writeFileSync(path.join(root, 'docs/a.md'), '# A\n\nSome text.\n');
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
     const first = daffDocsStartDocsWorker({ file: 'docs.config.mjs', cwd: root, workspaceRoot: root }, events);
     await expect.poll(() => builds.length, { timeout: 10_000 }).toEqual(1);
@@ -114,7 +114,7 @@ describe('daffDocsStartDocsWorker', () => {
     fs.writeFileSync(path.join(root, 'docs/a.md'), '# A\n\nSome text.\n');
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
     docs = daffDocsStartDocsWorker({ file: 'docs.config.mjs', cwd: root, workspaceRoot: root }, events);
     docs.served();
@@ -123,7 +123,7 @@ describe('daffDocsStartDocsWorker', () => {
 
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/guides\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/guides\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
 
     await expect.poll(() => fs.existsSync(path.join(root, 'out/guides/a.json')), { timeout: 10_000 }).toBe(true);
@@ -149,7 +149,7 @@ describe('daffDocsStartDocsWorker', () => {
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
       'import { docsPath } from \'./path.mjs\';\n'
-      + 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: docsPath }] };\n',
+      + 'export default { root: \'.\', outDir: \'out\', trees: [{ path: docsPath, sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
     docs = daffDocsStartDocsWorker({ file: 'docs.config.mjs', cwd: root, workspaceRoot: root }, events);
     docs.served();
@@ -161,7 +161,7 @@ describe('daffDocsStartDocsWorker', () => {
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
       'import { docsPath } from \'./other-path.mjs\';\n'
-      + 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: docsPath }] };\n',
+      + 'export default { root: \'.\', outDir: \'out\', trees: [{ path: docsPath, sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
     await expect.poll(() => fs.existsSync(path.join(root, 'out/other/a.json')), { timeout: 10_000 }).toBe(true);
 
@@ -176,13 +176,13 @@ describe('daffDocsStartDocsWorker', () => {
     fs.writeFileSync(path.join(root, 'docs/a.md'), '# A\n\nSome text.\n');
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
     docs = daffDocsStartDocsWorker({ file: 'docs.config.mjs', cwd: root, workspaceRoot: root }, events);
     docs.served();
     await expect.poll(() => builds.length, { timeout: 10_000 }).toEqual(1);
 
-    fs.writeFileSync(path.join(root, 'docs.config.mjs'), 'export default { root: \'.\', outDir: \'out\', sections: [{\n');
+    fs.writeFileSync(path.join(root, 'docs.config.mjs'), 'export default { root: \'.\', outDir: \'out\', trees: [{\n');
     await expect.poll(() => errors.length, { timeout: 10_000 }).toEqual(1);
     expect(notices).toEqual([
       'reload',
@@ -194,7 +194,7 @@ describe('daffDocsStartDocsWorker', () => {
 
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/guides\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/guides\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
     await expect.poll(() => fs.existsSync(path.join(root, 'out/guides/a.json')), { timeout: 10_000 }).toBe(true);
     expect(errors.length).toEqual(1);
@@ -206,7 +206,7 @@ describe('daffDocsStartDocsWorker', () => {
     fs.writeFileSync(path.join(root, 'docs/a.md'), '# A\n\nSome text.\n');
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
     docs = daffDocsStartDocsWorker({ file: 'docs.config.mjs', cwd: root, workspaceRoot: root }, events);
     docs.served();
@@ -214,7 +214,7 @@ describe('daffDocsStartDocsWorker', () => {
 
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'other-out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'export default { root: \'.\', outDir: \'other-out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
 
     await expect.poll(() => notices.length, { timeout: 10_000 }).toEqual(2);
@@ -238,7 +238,7 @@ describe('daffDocsStartDocsWorker', () => {
 
     fs.writeFileSync(
       path.join(root, 'docs.config.mjs'),
-      'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
     );
 
     await expect.poll(() => fs.existsSync(path.join(root, 'out/docs/a.json')), { timeout: 10_000 }).toBe(true);

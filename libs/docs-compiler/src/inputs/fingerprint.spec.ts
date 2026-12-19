@@ -46,7 +46,7 @@ describe('the fingerprint of a build', () => {
   it('should skip a build when no input changed, and return what the build that wrote the docs returned', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -66,7 +66,7 @@ describe('the fingerprint of a build', () => {
   it('should skip a build when an input was touched without a change to its content', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -82,7 +82,7 @@ describe('the fingerprint of a build', () => {
   it('should replay the warnings of the build that wrote the docs', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSee [nowhere](/docs/nowhere).\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -98,7 +98,7 @@ describe('the fingerprint of a build', () => {
   it('should build when a markdown file changed and kept its size', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -116,7 +116,7 @@ describe('the fingerprint of a build', () => {
   it('should build when a TypeScript source of the API docs changed', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/typescript-api\', source: \'libs/*\', path: \'/api\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/api\', sources: [{ builder: \'@daffodil/docs-compiler/typescript-api\', source: \'libs/*\' }] }] };\n',
       'libs/greeting/package.json': '{ "name": "@example/greeting" }\n',
       'libs/greeting/src/index.ts': '/**\n * Says hi.\n */\nexport const hi = 1;\n',
     });
@@ -131,10 +131,10 @@ describe('the fingerprint of a build', () => {
     expect(result.written.length).toBeGreaterThan(0);
   });
 
-  it('should build when a file that a glob of a section matches was added', async () => {
+  it('should build when a file that a glob of a source matches was added', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -150,7 +150,7 @@ describe('the fingerprint of a build', () => {
   it('should build when an input was removed', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
       'docs/b.md': '# B\n\nMore text.\n',
     });
@@ -167,7 +167,7 @@ describe('the fingerprint of a build', () => {
   it('should build when the lockfile changed', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -180,7 +180,7 @@ describe('the fingerprint of a build', () => {
 
   it('should build every time when there is no lockfile', async () => {
     write(root, {
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -193,7 +193,7 @@ describe('the fingerprint of a build', () => {
   it('should build when the compiler changed', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -209,7 +209,7 @@ describe('the fingerprint of a build', () => {
   it('should build when an option of the config changed', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -221,7 +221,7 @@ describe('the fingerprint of a build', () => {
   it('should build when an output is missing or was changed', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -239,7 +239,7 @@ describe('the fingerprint of a build', () => {
   it('should build when the fingerprint can not be read, and save a new one', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -256,7 +256,7 @@ describe('the fingerprint of a build', () => {
   it('should build when asked to, even when the docs are up to date', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -268,7 +268,7 @@ describe('the fingerprint of a build', () => {
   it('should save no fingerprint for a build that fails', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -285,7 +285,7 @@ describe('the fingerprint of a build', () => {
   it('should not write the fingerprint again when a build changed nothing', async () => {
     write(root, {
       'package-lock.json': '{ "lockfileVersion": 3 }\n',
-      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\' }] };\n',
+      'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       'docs/a.md': '# A\n\nSome text.\n',
     });
     const config = await daffDocsLoadConfig(undefined, root);
@@ -307,14 +307,16 @@ describe('the fingerprint of a build', () => {
       'docs.config.mjs': 'export default {\n'
         + `  root: ${JSON.stringify(root)},\n`
         + '  outDir: \'out\',\n'
-        + '  sections: [{\n'
-        + '    builder: {\n'
-        + '      name: \'reads-anything\',\n'
-        + '      cacheable: true,\n'
-        + '      setup: () => ({ plugins: [{ name: \'reads-anything\', emit: () => [{ path: \'extra.json\', content: \'{}\' }] }] }),\n'
-        + '    },\n'
-        + '    source: \'docs\',\n'
+        + '  trees: [{\n'
         + '    path: \'/docs\',\n'
+        + '    sources: [{\n'
+        + '      builder: {\n'
+        + '        name: \'reads-anything\',\n'
+        + '        cacheable: true,\n'
+        + '        setup: () => ({ plugins: [{ name: \'reads-anything\', emit: () => [{ path: \'extra.json\', content: \'{}\' }] }] }),\n'
+        + '      },\n'
+        + '      source: \'docs\',\n'
+        + '    }],\n'
         + '  }],\n'
         + '};\n',
       'docs/a.md': '# A\n\nSome text.\n',
@@ -345,14 +347,14 @@ describe('the fingerprint of a build', () => {
     it('should build when the config file changed, and skip the build after', () => {
       write(root, {
         'package-lock.json': '{ "lockfileVersion": 3 }\n',
-        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\', title: \'Docs\' }] };\n',
+        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', title: \'Docs\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
         'docs/a.md': '# A\n\nSome text.\n',
       });
       build();
       expect(build()).toContain('docs: up to date');
 
       write(root, {
-        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\', path: \'/docs\', title: \'Pages\' }] };\n',
+        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', title: \'Pages\', sources: [{ builder: \'@daffodil/docs-compiler/markdown\', source: \'docs\' }] }] };\n',
       });
 
       expect(build()).not.toContain('docs: up to date');
@@ -362,21 +364,21 @@ describe('the fingerprint of a build', () => {
     it('should build when a module that the config imports changed, though no option did', () => {
       write(root, {
         'package-lock.json': '{ "lockfileVersion": 3 }\n',
-        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', sections: [{ builder: \'./builder.mjs\', source: \'docs\', path: \'/docs\' }] };\n',
+        'docs.config.mjs': 'export default { root: \'.\', outDir: \'out\', trees: [{ path: \'/docs\', sources: [{ builder: \'./builder.mjs\', source: \'docs\' }] }] };\n',
         'builder.mjs': 'import { transform } from \'./transform.mjs\';\n'
           + 'export default {\n'
           + '  name: \'local\',\n'
           + '  cacheable: true,\n'
-          + '  setup: (section) => ({ collections: [{ name: \'docs\', base: section.source, include: [\'**/*.md\'], transform }] }),\n'
+          + '  setup: (input) => ({ collections: [{ name: \'docs\', base: input.source, include: [\'**/*.md\'], transform }] }),\n'
           + '};\n',
-        'transform.mjs': 'export const transform = (record) => ({ ...record, section: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'One\' });\n',
+        'transform.mjs': 'export const transform = (record) => ({ ...record, sourceName: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'One\' });\n',
         'docs/a.md': '# A\n\nSome text.\n',
       });
       build();
       expect(build()).toContain('docs: up to date');
 
       write(root, {
-        'transform.mjs': 'export const transform = (record) => ({ ...record, section: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'Two\' });\n',
+        'transform.mjs': 'export const transform = (record) => ({ ...record, sourceName: \'docs\', tableOfContents: [], path: `/docs/${record.id}`, outputPath: `docs/${record.id}.json`, title: \'Two\' });\n',
       });
 
       expect(build()).not.toContain('docs: up to date');

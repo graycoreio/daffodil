@@ -12,11 +12,11 @@ export interface DaffDocsConfigSource {
   file: string;
   /**
    * What loading the config read: the config file, the modules that it imported, the tsconfig files,
-   * the lockfile, and what the builders read while they set up the sections.
+   * the lockfile, and what the builders read while they set up the sources.
    */
   inputs: DaffDocsInputLog;
   /**
-   * The default export of the config file, before its sections were resolved.
+   * The default export of the config file, before its trees were resolved.
    */
   exported: unknown;
   /**

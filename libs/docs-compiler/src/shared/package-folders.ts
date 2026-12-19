@@ -16,7 +16,7 @@ export interface DaffDocsPackageJson {
 }
 
 /**
- * A package folder that a section's `source` matches.
+ * A package folder that the `source` of a source matches.
  */
 export interface DaffDocsPackageFolder {
   /**
@@ -38,7 +38,7 @@ export interface DaffDocsPackageFolder {
 }
 
 /**
- * Returns a section's `source` as a list of globs.
+ * Returns the `source` of a source as a list of globs.
  */
 export const daffDocsSourceGlobs = (source: string | ReadonlyArray<string>): Array<string> =>
   typeof source === 'string' ? [source] : [...source];

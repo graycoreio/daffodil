@@ -8,7 +8,7 @@ import type { DaffDocsPlugin } from '../../../model/public_api';
 
 
 /**
- * The examples plugin, which every angular-components section adds.
+ * The examples plugin, which every angular-components source adds.
  */
 export interface ExamplesPlugin extends DaffDocsPlugin {
   /**

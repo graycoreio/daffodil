@@ -1,4 +1,13 @@
-import { defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsAngularComponents,
+  daffDocsDaffodilApi,
+  daffDocsMarkdown,
+  daffDocsOutput,
+  daffDocsPackages,
+  daffDocsSource,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 import { DaffDocKind } from '@daffodil/docs-compiler/contract';
 import { daffDocsDaffodilApiRoles } from '@daffodil/docs-compiler/daffodil-api';
 
@@ -22,19 +31,18 @@ const componentsPath = DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT];
 /**
  * The docs of daff.io.
  *
- * Every section has the same three keys:
- * - `builder` is the module that reads the sources and writes the docs.
- * - `source` is where the docs are read from.
- * - `path` is the URL they are served at.
+ * The site is made of trees. Each tree is served at its `path`, has one navigation, and is filled by one or more sources:
+ * - A source's builder reads the source and writes its docs.
+ * - Its `source` is where the docs are read from.
  *
- * A builder can define more options for its own sections.
- * The `kind` of the markdown, packages and angular sections is written on their pages and search entries.
+ * A builder can define more options for its own sources.
+ * The `kind` of the markdown, packages and angular sources is written on their pages and search entries.
  *
  * The compiler runs every builder in one build.
- * Each builder first says what its section provides, like pages and symbols,
- * so that the docs of one section can link to the docs of another.
+ * Each builder first says what its source provides, like pages and symbols,
+ * so that the docs of one tree can link to the docs of another.
  * The compiler writes the nav indexes, the search index and the list of routes
- * for all of the sections.
+ * for all of the trees.
  */
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -58,108 +66,91 @@ export default defineDocsConfig({
   linkBases: [
     { files: 'libs/driver/shopify/src/codegen/generated-shopify-types.ts', url: 'https://shopify.dev' },
   ],
-  /**
-   * The overview pages of design and storefront are daffio's own pages, not docs.
-   * They are listed first in the nav of their library by its guides' `index.json`.
-   */
-  appPages: {
-    [designUrl]: [
-      { id: 'overview', title: 'Overview', path: designUrl },
-    ],
-    [storefrontUrl]: [
-      { id: 'overview', title: 'Overview', path: storefrontUrl },
-    ],
-  },
-  sections: [
+  trees: [
     /**
      * A folder of markdown pages, ordered by its `index.json` files.
      */
-    {
-      builder: '@daffodil/docs-compiler/markdown',
-      source: 'docs/guides',
+    daffDocsTree({
       path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE]),
-      kind: 'GUIDE',
-    },
-    {
-      builder: '@daffodil/docs-compiler/markdown',
-      source: 'docs/explanations',
+      sources: [
+        daffDocsMarkdown({ source: 'docs/guides', kind: 'GUIDE' }),
+      ],
+    }),
+    daffDocsTree({
       path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.EXPLANATION]),
-      kind: 'EXPLANATION',
-    },
+      sources: [
+        daffDocsMarkdown({ source: 'docs/explanations', kind: 'EXPLANATION' }),
+      ],
+    }),
     /**
      * Each package's README and `guides/` folder become pages.
      * Packages marked `"private": true` are skipped.
      */
-    {
-      builder: '@daffodil/docs-compiler/packages',
-      source: ['libs/*', 'tools/*', '!libs/design', '!libs/storefront'],
+    daffDocsTree({
       path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE]),
-      kind: 'PACKAGE',
-    },
+      sources: [
+        daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design', '!libs/storefront'], kind: 'GUIDE' }),
+      ],
+    }),
     /**
      * The API docs of the same packages, from the JSDoc of their entry points.
      */
-    {
-      builder: '@daffodil/docs-compiler/daffodil-api',
-      // the API docs only cover libs, a package in tools/* would get API pages
-      source: ['libs/*', '!libs/design', '!libs/storefront'],
+    daffDocsTree({
       path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API]),
       title: 'API',
-    },
+      sources: [
+        // the API docs only cover libs, a package in tools/* would get API pages
+        daffDocsDaffodilApi({ source: ['libs/*', '!libs/design', '!libs/storefront']}),
+      ],
+    }),
     /**
-     * The guides of the component libraries. They share the path, and so the nav, of the library's component pages,
-     * and their `index.json` orders that nav.
-     */
-    {
-      builder: '@daffodil/docs-compiler/markdown',
-      source: 'libs/design/guides',
-      path: designUrl,
-      kind: 'PACKAGE',
-    },
-    /**
-     * One page per component README.
-     * Each page embeds the examples it shows and the API docs of its component.
+     * A component library is one tree: daffio's overview page, the library's guides and one page per component,
+     * in one navigation. The guides' `index.json` orders it.
+     *
+     * Each component page embeds the examples it shows and the API docs of its component.
      * The builder reads the API docs of the source itself.
      * The examples are read from the folder next to the source
      * that has the same name with `-examples` added, like `libs/design-examples`.
      * Each group is a nav folder, with the components whose folders its `source` matches.
      */
-    {
-      builder: '@daffodil/docs-compiler/angular-components',
-      roles: daffDocsDaffodilApiRoles,
-      source: 'libs/design',
+    daffDocsTree({
       path: designUrl,
-      kind: 'COMPONENT',
-      groups: [
-        { title: 'Components', path: componentsPath, source: '*' },
-        { title: 'Behaviors', path: 'behaviors', source: 'src/core/*' },
+      pages: [{ id: 'overview', title: 'Overview', path: designUrl }],
+      sources: [
+        daffDocsMarkdown({ source: 'libs/design/guides', kind: 'PACKAGE' }),
+        daffDocsAngularComponents({
+          source: 'libs/design',
+          roles: daffDocsDaffodilApiRoles,
+          kind: 'COMPONENT',
+          groups: [
+            { title: 'Components', path: componentsPath, source: '*' },
+            { title: 'Behaviors', path: 'behaviors', source: 'src/core/*' },
+          ],
+        }),
       ],
-    },
-    {
-      builder: '@daffodil/docs-compiler/markdown',
-      source: 'libs/storefront/guides',
+    }),
+    daffDocsTree({
       path: storefrontUrl,
-      kind: 'PACKAGE',
-    },
-    {
-      builder: '@daffodil/docs-compiler/angular-components',
-      roles: daffDocsDaffodilApiRoles,
-      source: 'libs/storefront',
-      path: storefrontUrl,
-      kind: 'COMPONENT',
-      groups: [
-        { title: 'Components', path: componentsPath, source: '*' },
+      pages: [{ id: 'overview', title: 'Overview', path: storefrontUrl }],
+      sources: [
+        daffDocsMarkdown({ source: 'libs/storefront/guides', kind: 'PACKAGE' }),
+        daffDocsAngularComponents({
+          source: 'libs/storefront',
+          roles: daffDocsDaffodilApiRoles,
+          kind: 'COMPONENT',
+          groups: [
+            { title: 'Components', path: componentsPath, source: '*' },
+          ],
+        }),
       ],
-    },
+    }),
+  ],
+  outputs: [
     /**
      * The table of which drivers each package supports.
      * This is the only builder that is specific to Daffodil, so it lives in daffio.
      * It is imported rather than named by its module, so that `DaffDocsOf` has its file.
      */
-    {
-      builder: driverSupport,
-      source: 'libs/*',
-      path: docsUrl('driver-support.json'),
-    },
+    daffDocsOutput(docsUrl('driver-support.json'), daffDocsSource(driverSupport, { source: 'libs/*' })),
   ],
 });

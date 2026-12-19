@@ -26,7 +26,7 @@ Watch mode doesn't render the [Open Graph images](/libs/docs-compiler/guides/doc
 ## What starts a build
 
 - A change to a file that the docs are made from, such as a guide or a TypeScript file of the API docs.
-- A new or deleted file of the same kind in the folders of your sections, such as another `.md` file.
+- A new or deleted file of the same kind in the folders of your sources, such as another `.md` file.
 - A change to a file that a plugin lists in its [`watch`](/libs/docs-compiler/guides/plugin-hooks.md#watch) hook.
 
 Changes in `node_modules`, the `outDir`, and folders whose name starts with a dot are ignored.

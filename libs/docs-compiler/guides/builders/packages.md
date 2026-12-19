@@ -4,15 +4,25 @@
 
 ## Example
 
+Create a source of this builder with `daffDocsPackages`:
+
 ```ts
-sections: [
-  { builder: '@daffodil/docs-compiler/packages', source: ['libs/*', '!libs/design'], path: '/docs/packages', kind: 'PACKAGE' },
-],
+import { daffDocsPackages, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/packages',
+      sources: [daffDocsPackages({ source: ['libs/*', '!libs/design'], kind: 'PACKAGE' })],
+    }),
+  ],
+});
 ```
 
 ## Pages
 
-With the section above, these files become pages:
+With the source above, these files become pages:
 
 | File                                                                         | Page                                   |
 | ---------------------------------------------------------------------------- | -------------------------------------- |
@@ -62,9 +72,9 @@ A folder in `guides/` can have an `index.json` of its own, which lists the items
 
 ## Options
 
-| Option                                                       | Type                                                     | Default                                 | Description                                                                                                   |
-| ------------------------------------------------------------ | -------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]`                                   | Required                                | Globs of the package folders, such as `libs/*`.                                                               |
-| [`path`](/libs/docs-compiler/guides/docs-config.md#path)     | `string`                                                 | Required                                | The URL path of the section.                                                                                  |
-| [`title`](/libs/docs-compiler/guides/docs-config.md#title)   | `string`                                                 | The last segment of `path`, capitalized | The label of the section's breadcrumb.                                                                        |
-| `kind`                                                       | `API`, `COMPONENT`, `EXPLANATION`, `GUIDE`, or `PACKAGE` | None                                    | What the pages are. It is written on every page and search entry, so that a site can tell its sections apart. |
+| Option                                                       | Type                                                     | Default  | Description                                                                                                         |
+| ------------------------------------------------------------ | -------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]`                                   | Required | Globs of the package folders, such as `libs/*`.                                                                     |
+| `kind`                                                       | `API`, `COMPONENT`, `EXPLANATION`, `GUIDE`, or `PACKAGE` | None     | What the pages are. It is written on every page and search entry, so that a site can tell its kinds of pages apart. |
+
+The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

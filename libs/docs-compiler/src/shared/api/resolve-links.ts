@@ -118,7 +118,7 @@ const resolveIn = (
  * and keeps its anchor. A link that doesn't is kept as written and reported as dead, with the source file of its doc.
  *
  * A `{@link}` to a symbol that was not known yet is resolved the same way, so a doc can link to the symbols of every
- * section. If there is no such symbol, the link is replaced by its text and reported as dead.
+ * source. If there is no such symbol, the link is replaced by its text and reported as dead.
  *
  * The links are looked for in the files of the API records, which hold JSON, and in the API docs that the
  * component records embed in `api`. The graph is not changed: the records that change are copies.

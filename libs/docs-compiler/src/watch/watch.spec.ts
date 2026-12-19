@@ -256,7 +256,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/state.md'), '# State\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       await daffDocsCreateCompiler(config).build();
@@ -278,7 +278,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/drivers.md'), '# Drivers\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       await daffDocsCreateCompiler(config).build();
@@ -299,7 +299,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/drivers.md'), '# Drivers\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       await daffDocsCreateCompiler(config).build();
@@ -318,7 +318,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/state.md'), '# State\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
       let served: () => void = () => undefined;
@@ -341,7 +341,7 @@ describe('compiler.watch', () => {
       fs.writeFileSync(path.join(root, 'docs/guides/drivers.md'), '# Drivers\n');
       fs.writeFileSync(
         path.join(root, 'docs.config.mjs'),
-        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', sections: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/guides' }] };\n`,
+        `export default { root: ${JSON.stringify(root)}, outDir: 'dist', trees: [{ path: '/guides', sources: [{ builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides' }] }] };\n`,
       );
       const config = await daffDocsLoadConfig(undefined, root);
 

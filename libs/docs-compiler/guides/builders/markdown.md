@@ -4,17 +4,27 @@
 
 ## Example
 
+Create a source of this builder with `daffDocsMarkdown`:
+
 ```ts
-sections: [
-  { builder: '@daffodil/docs-compiler/markdown', source: 'docs/guides', path: '/docs/guides', kind: 'GUIDE' },
-],
+import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/guides',
+      sources: [daffDocsMarkdown({ source: 'docs/guides', kind: 'GUIDE' })],
+    }),
+  ],
+});
 ```
 
-With this section, `docs/guides/intro.md` is the page `/docs/guides/intro`.
+With this source, `docs/guides/intro.md` is the page `/docs/guides/intro`.
 
 ## Pages
 
-Each `.md` file in the folder is a page. Its URL is the section's `path`, followed by the path of the file without its extension. A `README.md` is the page of its folder, and `src/`, `docs/`, and `guides/` are left out:
+Each `.md` file in the folder is a page. Its URL is the `path` of its tree, followed by the path of the file without its extension. A `README.md` is the page of its folder, and `src/`, `docs/`, and `guides/` are left out:
 
 | File in `docs/guides` | Page                         |
 | --------------------- | ---------------------------- |
@@ -30,7 +40,7 @@ For each page, the builder writes:
 
 - The page as JSON, with its HTML, title, breadcrumbs, and table of contents. Refer to [Pages](/libs/docs-compiler/guides/write-a-builder.md#pages) for all fields.
 - A search entry.
-- An item in the section's navigation index. To order the items, refer to [Navigation order](#navigation-order).
+- An item in the navigation index of its tree. To order the items, refer to [Navigation order](#navigation-order).
 
 ## Navigation order
 
@@ -95,7 +105,7 @@ The URL of an image is kept as written, and the build doesn't copy or check the 
 
 ### Symbols
 
-If the config has a section of API docs, the name of a symbol becomes a link to its API page. This works in inline code and in `ts` and `typescript` code blocks:
+If the config has a source of API docs, the name of a symbol becomes a link to its API page. This works in inline code and in `ts` and `typescript` code blocks:
 
 ```markdown
 Inject `CartService` to read the cart.
@@ -124,13 +134,13 @@ To show a live example, use an `example` element. The compiler leaves the elemen
 <example name="button-types"></example>
 ```
 
-If the config has [`angular-components`](/libs/docs-compiler/guides/builders/angular-components.md) sections, `name` must be one of their examples, or the build fails. To show something else, such as a widget of your site, add the `simple` attribute.
+If the config has [`angular-components`](/libs/docs-compiler/guides/builders/angular-components.md) sources, `name` must be one of their examples, or the build fails. To show something else, such as a widget of your site, add the `simple` attribute.
 
 ## Options
 
-| Option                                                       | Type                                                     | Default                                 | Description                                                                                                   |
-| ------------------------------------------------------------ | -------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string`                                                 | Required                                | The folder of markdown files.                                                                                 |
-| [`path`](/libs/docs-compiler/guides/docs-config.md#path)     | `string`                                                 | Required                                | The URL path of the section.                                                                                  |
-| [`title`](/libs/docs-compiler/guides/docs-config.md#title)   | `string`                                                 | The last segment of `path`, capitalized | The label of the section's breadcrumb.                                                                        |
-| `kind`                                                       | `API`, `COMPONENT`, `EXPLANATION`, `GUIDE`, or `PACKAGE` | None                                    | What the pages are. It is written on every page and search entry, so that a site can tell its sections apart. |
+| Option                                                       | Type                                                     | Default  | Description                                                                                                         |
+| ------------------------------------------------------------ | -------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string`                                                 | Required | The folder of markdown files.                                                                                       |
+| `kind`                                                       | `API`, `COMPONENT`, `EXPLANATION`, `GUIDE`, or `PACKAGE` | None     | What the pages are. It is written on every page and search entry, so that a site can tell its kinds of pages apart. |
+
+The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

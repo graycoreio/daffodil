@@ -4,22 +4,33 @@
 
 ## Example
 
+Create a source of this builder with `daffDocsTypeScriptApi`:
+
 ```ts
-sections: [
-  { builder: '@daffodil/docs-compiler/typescript-api', source: 'libs/*', path: '/docs/api', title: 'API' },
-],
+import { daffDocsTree, daffDocsTypeScriptApi, defineDocsConfig } from '@daffodil/docs-compiler';
+
+export default defineDocsConfig({
+  outDir: 'dist/docs-assets',
+  trees: [
+    daffDocsTree({
+      path: '/docs/api',
+      title: 'API',
+      sources: [daffDocsTypeScriptApi({ source: 'libs/*' })],
+    }),
+  ],
+});
 ```
 
-With this section, an export `Cart` of `libs/cart/src/index.ts` is the page `/docs/api/cart/Cart`.
+With this source, an export `Cart` of `libs/cart/src/index.ts` is the page `/docs/api/cart/Cart`.
 
 ## What it does
 
 - Every `src/index.ts` in a package folder is an entry point. Private packages are skipped.
-- Each export gets a page at the section's path, and `index.json` in the section's folder lists the packages. The exports of a package are ordered by role, such as components, then services, then types.
+- Each export gets a page at the path of its tree, and `index.json` in the tree's folder lists the packages. The exports of a package are ordered by role, such as components, then services, then types.
 - Imports of the other packages in the same npm scope are read from their sources in that folder.
-- Symbols in inline code and `ts` code blocks of every section link to their API pages.
+- Symbols in inline code and `ts` code blocks of every source link to their API pages.
 
-The API docs of every section are read together, so the docs of one section can link to the symbols of another. The API sections run before the `angular-components` sections.
+The API docs of every source are read together, so the docs of one source can link to the symbols of another, in any tree. The API sources run before the `angular-components` sources.
 
 ## Roles
 
@@ -38,12 +49,12 @@ A `@role` tag in the JSDoc of a symbol sets its role, whatever the builder would
 
 ## Options
 
-| Option                                                       | Type                    | Default                                 | Description                                                                     |
-| ------------------------------------------------------------ | ----------------------- | --------------------------------------- | ------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]`  | Required                                | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
-| [`path`](/libs/docs-compiler/guides/docs-config.md#path)     | `string`                | Required                                | The URL path of the section.                                                    |
-| [`title`](/libs/docs-compiler/guides/docs-config.md#title)   | `string`                | The last segment of `path`, capitalized | The label of the section's breadcrumb.                                          |
-| [`roles`](#add-a-role)                                       | `DaffDocsApiRoleRule[]` | None                                    | Roles of your own, tried before those of the builder.                           |
+| Option                                                       | Type                    | Default  | Description                                                                     |
+| ------------------------------------------------------------ | ----------------------- | -------- | ------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]`  | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
+| [`roles`](#add-a-role)                                       | `DaffDocsApiRoleRule[]` | None     | Roles of your own, tried before those of the builder.                           |
+
+The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).
 
 ### Add a role
 

@@ -90,11 +90,11 @@ interface ApiState {
 }
 
 /**
- * The API docs plugin, which every section that reads API docs adds.
+ * The API docs plugin, which every source that reads API docs adds.
  */
 export interface ApiDocsPlugin extends DaffDocsPlugin {
   /**
-   * Adds a set of packages to document. Call it while the sections are set up, before the first build.
+   * Adds a set of packages to document. Call it while the sources are set up, before the first build.
    */
   addPipeline: (config: ApiPipelineConfig) => void;
   /**

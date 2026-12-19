@@ -20,7 +20,7 @@ const OG_IMAGE_KINDS: ReadonlyArray<DaffDocKind> = [
 /**
  * Returns the path of a page's own Open Graph image, relative to the output folder, or `undefined` for a page without one.
  * The image mirrors the URL path of the page, so `/handbook/intro` has `og/handbook/intro.webp`.
- * A page's path has at least two segments, its section's and its own, so no page's image is the default image.
+ * A page's path has at least two segments, its tree's and its own, so no page's image is the default image.
  */
 export const ogImagePath = (page: Pick<DaffBaseDoc, 'kind' | 'path' | 'title'>): string | undefined =>
   page.title && (!page.kind || OG_IMAGE_KINDS.includes(page.kind)) ? `${OG_IMAGE_FOLDER}${page.path}.webp` : undefined;

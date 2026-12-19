@@ -10,21 +10,21 @@ import {
 } from './breadcrumbs';
 
 describe('folderBreadcrumbs', () => {
-  it('should label each folder of the section path with its capitalized segment', () => {
+  it('should label each folder of the path of the tree with its capitalized segment', () => {
     expect(folderBreadcrumbs(new Map(), '/docs/guides', '/docs/guides/essentials/drivers')).toEqual([
       { label: 'Docs', path: '/docs' },
       { label: 'Guides', path: '/docs/guides' },
     ]);
   });
 
-  it('should label a folder with the title that a section gives it', () => {
+  it('should label a folder with the title that a tree gives it', () => {
     expect(folderBreadcrumbs(new Map([['/docs/api', 'API']]), '/docs/api', '/docs/api/cart/DaffCart')).toEqual([
       { label: 'Docs', path: '/docs' },
       { label: 'API', path: '/docs/api' },
     ]);
   });
 
-  it('should add the folders below the section path that hold the doc and have a title', () => {
+  it('should add the folders below the path of the tree that hold the doc and have a title', () => {
     const titles = new Map([
       ['/docs/design/components', 'Components'],
       ['/docs/design/behaviors', 'Behaviors'],

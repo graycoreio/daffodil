@@ -22,7 +22,7 @@ Each stage finishes before the next one starts. Within a hook, plugins run in th
 
 ### Load the config
 
-The compiler loads the config file once, before the first build. Each section's builder runs here, and returns the collections and plugins of its section. A later build in watch mode doesn't run the builders again.
+The compiler loads the config file once, before the first build. The builder of each source runs here, and returns the collections and plugins of its source. A later build in watch mode doesn't run the builders again.
 
 ### Set up plugins
 

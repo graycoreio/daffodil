@@ -11,7 +11,7 @@ import {
 } from 'vitest';
 
 import { daffDocsResolveConfig } from '../../../config/resolve';
-import type { DaffDocsSectionConfig } from '../../../config/section';
+import type { DaffDocsSourceConfig } from '../../../config/source';
 import { daffDocsCreateCompiler } from '../../../pipeline/compile';
 
 describe('the roles of API docs', () => {
@@ -30,14 +30,14 @@ describe('the roles of API docs', () => {
   });
 
   /**
-   * Builds a section from the sources in `libs/kit`, and returns the page of each symbol by its name.
+   * Builds a tree with one source from the sources in `libs/kit`, and returns the page of each symbol by its name.
    */
-  const build = async (section: Pick<DaffDocsSectionConfig, 'builder'> & Record<string, unknown>, source: string): Promise<Record<string, any>> => {
+  const build = async (options: Pick<DaffDocsSourceConfig, 'builder'> & Record<string, unknown>, source: string): Promise<Record<string, any>> => {
     fs.writeFileSync(path.join(root, 'libs/kit/src/index.ts'), source);
     await daffDocsCreateCompiler(await daffDocsResolveConfig({
       root,
       outDir: 'out',
-      sections: [{ source: 'libs/*', path: '/api', ...section }],
+      trees: [{ path: '/api', sources: [<DaffDocsSourceConfig>{ source: 'libs/*', ...options }]}],
     }, path.join(root, 'docs.config.ts'))).build();
     const folder = path.join(root, 'out/api/kit');
     return Object.fromEntries(fs.readdirSync(folder)

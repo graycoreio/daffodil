@@ -9,12 +9,13 @@ import {
   it,
 } from 'vitest';
 
+import { type DaffDocsBuilder } from './builder';
 import {
   daffDocsFindRoot,
   daffDocsResolveBuilder,
   daffDocsResolveConfig,
 } from './resolve';
-import type { DaffDocsBuilder } from './section';
+import { daffDocsSource } from './source';
 import { daffDocsGlob } from '../fs/glob';
 import type { DaffDocsPlugin } from '../model/public_api';
 
@@ -32,27 +33,27 @@ describe('daffDocsResolveConfig', () => {
   });
 
   it('should find the root above the config file', async () => {
-    const config = await daffDocsResolveConfig({ outDir: 'dist', sections: []}, path.join(root, 'apps/site/docs.config.ts'));
+    const config = await daffDocsResolveConfig({ outDir: 'dist', trees: []}, path.join(root, 'apps/site/docs.config.ts'));
 
     expect(config.root).toEqual(root);
     expect(config.deadLinks).toEqual('warn');
   });
 
-  it('should add the collections of every section, and a plugin that two sections share once', async () => {
+  it('should add the collections of every source, and a plugin that two sources share once', async () => {
     const builder: DaffDocsBuilder = {
       name: 'test',
-      setup: (section, context) => ({
-        collections: [{ name: section.path, base: <string>section.source, include: ['**/*.md']}],
+      setup: (source, context) => ({
+        collections: [{ name: source.path, base: <string>source.source, include: ['**/*.md']}],
         plugins: [context.shared<DaffDocsPlugin>('shared', () => ({ name: 'shared' }))],
-        nav: { collections: [section.path]},
+        nav: { collections: [source.path]},
       }),
     };
 
     const config = await daffDocsResolveConfig({
       outDir: 'dist',
-      sections: [
-        { builder, source: 'docs/guides', path: '/docs/guides' },
-        { builder, source: 'docs/explanations', path: '/docs/explanations' },
+      trees: [
+        { path: '/docs/guides', sources: [{ builder, source: 'docs/guides' }]},
+        { path: '/docs/explanations', sources: [{ builder, source: 'docs/explanations' }]},
       ],
     }, path.join(root, 'apps/site/docs.config.ts'));
 
@@ -60,28 +61,31 @@ describe('daffDocsResolveConfig', () => {
     expect(config.plugins?.map((plugin) => plugin.name)).toEqual(['shared', 'nav-index', 'nav-index', 'search-index', 'routes', 'index-paths']);
   });
 
-  it('should give sections that share a path different names, and one nav index that lists all of them', async () => {
+  it('should give the sources of a tree different names, and one nav index that lists all of them', async () => {
     const names: Array<string> = [];
     const builder = (title: string): DaffDocsBuilder => ({
       name: 'test',
-      setup: (section, context) => {
+      setup: (source, context) => {
         names.push(context.name);
         return {
-          collections: [{ name: context.name, base: <string>section.source, include: ['**/*.md']}],
+          collections: [{ name: context.name, base: <string>source.source, include: ['**/*.md']}],
           nav: {
             collections: [context.name],
             item: (record) => ({ id: record.id, title: `${title} ${record.title}`, path: record.path }),
-            roots: [{ id: title.toLowerCase(), title, path: `${section.path}/${title.toLowerCase()}` }],
+            roots: [{ id: title.toLowerCase(), title, path: `${source.path}/${title.toLowerCase()}` }],
           },
         };
       },
     });
     const config = await daffDocsResolveConfig({
       outDir: 'dist',
-      sections: [
-        { builder: builder('Guides'), source: 'lib/guides', path: '/ui' },
-        { builder: builder('Components'), source: 'lib', path: '/ui' },
-      ],
+      trees: [{
+        path: '/ui',
+        sources: [
+          { builder: builder('Guides'), source: 'lib/guides' },
+          { builder: builder('Components'), source: 'lib' },
+        ],
+      }],
     }, path.join(root, 'apps/site/docs.config.ts'));
     const navIndexes = config.plugins?.filter((plugin) => plugin.name === 'nav-index') ?? [];
     const [file] = navIndexes[0].emit?.({
@@ -105,13 +109,13 @@ describe('daffDocsResolveConfig', () => {
     ]);
   });
 
-  it('should write the nav index of a section to its folder', async () => {
+  it('should write the nav index of a tree to its folder', async () => {
     const builder: DaffDocsBuilder = {
       name: 'test',
-      setup: (section) => ({ nav: { collections: [section.path]}}),
+      setup: (source) => ({ nav: { collections: [source.path]}}),
     };
     const config = await daffDocsResolveConfig(
-      { outDir: 'dist', sections: [{ builder, source: 'docs/guides', path: '/docs/guides' }]},
+      { outDir: 'dist', trees: [{ path: '/docs/guides', sources: [{ builder, source: 'docs/guides' }]}]},
       path.join(root, 'apps/site/docs.config.ts'),
     );
     const navIndex = config.plugins?.find((plugin) => plugin.name === 'nav-index');
@@ -119,15 +123,15 @@ describe('daffDocsResolveConfig', () => {
     expect(navIndex?.emit?.({ records: []}, { config, root, outDir: root, warn: () => {} })[0].path).toEqual('docs/guides/index.json');
   });
 
-  it('should resolve links to the path of a section and to the folders that its navigation lists', async () => {
+  it('should resolve links to the path of a tree and to the folders that its navigation lists', async () => {
     const builder: DaffDocsBuilder = {
       name: 'test',
-      setup: (section) => ({
-        nav: { collections: [section.path], roots: [{ id: 'components', title: 'Components', path: '/ui/components' }]},
+      setup: (source) => ({
+        nav: { collections: [source.path], roots: [{ id: 'components', title: 'Components', path: '/ui/components' }]},
       }),
     };
     const config = await daffDocsResolveConfig(
-      { outDir: 'dist', sections: [{ builder, source: 'ui', path: '/ui' }]},
+      { outDir: 'dist', trees: [{ path: '/ui', sources: [{ builder, source: 'ui' }]}]},
       path.join(root, 'apps/site/docs.config.ts'),
     );
     const indexPaths = config.plugins?.find((plugin) => plugin.name === 'index-paths');
@@ -138,17 +142,18 @@ describe('daffDocsResolveConfig', () => {
     expect(indexPaths?.resolve?.link?.('/ui/widgets', from)).toBeUndefined();
   });
 
-  it('should list the app pages of a section path in its nav index, in the order of its index.json', async () => {
+  it('should list the pages of a tree in its nav index, in the order of its index.json', async () => {
     const builder: DaffDocsBuilder = {
       name: 'test',
-      setup: (section, context) => ({ nav: { collections: [context.name]}}),
+      setup: (source, context) => ({ nav: { collections: [context.name]}}),
     };
     const config = await daffDocsResolveConfig({
       outDir: 'dist',
-      sections: [{ builder, source: 'ui/guides', path: '/ui' }],
-      appPages: {
-        '/ui': [{ id: 'overview', title: 'Overview', path: '/ui' }],
-      },
+      trees: [{
+        path: '/ui',
+        pages: [{ id: 'overview', title: 'Overview', path: '/ui' }],
+        sources: [{ builder, source: 'ui/guides' }],
+      }],
     }, path.join(root, 'apps/site/docs.config.ts'));
     const navIndex = config.plugins?.find((plugin) => plugin.name === 'nav-index');
     const [file] = navIndex?.emit?.({
@@ -164,17 +169,18 @@ describe('daffDocsResolveConfig', () => {
     ]);
   });
 
-  it('should resolve links to the app pages', async () => {
+  it('should resolve links to the pages of a tree', async () => {
     const builder: DaffDocsBuilder = {
       name: 'test',
-      setup: (section) => ({ nav: { collections: [section.path]}}),
+      setup: (source) => ({ nav: { collections: [source.path]}}),
     };
     const config = await daffDocsResolveConfig({
       outDir: 'dist',
-      sections: [{ builder, source: 'ui', path: '/ui' }],
-      appPages: {
-        '/ui': [{ id: 'showcase', title: 'Showcase', path: '/showcase' }],
-      },
+      trees: [{
+        path: '/ui',
+        pages: [{ id: 'showcase', title: 'Showcase', path: '/showcase' }],
+        sources: [{ builder, source: 'ui' }],
+      }],
     }, path.join(root, 'apps/site/docs.config.ts'));
     const indexPaths = config.plugins?.find((plugin) => plugin.name === 'index-paths');
     const from = { collection: 'guides', type: 'article', id: 'intro', title: 'Intro', path: '/guides/intro' };
@@ -182,27 +188,28 @@ describe('daffDocsResolveConfig', () => {
     expect(indexPaths?.resolve?.link?.('/showcase', from)).toEqual('/showcase');
   });
 
-  it('should fail for app pages of a path that no section with a nav index has', async () => {
+  it('should fail for the pages of a tree whose sources have no nav index', async () => {
     const builder: DaffDocsBuilder = { name: 'test', setup: () => ({}) };
 
     await expect(daffDocsResolveConfig({
       outDir: 'dist',
-      sections: [{ builder, source: 'ui', path: '/ui' }],
-      appPages: {
-        '/ui': [{ id: 'overview', title: 'Overview', path: '/ui' }],
-      },
+      trees: [{
+        path: '/ui',
+        pages: [{ id: 'overview', title: 'Overview', path: '/ui' }],
+        sources: [{ builder, source: 'ui' }],
+      }],
     }, path.join(root, 'apps/site/docs.config.ts'))).rejects.toThrowError(
-      'The app pages of /ui have no navigation index to be listed in: no section at that path has one',
+      'The pages of the tree /ui have no navigation index to be listed in: none of its sources has one',
     );
   });
 
-  it('should not read the README at the base of an angular-components section', async () => {
+  it('should not read the README at the base of an angular-components source', async () => {
     fs.mkdirSync(path.join(root, 'libs/ui/button'), { recursive: true });
     fs.writeFileSync(path.join(root, 'libs/ui/README.md'), '# @lib/ui\n');
     fs.writeFileSync(path.join(root, 'libs/ui/button/README.md'), '# Button\n');
     const config = await daffDocsResolveConfig({
       outDir: 'dist',
-      sections: [{ builder: '@daffodil/docs-compiler/angular-components', source: 'libs/ui', path: '/ui' }],
+      trees: [{ path: '/ui', sources: [{ builder: '@daffodil/docs-compiler/angular-components', source: 'libs/ui' }]}],
     }, path.join(root, 'apps/site/docs.config.ts'));
     const collection = config.collections.find((candidate) => candidate.name === '/ui');
 
@@ -211,7 +218,7 @@ describe('daffDocsResolveConfig', () => {
 
   it('should resolve the root-relative links of the files that a link base matches against its URL', async () => {
     const config = await daffDocsResolveConfig(
-      { outDir: 'dist', sections: [], linkBases: [{ files: 'libs/shopify/src/*.ts', url: 'https://shopify.dev' }]},
+      { outDir: 'dist', trees: [], linkBases: [{ files: 'libs/shopify/src/*.ts', url: 'https://shopify.dev' }]},
       path.join(root, 'apps/site/docs.config.ts'),
     );
     const linkBases = config.plugins?.find((plugin) => plugin.name === 'link-bases');
@@ -220,24 +227,94 @@ describe('daffDocsResolveConfig', () => {
     expect(linkBases?.resolve?.link?.('/docs/apps', from, '/libs/shopify/src/types.ts')).toEqual('https://shopify.dev/docs/apps');
   });
 
-  it.each([
+  it.each(<const>[
     ['markdown', 'src/docs', 'found no .md files in its source, src/docs'],
     ['packages', 'src/*', 'found no packages that aren\'t private in its source, src/*'],
     ['typescript-api', 'src/*', 'found no packages that aren\'t private in its source, src/*'],
     ['typescript-api', 'libs/*', 'found no src/index.ts files in its source, libs/*'],
     ['angular-components', 'libs', 'found no component folders with a README.md in its source, libs'],
-  ])('should fail for a section of the %s builder that finds nothing in %s', async (name, source, message) => {
+  ])('should fail for a source of the %s builder that finds nothing in %s', async (name, source, message) => {
     fs.mkdirSync(path.join(root, 'libs/cart/src'), { recursive: true });
     fs.writeFileSync(path.join(root, 'libs/cart/src/public-api.ts'), 'export const a = 1;\n');
 
     await expect(daffDocsResolveConfig({
       outDir: 'dist',
-      sections: [{ builder: `@daffodil/docs-compiler/${name}`, source, path: '/docs' }],
-    }, path.join(root, 'apps/site/docs.config.ts'))).rejects.toThrowError(`The section /docs ${message}`);
+      trees: [{ path: '/docs', sources: [{ builder: `@daffodil/docs-compiler/${name}`, source }]}],
+    }, path.join(root, 'apps/site/docs.config.ts'))).rejects.toThrowError(`The source of /docs ${message}`);
+  });
+
+  it('should give every source of a tree its path and title, without its builder', async () => {
+    const inputs: Array<object> = [];
+    const builder: DaffDocsBuilder<{ kind?: string }> = {
+      name: 'test',
+      setup: (source) => {
+        inputs.push(source);
+        return {};
+      },
+    };
+    await daffDocsResolveConfig({
+      outDir: 'dist',
+      trees: [{
+        path: '/ui',
+        title: 'UI',
+        sources: [
+          daffDocsSource(builder, { source: 'ui/guides', kind: 'GUIDE' }),
+          { builder, source: 'ui' },
+        ],
+      }],
+    }, path.join(root, 'apps/site/docs.config.ts'));
+
+    expect(inputs).toEqual([
+      { source: 'ui/guides', kind: 'GUIDE', path: '/ui', title: 'UI' },
+      { source: 'ui', path: '/ui', title: 'UI' },
+    ]);
+  });
+
+  it.each([
+    ['two trees', { trees: [{ path: '/ui', sources: []}, { path: '/ui', sources: []}]}, '/ui'],
+    ['a tree and an output', { trees: [{ path: '/data.json', sources: []}], outputs: [{ path: '/data.json', builder: { name: 'test', setup: () => ({}) }, source: 'data' }]}, '/data.json'],
+  ])('should fail for %s with the same path', async (_, config, duplicate) => {
+    await expect(daffDocsResolveConfig({ outDir: 'dist', ...config }, path.join(root, 'apps/site/docs.config.ts'))).rejects.toThrowError(
+      `Two trees or outputs have the path ${duplicate}. Put the sources of a tree in its sources.`,
+    );
+  });
+
+  it('should set up an output at its path, after the trees, and resolve links to it', async () => {
+    const names: Array<string> = [];
+    const builder: DaffDocsBuilder = {
+      name: 'test',
+      setup: (source, context) => {
+        names.push(context.name);
+        return { routes: () => [source.path]};
+      },
+    };
+    const config = await daffDocsResolveConfig({
+      outDir: 'dist',
+      trees: [{ path: '/docs', sources: [{ builder, source: 'docs' }]}],
+      outputs: [{ path: '/docs/matrix.json', builder, source: 'libs/*' }],
+    }, path.join(root, 'apps/site/docs.config.ts'));
+    const indexPaths = config.plugins?.find((plugin) => plugin.name === 'index-paths');
+    const from = { collection: 'guides', type: 'article', id: 'intro', title: 'Intro', path: '/guides/intro' };
+
+    expect(names).toEqual(['/docs', '/docs/matrix.json']);
+    expect(config.plugins?.filter((plugin) => plugin.name === 'nav-index')).toEqual([]);
+    expect(indexPaths?.resolve?.link?.('/docs/matrix.json', from)).toEqual('/docs/matrix.json');
+  });
+
+  it('should fail for an output whose builder adds a nav index', async () => {
+    const builder: DaffDocsBuilder = { name: 'test', setup: () => ({ nav: { collections: []}}) };
+
+    await expect(daffDocsResolveConfig({
+      outDir: 'dist',
+      trees: [],
+      outputs: [{ path: '/docs/matrix.json', builder, source: 'libs/*' }],
+    }, path.join(root, 'apps/site/docs.config.ts'))).rejects.toThrowError(
+      'The output /docs/matrix.json has a navigation index. Put its source in a tree.',
+    );
   });
 
   it('should write the routes to docs/renderableRoutes.txt by default', async () => {
-    const config = await daffDocsResolveConfig({ outDir: 'dist', sections: []}, path.join(root, 'apps/site/docs.config.ts'));
+    const config = await daffDocsResolveConfig({ outDir: 'dist', trees: []}, path.join(root, 'apps/site/docs.config.ts'));
     const routes = config.plugins?.find((plugin) => plugin.name === 'routes');
 
     expect(config.routesFile).toEqual('docs/renderableRoutes.txt');
@@ -245,7 +322,7 @@ describe('daffDocsResolveConfig', () => {
   });
 
   it('should write the routes to the routesFile of the config', async () => {
-    const config = await daffDocsResolveConfig({ outDir: 'dist', routesFile: 'routes.txt', sections: []}, path.join(root, 'apps/site/docs.config.ts'));
+    const config = await daffDocsResolveConfig({ outDir: 'dist', routesFile: 'routes.txt', trees: []}, path.join(root, 'apps/site/docs.config.ts'));
     const routes = config.plugins?.find((plugin) => plugin.name === 'routes');
 
     expect(config.routesFile).toEqual('routes.txt');

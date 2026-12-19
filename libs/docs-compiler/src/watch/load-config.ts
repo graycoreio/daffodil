@@ -4,11 +4,9 @@ import * as path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import * as typescript from 'typescript';
 
+import type { DaffDocsBuilder } from '../config/builder';
 import { daffDocsResolveConfigWithBuilders } from '../config/resolve';
-import type {
-  DaffDocsBuilder,
-  DaffDocsSiteConfig,
-} from '../config/section';
+import type { DaffDocsSiteConfig } from '../config/site';
 import {
   daffDocsFindTsconfig,
   type DaffDocsModuleLog,
@@ -172,7 +170,7 @@ export const daffDocsConfigFiles = (loaded: unknown): Array<string> => {
 
 /**
  * Loads a docs config, from `defineDocsConfig`, and returns the config that the compiler runs:
- * the collections and plugins that the builders of its sections return.
+ * the collections and plugins that the builders of its sources return.
  *
  * A config can be TypeScript, and so can the builders and the card that it names by path.
  * They are compiled while they load, and the `paths` of the nearest `tsconfig.json` to the config file are applied to their imports.
@@ -228,8 +226,8 @@ export const daffDocsLoadConfig = async (file: string | undefined, cwd: string):
       if (!exported) {
         throw new Error(`${absolute} has no default export`);
       }
-      if (!Array.isArray((<Partial<DaffDocsSiteConfig>>exported).sections)) {
-        throw new Error(`${absolute} has no sections. Export a config from defineDocsConfig.`);
+      if (!Array.isArray((<Partial<DaffDocsSiteConfig>>exported).trees)) {
+        throw new Error(`${absolute} has no trees. Export a config from defineDocsConfig.`);
       }
       const resolved = await daffDocsResolveConfigWithBuilders(<DaffDocsSiteConfig>exported, absolute);
       builders = resolved.builders;

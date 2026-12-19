@@ -6,7 +6,7 @@ import type {
 } from './contract';
 import { exampleCollections } from './examples/collections';
 import { examples } from './examples/plugin';
-import type { DaffDocsBuilder } from '../../config/section';
+import type { DaffDocsBuilder } from '../../config/builder';
 import type {
   DaffDocKind ,
   DaffDocsNavIndex,
@@ -33,7 +33,7 @@ import { pageFields } from '../../shared/serialize';
 import { transformComponentDoc } from '../../shared/transforms';
 
 /**
- * A group of the component pages of an angular-components section, which is a folder of its navigation index.
+ * A group of the component pages of an angular-components source, which is a folder of its tree's navigation index.
  */
 export interface DaffDocsAngularComponentsGroup {
   /**
@@ -41,17 +41,17 @@ export interface DaffDocsAngularComponentsGroup {
    */
   title: string;
   /**
-   * The folder of the group's pages under the section's path, such as `components`.
+   * The folder of the group's pages under the tree's path, such as `components`.
    */
   path: string;
   /**
-   * The glob of the group's component folders, relative to the section's source, such as `*` or `src/core/*`.
+   * The glob of the group's component folders, relative to the `source`, such as `*` or `src/core/*`.
    */
   source: string;
 }
 
 /**
- * The options of an angular-components section.
+ * The options of an angular-components source.
  */
 export interface DaffDocsAngularComponentsOptions extends DaffDocsApiOptions {
   /**
@@ -73,13 +73,13 @@ export interface DaffDocsAngularComponentsOptions extends DaffDocsApiOptions {
    */
   groups?: Array<DaffDocsAngularComponentsGroup>;
   /**
-   * The `kind` of the component pages, which a site can use to tell its sections apart. Left out, the pages have none.
+   * The `kind` of the component pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
    */
   kind?: `${DaffDocKind}`;
 }
 
 /**
- * The group of an angular-components section without `groups`: every folder, at its path in the source.
+ * The group of an angular-components source without `groups`: every folder, at its path in the source.
  */
 const DEFAULT_GROUPS: ReadonlyArray<ComponentGroup> = [{ path: '', source: '**' }];
 
@@ -109,40 +109,40 @@ const FIRST_ENTRY_POINTS = [
  * - Each page embeds the examples that it shows, from the examples folder.
  * - The navigation index lists a folder for each group that has a path.
  *
- * The library's other markdown, such as its guides, is a markdown section with the same path.
- * The sections then share one navigation index.
+ * The library's other markdown, such as its guides, is a markdown source in the same tree.
+ * The sources then share one navigation index.
  */
 export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularComponentsOptions, DaffPackageGuideDoc | DaffDocsNavIndex<DaffDesignGuideNavDoc>> = {
   name: 'angular-components',
   cacheable: true,
-  setup: (section, context) => {
-    if (typeof section.source !== 'string') {
-      throw new Error(`The angular-components section ${section.path} needs one folder as its source`);
+  setup: (input, context) => {
+    if (typeof input.source !== 'string') {
+      throw new Error(`The angular-components source of ${input.path} needs one folder as its source`);
     }
     const name = context.name;
-    const groups: ReadonlyArray<ComponentGroup> = section.groups ?? DEFAULT_GROUPS;
+    const groups: ReadonlyArray<ComponentGroup> = input.groups ?? DEFAULT_GROUPS;
     const root = context.root.replaceAll('\\', '/');
-    const folder = path.posix.join(root, section.source);
+    const folder = path.posix.join(root, input.source);
     const library = path.posix.basename(folder);
     const packageName = daffDocsReadPackageJson(folder)?.name ?? library;
 
     const api = context.shared('api-docs', () => apiDocs());
-    api.addLibrary({ folder, path: section.path, groups });
+    api.addLibrary({ folder, path: input.path, groups });
     api.addPipeline({
       name,
       basePath: folder,
       libsPath: path.posix.dirname(folder),
       scope: daffDocsPackageScope(packageName),
       include: [...FIRST_ENTRY_POINTS, '*/src/index.ts', 'src/index.ts'],
-      apiPath: `${section.path}/api`,
+      apiPath: `${input.path}/api`,
       removeDuplicates: true,
       packageName: (id) => id === library ? packageName : `${packageName}/${id}`,
-      breadcrumbs: () => folderBreadcrumbs(context.shared('breadcrumbs', breadcrumbs).titles(), section.path, section.path),
+      breadcrumbs: () => folderBreadcrumbs(context.shared('breadcrumbs', breadcrumbs).titles(), input.path, input.path),
       pages: false,
-      roles: [...section.roles ?? [], ...daffDocsAngularApiRoles],
+      roles: [...input.roles ?? [], ...daffDocsAngularApiRoles],
     });
 
-    const examplesFolder = section.examples ?? `${section.source}-examples`;
+    const examplesFolder = input.examples ?? `${input.source}-examples`;
     const exampleSections = daffDocsInputExists(path.join(root, examplesFolder))
       ? [{ collection: `${name}:examples`, base: examplesFolder, docs: name }]
       : [];
@@ -151,23 +151,23 @@ export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularCo
 
     const docs: DaffDocsCollection = {
       name,
-      base: section.source,
+      base: input.source,
       // one glob, so that the READMEs are read in the order of their paths, whatever group they are in
       include: [groups.length === 1 ? `${groups[0].source}/README.md` : `{${groups.map((group) => group.source).join(',')}}/README.md`],
       // a `**` glob also matches the README at the base
       exclude: ['README.md', '**/node_modules/**'],
       transform: transformComponentDoc(
-        { name, path: section.path, kind: <DaffDocKind | undefined>section.kind },
+        { name, path: input.path, kind: <DaffDocKind | undefined>input.kind },
         groups,
       ),
       fields: pageFields,
     };
 
-    requireSources(section, context.root, 'component folders with a README.md', { include: docs.include, exclude: docs.exclude, cwd: section.source });
+    requireSources(input, context.root, 'component folders with a README.md', { include: docs.include, exclude: docs.exclude, cwd: input.source });
 
     const crumbs = context.shared('breadcrumbs', breadcrumbs);
-    crumbs.addSection(name, section.path, section.title);
-    (section.groups ?? []).filter((group) => group.path).forEach((group) => crumbs.addFolder(`${section.path}/${group.path}`, group.title));
+    crumbs.addSource(name, input.path, input.title);
+    (input.groups ?? []).filter((group) => group.path).forEach((group) => crumbs.addFolder(`${input.path}/${group.path}`, group.title));
 
     return {
       collections: [docs, ...exampleCollections(exampleSections)],
@@ -180,7 +180,7 @@ export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularCo
       nav: {
         collections: [name],
         item: componentNavItem,
-        roots: (section.groups ?? []).filter((group) => group.path).map((group) => staticNavRoot(group.path, group.title, section.path)),
+        roots: (input.groups ?? []).filter((group) => group.path).map((group) => staticNavRoot(group.path, group.title, input.path)),
       },
     };
   },
