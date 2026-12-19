@@ -40,7 +40,7 @@ import { addRoles } from './role';
 import {
   createApiSerializers,
   navListSerialize,
-  packageSerialize,
+  createPackageSerializer,
 } from './serializers';
 import { addSourceBlocks } from './source-block';
 import {
@@ -127,7 +127,7 @@ export const createApiPipeline = (input: ApiPipelineInput): ApiPipeline => {
       parseTags(docs);
       extractTags(docs);
       docs = filterContainedDocs(docs);
-      packages(docs, config, input.readPackageJson, packageSerialize);
+      packages(docs, config, input.readPackageJson, createPackageSerializer(input.projectRoot));
       computeIds(docs, aliasMap);
       computePaths(docs, config);
       docs = filterOutPrivateProperties(docs);

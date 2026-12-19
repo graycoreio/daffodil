@@ -13,6 +13,7 @@ import type {
   DaffApiNavPackageDoc,
   DaffApiPackageDoc,
   DaffApiService,
+  DaffBaseDoc,
   DaffApiType,
   DaffDoc,
   DaffDocsApiClass,
@@ -134,6 +135,15 @@ export interface ApiSerializers {
 }
 
 /**
+ * Creates a serializer that writes the source file of a doc, relative to the project root.
+ *
+ * @param projectRoot the absolute path that source paths are made relative to.
+ */
+const sourcePathSerializer = (projectRoot: string): Serializer<ApiDoc, Pick<DaffBaseDoc, 'sourcePath'>> => (doc) => ({
+  sourcePath: doc.fileInfo.filePath?.replace(projectRoot, '') || '',
+});
+
+/**
  * Creates the serializers of the API docs.
  *
  * @param renderMarkdown renders a description.
@@ -144,13 +154,10 @@ export const createApiSerializers = (renderMarkdown: (markdown: string) => strin
   const symbolSerialize: Serializer<string, string> = (t) => linkSymbols(htmlEncodeBrackets(t), links);
   const markdownSerialize: Serializer<string, string> = (str) => str ? renderMarkdown(str) : '';
 
-  const fundamentalSerialize: Serializer<ApiDoc, Pick<DaffApiDocBase, 'sourcePath'>> = (doc) => ({
-    sourcePath: doc.fileInfo.filePath?.replace(projectRoot, '') || '',
-  });
   const baseFields = serializeFactory<Omit<DaffApiDocBase, 'title' | 'type'>>()(
     ['id', 'symbolId', 'breadcrumbs', 'tableOfContents', 'docType', 'role', 'examples', 'importExample', 'sourceApiBlock', 'slug', 'name', 'deprecated', 'path', 'package'],
     { description: markdownSerialize },
-    [fundamentalSerialize],
+    [sourcePathSerializer(projectRoot)],
   );
   // the id of an export doc is the path of its page, and its title is the name of its symbol
   const baseSerialize: Serializer<SourceDoc, ApiDocContents<DaffApiDocBase>> = (doc) => ({ ...baseFields(doc), id: <string>doc.path, title: <string>doc.name });
@@ -254,14 +261,18 @@ export const createApiSerializers = (renderMarkdown: (markdown: string) => strin
 };
 
 /**
- * The fields of a package doc that are written as the doc has them.
+ * Creates what is written for a package doc. Its id is the path of its page, and its source is its entry point.
+ *
+ * @param projectRoot the absolute path that source paths are made relative to.
  */
-const packageFields = serializeFactory<ApiPackageContents>()(['id', 'title', 'path', 'docType', 'description', 'breadcrumbs', 'children'], {}, []);
-
-/**
- * What is written for a package doc. Its id is the path of its page.
- */
-export const packageSerialize: Serializer<SourceDoc, ApiPackageContents> = (doc) => ({ ...packageFields(doc), id: <string>doc.path });
+export const createPackageSerializer = (projectRoot: string): Serializer<SourceDoc, ApiPackageContents> => {
+  const fields = serializeFactory<ApiPackageContents>()(
+    ['id', 'title', 'path', 'docType', 'description', 'breadcrumbs', 'children'],
+    {},
+    [sourcePathSerializer(projectRoot)],
+  );
+  return (doc) => ({ ...fields(doc), id: <string>doc.path });
+};
 
 /**
  * What is written for a list of packages.

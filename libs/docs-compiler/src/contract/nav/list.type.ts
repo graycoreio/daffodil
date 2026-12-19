@@ -36,11 +36,8 @@ export type DaffDocsApiNavList = DaffDocsGenericNavList<DaffApiNavDoc | DaffApiN
 /**
  * An API package doc.
  * This has a structure resembling a navigation index.
- *
- * It has no `sourcePath`. The entry point of the package, such as `/libs/cart/src/index.ts`, could be one,
- * but daff.io shows a link to edit the source of a page that has one, and the package pages have never had that link.
  */
-export interface DaffApiPackageDoc extends DaffApiNavPackageDoc, Omit<DaffBaseDoc, 'sourcePath'> {
+export interface DaffApiPackageDoc extends DaffApiNavPackageDoc, DaffBaseDoc {
   type: DaffDocType.API_PACKAGE;
   children: Array<DaffDocsGenericNavList<DaffApiNavDoc | DaffApiNavPackageDoc>>;
 };
