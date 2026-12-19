@@ -75,12 +75,6 @@ export default defineDocsConfig({
         daffDocsMarkdown({ source: 'docs/guides' }),
       ],
     }),
-    daffDocsTree({
-      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.EXPLANATION),
-      sources: [
-        daffDocsMarkdown({ source: 'docs/explanations' }),
-      ],
-    }),
     /**
      * Each package's README and `guides/` folder become pages.
      * Packages marked `"private": true` are skipped.
