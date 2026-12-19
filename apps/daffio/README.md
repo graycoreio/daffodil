@@ -23,16 +23,3 @@ npx nx serve @daffodil/daffio --host 0.0.0.0
 
 ### Project Overview
 Daff.io is the web application that explains the features of `@daffodil` and house the documentation of `@daffodil`.
-
-### Contributing to daff.io
-Generally speaking, you don't want to depend directly on the source of a dependency when developing, as that can cause unexpected issues at build and deployment time, as well as downstream effects for the developers that depend on your libraries. Yet, there are instances when quick development cycles that don't require a full rebuild can drastically improve development efficiency. E.g. changing styles in a component library.
-
-For this reason, the `serve` target has a `dev-libs` configuration which depends directly on the `@daffodil` libraries source. This can be utilized for rapid feature prototyping, but should be used sparingly.
-
-> `dev-libs` does not support `lint`ing or `build`ing, it only serves the purposes of the internal `@daffodil` development team.
-
-You can run this project via:
-
-```bash
-npx nx run @daffodil/daffio:serve:dev-libs
-```

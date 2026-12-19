@@ -181,9 +181,6 @@
               "localhost"
             ]
           }
-        },
-        "libs": {
-          "tsConfig": "apps/daffio/tsconfig.dev.json"
         }
       },
       "defaultConfiguration": "production"
@@ -201,9 +198,6 @@
         },
         "development": {
           "buildTarget": "@daffodil/daffio:build-app:development"
-        },
-        "dev-libs": {
-          "buildTarget": "@daffodil/daffio:build-app:development,libs"
         }
       },
       "defaultConfiguration": "development"
