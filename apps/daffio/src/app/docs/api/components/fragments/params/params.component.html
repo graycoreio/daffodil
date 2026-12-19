@@ -1,12 +1,12 @@
 @if (doc().parameterDocs?.length > 0) {
 	@if (child()) {
-		<h6 daffioDocsTocHeader id="{{doc().slug}}-params" content="Parameters" level="6" class="daffio-docs-api-params-fragment__heading">
-				<fa-icon [icon]="faCode" class="daffio-docs-api-params-fragment__parameters-icon"></fa-icon>Parameters
-		</h6>
-	} @else {
-		<h4 daffioDocsTocHeader id="params" content="Parameters" level="4" class="daffio-docs-api-params-fragment__heading">
+		<h4 daffioDocsTocHeader id="{{doc().slug}}-params" content="Parameters" level="4" class="daffio-docs-api-params-fragment__heading">
 				<fa-icon [icon]="faCode" class="daffio-docs-api-params-fragment__parameters-icon"></fa-icon>Parameters
 		</h4>
+	} @else {
+		<h2 daffioDocsTocHeader id="params" content="Parameters" level="2" class="daffio-docs-api-params-fragment__heading">
+				<fa-icon [icon]="faCode" class="daffio-docs-api-params-fragment__parameters-icon"></fa-icon>Parameters
+		</h2>
 	}
 	@for (param of doc().parameterDocs; track $index) {
 		<table [id]="param.anchor">
