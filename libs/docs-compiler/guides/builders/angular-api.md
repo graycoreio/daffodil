@@ -39,9 +39,8 @@ Other symbols have the [roles of TypeScript](/libs/docs-compiler/guides/builders
 
 ## Options
 
-| Option                                                                      | Type                    | Default  | Description                                                                     |
-| --------------------------------------------------------------------------- | ----------------------- | -------- | ------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source)                | `string` or `string[]`  | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
-| [`roles`](/libs/docs-compiler/guides/builders/typescript-api.md#add-a-role) | `DaffDocsApiRoleRule[]` | None     | Roles of your own, tried before those of the builder.                           |
+| Option                                                       | Type                   | Default  | Description                                                                     |
+| ------------------------------------------------------------ | ---------------------- | -------- | ------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]` | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

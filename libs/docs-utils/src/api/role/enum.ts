@@ -63,9 +63,24 @@ export enum DaffDocsApiRole {
    */
   ERROR = 'error',
   /**
-   * A TS enum, type, or interface.
+   * A class with no more specific role.
    */
-  // TODO: consider if types and interfaces should be separate, should this be renamed model?
+  CLASS = 'class',
+  /**
+   * A function with no more specific role.
+   */
+  FUNCTION = 'function',
+  /**
+   * An interface.
+   */
+  INTERFACE = 'interface',
+  /**
+   * An enum.
+   */
+  ENUM = 'enum',
+  /**
+   * A type alias. In the docs of Daffodil, also an interface.
+   */
   TYPE = 'type',
   /**
    * A constant value.

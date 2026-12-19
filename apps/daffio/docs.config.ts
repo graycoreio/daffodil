@@ -9,7 +9,6 @@ import {
   daffDocsTree,
   defineDocsConfig,
 } from '@daffodil/docs-compiler';
-import { daffDocsDaffodilApiRoles } from '@daffodil/docs-compiler/daffodil-api';
 
 import driverSupport from './docs/driver-support';
 import daffioOgImageCard from './docs/og-card';
@@ -114,7 +113,6 @@ export default defineDocsConfig({
         daffDocsMarkdown({ source: 'libs/design/guides' }),
         daffDocsAngularComponents({
           source: 'libs/design',
-          roles: daffDocsDaffodilApiRoles,
           groups: [
             { title: 'Components', path: componentsPath, source: '*' },
             { title: 'Behaviors', path: 'behaviors', source: 'src/core/*' },
@@ -129,7 +127,6 @@ export default defineDocsConfig({
         daffDocsMarkdown({ source: 'libs/storefront/guides' }),
         daffDocsAngularComponents({
           source: 'libs/storefront',
-          roles: daffDocsDaffodilApiRoles,
           groups: [
             { title: 'Components', path: componentsPath, source: '*' },
           ],

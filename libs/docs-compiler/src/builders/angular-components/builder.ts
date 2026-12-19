@@ -10,7 +10,6 @@ import type { DaffDocsBuilder } from '../../config/builder';
 import type { DaffDocsNavIndex } from '../../contract';
 import { daffDocsInputExists } from '../../inputs/inputs';
 import type { DaffDocsCollection } from '../../model/public_api';
-import type { DaffDocsApiOptions } from '../../shared/api/builder';
 import type { ComponentGroup } from '../../shared/api/daffodil/config';
 import { apiDocs } from '../../shared/api/plugin';
 import { daffDocsAngularApiRoles } from '../../shared/api/roles/public_api';
@@ -50,7 +49,7 @@ export interface DaffDocsAngularComponentsGroup {
 /**
  * The options of an angular-components source.
  */
-export interface DaffDocsAngularComponentsOptions extends DaffDocsApiOptions {
+export interface DaffDocsAngularComponentsOptions {
   /**
    * The folder of the library's examples, relative to `root`.
    * Defaults to the folder next to the source with `-examples` added to its name, such as `packages/ui-examples`.
@@ -144,7 +143,7 @@ export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularCo
       packageName: (id) => id === library ? packageName : `${packageName}/${id}`,
       breadcrumbs: () => folderBreadcrumbs(context.shared('breadcrumbs', breadcrumbs).titles(), input.path, input.path),
       pages: false,
-      roles: [...input.roles ?? [], ...daffDocsAngularApiRoles],
+      roles: daffDocsAngularApiRoles,
     });
 
     const examplesFolder = input.examples ?? `${input.source}-examples`;

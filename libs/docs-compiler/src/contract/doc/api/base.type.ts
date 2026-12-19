@@ -20,7 +20,7 @@ export interface DaffApiDocBase extends DaffBaseDoc {
   symbolId: string;
   docType: DaffDocsApiType;
   /**
-   * What the symbol is for. One of `DaffDocsApiRole`, or a role that the site added.
+   * What the symbol is for. One of `DaffDocsApiRole`, or a role that the builder of its source added.
    */
   role: string;
   examples: Array<DaffDocExample>;

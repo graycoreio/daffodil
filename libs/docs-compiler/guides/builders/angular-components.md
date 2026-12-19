@@ -93,7 +93,6 @@ The overview of a group is the group's own path, which the site serves.
 | [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string`                    | Required                            | The folder of the library.                                               |
 | [`groups`](#groups)                                          | `{ title, path, source }[]` | No groups                           | The folders of the navigation index that the components are sorted into. |
 | [`examples`](#examples)                                      | `string`                    | The `source` with `-examples` added | The folder of the examples that the pages show.                          |
-| [`roles`](#roles)                                            | `DaffDocsApiRoleRule[]`     | None                                | Roles that are tried before those of Angular.                            |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).
 
@@ -122,14 +121,4 @@ The folder of the examples that the pages show, relative to `root`. Defaults to 
 
 ```ts
 examples: 'examples/design',
-```
-
-### `roles`
-
-Roles that are tried before [those of Angular](/libs/docs-compiler/guides/builders/angular-api.md#roles). Refer to [Add a role](/libs/docs-compiler/guides/builders/typescript-api.md#add-a-role). A library in the Daffodil ecosystem uses Daffodil's:
-
-```ts
-import { daffDocsDaffodilApiRoles } from '@daffodil/docs-compiler/daffodil-api';
-
-roles: daffDocsDaffodilApiRoles,
 ```
