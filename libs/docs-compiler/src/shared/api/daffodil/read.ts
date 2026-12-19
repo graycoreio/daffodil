@@ -1,8 +1,5 @@
 import type { ApiDoc } from './config';
-import {
-  DaffDocKind,
-  DaffDocsApiType,
-} from '../../../contract';
+import { DaffDocsApiType } from '../../../contract';
 import { createFunctionDoc } from '../ts/export-docs';
 import type { TsReaderHost } from '../ts/model';
 
@@ -45,16 +42,9 @@ export const constFunctions = (host: TsReaderHost, docs: Array<ApiDoc>): Array<A
   });
 
 /**
- * Adds the kind of the API docs, `API`.
+ * The doc types of the docs that are pages: the exports, the packages and the modules.
  */
-export const addKind = (docs: ReadonlyArray<ApiDoc>): void => {
-  const docTypes = [...EXPORT_DOC_TYPES, DaffDocsApiType.PACKAGE, 'module'];
-  docs.forEach((doc) => {
-    if (docTypes.includes(doc.docType)) {
-      doc.kind = DaffDocKind.API;
-    }
-  });
-};
+export const PAGE_DOC_TYPES: ReadonlyArray<string> = [...EXPORT_DOC_TYPES, DaffDocsApiType.PACKAGE, 'module'];
 
 /**
  * Keeps the first doc of each id.

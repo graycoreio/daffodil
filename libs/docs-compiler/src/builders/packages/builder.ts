@@ -1,6 +1,5 @@
 import type { DaffDocsBuilder } from '../../config/builder';
 import type {
-  DaffDocKind ,
   DaffArticleDoc,
   DaffDocsNavIndex,
 } from '../../contract';
@@ -17,16 +16,6 @@ import { pageFields } from '../../shared/serialize';
 import { transformPackageDoc } from '../../shared/transforms';
 
 /**
- * The options of a packages source.
- */
-export interface DaffDocsPackagesOptions {
-  /**
-   * The `kind` of the source's pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
-   */
-  kind?: `${DaffDocKind}`;
-}
-
-/**
  * Builds the docs of packages: the READMEs of each package folder and the markdown in its `guides/` folder.
  *
  * `source` lists package folders, such as `libs/*`. Private packages are left out.
@@ -34,12 +23,12 @@ export interface DaffDocsPackagesOptions {
  * A package's name is the scope of its `package.json` name followed by the name of its folder,
  * so `tools/schematics`, published as `@daffodil/commerce`, is the package `@daffodil/schematics`.
  */
-export const daffDocsPackagesBuilder: DaffDocsBuilder<DaffDocsPackagesOptions, DaffArticleDoc | DaffDocsNavIndex> = {
+export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex> = {
   name: 'packages',
   cacheable: true,
   setup: (input, context) => {
     const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(input.source, context.root));
-    const docsSource = { name: context.name, path: input.path, kind: <DaffDocKind | undefined>input.kind };
+    const docsSource = { name: context.name, path: input.path };
 
     const collections = Array.from(groups, ([base, packages]): DaffDocsCollection => {
       const scopes = new Map(packages.map((pkg) => [pkg.name, daffDocsPackageScope(pkg.packageJson?.name)]));

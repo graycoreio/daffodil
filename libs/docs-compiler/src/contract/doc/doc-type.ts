@@ -1,7 +1,6 @@
 /**
  * What shape a page doc has, and so which component renders it.
  * The docs compiler sets it, and its values are the same in every project.
- * `kind` says which section of a site a page is in, and the site decides it.
  */
 export enum DaffDocType {
   /**

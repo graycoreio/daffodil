@@ -5,7 +5,6 @@ import {
 } from 'vitest';
 
 import {
-  DaffDocKind,
   DaffDocsApiRole,
   type DaffEmbeddedApiDoc,
 } from '../contract';
@@ -16,7 +15,7 @@ import {
 } from './serialize';
 
 describe('pageFields', () => {
-  it('should add the kind, long description and API docs of a component doc', () => {
+  it('should add the long description and API docs of a component doc', () => {
     expect(pageFields({
       collection: 'design',
       type: 'component',
@@ -25,7 +24,6 @@ describe('pageFields', () => {
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
       sourceName: 'design',
-      kind: DaffDocKind.COMPONENT,
       contents: '<p>Hi</p>',
       tableOfContents: [{ content: 'Button', slug: 'button', lvl: 1 }],
       breadcrumbs: [{ label: 'Docs', path: '/docs' }],
@@ -34,28 +32,12 @@ describe('pageFields', () => {
       api: { component: [<DaffEmbeddedApiDoc>{ name: 'DaffButtonComponent', role: DaffDocsApiRole.COMPONENT }]},
       markdown: '# Button',
     })).toEqual({
-      kind: 'COMPONENT',
       longDescription: 'Buttons.',
       api: { component: [{ name: 'DaffButtonComponent', role: 'component' }]},
     });
   });
 
-  it('should add only the kind of an article', () => {
-    expect(pageFields({
-      collection: 'packages',
-      type: 'article',
-      id: 'cart',
-      title: '@daffodil/cart',
-      path: '/docs/packages/cart',
-      sourcePath: '/libs/cart/README.md',
-      sourceName: 'packages',
-      kind: DaffDocKind.PACKAGE,
-      tableOfContents: [],
-      longDescription: 'Carts.',
-    })).toEqual({ kind: 'PACKAGE' });
-  });
-
-  it('should write no kind for a page of a source without one', () => {
+  it('should add no fields to an article', () => {
     const fields = pageFields({
       collection: '/handbook',
       type: 'article',
@@ -79,7 +61,6 @@ describe('pageFields', () => {
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
       sourceName: 'design',
-      kind: DaffDocKind.COMPONENT,
       tableOfContents: [],
       longDescription: 'Buttons.',
     })).toThrow('/libs/design/button/README.md');
@@ -106,13 +87,12 @@ describe('searchIndexEntry', () => {
       title: '@daffodil/cart',
       path: '/docs/packages/cart',
       sourceName: 'packages',
-      kind: DaffDocKind.PACKAGE,
       contents: '<p>Cart</p>',
       tableOfContents: [],
       package: '@daffodil/cart',
     }));
 
-    expect(json).toEqual('{"id":"/docs/packages/cart","kind":"PACKAGE","title":"@daffodil/cart","contents":"<p>Cart</p>","package":"@daffodil/cart"}');
+    expect(json).toEqual('{"id":"/docs/packages/cart","title":"@daffodil/cart","contents":"<p>Cart</p>","package":"@daffodil/cart"}');
   });
 
   it('should list the names of the symbols that a component page shows', () => {
@@ -123,7 +103,6 @@ describe('searchIndexEntry', () => {
       title: 'Button',
       path: '/docs/design/components/button',
       sourceName: 'design',
-      kind: DaffDocKind.COMPONENT,
       contents: '<p>Buttons</p>',
       tableOfContents: [],
       api: {
@@ -132,7 +111,6 @@ describe('searchIndexEntry', () => {
       },
     })).toEqual({
       id: '/docs/design/components/button',
-      kind: 'COMPONENT',
       title: 'Button',
       contents: '<p>Buttons</p>',
       package: undefined,
@@ -150,7 +128,6 @@ describe('searchIndexPath', () => {
       title: '@daffodil/design',
       path: '/docs/design/README',
       sourceName: 'design',
-      kind: DaffDocKind.PACKAGE,
       tableOfContents: [],
     })).toEqual('docs/search-index/design/r_e_a_d_m_e_.json');
   });

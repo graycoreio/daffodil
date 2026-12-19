@@ -150,7 +150,7 @@ import { DAFF_DOCS_OG_IMAGE_DEFAULT_PATH } from '@daffodil/docs-compiler/contrac
 const image = doc.og?.image ?? DAFF_DOCS_OG_IMAGE_DEFAULT_PATH;
 ```
 
-If you set the `kind` option of a source, its pages only get their own images if it is `GUIDE`, `PACKAGE`, or `COMPONENT`.
+Every page with a title gets its own image, API pages included.
 
 > [!WARNING]
 > Each build replaces the `og` folder. Don't give a tree the path `/og`.
@@ -322,7 +322,7 @@ A source is an object with a `builder` and the builder's options. The functions 
 ```ts
 import { daffDocsMarkdownBuilder } from '@daffodil/docs-compiler/markdown';
 
-const guides = { builder: daffDocsMarkdownBuilder, source: 'docs/guides', kind: 'GUIDE' };
+const guides = { builder: daffDocsMarkdownBuilder, source: 'docs/guides' };
 ```
 
 Use the functions instead when you can. TypeScript doesn't check the options of an object that you write out, and your editor shows no docs for its keys.

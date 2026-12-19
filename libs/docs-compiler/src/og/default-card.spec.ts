@@ -71,7 +71,6 @@ describe('daffDocsRenderOgImages', () => {
     fs.writeFileSync(path.join(outDir, 'docs', 'guides', 'install.json'), JSON.stringify({
       id: 'install',
       title: 'Install',
-      kind: 'GUIDE',
       path: '/docs/guides/install',
       breadcrumbs: [],
       og: { image: 'og/docs/guides/install.webp' },
@@ -100,7 +99,6 @@ describe('daffDocsRenderOgImages', () => {
     fs.writeFileSync(path.join(outDir, 'handbook', 'welcome.json'), JSON.stringify({
       id: 'welcome',
       title: 'Welcome',
-      kind: 'GUIDE',
       path: '/handbook/welcome',
       breadcrumbs: [],
       og: { image: 'og/handbook/welcome.webp' },
@@ -109,7 +107,6 @@ describe('daffDocsRenderOgImages', () => {
     fs.writeFileSync(path.join(outDir, 'notes', 'todo.json'), JSON.stringify({
       id: 'todo',
       title: 'Todo',
-      kind: 'GUIDE',
       path: '/notes/todo',
       breadcrumbs: [],
       og: { image: 'og/notes/todo.webp' },

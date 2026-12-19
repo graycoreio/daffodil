@@ -1,6 +1,5 @@
 import type { DaffDocsBuilder } from '../../config/builder';
 import type {
-  DaffDocKind ,
   DaffArticleDoc,
   DaffDocsNavIndex,
 } from '../../contract';
@@ -14,22 +13,12 @@ import {
 } from '../../shared/transforms';
 
 /**
- * The options of a markdown source.
- */
-export interface DaffDocsMarkdownOptions {
-  /**
-   * The `kind` of the source's pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
-   */
-  kind?: `${DaffDocKind}`;
-}
-
-/**
  * Builds a folder of markdown pages, such as `docs/guides`.
  *
  * Each markdown file is a page at the tree's path, without `src/`, `docs/`, `guides/` and its extension.
  * The `index.json` files order the pages of their folder in the tree's navigation index.
  */
-export const daffDocsMarkdownBuilder: DaffDocsBuilder<DaffDocsMarkdownOptions, DaffArticleDoc | DaffDocsNavIndex> = {
+export const daffDocsMarkdownBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex> = {
   name: 'markdown',
   cacheable: true,
   setup: (input, context) => {
@@ -47,7 +36,7 @@ export const daffDocsMarkdownBuilder: DaffDocsBuilder<DaffDocsMarkdownOptions, D
         name,
         base: input.source,
         include: MARKDOWN_AND_ORDER,
-        transform: transformGuide({ name, path: input.path, kind: <DaffDocKind | undefined>input.kind }),
+        transform: transformGuide({ name, path: input.path }),
         fields: pageFields,
       }],
       plugins: [crumbs],

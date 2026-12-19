@@ -1,6 +1,5 @@
 import type { DaffDocsApiType } from '../api/public_api';
 import type { DaffDocsApiHostDirective } from '../doc/api/directive.type';
-import type { DaffDocKind } from '../kind/public_api';
 
 /**
  * The search index entry of a page.
@@ -15,10 +14,6 @@ export interface DaffDocsSearchEntry {
    * It is unique, so Algolia uses it as the `objectID` of the record.
    */
   id: string;
-  /**
-   * The section of the site that the page is in. The entry of a page without one has none.
-   */
-  kind?: DaffDocKind;
   title: string;
   /**
    * The rendered contents of a markdown page.

@@ -14,7 +14,7 @@ export default defineDocsConfig({
   trees: [
     daffDocsTree({
       path: '/docs/guides',
-      sources: [daffDocsMarkdown({ source: 'docs/guides', kind: 'GUIDE' })],
+      sources: [daffDocsMarkdown({ source: 'docs/guides' })],
     }),
   ],
 });
@@ -138,9 +138,8 @@ If the config has [`angular-components`](/libs/docs-compiler/guides/builders/ang
 
 ## Options
 
-| Option                                                       | Type                                                     | Default  | Description                                                                                                         |
-| ------------------------------------------------------------ | -------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string`                                                 | Required | The folder of markdown files.                                                                                       |
-| `kind`                                                       | `API`, `COMPONENT`, `EXPLANATION`, `GUIDE`, or `PACKAGE` | None     | What the pages are. It is written on every page and search entry, so that a site can tell its kinds of pages apart. |
+| Option                                                       | Type     | Default  | Description                   |
+| ------------------------------------------------------------ | -------- | -------- | ----------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` | Required | The folder of markdown files. |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

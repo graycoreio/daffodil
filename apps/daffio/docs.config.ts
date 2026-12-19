@@ -8,7 +8,6 @@ import {
   daffDocsTree,
   defineDocsConfig,
 } from '@daffodil/docs-compiler';
-import { DaffDocKind } from '@daffodil/docs-compiler/contract';
 import { daffDocsDaffodilApiRoles } from '@daffodil/docs-compiler/daffodil-api';
 
 import driverSupport from './docs/driver-support';
@@ -27,7 +26,7 @@ const docsUrl = (...segments: Array<string>): string => `/${[DAFFIO_DOCS_PATH, .
 
 const designUrl = docsUrl(DAFFIO_DOCS_DESIGN_PATH);
 const storefrontUrl = docsUrl(DAFFIO_DOCS_STOREFRONT_PATH);
-const componentsPath = DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT];
+const componentsPath = DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT;
 
 /**
  * The docs of daff.io.
@@ -37,7 +36,6 @@ const componentsPath = DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT];
  * - Its `source` is where the docs are read from.
  *
  * A builder can define more options for its own sources.
- * The `kind` of the markdown, packages and angular sources is written on their pages and search entries.
  *
  * The compiler runs every builder in one build.
  * Each builder first says what its source provides, like pages and symbols,
@@ -72,15 +70,15 @@ export default defineDocsConfig({
      * A folder of markdown pages, ordered by its `index.json` files.
      */
     daffDocsTree({
-      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE]),
+      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.GUIDE),
       sources: [
-        daffDocsMarkdown({ source: 'docs/guides', kind: 'GUIDE' }),
+        daffDocsMarkdown({ source: 'docs/guides' }),
       ],
     }),
     daffDocsTree({
-      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.EXPLANATION]),
+      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.EXPLANATION),
       sources: [
-        daffDocsMarkdown({ source: 'docs/explanations', kind: 'EXPLANATION' }),
+        daffDocsMarkdown({ source: 'docs/explanations' }),
       ],
     }),
     /**
@@ -88,16 +86,16 @@ export default defineDocsConfig({
      * Packages marked `"private": true` are skipped.
      */
     daffDocsTree({
-      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE]),
+      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.PACKAGE),
       sources: [
-        daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design', '!libs/storefront'], kind: 'GUIDE' }),
+        daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design', '!libs/storefront']}),
       ],
     }),
     /**
      * The API docs of the same packages, from the JSDoc of their entry points.
      */
     daffDocsTree({
-      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API]),
+      path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.API),
       title: 'API',
       sources: [
         // the API docs only cover libs, a package in tools/* would get API pages
@@ -118,11 +116,10 @@ export default defineDocsConfig({
       path: designUrl,
       pages: [{ id: 'overview', title: 'Overview', path: designUrl }],
       sources: [
-        daffDocsMarkdown({ source: 'libs/design/guides', kind: 'PACKAGE' }),
+        daffDocsMarkdown({ source: 'libs/design/guides' }),
         daffDocsAngularComponents({
           source: 'libs/design',
           roles: daffDocsDaffodilApiRoles,
-          kind: 'COMPONENT',
           groups: [
             { title: 'Components', path: componentsPath, source: '*' },
             { title: 'Behaviors', path: 'behaviors', source: 'src/core/*' },
@@ -134,11 +131,10 @@ export default defineDocsConfig({
       path: storefrontUrl,
       pages: [{ id: 'overview', title: 'Overview', path: storefrontUrl }],
       sources: [
-        daffDocsMarkdown({ source: 'libs/storefront/guides', kind: 'PACKAGE' }),
+        daffDocsMarkdown({ source: 'libs/storefront/guides' }),
         daffDocsAngularComponents({
           source: 'libs/storefront',
           roles: daffDocsDaffodilApiRoles,
-          kind: 'COMPONENT',
           groups: [
             { title: 'Components', path: componentsPath, source: '*' },
           ],

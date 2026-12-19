@@ -4,7 +4,10 @@ import type {
   ApiPipelineConfig,
 } from './config';
 import type { ApiLinkState } from './links';
-import { EXPORT_DOC_TYPES } from './read';
+import {
+  EXPORT_DOC_TYPES,
+  PAGE_DOC_TYPES,
+} from './read';
 import type {
   ApiDocContents,
   ApiFileContents,
@@ -37,7 +40,6 @@ export interface ApiOutputFile {
 
 const defaultSerializer = (doc: ApiDoc, projectRoot: string): ApiDocContents<DaffDoc> => ({
   id: doc.path,
-  kind: doc.kind,
   title: doc.title || doc.vFile?.title || doc.name || '',
   contents: doc.renderedContent || doc.contents || '',
   tableOfContents: doc.tableOfContents,
@@ -78,7 +80,7 @@ const pageType = (doc: ApiDoc): DaffDocType.API | DaffDocType.API_PACKAGE | unde
 /**
  * The fields of an API doc that a component page does not need, since the doc has no page of its own.
  */
-const PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'kind', 'tableOfContents'];
+const PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'tableOfContents'];
 
 /**
  * Returns an API doc as a component page embeds it, without the fields of a page.
@@ -133,8 +135,7 @@ export const convertToJson = (docs: ReadonlyArray<ApiDoc>, config: ApiPipelineCo
  * Returns the URL paths of the export and package pages, in order.
  */
 export const collectRoutablePaths = (docs: ReadonlyArray<ApiDoc>, links: ApiLinkState): void => {
-  const docTypes = [...EXPORT_DOC_TYPES, DaffDocsApiType.PACKAGE, 'module'];
   links.routes.push(...docs
-    .filter((doc) => docTypes.includes(doc.docType))
+    .filter((doc) => PAGE_DOC_TYPES.includes(doc.docType))
     .map((doc) => doc.path));
 };

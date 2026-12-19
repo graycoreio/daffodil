@@ -14,7 +14,7 @@ export default defineDocsConfig({
   trees: [
     daffDocsTree({
       path: '/docs/packages',
-      sources: [daffDocsPackages({ source: ['libs/*', '!libs/design'], kind: 'PACKAGE' })],
+      sources: [daffDocsPackages({ source: ['libs/*', '!libs/design'] })],
     }),
   ],
 });
@@ -72,9 +72,8 @@ A folder in `guides/` can have an `index.json` of its own, which lists the items
 
 ## Options
 
-| Option                                                       | Type                                                     | Default  | Description                                                                                                         |
-| ------------------------------------------------------------ | -------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]`                                   | Required | Globs of the package folders, such as `libs/*`.                                                                     |
-| `kind`                                                       | `API`, `COMPONENT`, `EXPLANATION`, `GUIDE`, or `PACKAGE` | None     | What the pages are. It is written on every page and search entry, so that a site can tell its kinds of pages apart. |
+| Option                                                       | Type                   | Default  | Description                                     |
+| ------------------------------------------------------------ | ---------------------- | -------- | ----------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]` | Required | Globs of the package folders, such as `libs/*`. |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

@@ -88,7 +88,7 @@ The compiler deletes the files of docs that you removed, and leaves the files of
 `@daffodil/docs-compiler/contract` has the types of the JSON docs and the helpers that read them. A site that renders the docs imports them from there. `daffDocsGetAssetPath` returns the file of a page, relative to `outDir`, which is the page's URL path with `.json`, so the file of `/handbook/intro` is `handbook/intro.json`. Capital letters are made safe, so the file of `/docs/api/cart/DaffCart` is `docs/api/cart/d_affc_art.json`. It throws for a path that could leave `outDir`. The entry point has no Node.js code, so it can run in a browser:
 
 ```ts
-import { DaffDocKind, daffDocsGetAssetPath } from '@daffodil/docs-compiler/contract';
+import { daffDocsGetAssetPath } from '@daffodil/docs-compiler/contract';
 ```
 
 The `angular-components` builder has types of its own, for its component pages. They are in `@daffodil/docs-compiler/angular-components/contract`.

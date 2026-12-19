@@ -24,7 +24,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'article',
       breadcrumbs: [{ label: 'Guides', path: '/docs/guides' }],
-      kind: 'GUIDE',
       id: '/docs/guides/getting-started',
       title: 'Getting started',
       contents: '<p>Hi</p>',
@@ -38,7 +37,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'component',
       breadcrumbs: [],
-      kind: 'COMPONENT',
       longDescription: '<p>Buttons.</p>',
       api: {
         type: [{
@@ -70,7 +68,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'component',
       breadcrumbs: [],
-      kind: 'COMPONENT',
       longDescription: '<p>Buttons.</p>',
       api: {},
       id: '/docs/design/components/button',
@@ -95,7 +92,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'component',
       breadcrumbs: [],
-      kind: 'COMPONENT',
       longDescription: '<p>Buttons.</p>',
       api: {},
       id: '/docs/design/components/button',
@@ -111,7 +107,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'article',
       breadcrumbs: [],
-      kind: 'GUIDE',
       id: '/docs/guides/buttons',
       title: 'Buttons',
       contents: '<example name="basic-button"></example>',
@@ -125,7 +120,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'component',
       breadcrumbs: [],
-      kind: 'COMPONENT',
       longDescription: '<p>Buttons.</p>',
       api: {},
       id: '/docs/design/components/button',
@@ -162,7 +156,6 @@ describe('validatePageDoc', () => {
     const guide = {
       type: 'article',
       breadcrumbs: [],
-      kind: 'GUIDE',
       id: '/docs/guides/buttons',
       title: 'Buttons',
       contents: '',
@@ -175,11 +168,10 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({ ...guide, og: {}})).toEqual(['og.image: missing required key']);
   });
 
-  it('should report a missing required key and a kind that is not a page kind', () => {
+  it('should report a missing required key', () => {
     expect(validatePageDoc({
       type: 'article',
       breadcrumbs: [],
-      kind: 'API',
       id: '/docs/guides/getting-started',
       title: 'Getting started',
       tableOfContents: [],
@@ -187,7 +179,6 @@ describe('validatePageDoc', () => {
       sourcePath: '/docs/guides/getting-started.md',
     })).toEqual([
       'contents: missing required key',
-      'kind: expected one of GUIDE, EXPLANATION, PACKAGE, COMPONENT, got "API"',
     ]);
   });
 
@@ -195,7 +186,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'component',
       breadcrumbs: [],
-      kind: 'COMPONENT',
       longDescription: '<p>Buttons.</p>',
       id: '/docs/design/components/button',
       title: 'Button',
@@ -210,7 +200,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'article',
       breadcrumbs: [],
-      kind: 'PACKAGE',
       id: '/docs/packages/cart',
       title: '@daffodil/cart',
       contents: '',
@@ -224,7 +213,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'article',
       breadcrumbs: [],
-      kind: 'GUIDE',
       id: 'docs/guides/getting-started',
       title: 'Getting started',
       contents: '',
@@ -238,7 +226,6 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({
       type: 'article',
       breadcrumbs: [],
-      kind: 'GUIDE',
       id: 'getting-started',
       title: 'Getting started',
       contents: '',
@@ -251,7 +238,6 @@ describe('validatePageDoc', () => {
   it('should report a doc without a page type', () => {
     expect(validatePageDoc({
       breadcrumbs: [],
-      kind: 'GUIDE',
       id: '/docs/guides/getting-started',
       title: 'Getting started',
       contents: '',
@@ -288,7 +274,6 @@ describe('validateSearchEntry', () => {
   it('should accept the entry of a package doc', () => {
     expect(validateSearchEntry({
       id: '/docs/packages/cart',
-      kind: 'PACKAGE',
       title: '@daffodil/cart',
       contents: '<p>Cart</p>',
       package: '@daffodil/cart',
@@ -298,7 +283,6 @@ describe('validateSearchEntry', () => {
   it('should report a missing title and a package that is not a string', () => {
     expect(validateSearchEntry({
       id: '/docs/packages/cart',
-      kind: 'PACKAGE',
       contents: '<p>Cart</p>',
       package: 1,
     })).toEqual(['title: missing required key', 'package: expected string, got number']);
@@ -307,7 +291,6 @@ describe('validateSearchEntry', () => {
   it('should report an id that is not a URL path', () => {
     expect(validateSearchEntry({
       id: 'docs/packages/cart',
-      kind: 'PACKAGE',
       title: '@daffodil/cart',
       contents: '<p>Cart</p>',
     })).toEqual(['id: expected a URL path with a leading slash, got "docs/packages/cart"']);
@@ -316,7 +299,6 @@ describe('validateSearchEntry', () => {
   it('should accept the entry of a component page with the names of its symbols', () => {
     expect(validateSearchEntry({
       id: '/docs/design/components/button',
-      kind: 'COMPONENT',
       title: 'Button',
       contents: '<p>Buttons.</p>',
       symbols: ['DaffButtonComponent', 'DaffButtonSize'],
@@ -326,7 +308,6 @@ describe('validateSearchEntry', () => {
   it('should report the entry of a markdown page without contents', () => {
     expect(validateSearchEntry({
       id: '/docs/guides/getting-started',
-      kind: 'GUIDE',
       title: 'Getting started',
     })).toEqual(['contents: missing required key']);
   });
@@ -334,7 +315,6 @@ describe('validateSearchEntry', () => {
   it('should accept the entry of a directive', () => {
     expect(validateSearchEntry({
       id: '/docs/design/api/button/DaffButtonComponent',
-      kind: 'API',
       title: 'DaffButtonComponent',
       name: 'DaffButtonComponent',
       docType: 'class',
@@ -350,7 +330,6 @@ describe('validateSearchEntry', () => {
   it('should report an API entry without a slug and with a package doc type', () => {
     expect(validateSearchEntry({
       id: '/docs/api/cart',
-      kind: 'API',
       title: 'cart',
       name: 'cart',
       docType: 'package',
@@ -387,7 +366,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [{ label: 'Cart', path: '/docs/api/cart' }],
-      kind: 'API',
       sourcePath: '/libs/cart/src/helpers/total.ts',
       name: 'daffCartTotal',
       title: 'daffCartTotal',
@@ -413,7 +391,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [],
-      kind: 'API',
       sourcePath: '/libs/cart/src/errors/map.ts',
       name: 'DaffCartErrorMap',
       id: '/docs/api/cart/DaffCartErrorMap',
@@ -435,7 +412,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api-package',
       breadcrumbs: [],
-      kind: 'API',
       docType: 'package',
       id: '/docs/api/cart',
       path: '/docs/api/cart',
@@ -449,7 +425,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [],
-      kind: 'API',
       sourcePath: '/libs/cart/src/facade.ts',
       name: 'DaffCartFacade',
       title: 'DaffCartFacade',
@@ -475,11 +450,10 @@ describe('validateApiDoc', () => {
     })).toEqual(['providedIn: missing required key']);
   });
 
-  it('should report an unknown doc type and kind, but not a role that a site added', () => {
+  it('should report an unknown doc type, but not a role that a site added', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [],
-      kind: 'GUIDE',
       sourcePath: '/libs/cart/src/cart.ts',
       name: 'DaffCart',
       title: 'DaffCart',
@@ -500,7 +474,6 @@ describe('validateApiDoc', () => {
     })).toEqual([
       'path: expected a URL path with a leading slash, got "docs/api/cart/DaffCart"',
       'id: expected the same value as path, got "/docs/api/cart/DaffCart"',
-      'kind: expected one of API, got "GUIDE"',
       'docType: expected one of class, interface, type-alias, const, function, enum, package, got "member"',
     ]);
   });
@@ -509,7 +482,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api-package',
       breadcrumbs: [],
-      kind: 'API',
       docType: 'package',
       id: '/docs/api/cart',
       path: '/docs/api/cart',
@@ -522,7 +494,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [],
-      kind: 'API',
       docType: 'package',
       id: '/docs/api/cart',
       path: '/docs/api/cart',
@@ -536,7 +507,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api',
       breadcrumbs: [],
-      kind: 'API',
       sourcePath: '/libs/cart/src/errors/map.ts',
       name: 'DaffCartErrorMap',
       title: 'DaffCartErrorMap',
@@ -558,7 +528,6 @@ describe('validateApiDoc', () => {
     expect(validateApiDoc({
       type: 'api-package',
       breadcrumbs: [],
-      kind: 'API',
       docType: 'package',
       id: '/docs/api/cart',
       path: '/docs/api/cart',

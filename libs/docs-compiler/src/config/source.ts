@@ -5,14 +5,8 @@ import {
   type DaffDocsAngularComponentsOptions,
 } from '../builders/angular-components/builder';
 import { daffDocsDaffodilApiBuilder } from '../builders/daffodil-api/builder';
-import {
-  daffDocsMarkdownBuilder,
-  type DaffDocsMarkdownOptions,
-} from '../builders/markdown/builder';
-import {
-  daffDocsPackagesBuilder,
-  type DaffDocsPackagesOptions,
-} from '../builders/packages/builder';
+import { daffDocsMarkdownBuilder } from '../builders/markdown/builder';
+import { daffDocsPackagesBuilder } from '../builders/packages/builder';
 import { daffDocsTypeScriptApiBuilder } from '../builders/typescript-api/builder';
 import type { DaffDocsApiOptions } from '../shared/api/builder';
 
@@ -57,13 +51,13 @@ export const daffDocsSource = <Options extends object, Doc>(
 /**
  * Creates a source of markdown pages, such as `docs/guides`, with the {@link daffDocsMarkdownBuilder}.
  */
-export const daffDocsMarkdown = (options: DaffDocsSourceBase & DaffDocsMarkdownOptions) =>
+export const daffDocsMarkdown = (options: DaffDocsSourceBase) =>
   daffDocsSource(daffDocsMarkdownBuilder, options);
 
 /**
  * Creates a source of the README and `guides/` folder of each package, with the {@link daffDocsPackagesBuilder}.
  */
-export const daffDocsPackages = (options: DaffDocsSourceBase & DaffDocsPackagesOptions) =>
+export const daffDocsPackages = (options: DaffDocsSourceBase) =>
   daffDocsSource(daffDocsPackagesBuilder, options);
 
 /**

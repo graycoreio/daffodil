@@ -5,12 +5,12 @@ import type {
   ComponentPage,
 } from './config';
 import type { ApiLinkState } from './links';
-import { EXPORT_DOC_TYPES } from './read';
-import { slugify } from './slugify';
 import {
-  DaffDocKind,
-  DaffDocsApiType,
-} from '../../../contract';
+  EXPORT_DOC_TYPES,
+  PAGE_DOC_TYPES,
+} from './read';
+import { slugify } from './slugify';
+import { DaffDocsApiType } from '../../../contract';
 
 /**
  * Adds the direct subpackages of each package to its exports, and makes each package the parent of its exports.
@@ -45,7 +45,7 @@ const getParents = (doc: ApiDoc): Array<ApiDoc> => doc.parent ? [...getParents(d
 const getBreadcrumbs = (doc: ApiDoc, folders: ReadonlyArray<Breadcrumb>): Array<Breadcrumb> => {
   const breadcrumbs: Array<Breadcrumb> = [...folders];
 
-  if (doc.kind !== DaffDocKind.API) {
+  if (!PAGE_DOC_TYPES.includes(doc.docType)) {
     throw new Error(`${doc.id} is not an API doc`);
   }
   if (doc.parent) {

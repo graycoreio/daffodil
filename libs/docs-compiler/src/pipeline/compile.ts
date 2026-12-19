@@ -14,7 +14,6 @@ import {
   type DaffDocsPageFields,
   daffDocsSerializeRecord,
 } from './serialize';
-import type { DaffDocKind } from '../contract';
 import {
   daffDocsWriteOutput,
   DaffDocsWriteCache,
@@ -162,7 +161,7 @@ const untracked = (config: DaffDocsConfig, source: DaffDocsConfigSource | undefi
  * Returns what is written for a page, with the path of its Open Graph image if the config renders images.
  */
 const serializePage = (record: DaffDocsRecord, config: DaffDocsConfig, fields?: DaffDocsCollection['fields']): object => {
-  const page: DaffDocsPageFields & { kind?: DaffDocKind } = daffDocsSerializeRecord(record, fields);
+  const page: DaffDocsPageFields = daffDocsSerializeRecord(record, fields);
   const image = config.openGraph ? ogImagePath(page) : undefined;
   return image ? { ...page, og: { image }} : page;
 };

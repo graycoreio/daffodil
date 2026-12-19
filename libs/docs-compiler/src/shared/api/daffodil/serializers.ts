@@ -148,17 +148,16 @@ export const createApiSerializers = (renderMarkdown: (markdown: string) => strin
     sourcePath: doc.fileInfo.filePath?.replace(projectRoot, '') || '',
   });
   const baseFields = serializeFactory<Omit<DaffApiDocBase, 'title' | 'type'>>()(
-    ['id', 'symbolId', 'breadcrumbs', 'kind', 'tableOfContents', 'docType', 'role', 'examples', 'importExample', 'sourceApiBlock', 'slug', 'name', 'deprecated', 'path', 'package'],
+    ['id', 'symbolId', 'breadcrumbs', 'tableOfContents', 'docType', 'role', 'examples', 'importExample', 'sourceApiBlock', 'slug', 'name', 'deprecated', 'path', 'package'],
     { description: markdownSerialize },
     [fundamentalSerialize],
   );
   // the id of an export doc is the path of its page, and its title is the name of its symbol
   const baseSerialize: Serializer<SourceDoc, ApiDocContents<DaffApiDocBase>> = (doc) => ({ ...baseFields(doc), id: <string>doc.path, title: <string>doc.name });
 
-  const defaultIndexer: Indexer<ApiDoc, Pick<ApiSearchEntry, 'id' | 'kind' | 'title'>, ApiSearchEntry> = (doc) => ({
+  const defaultIndexer: Indexer<ApiDoc, Pick<ApiSearchEntry, 'id' | 'title'>, ApiSearchEntry> = (doc) => ({
     doc: {
       id: doc.path,
-      kind: doc.kind,
       title: doc.title || doc.vFile?.title || doc.name || '',
     },
     extraIndices: [],
@@ -257,7 +256,7 @@ export const createApiSerializers = (renderMarkdown: (markdown: string) => strin
 /**
  * The fields of a package doc that are written as the doc has them.
  */
-const packageFields = serializeFactory<ApiPackageContents>()(['id', 'title', 'path', 'docType', 'description', 'breadcrumbs', 'kind', 'children'], {}, []);
+const packageFields = serializeFactory<ApiPackageContents>()(['id', 'title', 'path', 'docType', 'description', 'breadcrumbs', 'children'], {}, []);
 
 /**
  * What is written for a package doc. Its id is the path of its page.

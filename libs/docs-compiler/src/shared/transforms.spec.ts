@@ -4,7 +4,6 @@ import {
   it,
 } from 'vitest';
 
-import { DaffDocKind } from '../contract';
 import {
   transformComponentDoc,
   transformGuide,
@@ -13,7 +12,7 @@ import {
 
 describe('transformGuide', () => {
   it('should place a guide in its tree with an id without a leading slash', () => {
-    const transform = transformGuide({ name: 'guides', path: '/docs/guides', kind: DaffDocKind.GUIDE });
+    const transform = transformGuide({ name: 'guides', path: '/docs/guides' });
 
     const record = transform({
       collection: 'guides',
@@ -36,7 +35,6 @@ describe('transformGuide', () => {
       sourcePath: '/docs/guides/essentials/drivers.md',
       relativePath: 'essentials/drivers.md',
       sourceName: 'guides',
-      kind: 'GUIDE',
     });
   });
 
@@ -65,8 +63,8 @@ describe('transformGuide', () => {
   });
 });
 
-describe('transformGuide without a kind', () => {
-  it('should place a guide of any folder at the path of its tree, with no kind', () => {
+describe('transformGuide in any folder', () => {
+  it('should place a guide of any folder at the path of its tree', () => {
     const transform = transformGuide({ name: '/handbook', path: '/handbook' });
 
     const record = transform({
@@ -79,13 +77,12 @@ describe('transformGuide without a kind', () => {
     });
 
     expect(record).toEqual(expect.objectContaining({ id: 'setup/install', path: '/handbook/setup/install', sourceName: '/handbook' }));
-    expect(record.kind).toBeUndefined();
   });
 });
 
 describe('transformPackageDoc', () => {
   it('should make the README of a package its overview', () => {
-    const transform = transformPackageDoc({ name: 'packages', path: '/docs/packages', kind: DaffDocKind.PACKAGE }, (pkg) => `@daffodil/${pkg}`);
+    const transform = transformPackageDoc({ name: 'packages', path: '/docs/packages' }, (pkg) => `@daffodil/${pkg}`);
 
     const record = transform({
       collection: 'packages',
@@ -101,7 +98,6 @@ describe('transformPackageDoc', () => {
       title: '@daffodil/cart',
       package: '@daffodil/cart',
       path: '/docs/packages/cart',
-      kind: 'PACKAGE',
     }));
   });
 
@@ -146,7 +142,7 @@ describe('transformComponentDoc', () => {
   ];
 
   it('should make a component README a component page with a long description', () => {
-    const transform = transformComponentDoc({ name: 'design', path: '/docs/design', kind: DaffDocKind.COMPONENT }, groups);
+    const transform = transformComponentDoc({ name: 'design', path: '/docs/design' }, groups);
 
     const record = transform({
       collection: 'design',
@@ -162,7 +158,6 @@ describe('transformComponentDoc', () => {
       id: 'components/button',
       path: '/docs/design/components/button',
       outputPath: 'docs/design/components/button.json',
-      kind: 'COMPONENT',
       type: 'component',
       markdown: '## Overview\n',
       longDescriptionMarkdown: 'Buttons make actions apparent.',

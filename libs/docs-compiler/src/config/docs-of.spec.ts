@@ -91,8 +91,6 @@ describe('the sources of a config', () => {
   it('should check the options of a built-in builder', () => {
     // @ts-expect-error a misspelled option
     daffDocsMarkdown({ source: 'docs', kidn: 'GUIDE' });
-    // @ts-expect-error a kind that is not a doc kind
-    daffDocsMarkdown({ source: 'docs', kind: 'NOPE' });
     // @ts-expect-error the tree gives the path
     daffDocsMarkdown({ source: 'docs', path: '/docs' });
     defineDocsConfig({

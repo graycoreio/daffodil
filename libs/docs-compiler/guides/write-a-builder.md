@@ -262,11 +262,11 @@ A site that needs more fields on its pages returns them from the collection's `f
 ```ts
 import type { DaffDocsCollection } from '@daffodil/docs-compiler';
 
-const guides: DaffDocsCollection<{ kind: string }> = {
+const guides: DaffDocsCollection<{ audience: string }> = {
   name: 'guides',
   base: 'docs/guides',
   include: ['**/*.md'],
-  fields: () => ({ kind: 'GUIDE' }),
+  fields: () => ({ audience: 'developers' }),
 };
 ```
 

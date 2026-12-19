@@ -1,6 +1,5 @@
 import { DaffDocType } from './doc-type';
 import { DaffBreadcrumb } from '../breadcrumb/type';
-import { DaffDocKind } from '../kind/enum';
 import { DaffDocOpenGraph } from '../og/type';
 
 /**
@@ -17,11 +16,6 @@ export interface DaffBaseDoc {
   type: DaffDocType;
   title: string;
   breadcrumbs: Array<DaffBreadcrumb>;
-  /**
-   * The section of the site that the page is in.
-   * The site's docs config gives it to a source. A page of a source without one has none.
-   */
-  kind?: DaffDocKind;
   /**
    * The URL path of the page, with a leading slash, such as `/docs/guides/getting-started`.
    */

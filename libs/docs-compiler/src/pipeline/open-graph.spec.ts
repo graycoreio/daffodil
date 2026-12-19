@@ -10,6 +10,8 @@ import {
 } from 'vitest';
 
 import { daffDocsCreateCompiler } from './compile';
+import { daffDocsResolveConfig } from '../config/resolve';
+import { daffDocsTypeScriptApi } from '../config/source';
 
 describe('the Open Graph values of a page', () => {
   let root: string;
@@ -35,15 +37,19 @@ describe('the Open Graph values of a page', () => {
     expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/guides/drivers.json'), 'utf8')).og).toEqual({ image: 'og/guides/drivers.webp' });
   });
 
-  it('should be left out for a kind of page that uses the default image', async () => {
-    await daffDocsCreateCompiler({
+  it('should have the path of its image on an API page', async () => {
+    fs.mkdirSync(path.join(root, 'libs/kit/src'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'libs/kit/package.json'), '{ "name": "@acme/kit" }');
+    fs.writeFileSync(path.join(root, 'libs/kit/src/index.ts'), '/**\n * A parser.\n */\nexport class Parser {}\n');
+    await daffDocsCreateCompiler(await daffDocsResolveConfig({
       root,
       outDir: 'dist',
-      collections: [{ name: 'guides', base: 'docs/guides', include: ['**/*.md'], fields: () => ({ kind: 'EXPLANATION' }) }],
+      trees: [{ path: '/api', sources: [daffDocsTypeScriptApi({ source: 'libs/*' })]}],
       openGraph: { title: 'Acme', fonts: []},
-    }).build();
+    }, path.join(root, 'docs.config.ts'))).build();
 
-    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/guides/drivers.json'), 'utf8'))).not.toHaveProperty('og');
+    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/api/kit/p_arser.json'), 'utf8')).og).toEqual({ image: 'og/api/kit/p_arser.webp' });
+    expect(JSON.parse(fs.readFileSync(path.join(root, 'dist/api/kit.json'), 'utf8')).og).toEqual({ image: 'og/api/kit.webp' });
   });
 
   it('should be left out if the config has no openGraph', async () => {

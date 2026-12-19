@@ -7,10 +7,7 @@ import type {
 import { exampleCollections } from './examples/collections';
 import { examples } from './examples/plugin';
 import type { DaffDocsBuilder } from '../../config/builder';
-import type {
-  DaffDocKind ,
-  DaffDocsNavIndex,
-} from '../../contract';
+import type { DaffDocsNavIndex } from '../../contract';
 import { daffDocsInputExists } from '../../inputs/inputs';
 import type { DaffDocsCollection } from '../../model/public_api';
 import type { DaffDocsApiOptions } from '../../shared/api/builder';
@@ -72,10 +69,6 @@ export interface DaffDocsAngularComponentsOptions extends DaffDocsApiOptions {
    * ```
    */
   groups?: Array<DaffDocsAngularComponentsGroup>;
-  /**
-   * The `kind` of the component pages, which a site can use to tell its kinds of pages apart. Left out, the pages have none.
-   */
-  kind?: `${DaffDocKind}`;
 }
 
 /**
@@ -157,7 +150,7 @@ export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularCo
       // a `**` glob also matches the README at the base
       exclude: ['README.md', '**/node_modules/**'],
       transform: transformComponentDoc(
-        { name, path: input.path, kind: <DaffDocKind | undefined>input.kind },
+        { name, path: input.path },
         groups,
       ),
       fields: pageFields,

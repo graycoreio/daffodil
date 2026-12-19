@@ -2,7 +2,10 @@ import { createHash } from 'node:crypto';
 import * as path from 'node:path';
 import * as typescript from 'typescript';
 
-import type { DaffEmbeddedApiDoc } from '../../contract';
+import {
+  daffDocsGetAssetPath,
+  type DaffEmbeddedApiDoc,
+} from '../../contract';
 import type { DaffodilDocRecord } from '../record';
 import type {
   ApiPipelineConfig,
@@ -25,6 +28,7 @@ import type {
   DaffDocsPlugin,
   DaffDocsRecord,
 } from '../../model/public_api';
+import { ogImagePath } from '../../og/image-path';
 
 /**
  * The collection of the API records.
@@ -40,6 +44,24 @@ export interface ApiRecord extends DaffDocsRecord {
    */
   apiFiles: Array<DaffDocsOutputFile>;
 }
+
+/**
+ * Returns the files of an API record, with the path of its Open Graph image on its page if the config renders images.
+ */
+const apiFilesWithImage = (record: ApiRecord, openGraph: boolean): Array<DaffDocsOutputFile> => {
+  if (!openGraph || !record.path) {
+    return record.apiFiles;
+  }
+  const pageFile = daffDocsGetAssetPath(record.path);
+  return record.apiFiles.map((file) => {
+    if (file.path !== pageFile) {
+      return file;
+    }
+    const page = JSON.parse(file.content);
+    const image = ogImagePath(page);
+    return image ? { ...file, content: JSON.stringify({ ...page, og: { image }}, null, 2) } : file;
+  });
+};
 
 /**
  * Creates a record for each page file, with the search index files of the same doc.
@@ -171,9 +193,9 @@ export const apiDocs = (ts: TsModule = typescript): ApiDocsPlugin => {
       (record) => record.collection === API_COLLECTION,
       { names: loaded().links.unresolvedSymbols, resolve: (name) => loaded().links.resolve(name) },
     ),
-    emit: (graph) => graph.records
+    emit: (graph, context) => graph.records
       .filter((record) => record.collection === API_COLLECTION)
-      .flatMap((record) => (<ApiRecord>record).apiFiles),
+      .flatMap((record) => apiFilesWithImage(<ApiRecord>record, !!context.config.openGraph)),
     routes: () => loaded().links.routes,
   };
 };

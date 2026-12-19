@@ -2,7 +2,6 @@ import type {
   DaffDocsDesignExamples,
   DaffPackageGuideDoc,
 } from '../builders/angular-components/contract';
-import type { DaffDocKind } from '../contract';
 import type {
   DaffDocsRecord,
   DaffDocsTableOfContentsEntry,
@@ -21,10 +20,6 @@ export interface DocsSource {
    * The URL path of the source's tree, such as `/docs/guides`.
    */
   path: string;
-  /**
-   * The kind of the source's pages, from its `kind` option. Left out, the pages have none.
-   */
-  kind?: DaffDocKind;
 }
 
 /**
@@ -36,10 +31,6 @@ export interface DaffodilDocRecord extends DaffDocsRecord {
    * The breadcrumbs plugin finds the path of the doc's tree by it, and only looks up parents in the same source.
    */
   sourceName?: string;
-  /**
-   * The doc kind, such as `GUIDE`, from the `kind` option of the doc's source.
-   */
-  kind?: DaffDocKind;
   /**
    * Whether the breadcrumbs of the doc list the docs above it in the same source, such as the overview of its package.
    */

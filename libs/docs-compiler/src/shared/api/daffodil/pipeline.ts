@@ -23,7 +23,6 @@ import {
   type PackageJsonReader,
 } from './paths';
 import {
-  addKind,
   constFunctions,
   filterContainedDocs,
   removeDuplicates,
@@ -120,7 +119,6 @@ export const createApiPipeline = (input: ApiPipelineInput): ApiPipeline => {
         hidePrivateMembers: true,
       });
       docs = constFunctions(host, read.docs);
-      addKind(docs);
       linkInheritedDocs(host, <Array<TsDoc>>docs, read.exportSymbolsToDocs);
       hoistPrivateParents(docs, aliasMap, links);
       if (config.removeDuplicates) {

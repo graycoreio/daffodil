@@ -1,6 +1,5 @@
 import type { DaffPackageGuideDoc } from '../builders/angular-components/contract';
 import {
-  type DaffArticleDoc,
   type DaffDocsSearchEntry,
   DaffDocType,
 } from '../contract';
@@ -11,28 +10,25 @@ import {
 import { daffDocsGetSearchEntryPath } from './search-entry-path';
 
 /**
- * The fields that daff.io needs on a page besides the ones that the compiler writes:
- * the section of the site that the page is in, and for a component its long description and its API docs.
+ * The fields that daff.io needs on a component page besides the ones that the compiler writes:
+ * its long description, its API docs and the examples that it shows.
  * They are at the top level of the page, where daff.io reads them.
  */
-export type DaffodilPageFields =
-  | Pick<DaffArticleDoc, 'kind'>
-  | Pick<DaffPackageGuideDoc, 'kind' | 'longDescription' | 'api' | 'examples'>;
+export type DaffodilPageFields = Partial<Pick<DaffPackageGuideDoc, 'longDescription' | 'api' | 'examples'>>;
 
 /**
- * Returns the fields that daff.io adds to the page of a markdown doc.
+ * Returns the fields that daff.io adds to the page of a markdown doc. A page that isn't a component's has none.
  * A component page whose contents show the source of examples also embeds them.
  */
 export const pageFields = (record: DaffodilDocRecord): DaffodilPageFields => {
   const page = pageRecord(record);
   if (page.type !== DaffDocType.COMPONENT) {
-    return { kind: page.kind };
+    return {};
   }
   if (page.longDescription === undefined || page.api === undefined) {
     throw new Error(`The component doc ${page.sourcePath ?? page.id} has no long description or API docs.`);
   }
   return {
-    kind: page.kind,
     longDescription: page.longDescription,
     api: page.api,
     ...page.examples ? { examples: page.examples } : {},
@@ -49,7 +45,6 @@ export const searchIndexEntry = (record: DaffodilDocRecord): DaffDocsSearchEntry
 
   return {
     id: page.path,
-    kind: page.kind,
     title: page.title,
     contents: page.contents ?? '',
     package: page.package,

@@ -17,7 +17,6 @@ export default defineDocsConfig({
       sources: [
         daffDocsAngularComponents({
           source: 'libs/design',
-          kind: 'COMPONENT',
           groups: [{ title: 'Components', path: 'components', source: '*' }],
         }),
       ],
@@ -89,13 +88,12 @@ The overview of a group is the group's own path, which the site serves.
 
 ## Options
 
-| Option                                                       | Type                                                     | Default                             | Description                                                                                                         |
-| ------------------------------------------------------------ | -------------------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string`                                                 | Required                            | The folder of the library.                                                                                          |
-| [`groups`](#groups)                                          | `{ title, path, source }[]`                              | No groups                           | The folders of the navigation index that the components are sorted into.                                            |
-| [`examples`](#examples)                                      | `string`                                                 | The `source` with `-examples` added | The folder of the examples that the pages show.                                                                     |
-| [`roles`](#roles)                                            | `DaffDocsApiRoleRule[]`                                  | None                                | Roles that are tried before those of Angular.                                                                       |
-| `kind`                                                       | `API`, `COMPONENT`, `EXPLANATION`, `GUIDE`, or `PACKAGE` | None                                | What the pages are. It is written on every page and search entry, so that a site can tell its kinds of pages apart. |
+| Option                                                       | Type                        | Default                             | Description                                                              |
+| ------------------------------------------------------------ | --------------------------- | ----------------------------------- | ------------------------------------------------------------------------ |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string`                    | Required                            | The folder of the library.                                               |
+| [`groups`](#groups)                                          | `{ title, path, source }[]` | No groups                           | The folders of the navigation index that the components are sorted into. |
+| [`examples`](#examples)                                      | `string`                    | The `source` with `-examples` added | The folder of the examples that the pages show.                          |
+| [`roles`](#roles)                                            | `DaffDocsApiRoleRule[]`     | None                                | Roles that are tried before those of Angular.                            |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).
 

@@ -40,7 +40,6 @@ const placeDoc = (record: DaffDocsRecord, source: DocsSource, id: string): Daffo
     path,
     outputPath: daffDocsGetAssetPath(path),
     sourceName: source.name,
-    kind: source.kind,
   };
 };
 

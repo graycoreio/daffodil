@@ -25,7 +25,6 @@ import {
   DaffArticleDoc,
   DaffBreadcrumb,
   DaffDocExample,
-  DaffDocKind,
   DaffDocOpenGraph,
   DaffDocsApiClass,
   DaffDocsApiClassProperty,
@@ -52,11 +51,6 @@ import type {
   ApiSearchEntry,
 } from '../../src/shared/api/daffodil/serializers';
 import { daffDocsGetSearchEntryPath } from '../../src/shared/search-entry-path';
-
-/**
- * The kinds of the markdown page docs.
- */
-const PAGE_KINDS: ReadonlyArray<string> = [DaffDocKind.GUIDE, DaffDocKind.EXPLANATION, DaffDocKind.PACKAGE, DaffDocKind.COMPONENT];
 
 /**
  * The doc types of API export docs. Package docs have `package`.
@@ -96,7 +90,7 @@ const articleDocShape: Shape<DaffArticleDoc> = {
     contents: 'string',
     tableOfContents: 'array',
   },
-  optional: { kind: 'string', og: 'object' },
+  optional: { og: 'object' },
   nested: { breadcrumbs: breadcrumbShape, tableOfContents: tocEntryShape },
 };
 
@@ -204,7 +198,6 @@ const apiBaseShape: Shape<ApiDocContents<DaffApiDocBase>> = {
     symbolId: 'string',
     title: 'string',
     breadcrumbs: 'array',
-    kind: 'string',
     path: 'string',
     sourcePath: 'string',
     tableOfContents: 'array',
@@ -291,7 +284,6 @@ const apiPackageShape: Shape<ApiDocContents<DaffApiPackageDoc>> = {
     docType: 'string',
     description: 'string',
     breadcrumbs: 'array',
-    kind: 'string',
     children: 'array',
   },
   optional: { role: 'string', og: 'object' },
@@ -308,7 +300,6 @@ const apiNavListShape: Shape<ApiNavListContents> = {
 const searchEntryShape: Shape<DaffDocsSearchEntry> = {
   required: { id: 'string', title: 'string' },
   optional: {
-    kind: 'string',
     contents: 'string',
     package: 'string',
     name: 'string',
@@ -334,7 +325,7 @@ const docSearchEntryShape: Shape<Required<Pick<DaffDocsSearchEntry, 'contents'>>
 /**
  * The fields that the search index entry of an API page has.
  */
-const apiSearchEntryShape: Shape<Omit<ApiSearchEntry, 'id' | 'kind' | 'title'>> = {
+const apiSearchEntryShape: Shape<Omit<ApiSearchEntry, 'id' | 'title'>> = {
   required: { name: 'string', docType: 'string', role: 'string', slug: 'string', description: 'string', package: 'string' },
   optional: { selector: 'string', hostDirectives: 'array' },
 };
@@ -354,7 +345,7 @@ const isRecord = (value: unknown): value is Readonly<Record<string, unknown>> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 /**
- * Whether a value is an object with the key. `kind` is optional, but checked when it is there.
+ * Whether a value is an object with the key.
  */
 const hasKey = (value: unknown, key: string): boolean => isRecord(value) && Object.hasOwn(value, key);
 
@@ -387,14 +378,13 @@ export const validateNavIndex = (json: unknown): Array<string> => checkShape(jso
 
 /**
  * Checks a search index entry, such as `docs/search-index/guides/getting-started.json`.
- * The id of an entry is the URL path of its page. `kind` says which fields it has:
- * markdown pages have `contents`, and API pages have the fields of their symbol.
+ * The id of an entry is the URL path of its page. Markdown pages have `contents`,
+ * and API pages have the fields of their symbol, which `docType` tells apart.
  */
 export const validateSearchEntry = (json: unknown): Array<string> => [
   ...checkShape(json, searchEntryShape),
   ...checkUrlPath(json, 'id'),
-  ...hasKey(json, 'kind') ? checkOneOf(json, 'kind', [...PAGE_KINDS, DaffDocKind.API]) : [],
-  ...isRecord(json) && json.kind === DaffDocKind.API
+  ...hasKey(json, 'docType')
     ? [
       ...checkShape(json, apiSearchEntryShape),
       ...checkOneOf(json, 'docType', EXPORT_DOC_TYPES),
@@ -458,20 +448,19 @@ const isPackageDoc = (json: unknown): boolean => isRecord(json) && json.docType 
  * API docs have no `contents`, and package docs have no `sourcePath`.
  */
 const validateApiDocContents = (json: unknown): Array<string> => {
-  const kind = checkOneOf(json, 'kind', [DaffDocKind.API]);
   const path = [...checkUrlPath(json, 'path'), ...checkSameValue(json, 'id', 'path'), ...checkAbsent(json, 'contents')];
   if (isPackageDoc(json)) {
-    return [...checkShape(json, apiPackageShape), ...path, ...kind, ...checkAbsent(json, 'sourcePath')];
+    return [...checkShape(json, apiPackageShape), ...path, ...checkAbsent(json, 'sourcePath')];
   }
   const docType = checkOneOf(json, 'docType', [...EXPORT_DOC_TYPES, DaffDocsApiType.PACKAGE]);
   const shape = isRecord(json) ? exportDocShape(json) : apiBaseShape;
-  return [...checkShape(json, shape), ...path, ...kind, ...docType];
+  return [...checkShape(json, shape), ...path, ...docType];
 };
 
 /**
  * The fields of an API doc that a component page embeds without, since the doc has no page of its own.
  */
-const API_PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'kind', 'tableOfContents'];
+const API_PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'tableOfContents'];
 
 /**
  * Returns a shape without the fields of a page, for an API doc that a component page embeds.
@@ -522,7 +511,6 @@ export const validatePageDoc = (json: unknown): Array<string> => [
   ...checkOneOf(json, 'type', [DaffDocType.ARTICLE, DaffDocType.COMPONENT]),
   ...checkUrlPath(json, 'path'),
   ...checkSameValue(json, 'id', 'path'),
-  ...hasKey(json, 'kind') ? checkOneOf(json, 'kind', PAGE_KINDS) : [],
   ...isRecord(json) && json.og !== undefined ? checkShape(json.og, openGraphShape, 'og') : [],
   ...isRecord(json) && json.type === DaffDocType.COMPONENT ? validatePageExamples(json) : [],
   ...validateEmbeddedApiDocs(json),

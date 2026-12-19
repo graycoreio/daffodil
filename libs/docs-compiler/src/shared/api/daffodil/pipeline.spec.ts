@@ -90,7 +90,6 @@ describe('createApiPipeline', () => {
     ]);
     expect(JSON.parse(files[1].content)).toEqual({
       id: '/docs/api/cart/DaffCart',
-      kind: 'API',
       title: 'DaffCart',
       name: 'DaffCart',
       docType: 'interface',
@@ -218,7 +217,7 @@ describe('createApiPipeline', () => {
     ].join(''));
     expect(embedded.symbolId).toEqual('button/src/DaffButton');
     expect(embedded.slug).toEqual('daffbutton');
-    ['id', 'type', 'path', 'title', 'breadcrumbs', 'kind', 'tableOfContents'].forEach((field) => {
+    ['id', 'type', 'path', 'title', 'breadcrumbs', 'tableOfContents'].forEach((field) => {
       expect(embedded).not.toHaveProperty(field);
     });
   });

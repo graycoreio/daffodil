@@ -4,7 +4,6 @@ import {
   daffDocsInputExists,
   daffDocsReadInputFolder,
 } from '@daffodil/docs-compiler';
-import { DaffDocKind } from '@daffodil/docs-compiler/contract';
 
 import { DaffDriverSupportConfig } from './config';
 import { DaffioDriverSupportMatrix } from './type';
@@ -50,7 +49,7 @@ export const buildDriverSupportMatrix = (
   const toPackages = (pkgs: string[]) => pkgs
     .map((pkg) => ({
       name: `@daffodil/${pkg}`,
-      path: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE]}/${pkg}`,
+      path: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.PACKAGE}/${pkg}`,
       platforms: platformsOf(pkg),
     }))
     .filter((pkg) => pkg.platforms.length > 0);

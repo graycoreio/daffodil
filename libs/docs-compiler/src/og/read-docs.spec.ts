@@ -31,7 +31,7 @@ describe('readOgImageDocs', () => {
   it('should read the pages of the routes file, wherever they are, in the order of their image paths', () => {
     write('routes.txt', '/handbook/intro\n/docs/guides/drivers\n');
     write('handbook/intro.json', JSON.stringify({ title: 'Intro', path: '/handbook/intro', breadcrumbs: [], contents: '<h1>Intro</h1>', og: { image: 'og/handbook/intro.webp' }}));
-    write('docs/guides/drivers.json', JSON.stringify({ title: 'Drivers', kind: 'GUIDE', path: '/docs/guides/drivers', breadcrumbs: [{ label: 'Guides', path: '/docs/guides' }], og: { image: 'og/docs/guides/drivers.webp' }}));
+    write('docs/guides/drivers.json', JSON.stringify({ title: 'Drivers', path: '/docs/guides/drivers', breadcrumbs: [{ label: 'Guides', path: '/docs/guides' }], og: { image: 'og/docs/guides/drivers.webp' }}));
 
     expect(readOgImageDocs(outDir, 'routes.txt')).toEqual([
       { image: 'og/docs/guides/drivers.webp', title: 'Drivers', path: '/docs/guides/drivers', breadcrumbs: [{ label: 'Guides', path: '/docs/guides' }]},
@@ -41,7 +41,7 @@ describe('readOgImageDocs', () => {
 
   it('should leave out pages without an image of their own', () => {
     write('routes.txt', '/docs/api/cart\n');
-    write('docs/api/cart.json', JSON.stringify({ title: '@daffodil/cart', kind: 'API', path: '/docs/api/cart', breadcrumbs: []}));
+    write('docs/api/cart.json', JSON.stringify({ title: '@daffodil/cart', path: '/docs/api/cart', breadcrumbs: []}));
 
     expect(readOgImageDocs(outDir, 'routes.txt')).toEqual([]);
   });

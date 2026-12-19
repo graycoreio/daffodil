@@ -7,7 +7,6 @@ import {
   DaffBaseDoc,
   DaffDocType,
 } from '../doc/public_api';
-import { DaffDocKind } from '../kind/enum';
 
 /**
  * A list of references for API documents.
@@ -43,9 +42,5 @@ export type DaffDocsApiNavList = DaffDocsGenericNavList<DaffApiNavDoc | DaffApiN
  */
 export interface DaffApiPackageDoc extends DaffApiNavPackageDoc, Omit<DaffBaseDoc, 'sourcePath'> {
   type: DaffDocType.API_PACKAGE;
-  /**
-   * API docs always have the kind `API`.
-   */
-  kind: DaffDocKind;
   children: Array<DaffDocsGenericNavList<DaffApiNavDoc | DaffApiNavPackageDoc>>;
 };
