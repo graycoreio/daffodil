@@ -20,6 +20,7 @@
         "./dist/docs"
       ],
       "@daffodil/*": [
+        "./libs/*",
         "./dist/*"
       ]
     },

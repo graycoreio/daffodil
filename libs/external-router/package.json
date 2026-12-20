@@ -25,7 +25,8 @@
   },
   "optionalDependencies": {
     "apollo-angular": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
+    "@daffodil/driver": "0.0.0-PLACEHOLDER",
+    "@faker-js/faker": "0.0.0-PLACEHOLDER"
   },
 	"exports": {
 		"./driver/magento/auto": {

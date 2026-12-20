@@ -12,9 +12,6 @@
     "url": "https://github.com/graycoreio/daffodil/issues"
   },
   "peerDependencies": {
-    "@angular/common": "0.0.0-PLACEHOLDER",
-    "@angular/core": "0.0.0-PLACEHOLDER",
-    "@angular/forms": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
+    "@angular/forms": "0.0.0-PLACEHOLDER"
   }
 }

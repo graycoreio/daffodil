@@ -94,6 +94,11 @@
 			}
 		}
 	],
+	"pluginsConfig": {
+		"@nx/js": {
+			"analyzeSourceFiles": true
+		}
+	},
 	"analytics": false,
 	"tui": {
 		"enabled": false
