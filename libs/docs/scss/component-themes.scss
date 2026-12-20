@@ -1,7 +1,9 @@
 @use '../src/color-palettes/color-palettes-theme' as color-palettes;
 @use '../src/example-viewer/example-viewer-theme' as example-viewer;
+@use '../src/install/install-theme' as install;
 
 @mixin daff-docs-component-themes($theme) {
 	@include color-palettes.daff-docs-color-palettes-theme($theme);
 	@include example-viewer.daff-docs-example-viewer-theme($theme);
+	@include install.daff-docs-install-theme($theme);
 }

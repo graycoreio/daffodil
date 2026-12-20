@@ -1,5 +1,8 @@
 import type { DaffPackageGuideDoc } from '../builders/angular-components/contract';
-import type { DaffDocExampleSources } from '../contract';
+import type {
+  DaffDocExampleSources,
+  DaffDocInstalls,
+} from '../contract';
 import type {
   DaffDocsRecord,
   DaffDocsTableOfContentsEntry,
@@ -57,6 +60,10 @@ export interface DaffodilDocRecord extends DaffDocsRecord {
    * The sources of the examples that the doc's contents show, by id.
    */
   exampleSources?: DaffDocExampleSources;
+  /**
+   * The install data of the packages that the doc's `install` elements show, by package name.
+   */
+  installs?: DaffDocInstalls;
 }
 
 /**

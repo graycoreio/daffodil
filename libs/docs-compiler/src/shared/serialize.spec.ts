@@ -52,6 +52,40 @@ describe('pageFields', () => {
     expect(JSON.stringify(fields)).toEqual('{}');
   });
 
+  it('should add the install data of an article that shows install commands', () => {
+    expect(pageFields({
+      collection: '/docs/packages',
+      type: 'article',
+      id: 'cart',
+      title: '@daffodil/cart',
+      path: '/docs/packages/cart',
+      sourcePath: '/libs/cart/README.md',
+      sourceName: '/docs/packages',
+      tableOfContents: [],
+      installs: {
+        '@daffodil/cart': {
+          name: '@daffodil/cart',
+          packages: [],
+          testPackages: [],
+          features: [],
+          drivers: [],
+          peers: { '@daffodil/cart': { requiredPeers: []}},
+        },
+      },
+    })).toEqual({
+      installs: {
+        '@daffodil/cart': {
+          name: '@daffodil/cart',
+          packages: [],
+          testPackages: [],
+          features: [],
+          drivers: [],
+          peers: { '@daffodil/cart': { requiredPeers: []}},
+        },
+      },
+    });
+  });
+
   it('should throw for a component doc without API docs', () => {
     expect(() => pageFields({
       collection: 'design',

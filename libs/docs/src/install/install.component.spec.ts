@@ -1,0 +1,70 @@
+import {
+  ComponentFixture,
+  TestBed,
+} from '@angular/core/testing';
+
+import { DaffDocInstall } from '@daffodil/docs-compiler/contract';
+
+import { DaffDocsInstallComponent } from './install.component';
+
+describe('@daffodil/docs | DaffDocsInstallComponent', () => {
+  let fixture: ComponentFixture<DaffDocsInstallComponent>;
+  const install: DaffDocInstall = {
+    name: '@daffodil/cart',
+    packages: ['@daffodil/core'],
+    testPackages: ['@faker-js/faker'],
+    features: [{ id: 'state', packages: ['@ngrx/store'], testPackages: []}],
+    drivers: [{ id: 'magento', packages: ['apollo-angular'], testPackages: []}],
+    peers: {
+      '@daffodil/cart': { requiredPeers: ['@daffodil/core']},
+      '@daffodil/core': { requiredPeers: []},
+      '@ngrx/store': { range: '^22', requiredPeers: []},
+      'apollo-angular': { range: '^14.0.0', requiredPeers: []},
+      '@faker-js/faker': { range: '^10.3.0', requiredPeers: []},
+    },
+  };
+
+  const lines = (): Array<string> =>
+    Array.from<HTMLElement>(fixture.nativeElement.querySelectorAll('.daff-docs-install__line')).map((line) => line.textContent ?? '');
+  const button = (text: string): HTMLButtonElement | undefined =>
+    Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button')).find((el) => el.textContent?.trim() === text);
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(DaffDocsInstallComponent);
+    fixture.componentRef.setInput('install', install);
+    fixture.detectChanges();
+  });
+
+  it('should show the npm command of the main entry point', () => {
+    expect(lines()).toEqual(['npm install @daffodil/cart']);
+  });
+
+  it('should show the command of the package manager whose tab is clicked', () => {
+    button('yarn')?.click();
+    fixture.detectChanges();
+
+    expect(lines()).toEqual(['yarn add @daffodil/cart @daffodil/core']);
+  });
+
+  it('should add what a feature and a driver need when they are clicked', () => {
+    button('state')?.click();
+    button('magento')?.click();
+    fixture.detectChanges();
+
+    expect(lines()).toEqual(['npm install @daffodil/cart @ngrx/store@^22 apollo-angular@^14.0.0']);
+  });
+
+  it('should add a dev command when testing is clicked', () => {
+    button('testing')?.click();
+    fixture.detectChanges();
+
+    expect(lines()).toEqual(['npm install @daffodil/cart', 'npm install -D @faker-js/faker@^10.3.0']);
+  });
+
+  it('should start with the features and driver of select', () => {
+    fixture.componentRef.setInput('select', ['state', 'magento']);
+    fixture.detectChanges();
+
+    expect(lines()).toEqual(['npm install @daffodil/cart @ngrx/store@^22 apollo-angular@^14.0.0']);
+  });
+});

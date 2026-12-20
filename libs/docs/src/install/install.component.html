@@ -1,0 +1,51 @@
+<div class="daff-docs-install__nav">
+	<div class="daff-docs-install__tabs" role="tablist" aria-label="Package manager">
+		@for (name of managers; track name) {
+			<button class="daff-docs-install__tab" role="tab" type="button"
+				[class.active]="manager() === name"
+				[attr.aria-selected]="manager() === name"
+				(click)="manager.set(name)">{{ name }}</button>
+		}
+	</div>
+	<button daff-flat-button size="sm" type="button" class="daff-docs-install__copy"
+		[cdkCopyToClipboard]="text()" (cdkCopyToClipboardCopied)="onCopied($event)"
+		[attr.aria-label]="copied() ? 'Copied' : 'Copy the commands'">
+		{{ copied() ? 'Copied' : 'Copy' }}
+		<fa-icon daffSuffix [icon]="copied() ? faCheck : faCopy" size="sm"></fa-icon>
+	</button>
+</div>
+@if (install().features.length || install().drivers.length || hasTesting()) {
+	<div class="daff-docs-install__options">
+		@if (install().features.length) {
+			<div class="daff-docs-install__group" role="group" aria-label="Features">
+				<span class="daff-docs-install__label">Features</span>
+				@for (feature of install().features; track feature.id) {
+					<button class="daff-docs-install__chip" type="button"
+						[attr.aria-pressed]="features().includes(feature.id)"
+						(click)="toggleFeature(feature.id)">{{ feature.id }}</button>
+				}
+			</div>
+		}
+		@if (install().drivers.length) {
+			<div class="daff-docs-install__group" role="radiogroup" aria-label="Driver">
+				<span class="daff-docs-install__label">Driver</span>
+				<button class="daff-docs-install__chip" type="button" role="radio"
+					[attr.aria-checked]="driver() === undefined"
+					(click)="driver.set(undefined)">none</button>
+				@for (option of install().drivers; track option.id) {
+					<button class="daff-docs-install__chip" type="button" role="radio"
+						[attr.aria-checked]="driver() === option.id"
+						(click)="driver.set(option.id)">{{ option.id }}</button>
+				}
+			</div>
+		}
+		@if (hasTesting()) {
+			<div class="daff-docs-install__group">
+				<button class="daff-docs-install__chip" type="button"
+					[attr.aria-pressed]="testing()"
+					(click)="testing.set(!testing())">testing</button>
+			</div>
+		}
+	</div>
+}
+<pre class="daff-docs-install__code"><code><span class="daff-docs-install__line">{{ commands().install }}</span>@if (commands().dev; as dev) {<span class="daff-docs-install__line">{{ dev }}</span>}</code></pre>

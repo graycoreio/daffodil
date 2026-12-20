@@ -1,0 +1,62 @@
+@use '@daffodil/design/scss/theme' as *;
+
+// stylelint-disable selector-class-pattern
+@mixin daff-docs-install-theme($theme) {
+	$primary: daff-get-palette($theme, primary);
+	$neutral: daff-get-palette($theme, neutral);
+	$mode: daff-get-theme-mode($theme);
+
+	.daff-docs-install {
+		@include daff-light-mode($mode) {
+			border: thin solid daff-color($neutral, 20);
+
+			&__nav,
+			&__options {
+				background: daff-color($neutral, 10);
+				border-bottom: thin solid daff-color($neutral, 20);
+			}
+
+			&__tab {
+				border-bottom: 2px solid daff-color($neutral, 10);
+			}
+
+			&__chip {
+				border: thin solid daff-color($neutral, 30);
+
+				&[aria-pressed='true'],
+				&[aria-checked='true'] {
+					border-color: daff-color($primary);
+					background: daff-color($primary, 10);
+				}
+			}
+		}
+
+		@include daff-dark-mode($mode) {
+			border: thin solid daff-color($neutral, 80);
+
+			&__nav,
+			&__options {
+				background: daff-color($neutral, 90);
+				border-bottom: thin solid daff-color($neutral, 80);
+			}
+
+			&__tab {
+				border-bottom: 2px solid daff-color($neutral, 90);
+			}
+
+			&__chip {
+				border: thin solid daff-color($neutral, 70);
+
+				&[aria-pressed='true'],
+				&[aria-checked='true'] {
+					border-color: daff-color($primary, 50);
+					background: daff-color($primary, 90);
+				}
+			}
+		}
+
+		&__tab.active {
+			border-bottom: 2px solid daff-color($primary);
+		}
+	}
+}

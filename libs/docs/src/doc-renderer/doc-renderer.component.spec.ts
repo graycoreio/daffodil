@@ -12,6 +12,7 @@ import {
 import { DaffDocsDocRendererComponent } from './doc-renderer.component';
 import { DaffDocsExampleViewerComponent } from '../example-viewer/example-viewer.component';
 import { DaffDocsExampleViewerSource } from '../example-viewer/source.type';
+import { DaffDocsInstallComponent } from '../install/install.component';
 
 
 describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
@@ -143,6 +144,37 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
       fixture.detectChanges();
 
       expect(fixture.debugElement.query(By.directive(DaffDocsExampleViewerComponent))).toBeNull();
+    });
+  });
+
+  describe('when contents contains install elements', () => {
+    it('should replace an install element and the paragraph it is alone in with an install component for its package', () => {
+      fixture.componentRef.setInput('installs', {
+        '@daffodil/cart': {
+          name: '@daffodil/cart',
+          packages: [],
+          testPackages: [],
+          features: [{ id: 'state', packages: ['@ngrx/store'], testPackages: []}],
+          drivers: [],
+          peers: { '@daffodil/cart': { requiredPeers: []}, '@ngrx/store': { range: '^22', requiredPeers: []}},
+        },
+      });
+      fixture.componentRef.setInput('contents', '<p><install package="@daffodil/cart" select="state"><code>npm install @daffodil/cart</code></install></p>');
+      fixture.detectChanges();
+
+      const install = fixture.debugElement.query(By.directive(DaffDocsInstallComponent));
+      expect(install.componentInstance.install().name).toBe('@daffodil/cart');
+      expect(install.componentInstance.select()).toEqual(['state']);
+      expect(fixture.nativeElement.querySelector('install')).toBeNull();
+      expect(fixture.nativeElement.querySelector('p daff-docs-install')).toBeNull();
+    });
+
+    it('should leave an install element whose package has no install data as it is', () => {
+      fixture.componentRef.setInput('contents', '<install package="@daffodil/cart"><code>npm install @daffodil/cart</code></install>');
+      fixture.detectChanges();
+
+      expect(fixture.debugElement.query(By.directive(DaffDocsInstallComponent))).toBeNull();
+      expect(fixture.nativeElement.querySelector('install code').textContent).toBe('npm install @daffodil/cart');
     });
   });
 });

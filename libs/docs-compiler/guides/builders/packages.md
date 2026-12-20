@@ -38,6 +38,35 @@ The search entry of a page names its package: the scope of the `package.json` na
 
 For links, code blocks, alerts, and the rest of the markdown, refer to [What you can write](/libs/docs-compiler/guides/builders/markdown.md#what-you-can-write).
 
+## Install commands
+
+To show how to install a package, use an `install` element. The compiler embeds what the page needs to show the commands in `installs`, and your site renders the element:
+
+````markdown
+<install>
+
+```bash
+npm install @daffodil/cart
+```
+
+</install>
+````
+
+The element shows the package of the page it's in. In the page of another package, or in a markdown source, name the package with the `package` attribute, such as `<install package="@daffodil/cart">`. The compiler writes that attribute on every element, so that your site knows which package each one shows. The code block inside is for sites that don't render the element, such as GitHub.
+
+`installs` has the data of each package by name. The compiler reads it from the package's entry points, the folders with an `ng-package.json`:
+
+- What an entry point needs is the packages that the code ng-packagr bundles into it imports, and what the entry points of other packages that it imports need.
+- The main entry point is always installed.
+- An entry point in `driver/` is a driver. The entry points of the versions of one platform, such as `driver/magento/2.4.7` and `driver/magento/auto`, are one driver, `magento`.
+- Any other entry point is a feature, such as `state`.
+- A `testing` entry point goes with the entry point that it tests.
+- A feature or driver that needs no package that the main entry point and the peers it requires don't is left out.
+
+Each package has the version range of the root `package.json`, and the peers that it requires. `daffDocsInstallCommands` from `@daffodil/docs-compiler/contract` turns the data into the commands of npm, pnpm, or Yarn, for the features and driver that a reader picks. npm and pnpm install the peers that a package requires, so their commands leave those out. Yarn installs no peers, so its commands name every package.
+
+To start with features or a driver selected, list them in the `select` attribute, such as `select="state magento"`. The build fails when an element selects a feature or driver that its package doesn't have, or names a package that no packages or [angular-components](/libs/docs-compiler/guides/builders/angular-components.md) source reads.
+
 ## Navigation order
 
 To order the items of a package in the navigation index, add an `index.json` file to its `guides/` folder. For example, with these files:

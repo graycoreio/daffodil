@@ -14,6 +14,7 @@ import type { ComponentGroup } from '../../shared/api/daffodil/config';
 import { apiDocs } from '../../shared/api/plugin';
 import { daffDocsAngularApiRoles } from '../../shared/api/roles/public_api';
 import { folderBreadcrumbs } from '../../shared/breadcrumbs';
+import { install } from '../../shared/install/plugin';
 import {
   componentNavItem,
   staticNavRoot,
@@ -111,6 +112,7 @@ export const ANGULAR_COMPONENTS_ENTRY_POINTS: ReadonlyArray<string> = [
  * - The README at the base of the source is not read. It is the package's README, and the site renders the library's overview page itself.
  * - Each component page embeds the API docs of its package, which the builder reads from the library's sources.
  * - Each page embeds the examples that it shows, from the examples folder.
+ * - A page, or a guide of the same tree, can show the library's install commands with `<install package="...">`.
  * - The navigation index lists a folder for each group that has a path.
  *
  * The library's other markdown, such as its guides, is a markdown source in the same tree.
@@ -173,6 +175,14 @@ export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularCo
     crumbs.addSource(name, input.path, input.title);
     (input.groups ?? []).filter((group) => group.path).forEach((group) => crumbs.addFolder(`${input.path}/${group.path}`, group.title));
 
+    const installPlugin = context.shared('install', install);
+    installPlugin.addPackages(context.root, [{
+      folder: input.source,
+      base: path.posix.dirname(input.source),
+      name: library,
+      packageJson: daffDocsReadPackageJson(folder),
+    }]);
+
     return {
       collections: [docs, ...exampleCollections(exampleSections)],
       plugins: [
@@ -180,6 +190,7 @@ export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularCo
         context.shared('long-description', longDescription),
         crumbs,
         examplesPlugin,
+        installPlugin,
       ],
       nav: {
         collections: [name],

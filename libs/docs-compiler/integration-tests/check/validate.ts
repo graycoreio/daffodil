@@ -90,7 +90,7 @@ const articleDocShape: Shape<DaffArticleDoc> = {
     contents: 'string',
     tableOfContents: 'array',
   },
-  optional: { og: 'object' },
+  optional: { og: 'object', installs: 'object' },
   nested: { breadcrumbs: breadcrumbShape, tableOfContents: tocEntryShape },
 };
 

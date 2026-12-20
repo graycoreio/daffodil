@@ -136,6 +136,10 @@ To show a live example, use an `example` element. The compiler leaves the elemen
 
 If the config has [`angular-components`](/libs/docs-compiler/guides/builders/angular-components.md) sources, `name` must be one of their examples, or the build fails. To show something else, such as a widget of your site, add the `simple` attribute.
 
+### Install commands
+
+To show how to install a package that a [packages](/libs/docs-compiler/guides/builders/packages.md) or [angular-components](/libs/docs-compiler/guides/builders/angular-components.md) source reads, use an `install` element with a `package` attribute, such as `<install package="@daffodil/cart">`. Refer to [Install commands](/libs/docs-compiler/guides/builders/packages.md#install-commands).
+
 ## Options
 
 | Option                                                       | Type     | Default  | Description                   |

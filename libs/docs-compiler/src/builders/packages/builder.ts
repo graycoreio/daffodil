@@ -4,6 +4,7 @@ import type {
   DaffDocsNavIndex,
 } from '../../contract';
 import type { DaffDocsCollection } from '../../model/public_api';
+import { install } from '../../shared/install/plugin';
 import { guideNavItem } from '../../shared/nav-items';
 import {
   daffDocsGroupPackageFolders,
@@ -22,12 +23,15 @@ import { transformPackageDoc } from '../../shared/transforms';
  * The packages of all folders share one navigation index.
  * A package's name is the scope of its `package.json` name followed by the name of its folder,
  * so `tools/schematics`, published as `@daffodil/commerce`, is the package `@daffodil/schematics`.
+ *
+ * A doc shows the install commands of its package with an `install` element, and of another package with `<install package="...">`.
  */
 export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex> = {
   name: 'packages',
   cacheable: true,
   setup: (input, context) => {
-    const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(input.source, context.root));
+    const packageFolders = daffDocsPackageFolders(input.source, context.root);
+    const groups = daffDocsGroupPackageFolders(packageFolders);
     const docsSource = { name: context.name, path: input.path };
 
     const collections = Array.from(groups, ([base, packages]): DaffDocsCollection => {
@@ -55,9 +59,12 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | D
     const crumbs = context.shared('breadcrumbs', breadcrumbs);
     crumbs.addSource(context.name, input.path, input.title);
 
+    const installPlugin = context.shared('install', install);
+    installPlugin.addPackages(context.root, packageFolders);
+
     return {
       collections,
-      plugins: [crumbs],
+      plugins: [crumbs, installPlugin],
       nav: { collections: names, item: guideNavItem },
     };
   },
