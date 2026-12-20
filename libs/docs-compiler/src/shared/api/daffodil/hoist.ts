@@ -49,8 +49,11 @@ const isPublicApi = (member: ApiDoc): boolean => !member.content.includes('@docs
 
 /**
  * Infers a member's type and records where it was inherited from. This changes the member.
+ *
+ * @param hostDirective whether the container is a host directive of the doc. A type parameter of a host directive
+ * prints as its default or constraint, since the doc can't give it a type argument.
  */
-const transformMember = (member: ApiDoc, doc: ApiDoc, container: ApiDoc, ref: ApiRef | undefined): ApiDoc => {
+const transformMember = (member: ApiDoc, doc: ApiDoc, container: ApiDoc, ref: ApiRef | undefined, hostDirective = false): ApiDoc => {
   if (
     !member.inheritedFrom
     || container.extendsClauses?.find((parent: ApiDoc) =>
@@ -62,7 +65,7 @@ const transformMember = (member: ApiDoc, doc: ApiDoc, container: ApiDoc, ref: Ap
     )
   ) {
     member.default = member.declaration?.initializer?.getText();
-    member.type = isTsMethodDoc(<any>member) ? inferMethodType(member) : inferPropType(member, container.declaration);
+    member.type = isTsMethodDoc(<any>member) ? inferMethodType(member) : inferPropType(member, container.declaration, hostDirective);
     member.required = !member.isOptional;
     member.inheritedFrom = ref;
     member.anchor = `${doc.name}.${member.anchor}`;
@@ -110,7 +113,7 @@ export const hoistPrivateParents = (docs: ReadonlyArray<ApiDoc>, aliasMap: Alias
                     && (inputs.find((input) => input.field === member.name || input.parentField === member.name)
                       || outputs.find((output) => output.field === member.name || output.parentField === member.name)),
                   )
-                  .map((member) => transformMember(inheritMember(member), doc, directiveDoc, directive)),
+                  .map((member) => transformMember(inheritMember(member), doc, directiveDoc, directive, true)),
               );
             }
           });
