@@ -169,6 +169,25 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
       expect(fixture.nativeElement.querySelector('p daff-docs-install')).toBeNull();
     });
 
+    it('should start the install component with the driver of its select attribute', () => {
+      fixture.componentRef.setInput('installs', {
+        '@daffodil/product': {
+          name: '@daffodil/product',
+          packages: [],
+          testPackages: [],
+          features: [],
+          drivers: [{ id: 'magento', packages: ['apollo-angular'], testPackages: []}],
+          peers: { '@daffodil/product': { requiredPeers: []}, 'apollo-angular': { range: '^14.0.0', requiredPeers: []}},
+        },
+      });
+      fixture.componentRef.setInput('contents', '<install package="@daffodil/product" select="magento"><pre><code>npm install @daffodil/product</code></pre></install>');
+      fixture.detectChanges();
+
+      const install = fixture.debugElement.query(By.directive(DaffDocsInstallComponent));
+      expect(install.componentInstance.driver()).toBe('magento');
+      expect(install.nativeElement.querySelector('code').textContent).toBe('npm install @daffodil/product apollo-angular@^14.0.0');
+    });
+
     it('should leave an install element whose package has no install data as it is', () => {
       fixture.componentRef.setInput('contents', '<install package="@daffodil/cart"><code>npm install @daffodil/cart</code></install>');
       fixture.detectChanges();
