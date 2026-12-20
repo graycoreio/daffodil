@@ -16,10 +16,10 @@ import {
 import { DAFF_CARD_COMPONENTS } from '@daffodil/design/card';
 import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
 import { DAFF_HERO_COMPONENTS } from '@daffodil/design/hero';
-import { DaffDocsDesignGuideNavList } from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs';
 
 import { DaffioInterceptNavigationDirective } from '../../../../core/router/intercept-navigation.directive';
-import { daffioDocsDesignComponentCards } from '../../helpers/component-cards';
+import { daffioDocsComponentCards } from '../../helpers/component-cards';
 
 @Component({
   selector: 'daffio-docs-design-component-overview',
@@ -37,8 +37,8 @@ import { daffioDocsDesignComponentCards } from '../../helpers/component-cards';
 })
 export class DaffioDocsDesignComponentOverviewPageComponent {
   private route = inject(ActivatedRoute);
-  components$: Observable<Array<DaffDocsDesignGuideNavList>> = this.route.data.pipe(
-    map((data) => daffioDocsDesignComponentCards(data.index, data.folder)),
+  components$: Observable<Array<DaffDocsAngularComponentNavList>> = this.route.data.pipe(
+    map((data) => daffioDocsComponentCards(data.index, data.folder)),
   );
   title$: Observable<string> = this.route.data.pipe(
     map((data) => data.title),

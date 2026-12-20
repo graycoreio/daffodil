@@ -1,7 +1,7 @@
 import * as path from 'node:path';
 
 import type {
-  DaffDesignGuideNavDoc,
+  DaffAngularComponentNavDoc,
   DaffPackageGuideDoc,
 } from './contract';
 import { exampleCollections } from './examples/collections';
@@ -116,7 +116,7 @@ export const ANGULAR_COMPONENTS_ENTRY_POINTS: ReadonlyArray<string> = [
  * The library's other markdown, such as its guides, is a markdown source in the same tree.
  * The sources then share one navigation index.
  */
-export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularComponentsOptions, DaffPackageGuideDoc | DaffDocsNavIndex<DaffDesignGuideNavDoc>> = {
+export const daffDocsAngularComponentsBuilder: DaffDocsBuilder<DaffDocsAngularComponentsOptions, DaffPackageGuideDoc | DaffDocsNavIndex<DaffAngularComponentNavDoc>> = {
   name: 'angular-components',
   cacheable: true,
   setup: (input, context) => {

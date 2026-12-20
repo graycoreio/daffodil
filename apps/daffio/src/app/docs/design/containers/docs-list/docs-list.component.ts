@@ -4,7 +4,7 @@ import {
   Component,
 } from '@angular/core';
 
-import { DaffDocsDesignGuideNavList } from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs';
 
 import { DaffioDocsListComponent } from '../../../components/docs-list/docs-list.component';
 import { useDaffioNavList } from '../../../composables/nav-index';
@@ -19,5 +19,5 @@ import { useDaffioNavList } from '../../../composables/nav-index';
   ],
 })
 export class DaffioDocsDesignListContainer {
-  docsList$ = useDaffioNavList<DaffDocsDesignGuideNavList>().list;
+  docsList$ = useDaffioNavList<DaffDocsAngularComponentNavList>().list;
 }

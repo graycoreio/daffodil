@@ -348,7 +348,7 @@ Each built-in builder writes these types:
 | --------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `markdown` and `packages`                           | `DaffArticleDoc`, `DaffDocsNavIndex`                                                         |
 | `typescript-api`, `angular-api`, and `daffodil-api` | `DaffApiDoc`, `DaffApiPackageDoc`, `DaffDocsNavIndex<DaffApiNavDoc \| DaffApiNavPackageDoc>` |
-| `angular-components`                                | `DaffPackageGuideDoc`, `DaffDocsNavIndex<DaffDesignGuideNavDoc>`                             |
+| `angular-components`                                | `DaffPackageGuideDoc`, `DaffDocsNavIndex<DaffAngularComponentNavDoc>`                        |
 
 A builder of your own adds the type that it declares. Refer to [Type what your builder writes](/libs/docs-compiler/guides/write-a-builder.md#type-what-your-builder-writes).
 

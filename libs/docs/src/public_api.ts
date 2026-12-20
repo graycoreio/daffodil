@@ -10,3 +10,7 @@ export * from './example-viewer/public_api';
 
 export * from '@daffodil/docs-utils';
 export * from '@daffodil/docs-compiler/color-palettes/contract';
+export {
+  DaffAngularComponentNavDoc,
+  DaffDocsAngularComponentNavList,
+} from '@daffodil/docs-compiler/angular-components/contract';

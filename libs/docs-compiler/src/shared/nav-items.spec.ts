@@ -38,12 +38,11 @@ describe('componentNavItem', () => {
 });
 
 describe('staticNavRoot', () => {
-  it('should be a folder in the tree with an empty description', () => {
+  it('should be a folder in the tree without a description', () => {
     expect(staticNavRoot('behaviors', 'Behaviors', '/docs/design')).toEqual({
       id: 'behaviors',
       title: 'Behaviors',
       path: '/docs/design/behaviors',
-      description: '',
     });
   });
 });

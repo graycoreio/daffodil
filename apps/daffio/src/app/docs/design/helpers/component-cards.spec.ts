@@ -1,10 +1,10 @@
-import { DaffDocsDesignGuideNavList } from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs';
 
-import { daffioDocsDesignComponentCards } from './component-cards';
+import { daffioDocsComponentCards } from './component-cards';
 
-describe('daffioDocsDesignComponentCards', () => {
+describe('daffioDocsComponentCards', () => {
   it('should list the components of the folder', () => {
-    const index: DaffDocsDesignGuideNavList = {
+    const index: DaffDocsAngularComponentNavList = {
       id: 'design',
       title: 'Design',
       path: '/docs/design',
@@ -29,14 +29,14 @@ describe('daffioDocsDesignComponentCards', () => {
       ],
     };
 
-    expect(daffioDocsDesignComponentCards(index, 'components')).toEqual([
+    expect(daffioDocsComponentCards(index, 'components')).toEqual([
       { id: 'button', title: 'Button', path: '/docs/design/components/button', description: 'A button.', children: []},
       { id: 'card', title: 'Card', path: '/docs/design/components/card', description: 'A card.', children: []},
     ]);
   });
 
   it('should list the children of a sub-folder in its place', () => {
-    const index: DaffDocsDesignGuideNavList = {
+    const index: DaffDocsAngularComponentNavList = {
       id: 'design',
       title: 'Design',
       path: '/docs/design',
@@ -61,7 +61,7 @@ describe('daffioDocsDesignComponentCards', () => {
       ],
     };
 
-    expect(daffioDocsDesignComponentCards(index, 'components')).toEqual([
+    expect(daffioDocsComponentCards(index, 'components')).toEqual([
       { id: 'input', title: 'Input', path: '/docs/design/components/form/input', children: []},
       { id: 'select', title: 'Select', path: '/docs/design/components/form/select', children: []},
       { id: 'button', title: 'Button', path: '/docs/design/components/button', children: []},
@@ -69,7 +69,7 @@ describe('daffioDocsDesignComponentCards', () => {
   });
 
   it('should leave out entries without an id', () => {
-    const index: DaffDocsDesignGuideNavList = {
+    const index: DaffDocsAngularComponentNavList = {
       id: 'design',
       title: 'Design',
       path: '/docs/design',
@@ -86,19 +86,19 @@ describe('daffioDocsDesignComponentCards', () => {
       ],
     };
 
-    expect(daffioDocsDesignComponentCards(index, 'components')).toEqual([
+    expect(daffioDocsComponentCards(index, 'components')).toEqual([
       { id: 'button', title: 'Button', path: '/docs/design/components/button', children: []},
     ]);
   });
 
   it('should list nothing for a folder that is not in the index', () => {
-    const index: DaffDocsDesignGuideNavList = {
+    const index: DaffDocsAngularComponentNavList = {
       id: 'design',
       title: 'Design',
       path: '/docs/design',
       children: [],
     };
 
-    expect(daffioDocsDesignComponentCards(index, 'components')).toEqual([]);
+    expect(daffioDocsComponentCards(index, 'components')).toEqual([]);
   });
 });

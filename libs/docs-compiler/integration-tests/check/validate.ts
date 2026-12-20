@@ -7,7 +7,7 @@ import {
   type Shape,
 } from './shape';
 import type {
-  DaffDesignGuideNavDoc,
+  DaffAngularComponentNavDoc,
   DaffPackageGuideDoc,
 } from '../../src/builders/angular-components/contract';
 import { sourceExampleIds } from '../../src/builders/angular-components/examples/references';
@@ -100,13 +100,13 @@ const componentDocShape: Shape<DaffPackageGuideDoc> = {
   nested: articleDocShape.nested,
 };
 
-const navNodeShape: Shape<DaffDocsGenericNavList<DaffDesignGuideNavDoc>> = {
+const navNodeShape: Shape<DaffDocsGenericNavList<DaffAngularComponentNavDoc>> = {
   required: { id: 'string', title: 'string', children: 'array' },
   optional: { path: 'string', description: 'string' },
 };
 navNodeShape.nested = { children: navNodeShape };
 
-const navIndexShape: Shape<DaffDocsNavIndex<DaffDesignGuideNavDoc>> = {
+const navIndexShape: Shape<DaffDocsNavIndex<DaffAngularComponentNavDoc>> = {
   required: { children: 'array' },
   optional: {},
   nested: { children: navNodeShape },
