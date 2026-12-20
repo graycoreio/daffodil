@@ -162,7 +162,7 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
 
     it('should pass the doc to the fragment', () => {
       const fragment: TestFragmentComponent = fixture.debugElement.query(By.directive(TestFragmentComponent)).componentInstance;
-      expect(fragment.doc()).toEqual(wrapper.docValue.api.component[0]);
+      expect(fragment.doc()).toEqual(wrapper.docValue.api['component'][0]);
     });
   });
 });
