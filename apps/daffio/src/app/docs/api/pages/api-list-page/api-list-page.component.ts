@@ -40,7 +40,7 @@ export class DaffioApiListPageComponent implements OnInit {
   ngOnInit() {
     this.apiList$ = this.route.data.pipe(
       filter(Boolean),
-      map((data) => data.index),
+      map((data) => data['index']),
     );
   }
 }

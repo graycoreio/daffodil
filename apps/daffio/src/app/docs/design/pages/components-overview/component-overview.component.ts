@@ -38,12 +38,12 @@ import { daffioDocsComponentCards } from '../../helpers/component-cards';
 export class DaffioDocsDesignComponentOverviewPageComponent {
   private route = inject(ActivatedRoute);
   components$: Observable<Array<DaffDocsAngularComponentNavList>> = this.route.data.pipe(
-    map((data) => daffioDocsComponentCards(data.index, data.folder)),
+    map((data) => daffioDocsComponentCards(data['index'], data['folder'])),
   );
   title$: Observable<string> = this.route.data.pipe(
-    map((data) => data.title),
+    map((data) => data['title']),
   );
   subtitle$: Observable<string> = this.route.data.pipe(
-    map((data) => data.subtitle),
+    map((data) => data['subtitle']),
   );
 }
