@@ -21,7 +21,6 @@
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@daffodil/cart": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@daffodil/payment": "0.0.0-PLACEHOLDER"
   },
   "optionalDependencies": {
@@ -30,7 +29,8 @@
     "apollo-angular": "0.0.0-PLACEHOLDER",
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER",
-    "@angular/router": "0.0.0-PLACEHOLDER"
+    "@angular/router": "0.0.0-PLACEHOLDER",
+    "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
   "exports": {
     "./driver/magento/auto": {
