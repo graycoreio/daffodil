@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
-import { DaffDocKind } from '@daffodil/docs';
 
 import { DaffioRoute } from '../../core/router/route.type';
 import { DAFFIO_DOCS_LIST_SIDEBAR_REGISTRATION } from '../containers/docs-list/sidebar.provider';
@@ -22,11 +21,8 @@ export const daffioDocsGuidesRoutes = <Routes> [
       provideDaffioDriverSupportExampleContent(),
       provideDaffioMappiaExampleContent(),
     ],
-    data: {
-      docKind: DaffDocKind.GUIDE,
-    },
     resolve: {
-      index: daffioDocsIndexResolver,
+      index: daffioDocsIndexResolver(() => import('@daffodil/docs-assets/docs/guides/index.json')),
     },
     children: [
       {

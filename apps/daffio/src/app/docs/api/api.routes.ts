@@ -1,7 +1,5 @@
 import { Routes } from '@angular/router';
 
-import { DaffDocKind } from '@daffodil/docs';
-
 import { DaffioApiListPageComponent } from './pages/api-list-page/api-list-page.component';
 import { DaffioRoute } from '../../core/router/route.type';
 import { DAFFIO_DOCS_LIST_SIDEBAR_REGISTRATION } from '../containers/docs-list/sidebar.provider';
@@ -20,13 +18,12 @@ export const daffioDocsApiRoutes = <Routes> [
       ...daffioDocsApiRolesProvider(),
     ],
     data: {
-      docKind: DaffDocKind.API,
       daffioSidebars: {
         [DAFFIO_API_NAV_LIST_SIDEBAR_REGISTRATION.id]: DAFFIO_API_NAV_LIST_SIDEBAR_REGISTRATION,
       },
     },
     resolve: {
-      index: daffioDocsIndexResolver,
+      index: daffioDocsIndexResolver(() => import('@daffodil/docs-assets/docs/api/index.json')),
     },
     children: [
       {

@@ -1,6 +1,5 @@
 import { Route } from '@angular/router';
 
-import { DaffDocKind } from '@daffodil/docs';
 import { DaffRouteWithNamedViews } from '@daffodil/router';
 
 import { DaffioRouteWithNavLinks } from '../nav/link/route.type';
@@ -13,8 +12,5 @@ export interface DaffioRoute extends Route {
   data?: Route['data']
   & DaffRouteWithNamedViews['data']
   & DaffioRouteWithNavLinks['data']
-  & DaffioRouteWithSidebars['data']
-  & {
-    docKind?: DaffDocKind;
-  };
+  & DaffioRouteWithSidebars['data'];
 }

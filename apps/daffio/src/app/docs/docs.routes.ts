@@ -3,7 +3,6 @@ import { Routes } from '@angular/router';
 import { DaffDocKind } from '@daffodil/docs';
 
 import { DAFFIO_DOCS_LIST_SIDEBAR_REGISTRATION } from './containers/docs-list/sidebar.provider';
-import { DaffioDocsIndexService } from './index/index.service';
 import {
   DAFFIO_DOCS_DESIGN_PATH,
   DAFFIO_DOCS_PATH,
@@ -22,7 +21,6 @@ export const daffioDocsRoutes = <Routes> [
   <DaffioRoute>{
     path: '',
     providers: [
-      DaffioDocsIndexService,
       DaffioActiveHeaderService,
     ],
     data: {

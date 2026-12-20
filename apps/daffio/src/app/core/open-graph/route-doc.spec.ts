@@ -7,7 +7,7 @@ describe('daffioGetRouteDoc', () => {
     const root = <ActivatedRouteSnapshot><unknown>{
       data: {},
       firstChild: {
-        data: { docKind: 'GUIDE' },
+        data: {},
         firstChild: {
           data: { doc: { title: 'Drivers', path: 'docs/guides/essentials/drivers' }},
           firstChild: null,
