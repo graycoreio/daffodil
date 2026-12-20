@@ -18,8 +18,7 @@
     "@daffodil/cart": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@daffodil/customer-store-credit": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER",
-    "@angular/router": "0.0.0-PLACEHOLDER"
+    "rxjs": "0.0.0-PLACEHOLDER"
   },
   "optionalDependencies": {
     "@apollo/client": "0.0.0-PLACEHOLDER",
@@ -29,7 +28,8 @@
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER",
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
-    "@ngrx/store": "0.0.0-PLACEHOLDER"
+    "@ngrx/store": "0.0.0-PLACEHOLDER",
+    "@angular/router": "0.0.0-PLACEHOLDER"
   },
   "exports": {
     "./driver/magento/auto": {
