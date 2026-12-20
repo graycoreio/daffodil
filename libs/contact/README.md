@@ -9,7 +9,7 @@ It provides state management and drivers that simplify the process of integratin
 <install>
 
 ```bash
-npm install @daffodil/contact
+npm install @daffodil/contact @ngrx/entity@^22
 ```
 
 </install>

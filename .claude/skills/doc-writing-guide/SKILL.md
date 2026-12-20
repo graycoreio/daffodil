@@ -125,7 +125,7 @@ There is no code block metadata (no titles, line highlighting, or file includes)
 
 Show how to install a package with an `install` element. daff.io replaces it with tabs for npm, pnpm, and Yarn. Each tab names only the packages that its package manager won't install on its own, with the version ranges of the root `package.json`. The reader can pick the package's features, its driver, and whether to install what its tests need.
 
-The docs build reads what each entry point imports to work out the packages, so nothing in the element needs updating when a package's peers change. Put the npm command for the main entry point inside the element, without versions. GitHub and npm don't render the element and show that code block instead.
+The docs build reads what each entry point imports to work out the packages. Inside the element, put a `bash` code block with the npm commands that the page shows first, for the features and driver of `select`, with their version ranges. GitHub and npm don't render the element and show that code block instead. The docs build fails when the code block doesn't match, and prints the commands to write, so update the block when the build says so.
 
 ````markdown
 <install>
@@ -140,7 +140,7 @@ npm install @daffodil/cart
 | Attribute | Use                                                                                                                      |
 | --------- | ------------------------------------------------------------------------------------------------------------------------ |
 | `package` | The package to install. Leave it out in a package's own README and guides. Required anywhere else.                       |
-| `select`  | Space-separated features and driver to start selected, such as `select="state magento"`. Use the ids on its buttons.     |
+| `select`  | Space-separated features and driver to start selected, such as `select="state magento"`. Use the ids that the page shows.      |
 
 Keep the blank lines around the code block, or the markdown inside the element isn't rendered. The build fails when an element names a package that has no docs, or selects a feature or driver that the package doesn't have.
 

@@ -9,7 +9,7 @@ It simplifies event tracking and provides configuration options, such as definin
 <install>
 
 ```bash
-npm install @daffodil/analytics
+npm install @daffodil/analytics @daffodil/core
 ```
 
 </install>

@@ -7,7 +7,7 @@ The `@daffodil/driver` package provides core driver interfaces, models, and util
 <install>
 
 ```bash
-npm install @daffodil/driver
+npm install @daffodil/driver @daffodil/core
 ```
 
 </install>

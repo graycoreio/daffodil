@@ -67,6 +67,8 @@ Each package has the version range of the root `package.json`, and the peers tha
 
 To start with features or a driver selected, list them in the `select` attribute, such as `select="state magento"`. The build fails when an element selects a feature or driver that its package doesn't have, or names a package that no packages or [angular-components](/libs/docs-compiler/guides/builders/angular-components.md) source reads.
 
+The code block inside the element must hold the npm commands that the page shows first: the npm commands for the features and driver of `select`, with their version ranges. The build fails when it doesn't, and prints the commands to write. So when an entry point imports a new package, a peer becomes optional, or a version range changes, the build tells you which pages to update.
+
 ## Navigation order
 
 To order the items of a package in the navigation index, add an `index.json` file to its `guides/` folder. For example, with these files:

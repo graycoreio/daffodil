@@ -18,7 +18,7 @@ The visual editor provides an interface that you can use to enable:
 <install select="editor">
 
 ```bash
-npm install @daffodil/content @angular/forms monaco-editor
+npm install @daffodil/content @angular/forms@^22 monaco-editor@^0.57.0
 ```
 
 </install>

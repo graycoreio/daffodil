@@ -85,7 +85,7 @@ Drivers maintained by the Daffodil team are included as subpackages of feature d
 <install package="@daffodil/product" select="magento">
 
 ```bash
-npm install @daffodil/product @angular/router apollo-angular
+npm install @daffodil/product @angular/router@^22 apollo-angular@^14.0.0
 ```
 
 </install>

@@ -40,7 +40,7 @@ describe('install', () => {
 
     const { records } = plugin.link({ records: [
       { collection: 'docs', type: 'article', title: 'Cart', id: 'cart', package: '@daffodil/cart', contents: '<p><install><code>npm install @daffodil/cart</code></install></p>' },
-      { collection: 'docs', type: 'article', title: 'Guide', id: 'guide', contents: '<p><install package="@daffodil/cart"></install></p>' },
+      { collection: 'docs', type: 'article', title: 'Guide', id: 'guide', contents: '<p><install package="@daffodil/cart"><pre><code>npm install @daffodil/cart</code></pre></install></p>' },
       { collection: 'docs', type: 'article', title: 'Other', id: 'other', contents: '<p>No install here</p>' },
     ]}, context);
 
@@ -69,5 +69,41 @@ describe('install', () => {
       '  /docs/guides/other.md installs @daffodil/nope, which isn\'t a package of the docs',
       '  /docs/guides/select.md selects state, which isn\'t a feature or driver of @daffodil/cart. It has none',
     ].join('\n'));
+  });
+
+  it('should throw for an install element whose commands are not the npm commands of what it selects', () => {
+    write('package.json', { devDependencies: { '@ngrx/store': '^22' }});
+    write('libs/cart/state/ng-package.json', {});
+    write('libs/cart/state/src/public_api.ts', `import { Store } from '@ngrx/store';`);
+    const plugin = install();
+    plugin.addPackages(root, [{ folder: 'libs/cart', base: 'libs', name: 'cart', packageJson: { name: '@daffodil/cart' }}]);
+
+    expect(() => plugin.link({ records: [
+      { collection: 'docs', type: 'article', title: 'State', id: 'state', sourcePath: '/docs/guides/state.md', contents: '<install package="@daffodil/cart" select="state"><pre><code>npm install @daffodil/cart</code></pre></install>' },
+      { collection: 'docs', type: 'article', title: 'Empty', id: 'empty', sourcePath: '/docs/guides/empty.md', contents: '<install package="@daffodil/cart"></install>' },
+    ]}, context)).toThrowError([
+      'Docs install packages that they can\'t:',
+      '  /docs/guides/state.md writes `npm install @daffodil/cart` in its install element of @daffodil/cart, which npm and GitHub show. Write `npm install @daffodil/cart @ngrx/store@^22`',
+      '  /docs/guides/empty.md writes no command in its install element of @daffodil/cart, which npm and GitHub show. Write `npm install @daffodil/cart`',
+    ].join('\n'));
+  });
+
+  it('should read the commands of an install element without their highlighting', () => {
+    write('package.json', { devDependencies: { '@ngrx/store': '^22' }});
+    write('libs/cart/state/ng-package.json', {});
+    write('libs/cart/state/src/public_api.ts', `import { Store } from '@ngrx/store';`);
+    const plugin = install();
+    plugin.addPackages(root, [{ folder: 'libs/cart', base: 'libs', name: 'cart', packageJson: { name: '@daffodil/cart' }}]);
+
+    expect(() => plugin.link({ records: [
+      {
+        collection: 'docs',
+        type: 'article',
+        title: 'State',
+        id: 'state',
+        sourcePath: '/docs/guides/state.md',
+        contents: '<install package="@daffodil/cart" select="state">\n<pre><code class="language-bash"><span class="hljs-built_in">npm</span> install @daffodil/cart @ngrx/store@^22\n</code></pre>\n</install>',
+      },
+    ]}, context)).not.toThrow();
   });
 });
