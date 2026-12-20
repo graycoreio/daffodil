@@ -5,6 +5,7 @@
   "types": "index.d.ts",
   "private": true,
   "peerDependencies": {
+    "@nx/eslint-plugin": "*",
     "eslint": "*",
     "jsonc-eslint-parser": "*"
   }

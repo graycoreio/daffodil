@@ -75,6 +75,7 @@
     "@ngrx/store-devtools": "^22",
     "@nx/devkit": "^23.3.1",
     "@nx/esbuild": "^23.3.1",
+    "@nx/eslint-plugin": "^23.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@schematics/angular": "^22",
     "@stylistic/eslint-plugin": "^5.10.0",
