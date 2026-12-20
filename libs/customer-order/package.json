@@ -29,9 +29,7 @@
   "devDependencies": {
     "@daffodil/auth": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "@daffodil/customer": "0.0.0-PLACEHOLDER",
     "@daffodil/order": "0.0.0-PLACEHOLDER",
-    "@daffodil/geography": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
 	"exports": {
