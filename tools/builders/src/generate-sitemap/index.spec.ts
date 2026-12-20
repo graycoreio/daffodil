@@ -29,6 +29,7 @@ describe('@daffodil/builders | generateSitemap', () => {
       sitemaps: {
         'dynamic-sitemap': {
           routes: 'tools/builders/src/generate-sitemap/test-data/dynamic.txt',
+          changefreq: 'monthly',
         },
         'static-sitemap': {
           prerenderedRoutes: 'tools/builders/src/generate-sitemap/test-data/static.json',
@@ -53,5 +54,37 @@ describe('@daffodil/builders | generateSitemap', () => {
     expect(sitemapIndex).toEqual(sitemapIndexGolden);
     expect(dynamicSitemap).toEqual(dynamicSitemapGolden);
     expect(staticSitemap).toEqual(staticSitemapGolden);
+  });
+
+  it('emits changefreq and lastmod when they are configured', async () => {
+    const options = {
+      domain: 'https://domain.test',
+      output: 'tmp/builders/test-output-lastmod',
+      sitemaps: {
+        'weekly-sitemap': {
+          routes: 'tools/builders/src/generate-sitemap/test-data/dynamic.txt',
+          changefreq: 'weekly',
+          lastmod: true,
+        },
+        'static-sitemap': {
+          prerenderedRoutes: 'tools/builders/src/generate-sitemap/test-data/static.json',
+          lastmod: true,
+        },
+      },
+    };
+    const run = await architect.scheduleBuilder('@daffodil/builders:generateSitemap', options);
+    const output = await run.result;
+    await run.stop();
+    expect(output.success).toBeTrue();
+
+    const weeklySitemap = await fs.readFile(join(WORKSPACE_ROOT, options.output, 'weekly-sitemap.xml'), 'utf8');
+    const weeklyUrls = weeklySitemap.match(/<url>\s*<loc>[^<]+<\/loc>\s*<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>\s*<changefreq>weekly<\/changefreq>\s*<\/url>/g) ?? [];
+    expect(weeklyUrls.length).toBe(3);
+    expect(weeklySitemap).not.toContain('<priority>');
+
+    const staticSitemap = await fs.readFile(join(WORKSPACE_ROOT, options.output, 'static-sitemap.xml'), 'utf8');
+    const staticUrls = staticSitemap.match(/<url>\s*<loc>[^<]+<\/loc>\s*<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>\s*<\/url>/g) ?? [];
+    expect(staticUrls.length).toBe(3);
+    expect(staticSitemap).not.toContain('<changefreq>');
   });
 });

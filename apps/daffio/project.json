@@ -285,10 +285,12 @@
         "output": "dist/apps/daffio/browser/",
         "sitemaps": {
           "dynamic-sitemap": {
-            "routes": "dist/docs-assets/docs/renderableRoutes.txt"
+            "routes": "dist/docs-assets/docs/renderableRoutes.txt",
+            "changefreq": "monthly"
           },
           "static-sitemap": {
-            "prerenderedRoutes": "dist/apps/daffio/prerendered-routes.json"
+            "prerenderedRoutes": "dist/apps/daffio/prerendered-routes.json",
+            "changefreq": "monthly"
           }
         }
       },

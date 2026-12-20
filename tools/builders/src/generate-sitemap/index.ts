@@ -12,11 +12,18 @@ import {
 import { join } from 'node:path';
 import { create } from 'xmlbuilder2';
 
-interface RoutesSitemap extends JsonObject {
+type ChangeFreq = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
+
+interface SitemapOptions extends JsonObject {
+  changefreq?: ChangeFreq;
+  lastmod?: boolean;
+}
+
+interface RoutesSitemap extends SitemapOptions {
   routes: string;
 }
 
-interface PrerenderedRoutesSitemap extends JsonObject {
+interface PrerenderedRoutesSitemap extends SitemapOptions {
   prerenderedRoutes: string;
 }
 
@@ -41,13 +48,23 @@ const createSitemapIndex = (sitemaps: Array<string>, base: string) => sitemaps.r
   create({ version: '1.0', encoding: 'UTF-8' }).ele('sitemapindex', { xmlns: 'http://www.sitemaps.org/schemas/sitemap/0.9' }),
 ).end({ prettyPrint: true });
 
-const createSitemap = (paths: Array<string>, base: string) => paths.reduce(
-  (acc, path) =>
-    acc.ele('url')
-      .ele('loc').txt(`${base}${path}`).up()
-      // .ele('lastmod').txt(path).up()
-      .ele('changefreq').txt('monthly').up()
-      .up(),
+interface CreateSitemapOptions {
+  changefreq?: ChangeFreq;
+  lastmod?: string;
+}
+
+export const createSitemap = (paths: Array<string>, base: string, options: CreateSitemapOptions = {}) => paths.reduce(
+  (acc, path) => {
+    const url = acc.ele('url')
+      .ele('loc').txt(`${base}${path}`).up();
+    if (options.lastmod) {
+      url.ele('lastmod').txt(options.lastmod).up();
+    }
+    if (options.changefreq) {
+      url.ele('changefreq').txt(options.changefreq).up();
+    }
+    return url.up();
+  },
   create({ version: '1.0' }).ele('urlset', { xmlns: 'http://www.sitemaps.org/schemas/sitemap/0.9' }),
 ).end({ prettyPrint: true });
 
@@ -65,18 +82,24 @@ export default createBuilder(async (
     return failure(`${base} is not a valid URL`);
   }
 
+  const buildDate = new Date().toISOString().slice(0, 10);
+
   for (const name in options.sitemaps) {
     if (!Object.hasOwn(options.sitemaps, name)) {
       continue;
     }
 
     const sitemap = options.sitemaps[name];
+    const sitemapOptions = {
+      changefreq: sitemap.changefreq,
+      lastmod: sitemap.lastmod ? buildDate : undefined,
+    };
     if ('prerenderedRoutes' in sitemap) {
       try {
         const routes = Object.keys(JSON.parse(await readFile(join(context.workspaceRoot, <string>sitemap.prerenderedRoutes), 'utf-8')).routes);
         const outputPath = join(context.workspaceRoot, options.output, `${name}.xml`);
         context.reportStatus(`Found ${routes.length} routes for ${name} sitemap`);
-        await writeFile(outputPath, createSitemap(routes, base));
+        await writeFile(outputPath, createSitemap(routes, base, sitemapOptions));
         context.reportStatus(`Wrote ${name} sitemap to disk at ${outputPath}`);
       } catch (error) {
         return failure(error.toString());
@@ -87,7 +110,7 @@ export default createBuilder(async (
         const routes = file.split('\n').filter(route => route.trim().length > 0);
         const outputPath = join(context.workspaceRoot, options.output, `${name}.xml`);
         context.reportStatus(`Found ${routes.length} routes for ${name} sitemap`);
-        await writeFile(outputPath, createSitemap(routes, base));
+        await writeFile(outputPath, createSitemap(routes, base, sitemapOptions));
         context.reportStatus(`Wrote ${name} sitemap to disk at ${outputPath}`);
       } catch (error) {
         return failure(error.toString());
