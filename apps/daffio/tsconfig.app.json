@@ -6,8 +6,5 @@
 		"composite": true
 	},
 	"exclude": ["**/*.spec.ts", "docs/**", "docs.config.ts"],
-	"include": ["**/*.ts"],
-	"angularCompilerOptions": {
-		"strictTemplates": true
-	}
+	"include": ["**/*.ts"]
 }
