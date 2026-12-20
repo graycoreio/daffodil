@@ -29,6 +29,9 @@
     "@angular/router": "0.0.0-PLACEHOLDER"
   },
   "peerDependenciesMeta": {
+    "@faker-js/faker": {
+      "optional": true
+    },
     "mermaid": {
       "optional": true
     }
