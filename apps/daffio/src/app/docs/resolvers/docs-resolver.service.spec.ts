@@ -11,8 +11,8 @@ import {
   throwError,
 } from 'rxjs';
 
-import { DaffDoc } from '@daffodil/docs';
 import { DaffDocFactory } from '@daffodil/docs/testing';
+import { DaffDoc } from '@daffodil/docs-compiler/contract';
 
 import { DocsResolver } from './docs-resolver.service';
 import { DaffioDocsServiceInterface } from '../services/docs-service.interface';
@@ -54,6 +54,14 @@ describe('DocsResolver', () => {
   it('should complete with a doc', () => {
     const expected = cold('(a|)', { a: doc });
     expect(resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
+  });
+
+  it('should request the doc at the URL path, without the query and fragment', () => {
+    spyOn(docsService, 'get').and.returnValue(of(doc));
+
+    resolver.resolve(null, <RouterStateSnapshot>{ url: '/docs/guides/getting-started?tab=api#install' }).subscribe();
+
+    expect(docsService.get).toHaveBeenCalledWith('/docs/guides/getting-started');
   });
 
   describe('if the doc doesn\'t exist (the doc service errors)', () => {

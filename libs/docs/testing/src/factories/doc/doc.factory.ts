@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { DaffDoc } from '@daffodil/docs';
+import { DaffDoc } from '@daffodil/docs-compiler/contract';
 
 import { MockBaseDoc } from './base-doc.factory';
 import { DaffBreadcrumbFactory } from '../nav/breadcrumb.factory';

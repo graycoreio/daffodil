@@ -406,11 +406,13 @@ describe('createApiPipeline', () => {
   it('should give each directive its own copy of the inputs of its host directives', () => {
     const sources: Record<string, string> = {
       '/repo/libs/design/src/index.ts': [
+        'export type DaffSize = \'sm\' | \'md\';',
+        '',
         '/**',
         ' * Sets a size.',
         ' */',
         '@Directive({ selector: \'[daffSizable]\' })',
-        'export class DaffSizableDirective<T> {',
+        'export class DaffSizableDirective<T extends DaffSize> {',
         '  /**',
         '   * The size.',
         '   */',
@@ -421,7 +423,7 @@ describe('createApiPipeline', () => {
         ' * Sets the size of a button.',
         ' */',
         '@Directive({ selector: \'[daffButtonSizable]\' })',
-        'export class DaffButtonSizableDirective extends DaffSizableDirective<string> {}',
+        'export class DaffButtonSizableDirective extends DaffSizableDirective<\'sm\'> {}',
         '',
         '/**',
         ' * A button.',
@@ -488,13 +490,13 @@ describe('createApiPipeline', () => {
       ['size', 'T', 'DaffSizableDirective.DaffSizableDirective.size', undefined, '<p>The size.</p>\n'],
     ]);
     expect(inputs('docs/api/design/d_affb_uttond_irective.json')).toEqual([
-      ['size', 'string', 'DaffSizableDirective.DaffButtonSizableDirective.DaffButtonSizableDirective.DaffSizableDirective.size', 'DaffSizableDirective', '<p>The size.</p>\n'],
+      ['size', '"sm"', 'DaffSizableDirective.DaffButtonSizableDirective.DaffButtonSizableDirective.DaffSizableDirective.size', 'DaffSizableDirective', '<p>The size.</p>\n'],
     ]);
     expect(inputs('docs/api/design/d_affb_eacond_irective.json')).toEqual([
-      ['size', 'T', 'DaffSizableDirective.DaffBeaconDirective.DaffSizableDirective.size', 'DaffSizableDirective', '<p>The size.</p>\n'],
+      ['size', '<a href="/docs/api/design/DaffSize">DaffSize</a>', 'DaffSizableDirective.DaffBeaconDirective.DaffSizableDirective.size', 'DaffSizableDirective', '<p>The size.</p>\n'],
     ]);
     expect(inputs('docs/api/design/d_affs_pinnerd_irective.json')).toEqual([
-      ['size', 'T', 'DaffSizableDirective.DaffSpinnerDirective.DaffSizableDirective.size', 'DaffSizableDirective', '<p>The size.</p>\n'],
+      ['size', '<a href="/docs/api/design/DaffSize">DaffSize</a>', 'DaffSizableDirective.DaffSpinnerDirective.DaffSizableDirective.size', 'DaffSizableDirective', '<p>The size.</p>\n'],
     ]);
   });
 

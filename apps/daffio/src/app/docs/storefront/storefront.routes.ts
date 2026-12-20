@@ -1,37 +1,27 @@
 import { Routes } from '@angular/router';
 
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
-import {
-  DaffDocKind,
-  DaffDocsAngularComponentNavList,
-} from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs-compiler/angular-components/contract';
 
 import { provideDaffioStorefrontExamplesContent } from './examples/content.provider';
 import { DaffioDocsStorefrontOverviewPageComponent } from './pages/overview/overview.component';
-import {
-  DAFFIO_DOCS_STOREFRONT_PATH,
-  DAFFIO_DOC_KIND_PATH_SEGMENT_MAP,
-} from '../../../../docs/paths';
+import { DAFFIO_DOC_KIND_PATH_SEGMENT_MAP } from '../../../../docs/paths';
 import { DaffioRoute } from '../../core/router/route.type';
 import { daffioDocsApiRolesProvider } from '../api/roles/api-roles.provider';
 import { provideDaffioDocsDesignComponentContentComponent } from '../design/components/component-content/component-content.provider';
 import { DAFFIO_DOCS_DESIGN_LIST_SIDEBAR_REGISTRATION } from '../design/containers/docs-list/sidebar.provider';
 import { DaffioDocsDesignComponentOverviewPageComponent } from '../design/pages/components-overview/component-overview.component';
 import { daffioDocsDesignComponentDocResolver } from '../design/resolvers/component-doc.resolver';
-import { provideDaffioDocsDesignSection } from '../design/section.token';
 import { daffioDocsIndexResolver } from '../index/resolver';
 import { DaffioDocsPageComponent } from '../pages/docs-page/docs-page.component';
 import { DocsResolver } from '../resolvers/docs-resolver.service';
-import { provideDaffioDocsExampleService } from '../services/example.provider';
 
 export const daffioDocsStorefrontRoutes = <Routes>[
   <DaffioRoute>{
     path: '',
     providers: [
-      provideDaffioDocsDesignSection(DAFFIO_DOCS_STOREFRONT_PATH),
       provideDaffioDocsDesignComponentContentComponent(),
       ...daffioDocsApiRolesProvider(),
-      provideDaffioDocsExampleService(),
       provideDaffioStorefrontExamplesContent(),
     ],
     resolve: {
@@ -51,7 +41,7 @@ export const daffioDocsStorefrontRoutes = <Routes>[
         title: '@daffodil/storefront',
       },
       {
-        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
         children: [
           {
             path: '',
@@ -59,7 +49,7 @@ export const daffioDocsStorefrontRoutes = <Routes>[
             component: DaffioDocsDesignComponentOverviewPageComponent,
             title: 'Components',
             data: {
-              folder: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
+              folder: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
               title: 'Components',
               subtitle: 'Components are reusable UI elements in a design system that helps to create consistent, intuitive experiences across products.',
             },

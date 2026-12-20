@@ -1,14 +1,10 @@
-import {
-  KeyValuePipe,
-  NgComponentOutlet,
-} from '@angular/common';
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
   effect,
   input,
-  Signal,
   signal,
   viewChild,
   viewChildren,
@@ -22,11 +18,12 @@ import {
 import {
   DaffDocsApiRoleSectionLabelPipe,
   DaffDocsDocRendererComponent,
-  DaffApiDoc,
-  DaffDocKind,
-  DaffDocTableOfContents,
-  DaffPackageGuideDoc,
 } from '@daffodil/docs';
+import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
+import {
+  DaffDocTableOfContents,
+  DaffDocType,
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioSafeHtmlPipe } from '../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../core/router/intercept-navigation.directive';
@@ -35,7 +32,6 @@ import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-vie
 import { DaffioDocsDynamicContent } from '../../../dynamic-content/dynamic-content.type';
 import { DaffioDocsTocHeaderDirective } from '../../../toc/header.directive';
 import { DaffioDocsTocService } from '../../../toc/toc.service';
-import { DaffioDocsDesignApiSortSectionLabels } from '../../pipes/sort-api-section-labels.pipe';
 
 @Component({
   selector: 'daffio-docs-design-component-content',
@@ -52,13 +48,9 @@ import { DaffioDocsDesignApiSortSectionLabels } from '../../pipes/sort-api-secti
     DaffDocsApiRoleSectionLabelPipe,
     DaffDocsDocRendererComponent,
   ],
-  providers: [
-    KeyValuePipe,
-    DaffioDocsDesignApiSortSectionLabels,
-  ],
 })
 export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDynamicContent<DaffPackageGuideDoc> {
-  static readonly kind = DaffDocKind.COMPONENT;
+  static readonly type = DaffDocType.COMPONENT;
 
   readonly USAGE_TAB_ID = 'usage-tab';
   readonly API_TAB_ID = 'api-tab';
@@ -66,22 +58,18 @@ export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDyna
   private readonly _tab = signal<string>(this.USAGE_TAB_ID);
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
 
-  readonly sections = computed(() => this.sortSections.transform(<any>this.keyValue.transform(this.doc().api)));
-  readonly fragmentTocs = computed<{
-    [K in keyof DaffPackageGuideDoc['api']]: Array<Array<Signal<DaffDocTableOfContents>>>
-  }>(() =>
-    Object.keys(this.doc().api).reduce((acc, header) => {
-      acc[header] = this.doc().api[header].map((doc) =>
-      // one extra for the base fragment
-        Array(this.getApiComponent(doc).components.length + 1).fill(0).map(() => signal<DaffDocTableOfContents>([])),
-      );
-      return acc;
-    }, {}),
-  );
+  /**
+   * The roles of the component's API docs, in the order that the docs compiler writes them,
+   * each with the fragments that draw each of its docs.
+   */
+  readonly apiSections = computed(() => Object.entries(this.doc().api).map(([role, docs]) => ({
+    role,
+    docs: docs.map((doc) => this.fragmentsService.get(doc, true)),
+  })));
   readonly apiToc = computed<DaffDocTableOfContents>(() =>
-    this.sections().flatMap((section, i) => [
+    this.apiSections().flatMap((section, i) => [
       this.viewHeaders()[i].entry(),
-      ...this.fragmentTocs()[<keyof DaffPackageGuideDoc['api']>section.key].flatMap((fragmentTocs) => fragmentTocs.flatMap((e) => e())),
+      ...section.docs.flatMap((fragments) => fragments.flatMap((fragment) => fragment.toc())),
     ]),
   );
   readonly tabs = viewChild.required(DaffTabsComponent);
@@ -110,17 +98,11 @@ export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDyna
   constructor(
     private fragmentsService: DaffioDocsApiDynamicContentFragmentService,
     private tocRegistry: DaffioDocsTocService,
-    private keyValue: KeyValuePipe,
-    private sortSections: DaffioDocsDesignApiSortSectionLabels,
   ) {
     effect((onCleanup) => {
       this.tocRegistry.set(this.toc());
       onCleanup(() => this.tocRegistry.set([]));
     });
-  }
-
-  getApiComponent(doc: DaffApiDoc) {
-    return this.fragmentsService.get(doc);
   }
 
   setTab(tab: string) {

@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { DaffDocsApiNavList } from '@daffodil/docs';
+import { DaffDocsApiNavList } from '@daffodil/docs-compiler/contract';
 
 import { DaffioApiPackageFilterPipe } from '../../pipes/packge-filter.pipe';
 import { DaffioApiListSectionComponent } from '../api-list-section/api-list-section.component';

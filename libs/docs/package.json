@@ -20,8 +20,7 @@
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@daffodil/design": "0.0.0-PLACEHOLDER",
-    "@daffodil/docs-compiler": "0.0.0-PLACEHOLDER",
-    "@daffodil/docs-utils": "0.0.0-PLACEHOLDER"
+    "@daffodil/docs-compiler": "0.0.0-PLACEHOLDER"
   },
   "exports": {
     "./scss/component-themes": {

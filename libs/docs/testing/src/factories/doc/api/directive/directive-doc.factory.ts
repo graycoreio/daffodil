@@ -11,11 +11,11 @@ import {
   DaffApiDirectiveInputDoc,
   DaffBreadcrumb,
   DaffDocsApiClassProperty,
-  DaffDocsApiDecorator,
+  DaffDocsTsDecorator,
   DaffDocsApiHostDirective,
   DaffDocsApiRole,
   DaffDocsApiTypeMethod,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffBreadcrumbFactory } from '../../../nav/public_api';
 import { DaffDocsApiClassPropertyFactory } from '../class-prop.factory';
@@ -42,7 +42,7 @@ export class MockDaffApiDirective extends MockDaffDocsApiClass implements DaffAp
 
   constructor(
     breadcrumbFactory: IDaffModelFactory<DaffBreadcrumb>,
-    decoratorFactory: IDaffModelFactory<DaffDocsApiDecorator>,
+    decoratorFactory: IDaffModelFactory<DaffDocsTsDecorator>,
     propFactory: IDaffModelFactory<DaffDocsApiClassProperty>,
     methodFactory: IDaffModelFactory<DaffDocsApiTypeMethod>,
     protected inputFactory: IDaffModelFactory<DaffApiDirectiveInputDoc>,

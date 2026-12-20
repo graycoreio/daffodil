@@ -5,7 +5,7 @@ import {
   Input,
 } from '@angular/core';
 
-import { DaffDocsApiRole } from '@daffodil/docs';
+import { DaffDocsApiRole } from '@daffodil/docs-compiler/contract';
 
 export type DaffioDocsApiItemLabelType = `${DaffDocsApiRole}` | 'package' | 'deprecated';
 

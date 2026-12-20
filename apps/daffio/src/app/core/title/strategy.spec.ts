@@ -32,10 +32,9 @@ describe('DaffioTitleStrategy', () => {
             component: TestPageComponent,
             resolve: {
               doc: () => ({
-                id: 'docs/packages/product/drivers',
+                id: '/docs/packages/product/drivers',
                 title: 'Drivers',
-                kind: 'PACKAGE',
-                path: 'docs/packages/product/drivers',
+                path: '/docs/packages/product/drivers',
                 sourcePath: '/libs/product/guides/drivers.md',
                 breadcrumbs: [
                   { label: 'Docs', path: '/docs' },

@@ -1,6 +1,6 @@
 import { ActivatedRouteSnapshot } from '@angular/router';
 
-import { DaffBaseDoc } from '@daffodil/docs';
+import { DaffBaseDoc } from '@daffodil/docs-compiler/contract';
 
 /**
  * Finds the doc that the deepest route with a resolved doc shows.

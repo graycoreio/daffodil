@@ -12,7 +12,7 @@ import {
 } from 'rxjs';
 
 import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
-import { DaffDocsApiNavList } from '@daffodil/docs';
+import { DaffDocsApiNavList } from '@daffodil/docs-compiler/contract';
 
 import { DaffioApiListComponent } from '../../components/api-list/api-list.component';
 

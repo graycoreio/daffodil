@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffApiTokenDoc,
   DaffDocsApiRole,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { MockDaffApiConstant } from './constant-doc.factory';
 import { DaffBreadcrumbFactory } from '../../nav/public_api';

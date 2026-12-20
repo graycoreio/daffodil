@@ -4,10 +4,8 @@ import {
   input,
 } from '@angular/core';
 
-import {
-  DaffDocsDocRendererComponent,
-  DaffDoc,
-} from '@daffodil/docs';
+import { DaffDocsDocRendererComponent } from '@daffodil/docs';
+import { DaffDoc } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.type';
 import { DaffioDocViewerComponent } from '../doc-viewer/doc-viewer.component';

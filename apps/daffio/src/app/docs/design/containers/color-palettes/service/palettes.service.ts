@@ -4,10 +4,8 @@ import {
 } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import {
-  crossOsFilename,
-  DaffDocsColorPalette,
-} from '@daffodil/docs';
+import { DaffDocsColorPalette } from '@daffodil/docs-compiler/color-palettes/contract';
+import { crossOsFilename } from '@daffodil/docs-compiler/contract';
 
 import {
   DaffioAssetFetchService,

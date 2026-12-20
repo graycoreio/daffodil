@@ -25,13 +25,9 @@
     "modern-normalize": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
     "@angular/platform-browser": "0.0.0-PLACEHOLDER",
-    "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
   },
   "peerDependenciesMeta": {
-    "@faker-js/faker": {
-      "optional": true
-    },
     "mermaid": {
       "optional": true
     }

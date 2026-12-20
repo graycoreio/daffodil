@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffApiSelectorDoc,
   DaffDocsApiRole,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiFunctionParamFactory } from './function-param.factory';
 import { MockDaffDocsApiFunction } from './function.factory';

@@ -9,7 +9,7 @@ import {
   DaffDocsApiHostDirective,
   DaffDocsApiHostDirectiveInheritedField,
   DaffDocsApiRef,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiHostDirectiveInheritedFieldFactory } from './inherited-field.factory';
 import { DaffDocsApiRefFactory } from '../../../api/public_api';

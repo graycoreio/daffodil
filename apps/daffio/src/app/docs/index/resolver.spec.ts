@@ -3,7 +3,7 @@ import {
   RouterStateSnapshot,
 } from '@angular/router';
 
-import { DaffDocsNavList } from '@daffodil/docs';
+import { DaffDocsNavList } from '@daffodil/docs-compiler/contract';
 
 import { daffioDocsIndexResolver } from './resolver';
 

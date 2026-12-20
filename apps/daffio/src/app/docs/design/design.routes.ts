@@ -1,10 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
-import {
-  DaffDocKind,
-  DaffDocsAngularComponentNavList,
-} from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs-compiler/angular-components/contract';
 
 import { provideDaffioDocsDesignComponentContentComponent } from './components/component-content/component-content.provider';
 import { DAFFIO_DOCS_DESIGN_LIST_SIDEBAR_REGISTRATION } from './containers/docs-list/sidebar.provider';
@@ -12,9 +9,8 @@ import { provideDaffioDesignExamplesContent } from './examples/content.provider'
 import { DaffioDocsDesignComponentOverviewPageComponent } from './pages/components-overview/component-overview.component';
 import { DaffioDocsDesignOverviewPageComponent } from './pages/overview/overview.component';
 import { daffioDocsDesignComponentDocResolver } from './resolvers/component-doc.resolver';
-import { provideDaffioDocsDesignSection } from './section.token';
 import {
-  DAFFIO_DOCS_DESIGN_PATH,
+  DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
   DAFFIO_DOC_KIND_PATH_SEGMENT_MAP,
 } from '../../../../docs/paths';
 import { DaffioRoute } from '../../core/router/route.type';
@@ -22,17 +18,14 @@ import { daffioDocsApiRolesProvider } from '../api/roles/api-roles.provider';
 import { daffioDocsIndexResolver } from '../index/resolver';
 import { DaffioDocsPageComponent } from '../pages/docs-page/docs-page.component';
 import { DocsResolver } from '../resolvers/docs-resolver.service';
-import { provideDaffioDocsExampleService } from '../services/example.provider';
 
 export const daffioDocsDesignRoutes = <Routes>[
   <DaffioRoute>{
     path: '',
     providers: [
-      provideDaffioDocsDesignSection(DAFFIO_DOCS_DESIGN_PATH),
       provideDaffioDocsDesignComponentContentComponent(),
       ...daffioDocsApiRolesProvider(),
       provideDaffioDesignExamplesContent(),
-      provideDaffioDocsExampleService(),
     ],
     resolve: {
       index: daffioDocsIndexResolver<DaffDocsAngularComponentNavList>(() => import('@daffodil/docs-assets/docs/design/index.json')),
@@ -51,7 +44,7 @@ export const daffioDocsDesignRoutes = <Routes>[
         title: '@daffodil/design',
       },
       {
-        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
         children: [
           {
             path: '',
@@ -59,7 +52,7 @@ export const daffioDocsDesignRoutes = <Routes>[
             component: DaffioDocsDesignComponentOverviewPageComponent,
             title: 'Components',
             data: {
-              folder: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.COMPONENT],
+              folder: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
               title: 'Components',
               subtitle: 'Components are reusable UI elements in a design system that helps to create consistent, intuitive experiences across products.',
             },
@@ -77,7 +70,7 @@ export const daffioDocsDesignRoutes = <Routes>[
         ],
       },
       {
-        path: 'behaviors',
+        path: DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
         children: [
           {
             path: '',
@@ -85,7 +78,7 @@ export const daffioDocsDesignRoutes = <Routes>[
             component: DaffioDocsDesignComponentOverviewPageComponent,
             title: 'Behaviors',
             data: {
-              folder: 'behaviors',
+              folder: DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
               title: 'Behaviors',
               subtitle: 'Behaviors are reusable, composable traits for building UI components that enforce consistent inputs, types, and patterns across both Daffodil and custom components.',
             },

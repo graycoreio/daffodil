@@ -5,14 +5,13 @@ import {
 import { Observable } from 'rxjs';
 
 import {
-  crossOsFilename,
+  DaffBaseDoc,
   DaffDoc,
-} from '@daffodil/docs';
+  daffDocsGetAssetPath,
+} from '@daffodil/docs-compiler/contract';
 
 import { DAFFIO_DOCS_PATH_TOKEN } from './docs-path.token';
 import { DaffioDocsServiceInterface } from './docs-service.interface';
-import { getSafePath } from './safe-path';
-import { DAFFIO_DOCS_PATH } from '../../../../docs/paths';
 import {
   DaffioAssetFetchService,
   DaffioAssetFetchServiceInterface,
@@ -27,8 +26,12 @@ export class DaffioDocsService implements DaffioDocsServiceInterface {
     @Inject(DAFFIO_DOCS_PATH_TOKEN) private docsPath: string,
   ) {}
 
-  get<T extends DaffDoc = DaffDoc>(path: string): Observable<T> {
-    path = getSafePath(path);
-    return this.fetchAsset.fetch<T>(`${this.docsPath}/${DAFFIO_DOCS_PATH}/${crossOsFilename(path)}.json`, path);
+  /**
+   * Gets the doc of a page.
+   *
+   * @param path the URL path of the page, with a leading slash, such as `/docs/guides/getting-started`.
+   */
+  get<T extends DaffBaseDoc = DaffDoc>(path: string): Observable<T> {
+    return this.fetchAsset.fetch<T>(`${this.docsPath}/${daffDocsGetAssetPath(path)}`, path);
   }
 }

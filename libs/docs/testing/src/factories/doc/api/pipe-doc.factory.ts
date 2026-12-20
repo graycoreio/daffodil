@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffApiPipeDoc,
   DaffDocsApiRole,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiClassPropertyFactory } from './class-prop.factory';
 import { MockDaffDocsApiClass } from './class.factory';

@@ -13,7 +13,7 @@
 				Usage
 			</daff-tab-label>
 			<daff-tab-panel>
-				<daff-docs-doc-renderer [contents]="doc().contents"></daff-docs-doc-renderer>
+				<daff-docs-doc-renderer [contents]="doc().contents" [exampleSources]="doc().exampleSources"></daff-docs-doc-renderer>
 			</daff-tab-panel>
 		</daff-tab>
 
@@ -22,17 +22,12 @@
 				API
 			</daff-tab-label>
 			<daff-tab-panel>
-				@for (kv of sections(); track kv.key) {
-					@let header = kv.key;
-					@let label = header | daffDocsApiRoleSectionLabel;
-					<h2 daffioDocsTocHeader [id]="header" [content]="label" level="2">{{label}}</h2>
-					@for (apiDoc of kv.value; track $index; let docIndex = $index) {
-						@for (component of getApiComponent(apiDoc)?.components || []; track $index; let fragmentIndex = $index) {
-							<ng-template [ngComponentOutlet]="component" [ngComponentOutletInputs]="{
-								doc: apiDoc,
-								child: true,
-								toc: fragmentTocs()[header][docIndex][fragmentIndex]
-							}"></ng-template>
+				@for (section of apiSections(); track section.role) {
+					@let label = section.role | daffDocsApiRoleSectionLabel;
+					<h2 daffioDocsTocHeader [id]="section.role" [content]="label" level="2">{{label}}</h2>
+					@for (fragments of section.docs; track $index) {
+						@for (fragment of fragments; track $index) {
+							<ng-template [ngComponentOutlet]="fragment.component" [ngComponentOutletInputs]="fragment.inputs"></ng-template>
 						}
 						<hr>
 					}

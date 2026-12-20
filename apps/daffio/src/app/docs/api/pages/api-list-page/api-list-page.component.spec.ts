@@ -9,7 +9,7 @@ import { By } from '@angular/platform-browser';
 import { ActivatedRoute } from '@angular/router';
 import { BehaviorSubject } from 'rxjs';
 
-import { DaffDocsApiNavList } from '@daffodil/docs';
+import { DaffDocsApiNavList } from '@daffodil/docs-compiler/contract';
 
 import { DaffioApiListPageComponent } from './api-list-page.component';
 import { DaffioRoute } from '../../../../core/router/route.type';

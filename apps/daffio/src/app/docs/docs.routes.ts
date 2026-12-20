@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 
-import { DaffDocKind } from '@daffodil/docs';
 
 import { DAFFIO_DOCS_LIST_SIDEBAR_REGISTRATION } from './containers/docs-list/sidebar.provider';
 import {
@@ -29,10 +28,10 @@ export const daffioDocsRoutes = <Routes> [
         [DaffioRouterNamedViewsEnum.FOOTER]: DaffioDocsFooterComponent,
       },
       daffioNavLinks: [
-        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE]}`, title: 'Guides' },
-        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE]}`, title: 'Packages' },
+        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.GUIDE}`, title: 'Guides' },
+        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.PACKAGE}`, title: 'Packages' },
         DaffioDocsDesignNavMenuComponent,
-        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API]}`, title: 'API Reference' },
+        { url: `/${DAFFIO_DOCS_PATH}/${DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.API}`, title: 'API Reference' },
       ],
       daffioSidebars: {
         [DAFF_DOCS_NAV_SIDEBAR_REGISTRATION.id]: DAFF_DOCS_NAV_SIDEBAR_REGISTRATION,
@@ -41,15 +40,15 @@ export const daffioDocsRoutes = <Routes> [
     },
     children: [
       {
-        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.PACKAGE],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.PACKAGE,
         loadChildren: () => import('./packages/packages.routes').then(r => r.daffioDocsPackagesRoutes),
       },
       {
-        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.GUIDE,
         loadChildren: () => import('./guides/guides.routes').then(r => r.daffioDocsGuidesRoutes),
       },
       {
-        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.API],
+        path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.API,
         loadChildren: () => import('./api/api.routes').then(r => r.daffioDocsApiRoutes),
       },
       {
@@ -63,7 +62,7 @@ export const daffioDocsRoutes = <Routes> [
       {
         path: '',
         pathMatch: 'full',
-        redirectTo: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP[DaffDocKind.GUIDE],
+        redirectTo: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.GUIDE,
       },
     ],
   },

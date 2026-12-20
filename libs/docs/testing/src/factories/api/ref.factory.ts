@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { DaffDocsApiRef } from '@daffodil/docs';
+import { DaffDocsApiRef } from '@daffodil/docs-compiler/contract';
 
 /**
  * Mocked DaffDocsApiRef object.

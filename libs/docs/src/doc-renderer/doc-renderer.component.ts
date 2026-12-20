@@ -16,13 +16,13 @@ import { Router } from '@angular/router';
 import { DaffArticleComponent } from '@daffodil/design/article';
 
 import { DaffDocsExampleViewerComponent } from '../example-viewer/example-viewer.component';
+import { DaffDocsExampleViewerSource } from '../example-viewer/source.type';
 
 /**
  * A component that renders documentation content with embedded example viewers.
  * Accepts raw HTML content then scans for `example` elements, such as `<example name="button-types"></example>`,
  * and replaces each with a dynamically created {@link DaffDocsExampleViewerComponent}
  * that shows the example named by its `name` attribute.
- * `<daff-docs-example-viewer example="button-types"></daff-docs-example-viewer>` is also supported.
  */
 @Component({
   selector: `daff-docs-doc-renderer`,
@@ -39,6 +39,12 @@ export class DaffDocsDocRendererComponent {
    */
   contents = input<string>();
 
+  /**
+   * The sources of the examples that the `example` elements in the content show, by id.
+   * The doc embeds them, so a viewer needs no request of its own.
+   */
+  exampleSources = input<Record<string, DaffDocsExampleViewerSource>>();
+
   private viewContainerRef = inject(ViewContainerRef);
   private elementRef = inject(ElementRef);
   private environmentInjector = inject(EnvironmentInjector);
@@ -49,6 +55,7 @@ export class DaffDocsDocRendererComponent {
   constructor() {
     effect(() => {
       const contents = this.contents();
+      const exampleSources = this.exampleSources() ?? {};
       // if we track `this.content` then this will infinitely recurse
       untracked(() => {
         const content = this.content();
@@ -56,7 +63,7 @@ export class DaffDocsDocRendererComponent {
           content.nativeElement.innerHTML = contents;
         }
       });
-      this.renderExamples();
+      this.renderExamples(exampleSources);
       this.handleRelativeLinks();
     });
   }
@@ -90,20 +97,21 @@ export class DaffDocsDocRendererComponent {
   }
 
   /**
-   * Scans the rendered content for example placeholder elements and replaces
+   * Scans the rendered content for `example` elements and replaces
    * them with dynamically created example viewer components.
    */
-  private renderExamples() {
-    const examplePlaceholders: HTMLElement[] = Array.from(this.elementRef.nativeElement.querySelectorAll('example, daff-docs-example-viewer'));
+  private renderExamples(exampleSources: Record<string, DaffDocsExampleViewerSource>) {
+    const examplePlaceholders: HTMLElement[] = Array.from(this.elementRef.nativeElement.querySelectorAll('example'));
 
     for (const placeholder of examplePlaceholders) {
-      const contentExampleId = placeholder.getAttribute('name') ?? placeholder.getAttribute('example') ?? '';
+      const contentExampleId = placeholder.getAttribute('name') ?? '';
       const simple = placeholder.getAttribute('simple');
       const exampleRef = this.viewContainerRef.createComponent(DaffDocsExampleViewerComponent, {
         environmentInjector: this.environmentInjector,
         bindings: [
           inputBinding('example', () => contentExampleId),
           inputBinding('simple', () => simple !== null),
+          inputBinding('source', () => Object.hasOwn(exampleSources, contentExampleId) ? exampleSources[contentExampleId] : undefined),
         ],
       });
       placeholder.parentElement?.replaceChild(exampleRef.location.nativeElement, placeholder);

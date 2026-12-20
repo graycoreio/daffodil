@@ -8,7 +8,7 @@ import {
 import {
   DaffDocsApiClassProperty,
   DaffDocsApiTypeProperty,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioSafeHtmlPipe } from '../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../core/router/intercept-navigation.directive';

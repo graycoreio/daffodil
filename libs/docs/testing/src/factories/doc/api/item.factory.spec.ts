@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { DaffApiDoc } from '@daffodil/docs';
+import { DaffApiDoc } from '@daffodil/docs-compiler/contract';
 
 import { DaffApiDocFactory } from './item.factory';
 

@@ -4,15 +4,14 @@ import {
   ChangeDetectionStrategy,
   input,
   computed,
-  signal,
   effect,
 } from '@angular/core';
 
 import {
   DaffApiDoc,
-  DaffDocKind,
   DaffDocTableOfContents,
-} from '@daffodil/docs';
+  DaffDocType,
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-viewer.component';
 import { DaffioDocsDynamicContent } from '../../../dynamic-content/dynamic-content.type';
@@ -29,12 +28,11 @@ import { DaffioDocsApiDynamicContentFragmentService } from '../../dynamic-conten
   ],
 })
 export class DaffioDocsApiContentComponent implements DaffioDocsDynamicContent<DaffApiDoc> {
-  static readonly kind = DaffDocKind.API;
+  static readonly type = DaffDocType.API;
 
   doc = input<DaffApiDoc>();
   fragments = computed(() => this.fragmentsService.get(this.doc()));
-  fragmentTocs = computed(() => this.fragments().components.map(() => signal<DaffDocTableOfContents>([])));
-  toc = computed(() => this.fragmentTocs().reduce((acc, fragmentToc) => acc.concat(fragmentToc()), []));
+  toc = computed<DaffDocTableOfContents>(() => this.fragments().flatMap((fragment) => fragment.toc()));
 
   constructor(
     private fragmentsService: DaffioDocsApiDynamicContentFragmentService,

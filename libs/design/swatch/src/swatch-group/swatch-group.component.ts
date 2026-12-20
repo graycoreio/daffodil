@@ -16,21 +16,14 @@ import {
   NgControl,
 } from '@angular/forms';
 
-import {
-  DaffDisableableDirective,
-  DaffSizableDirective,
-  DaffSizeLargeType,
-  DaffSizeMediumType,
-  DaffSizeSmallType,
-} from '@daffodil/design';
+import { DaffDisableableDirective } from '@daffodil/design';
 
 import {
   DAFF_SWATCH_GROUP,
   DaffSwatchGroup,
 } from './swatch-group.token';
+import { DaffSwatchSizableDirective } from './swatch-sizable.directive';
 import { DaffSwatchComponent } from '../swatch/swatch.component';
-
-export type DaffSwatchSize = DaffSizeSmallType | DaffSizeMediumType | DaffSizeLargeType;
 
 export type DaffSwatchShape = 'round' | 'square';
 
@@ -53,7 +46,7 @@ export type DaffSwatchShape = 'round' | 'square';
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [
     {
-      directive: DaffSizableDirective,
+      directive: DaffSwatchSizableDirective,
       inputs: ['size'],
     },
     {
@@ -109,7 +102,7 @@ export class DaffSwatchGroupComponent<T = unknown> implements DaffSwatchGroup<T>
   constructor(
     private elementRef: ElementRef<HTMLElement>,
     private disabledDirective: DaffDisableableDirective,
-    sizable: DaffSizableDirective<DaffSwatchSize>,
+    sizable: DaffSwatchSizableDirective,
     /**
      * @docs-private
      */

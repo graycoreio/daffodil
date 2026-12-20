@@ -1,3 +1,3 @@
-export * from './design-example-file.factory';
-export * from './design-example.factory';
+export * from './example-viewer-source-file.factory';
+export * from './example-viewer-source.factory';
 export * from './example.factory';

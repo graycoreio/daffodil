@@ -25,7 +25,7 @@ import {
   DAFF_TREE_COMPONENTS,
   daffTransformTree,
 } from '@daffodil/design/tree';
-import { DaffDocsNavList } from '@daffodil/docs';
+import { DaffDocsNavList } from '@daffodil/docs-compiler/contract';
 
 const DEFAULT_ROUTER_LINK_ACTIVE_CONFIG: RouterLinkActive['routerLinkActiveOptions'] = {
   exact: true,

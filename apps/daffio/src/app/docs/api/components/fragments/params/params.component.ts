@@ -13,12 +13,21 @@ import { faCode } from '@fortawesome/free-solid-svg-icons';
 import {
   DaffDocsApiFunction,
   DaffDocTableOfContents,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioSafeHtmlPipe } from '../../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../../core/router/intercept-navigation.directive';
 import { DaffioDocsTocHeaderDirective } from '../../../../toc/header.directive';
-import { DaffioDocsApiDynamicContentFragment } from '../../../dynamic-content/fragment.type';
+import {
+  DaffioDocsApiFragment,
+  DaffioDocsApiFragmentDoc,
+} from '../../../dynamic-content/fragment.type';
+
+/**
+ * A doc that the parameters fragment draws: any API doc, with the parameters of a function when it is one.
+ * A helper, for example, can be a class or a function.
+ */
+export type DaffioDocsApiParamsFragmentDoc = DaffioDocsApiFragmentDoc & Partial<Pick<DaffDocsApiFunction, 'parameterDocs'>>;
 
 @Component({
   selector: 'daffio-docs-api-params-fragment',
@@ -32,9 +41,7 @@ import { DaffioDocsApiDynamicContentFragment } from '../../../dynamic-content/fr
     DaffioSafeHtmlPipe,
   ],
 })
-export class DaffioDocsApiParamsFragmentComponent implements DaffioDocsApiDynamicContentFragment<DaffDocsApiFunction> {
-  static readonly shouldRender = (doc: DaffDocsApiFunction) => doc.parameterDocs.length > 0;
-
+export class DaffioDocsApiParamsFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiParamsFragmentDoc> {
   readonly faCode = faCode;
 
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
@@ -43,9 +50,9 @@ export class DaffioDocsApiParamsFragmentComponent implements DaffioDocsApiDynami
     return toc;
   }, <DaffDocTableOfContents>[]));
 
-  doc = input<DaffDocsApiFunction>();
+  doc = input.required<DaffioDocsApiParamsFragmentDoc>();
   child = input(false);
-  toc = input<WritableSignal<DaffDocTableOfContents>>();
+  toc = input.required<WritableSignal<DaffDocTableOfContents>>();
 
   constructor() {
     effect(() => {

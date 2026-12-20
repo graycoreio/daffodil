@@ -23,12 +23,19 @@
         "^notIndex",
         "sharedGlobals",
         "docs",
+        "{workspaceRoot}/libs/**/package.json",
+        "{workspaceRoot}/tools/*/package.json",
         {
           "env": "NG_BUILD_ENV"
         }
       ],
       "outputs": [
-        "{workspaceRoot}/dist/apps/daffio"
+        "{workspaceRoot}/dist/apps/daffio",
+        "{workspaceRoot}/dist/docs-assets/docs",
+        "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
+        "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
+        "{workspaceRoot}/dist/docs-assets/og",
+        "{workspaceRoot}/dist/docs-assets/sassdoc"
       ],
       "dependsOn": [
         "^build",
@@ -39,6 +46,49 @@
           "target": "build"
         }
       ]
+    },
+    "docs": {
+      "executor": "@daffodil/docs:compile",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/docs.config.ts",
+        "{projectRoot}/docs/**/*",
+        "!{projectRoot}/docs/**/*.spec.ts",
+        {
+          "input": "production",
+          "projects": [
+            "@daffodil/docs-compiler"
+          ]
+        },
+        "sharedGlobals",
+        "docs",
+        "{workspaceRoot}/libs/**/package.json",
+        "{workspaceRoot}/tools/*/package.json",
+        "{workspaceRoot}/libs/branding/src/assets/daff-flower.svg"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/docs-assets/docs",
+        "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
+        "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
+        "{workspaceRoot}/dist/docs-assets/og",
+        "{workspaceRoot}/dist/docs-assets/sassdoc"
+      ],
+      "dependsOn": [
+        {
+          "projects": [
+            "@daffodil/docs"
+          ],
+          "target": "build"
+        }
+      ],
+      "options": {
+        "config": "apps/daffio/docs.config.ts"
+      },
+      "configurations": {
+        "watch": {
+          "watch": true
+        }
+      }
     },
     "test-docs": {
       "executor": "nx:run-commands",
@@ -72,8 +122,18 @@
       }
     },
     "build-app": {
-      "executor": "@angular/build:application",
+      "executor": "@daffodil/docs:application",
+      "dependsOn": [
+        {
+          "projects": [
+            "@daffodil/docs"
+          ],
+          "target": "build"
+        }
+      ],
       "options": {
+        "docsConfig": "apps/daffio/docs.config.ts",
+        "docsAssetsIgnore": ["docs/search-index/**"],
         "outputPath": "dist/apps/daffio",
         "index": "apps/daffio/src/index.html",
         "browser": "apps/daffio/src/main.ts",
@@ -99,11 +159,6 @@
             "glob": "**/*",
             "input": "libs/design-examples/assets/",
             "output": "/assets/design-examples/"
-          },
-          {
-            "glob": "!(search-index)/**/*",
-            "input": "dist/docs-assets",
-            "output": "/assets"
           }
         ],
         "styles": [
@@ -186,7 +241,15 @@
       "defaultConfiguration": "production"
     },
     "serve": {
-      "executor": "@angular/build:dev-server",
+      "executor": "@daffodil/docs:dev-server",
+      "dependsOn": [
+        {
+          "projects": [
+            "@daffodil/docs"
+          ],
+          "target": "build"
+        }
+      ],
       "options": {
         "allowedHosts": [
           ".githubpreview.dev"
@@ -226,7 +289,8 @@
         "^productionExcludingReadme"
       ],
       "dependsOn": [
-        "^build"
+        "^build",
+        "docs"
       ],
       "options": {
         "codeCoverage": true,

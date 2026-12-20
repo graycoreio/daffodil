@@ -9,10 +9,10 @@ import {
   DaffBreadcrumb,
   DaffDocsApiClass,
   DaffDocsApiClassProperty,
-  DaffDocsApiDecorator,
+  DaffDocsTsDecorator,
   DaffDocsApiType,
   DaffDocsApiTypeMethod,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiClassPropertyFactory } from './class-prop.factory';
 import { DaffDocsApiDecoratorFactory } from './decorator.factory';
@@ -30,7 +30,7 @@ export class MockDaffDocsApiClass extends MockDaffApiType<DaffDocsApiClassProper
 
   constructor(
     breadcrumbFactory: IDaffModelFactory<DaffBreadcrumb>,
-    decoratorFactory: IDaffModelFactory<DaffDocsApiDecorator>,
+    decoratorFactory: IDaffModelFactory<DaffDocsTsDecorator>,
     propFactory: IDaffModelFactory<DaffDocsApiClassProperty>,
     methodFactory: IDaffModelFactory<DaffDocsApiTypeMethod>,
   ) {

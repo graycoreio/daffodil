@@ -7,10 +7,8 @@ import {
 } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import {
-  DaffDocsColorPalette,
-  DaffDocsColorPalettesComponent,
-} from '@daffodil/docs';
+import { DaffDocsColorPalettesComponent } from '@daffodil/docs';
+import { DaffDocsColorPalette } from '@daffodil/docs-compiler/color-palettes/contract';
 
 import { DaffioColorPaletteService } from './service/palettes.service';
 

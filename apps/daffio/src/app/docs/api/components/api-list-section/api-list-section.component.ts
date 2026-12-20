@@ -9,12 +9,9 @@ import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faExclamation } from '@fortawesome/free-solid-svg-icons';
 
 import { DaffArticleEncapsulatedDirective } from '@daffodil/design';
-import {
-  DaffDocsApiRoleTagLabelPipe,
-  DaffApiNavDoc,
-} from '@daffodil/docs';
+import { DaffDocsApiRoleTagLabelPipe } from '@daffodil/docs';
+import { DaffApiNavDoc } from '@daffodil/docs-compiler/contract';
 
-import { DaffioDocsApiGroupByRolePipe } from './group-by-role.pipe';
 import { DaffioDocsApiItemLabelComponent } from '../api-item-label/api-item-label.component';
 
 @Component({
@@ -30,7 +27,6 @@ import { DaffioDocsApiItemLabelComponent } from '../api-item-label/api-item-labe
     DaffioDocsApiItemLabelComponent,
     FaIconComponent,
     DaffDocsApiRoleTagLabelPipe,
-    DaffioDocsApiGroupByRolePipe,
   ],
 })
 export class DaffioApiListSectionComponent {

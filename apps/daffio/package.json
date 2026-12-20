@@ -20,10 +20,8 @@
     "@daffodil/design-examples": "0.0.0-PLACEHOLDER",
     "@daffodil/docs": "0.0.0-PLACEHOLDER",
     "@daffodil/docs-compiler": "0.0.0-PLACEHOLDER",
-    "@daffodil/docs-utils": "0.0.0-PLACEHOLDER",
     "@daffodil/router": "0.0.0-PLACEHOLDER",
     "@daffodil/seo": "0.0.0-PLACEHOLDER",
-    "@daffodil/tools-dgeni": "0.0.0-PLACEHOLDER",
     "@daffodil/storefront": "0.0.0-PLACEHOLDER",
     "@daffodil/storefront-examples": "0.0.0-PLACEHOLDER",
     "@ngrx/component": "0.0.0-PLACEHOLDER"

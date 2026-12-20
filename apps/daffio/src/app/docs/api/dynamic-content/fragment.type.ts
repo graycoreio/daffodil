@@ -5,21 +5,88 @@ import {
 } from '@angular/core';
 
 import {
+  DaffApiDoc,
   DaffApiDocBase,
+  DaffApiDocPageField,
+  DaffDocsApiRole,
   DaffDocTableOfContents,
-} from '@daffodil/docs';
+  DaffEmbeddedApiDoc,
+} from '@daffodil/docs-compiler/contract';
 
-export interface DaffioDocsApiDynamicContentFragment<T extends DaffApiDocBase = DaffApiDocBase> {
-  readonly toc: InputSignal<WritableSignal<DaffDocTableOfContents>>;
+/**
+ * An API doc without the fields of its page.
+ * Fragments draw the docs of API pages and the docs that component pages embed, which have no page of their own.
+ */
+export type DaffioDocsApiFragmentDoc<T extends DaffApiDocBase = DaffApiDocBase> = Omit<T, DaffApiDocPageField>;
+
+/**
+ * A component that draws one section of the docs of an API symbol, such as its inputs or its parameters.
+ * Its template draws nothing when the doc has nothing for its section.
+ */
+export interface DaffioDocsApiFragment<T extends DaffioDocsApiFragmentDoc> {
+  /**
+   * The doc to draw.
+   */
+  readonly doc: InputSignal<T>;
+  /**
+   * Whether the doc is drawn inside the page of another doc, such as a component page, instead of on its own page.
+   */
   readonly child: InputSignal<boolean>;
-  // TODO: find a way to make this type contravariant so we can remove any
-  readonly doc: InputSignal<T | any>;
+  /**
+   * The table of contents of the section, which the fragment sets from its headers.
+   */
+  readonly toc: InputSignal<WritableSignal<DaffDocTableOfContents>>;
 }
 
-export interface DaffioDocsApiDynamicContentFragmentComponent<T extends DaffApiDocBase = DaffApiDocBase> extends Type<DaffioDocsApiDynamicContentFragment<T>> {
-  shouldRender: (doc: T) => boolean;
+/**
+ * The inputs of a fragment component.
+ */
+export interface DaffioDocsApiFragmentInputs {
+  doc: DaffioDocsApiFragmentDoc;
+  child: boolean;
+  toc: WritableSignal<DaffDocTableOfContents>;
 }
 
-export interface DaffioDocsApiDynamicContentFragments<T extends DaffApiDocBase = DaffApiDocBase> {
-  components: Array<DaffioDocsApiDynamicContentFragmentComponent<T>>;
+/**
+ * A fragment component and how to pass it a doc of type `T`.
+ *
+ * `T` only appears as a parameter, so a definition for a doc type also fits any narrower doc type.
+ * A fragment that draws any {@link DaffioDocsApiFragmentDoc} fits every role, and one that draws a directive only fits directives and components.
+ */
+export interface DaffioDocsApiFragmentDef<in T extends DaffioDocsApiFragmentDoc> {
+  readonly component: Type<unknown>;
+  readonly inputs: (doc: T, child: boolean, toc: WritableSignal<DaffDocTableOfContents>) => DaffioDocsApiFragmentInputs;
+}
+
+/**
+ * Defines a fragment from its component. The component's `doc` input decides which docs it fits.
+ */
+export const daffioDocsApiFragment = <T extends DaffioDocsApiFragmentDoc>(component: Type<DaffioDocsApiFragment<T>>): DaffioDocsApiFragmentDef<T> => ({
+  component,
+  inputs: (doc, child, toc) => ({ doc, child, toc }),
+});
+
+/**
+ * The API doc of a role, without the fields of its page.
+ */
+export type DaffioDocsApiRoleDoc<R extends DaffDocsApiRole> = DaffEmbeddedApiDoc<Extract<DaffApiDoc, { role: R }>>;
+
+/**
+ * The fragments that draw the docs of each role, in order.
+ * Every role is listed, and each role's fragments must fit that role's doc.
+ */
+export type DaffioDocsApiFragmentRegistry = {
+  readonly [R in DaffDocsApiRole]: ReadonlyArray<DaffioDocsApiFragmentDef<DaffioDocsApiRoleDoc<R>>>;
 };
+
+/**
+ * A fragment bound to the doc that it draws, ready for `ngComponentOutlet`.
+ */
+export interface DaffioDocsApiBoundFragment {
+  readonly component: Type<unknown>;
+  readonly inputs: DaffioDocsApiFragmentInputs;
+  /**
+   * The table of contents of the fragment's section.
+   */
+  readonly toc: WritableSignal<DaffDocTableOfContents>;
+}
