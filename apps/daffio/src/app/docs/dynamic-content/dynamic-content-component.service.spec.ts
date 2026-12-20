@@ -8,7 +8,7 @@ import { TestBed } from '@angular/core/testing';
 import {
   DaffDoc,
   DaffDocType,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsDynamicContentComponentService } from './dynamic-content-component.service';
 import { provideDaffioDocsDynamicContentComponents } from './dynamic-content-components.token';

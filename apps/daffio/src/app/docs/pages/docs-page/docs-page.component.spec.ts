@@ -15,8 +15,8 @@ import { provideMockStore } from '@ngrx/store/testing';
 import { cold } from 'jasmine-marbles';
 import { BehaviorSubject } from 'rxjs';
 
-import { DaffDoc } from '@daffodil/docs';
 import { DaffDocFactory } from '@daffodil/docs/testing';
+import { DaffDoc } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsPageComponent } from './docs-page.component';
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';

@@ -11,7 +11,7 @@ import { DAFF_ARTICLE_COMPONENTS } from '@daffodil/design/article';
 import {
   DaffApiPackageDoc,
   DaffDocType,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-viewer.component';
 import { DaffioDocsDynamicContent } from '../../../dynamic-content/dynamic-content.type';

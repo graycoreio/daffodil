@@ -19,12 +19,12 @@ import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { RouterTestingModule } from '@angular/router/testing';
 
 import { DaffTabsComponent } from '@daffodil/design/tabs';
+import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
 import {
   DaffDocsApiRole,
   DaffDocTableOfContents,
   DaffDocType,
-  DaffPackageGuideDoc,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsDesignComponentContentComponent } from './component-content.component';
 import { DaffioActiveHeaderService } from '../../../../core/dynamic-fragment/service';

@@ -8,7 +8,7 @@ import {
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCode } from '@fortawesome/free-solid-svg-icons';
 
-import { DaffDocsApiTypeMethod } from '@daffodil/docs';
+import { DaffDocsApiTypeMethod } from '@daffodil/docs-compiler/contract';
 
 import { DaffioSafeHtmlPipe } from '../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../core/router/intercept-navigation.directive';

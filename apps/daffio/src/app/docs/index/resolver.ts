@@ -1,6 +1,6 @@
 import { ResolveFn } from '@angular/router';
 
-import { DaffDocsNavList } from '@daffodil/docs';
+import { DaffDocsNavList } from '@daffodil/docs-compiler/contract';
 
 /**
  * A function that lazy loads a docs nav index.

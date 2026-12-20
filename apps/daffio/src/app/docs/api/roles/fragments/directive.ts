@@ -1,4 +1,4 @@
-import { DaffApiDirective } from '@daffodil/docs';
+import { DaffApiDirective } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsApiBaseFragmentComponent } from '../../components/fragments/base/base.component';
 import { DaffioDocsApiExamplesFragmentComponent } from '../../components/fragments/examples/examples.component';

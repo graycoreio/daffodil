@@ -13,7 +13,7 @@ import {
 } from 'rxjs';
 
 import { daffUriTruncateQueryFragment } from '@daffodil/core/routing';
-import { DaffPackageGuideDoc } from '@daffodil/docs';
+import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
 
 import { DaffioDocsService } from '../../services/docs.service';
 

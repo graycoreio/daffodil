@@ -16,10 +16,8 @@ import {
 } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
-import {
-  DaffDocType,
-  DaffPackageGuideDoc,
-} from '@daffodil/docs';
+import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
+import { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import { daffioDocsDesignComponentDocResolver } from './component-doc.resolver';
 import { DaffioDocsService } from '../../services/docs.service';

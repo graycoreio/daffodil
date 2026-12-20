@@ -1,4 +1,4 @@
-import { DaffDocsAngularComponentNavList } from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs-compiler/angular-components/contract';
 
 /**
  * Lists the components of a folder of a design nav index, for the cards of an overview page.

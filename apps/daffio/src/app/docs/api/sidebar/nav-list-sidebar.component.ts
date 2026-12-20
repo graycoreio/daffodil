@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 
 import { DaffTreeRenderMode } from '@daffodil/design/tree';
-import { DaffDocsApiNavList } from '@daffodil/docs';
+import { DaffDocsApiNavList } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsListComponent } from '../../components/docs-list/docs-list.component';
 import { useDaffioNavList } from '../../composables/nav-index';

@@ -1,4 +1,4 @@
-import { DaffDocsApiRole } from '@daffodil/docs';
+import { DaffDocsApiRole } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsApiDynamicContentFragmentService } from '../dynamic-content/fragment.service';
 import { DaffioDocsApiFragmentRegistry } from '../dynamic-content/fragment.type';

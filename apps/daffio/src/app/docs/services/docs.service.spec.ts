@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 
-import { DaffDoc } from '@daffodil/docs';
 import { DaffDocFactory } from '@daffodil/docs/testing';
+import { DaffDoc } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsService } from './docs.service';
 import {

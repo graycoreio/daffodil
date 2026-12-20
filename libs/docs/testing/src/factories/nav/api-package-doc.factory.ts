@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   DaffApiPackageDoc,
   DaffDocType,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffApiNavDocFactory } from './api-nav-doc.factory';
 import { DaffBreadcrumbFactory } from './breadcrumb.factory';
