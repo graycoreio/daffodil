@@ -18,6 +18,7 @@ export class DaffArticleCopyButtonService {
   /**
    * Finds all code blocks and adds copy buttons to them.
    * Skips code blocks with the `nocopy` attribute.
+   * Destroys the buttons of code blocks that are no longer in the host element, such as after the article's content is replaced.
    * @param hostElement - The host element to search for code blocks.
    * @param viewContainerRef - The view container to create the copy button components.
    */
@@ -25,6 +26,8 @@ export class DaffArticleCopyButtonService {
     hostElement: HTMLElement,
     viewContainerRef: ViewContainerRef,
   ): void {
+    this.removeDetachedButtons(hostElement);
+
     const codeBlocks = hostElement.querySelectorAll('pre');
     const encapsulatedElements = Array.from(hostElement.querySelectorAll('.daff-ae'));
 
@@ -62,6 +65,19 @@ export class DaffArticleCopyButtonService {
         buttonRef,
         preElement: pre,
       });
+    });
+  }
+
+  /**
+   * Destroys the buttons whose code blocks are no longer in the host element.
+   */
+  private removeDetachedButtons(hostElement: HTMLElement): void {
+    this.buttons = this.buttons.filter(({ buttonRef, preElement }) => {
+      if (hostElement.contains(preElement)) {
+        return true;
+      }
+      buttonRef.destroy();
+      return false;
     });
   }
 

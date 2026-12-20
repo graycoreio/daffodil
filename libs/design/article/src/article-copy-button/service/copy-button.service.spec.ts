@@ -125,6 +125,32 @@ describe('@daffodil/design/article | DaffArticleCopyButtonService', () => {
     });
   });
 
+  describe('when a code block is no longer in the host element', () => {
+    it('should destroy its button the next time it adds buttons', () => {
+      const buttonRefs = [];
+      mockViewContainerRef.createComponent.and.callFake(() => {
+        const buttonRef = {
+          setInput: jasmine.createSpy('setInput'),
+          location: {
+            nativeElement: document.createElement('daff-article-copy-button'),
+          },
+          destroy: jasmine.createSpy('destroy'),
+        };
+        buttonRefs.push(buttonRef);
+        return <any>buttonRef;
+      });
+
+      service.addCopyButtonsToCodeBlocks(hostElement, mockViewContainerRef);
+      hostElement.innerHTML = '<pre><code>const z = 3;</code></pre>';
+      service.addCopyButtonsToCodeBlocks(hostElement, mockViewContainerRef);
+
+      expect(buttonRefs.length).toBe(3);
+      expect(buttonRefs[0].destroy).toHaveBeenCalledWith();
+      expect(buttonRefs[1].destroy).toHaveBeenCalledWith();
+      expect(buttonRefs[2].destroy).not.toHaveBeenCalled();
+    });
+  });
+
   describe('cleanup', () => {
     it('should destroy all button references', () => {
       const mockButtonRef = {
