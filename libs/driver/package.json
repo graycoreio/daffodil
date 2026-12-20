@@ -27,9 +27,6 @@
     "rxjs": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER"
   },
-  "devDependencies": {
-    "@daffodil/core": "0.0.0-PLACEHOLDER"
-  },
   "exports": {
     "./magento/auto": {
       "driver-magento-2.4.7": {

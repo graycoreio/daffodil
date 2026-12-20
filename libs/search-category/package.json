@@ -31,12 +31,6 @@
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER"
   },
-  "devDependencies": {
-    "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "@daffodil/category": "0.0.0-PLACEHOLDER",
-    "@daffodil/search": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
-  },
   "exports": {
     "./driver/magento/auto": {
       "search-category-magento-2.4.7": {

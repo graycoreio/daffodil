@@ -27,9 +27,6 @@
     "tslib": "^2.3.0"
   },
   "sideEffects": false,
-  "devDependencies": {
-    "@daffodil/design": "0.0.0-PLACEHOLDER"
-  },
   "exports": {
     "./scss/theme": {
       "sass": "./scss/theme.scss"

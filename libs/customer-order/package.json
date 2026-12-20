@@ -26,12 +26,6 @@
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER"
   },
-  "devDependencies": {
-    "@daffodil/auth": "0.0.0-PLACEHOLDER",
-    "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "@daffodil/order": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
-  },
 	"exports": {
 		"./driver/magento/auto": {
 			"customer-order-magento-2.4.5": {
