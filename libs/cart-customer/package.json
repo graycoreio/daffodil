@@ -17,8 +17,6 @@
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@daffodil/auth": "0.0.0-PLACEHOLDER",
     "@daffodil/cart": "0.0.0-PLACEHOLDER",
-    "@ngrx/effects": "0.0.0-PLACEHOLDER",
-    "@ngrx/store": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER"
@@ -26,7 +24,9 @@
   "optionalDependencies": {
     "@apollo/client": "0.0.0-PLACEHOLDER",
     "apollo-angular": "0.0.0-PLACEHOLDER",
-    "graphql": "0.0.0-PLACEHOLDER"
+    "graphql": "0.0.0-PLACEHOLDER",
+    "@ngrx/effects": "0.0.0-PLACEHOLDER",
+    "@ngrx/store": "0.0.0-PLACEHOLDER"
   },
   "devDependencies": {
     "@daffodil/auth": "0.0.0-PLACEHOLDER",

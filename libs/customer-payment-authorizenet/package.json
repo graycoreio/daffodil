@@ -18,7 +18,6 @@
     "@daffodil/authorizenet": "0.0.0-PLACEHOLDER",
     "@daffodil/customer-payment": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "@ngrx/store": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@daffodil/payment": "0.0.0-PLACEHOLDER",
@@ -31,7 +30,8 @@
     "apollo-angular": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER",
-    "@daffodil/customer": "0.0.0-PLACEHOLDER"
+    "@daffodil/customer": "0.0.0-PLACEHOLDER",
+    "@ngrx/store": "0.0.0-PLACEHOLDER"
   },
   "devDependencies": {
     "@daffodil/core": "0.0.0-PLACEHOLDER",
