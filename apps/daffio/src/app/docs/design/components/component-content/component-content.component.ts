@@ -16,12 +16,10 @@ import {
   DaffTabsComponent,
 } from '@daffodil/design/tabs';
 import {
-  DaffDocsApiRole,
   DaffDocsApiRoleSectionLabelPipe,
-  daffDocsApiRoleSort,
   DaffDocsDocRendererComponent,
-  DaffDocKind,
   DaffDocTableOfContents,
+  DaffDocType,
   DaffPackageGuideDoc,
 } from '@daffodil/docs';
 
@@ -50,7 +48,7 @@ import { DaffioDocsTocService } from '../../../toc/toc.service';
   ],
 })
 export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDynamicContent<DaffPackageGuideDoc> {
-  static readonly kind = DaffDocKind.COMPONENT;
+  static readonly type = DaffDocType.COMPONENT;
 
   readonly USAGE_TAB_ID = 'usage-tab';
   readonly API_TAB_ID = 'api-tab';
@@ -59,15 +57,13 @@ export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDyna
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
 
   /**
-   * The roles of the component's API docs, in the order of {@link daffDocsApiRoleSort},
+   * The roles of the component's API docs, in the order that the docs compiler writes them,
    * each with the fragments that draw each of its docs.
    */
-  readonly apiSections = computed(() => daffDocsApiRoleSort(Object.values(DaffDocsApiRole))
-    .filter((role) => this.doc().api[role])
-    .map((role) => ({
-      role,
-      docs: this.doc().api[role].map((doc) => this.fragmentsService.get(doc, true)),
-    })));
+  readonly apiSections = computed(() => Object.entries(this.doc().api).map(([role, docs]) => ({
+    role,
+    docs: docs.map((doc) => this.fragmentsService.get(doc, true)),
+  })));
   readonly apiToc = computed<DaffDocTableOfContents>(() =>
     this.apiSections().flatMap((section, i) => [
       this.viewHeaders()[i].entry(),

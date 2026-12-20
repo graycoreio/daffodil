@@ -23,7 +23,7 @@ export class MockDaffDocsApiFunction extends MockDaffApiDocBase implements DaffD
   override docType: DaffDocsApiType.FUNCTION = DaffDocsApiType.FUNCTION;
   parameterDocs = this.paramFactory.createMany(faker.number.int(3));
   typeParameters = faker.lorem.words(3);
-  type = faker.lorem.word();
+  returnType = faker.lorem.word();
 
   constructor(
     breadcrumbFactory: IDaffModelFactory<DaffBreadcrumb>,

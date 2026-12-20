@@ -19,7 +19,10 @@ import {
 } from '@daffodil/docs';
 
 import { DaffioDocsTocHeaderDirective } from '../../../../toc/header.directive';
-import { DaffioDocsApiFragment } from '../../../dynamic-content/fragment.type';
+import {
+  DaffioDocsApiFragment,
+  DaffioDocsApiFragmentDoc,
+} from '../../../dynamic-content/fragment.type';
 import { DaffioDocsApiPropertyBlockComponent } from '../../property-block/property-block.component';
 
 @Component({
@@ -33,7 +36,7 @@ import { DaffioDocsApiPropertyBlockComponent } from '../../property-block/proper
     DaffioDocsTocHeaderDirective,
   ],
 })
-export class DaffioDocsApiOutputsFragmentComponent implements DaffioDocsApiFragment<DaffApiDirective> {
+export class DaffioDocsApiOutputsFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc<DaffApiDirective>> {
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
   private readonly _toc = computed(() => this.viewHeaders().reduce((toc, directive) => {
     toc.push(directive.entry());
@@ -43,7 +46,7 @@ export class DaffioDocsApiOutputsFragmentComponent implements DaffioDocsApiFragm
   readonly faChevronRight = faChevronRight;
   readonly faChevronLeft = faChevronLeft;
 
-  doc = input.required<DaffApiDirective>();
+  doc = input.required<DaffioDocsApiFragmentDoc<DaffApiDirective>>();
   child = input(false);
   toc = input.required<WritableSignal<DaffDocTableOfContents>>();
 

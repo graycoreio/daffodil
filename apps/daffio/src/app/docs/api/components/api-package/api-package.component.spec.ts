@@ -14,8 +14,8 @@ import { RouterTestingModule } from '@angular/router/testing';
 import {
   DaffApiNavPackageDoc,
   DaffApiPackageDoc,
-  DaffDocKind,
   DaffDocsGenericNavList,
+  DaffDocType,
 } from '@daffodil/docs';
 
 import { DaffioApiPackageComponent } from './api-package.component';
@@ -59,13 +59,13 @@ describe('DaffioApiPackageComponent', () => {
     wrapper = fixture.componentInstance;
     wrapper.apiListValue = {
       id: 'Root',
+      type: DaffDocType.API_PACKAGE,
       path: 'path',
       docType: 'package',
-      sourcePath: 'sourcePath',
       title: 'title',
       description: 'description',
       breadcrumbs: [],
-      kind: DaffDocKind.API,
+      sourcePath: '/libs/root/src/index.ts',
       children: [
         {
           id: 'name1Component',

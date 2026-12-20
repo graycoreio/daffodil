@@ -10,14 +10,16 @@ import {
 
 import {
   DaffDocsApiRoleTagLabelPipe,
-  DaffApiDocBase,
   DaffDocTableOfContents,
 } from '@daffodil/docs';
 
 import { DaffioSafeHtmlPipe } from '../../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../../core/router/intercept-navigation.directive';
 import { DaffioDocsTocHeaderDirective } from '../../../../toc/header.directive';
-import { DaffioDocsApiFragment } from '../../../dynamic-content/fragment.type';
+import {
+  DaffioDocsApiFragment,
+  DaffioDocsApiFragmentDoc,
+} from '../../../dynamic-content/fragment.type';
 import { DaffioDocsApiItemLabelComponent } from '../../api-item-label/api-item-label.component';
 
 @Component({
@@ -33,14 +35,14 @@ import { DaffioDocsApiItemLabelComponent } from '../../api-item-label/api-item-l
     DaffioDocsTocHeaderDirective,
   ],
 })
-export class DaffioDocsApiBaseFragmentComponent implements DaffioDocsApiFragment<DaffApiDocBase> {
+export class DaffioDocsApiBaseFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc> {
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
   private readonly _toc = computed(() => this.viewHeaders().reduce((toc, directive) => {
     toc.push(directive.entry());
     return toc;
   }, <DaffDocTableOfContents>[]));
 
-  doc = input.required<DaffApiDocBase>();
+  doc = input.required<DaffioDocsApiFragmentDoc>();
   child = input(false);
   toc = input.required<WritableSignal<DaffDocTableOfContents>>();
 

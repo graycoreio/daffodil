@@ -3,16 +3,13 @@ import {
   PipeTransform,
 } from '@angular/core';
 
-import {
-  DaffDocsApiRole,
-  daffDocsApiRoleGetSectionLabel,
-} from '@daffodil/docs-utils';
+import { daffDocsApiRoleGetSectionLabel } from './labels';
 
 @Pipe({
   name: 'daffDocsApiRoleSectionLabel',
 })
 export class DaffDocsApiRoleSectionLabelPipe implements PipeTransform {
-  transform(role: DaffDocsApiRole) {
+  transform(role: string | undefined) {
     return daffDocsApiRoleGetSectionLabel(role);
   }
 }

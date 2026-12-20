@@ -8,9 +8,6 @@ export * from './api/role/public_api';
 export * from './example/public_api';
 export * from './example-viewer/public_api';
 
-export * from '@daffodil/docs-utils';
+export * from '@daffodil/docs-compiler/contract';
+export * from '@daffodil/docs-compiler/angular-components/contract';
 export * from '@daffodil/docs-compiler/color-palettes/contract';
-export {
-  DaffAngularComponentNavDoc,
-  DaffDocsAngularComponentNavList,
-} from '@daffodil/docs-compiler/angular-components/contract';

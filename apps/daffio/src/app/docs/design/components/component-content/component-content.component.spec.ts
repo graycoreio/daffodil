@@ -20,10 +20,9 @@ import { RouterTestingModule } from '@angular/router/testing';
 
 import { DaffTabsComponent } from '@daffodil/design/tabs';
 import {
-  DaffApiDocBase,
-  DaffDocKind,
   DaffDocsApiRole,
   DaffDocTableOfContents,
+  DaffDocType,
   DaffPackageGuideDoc,
 } from '@daffodil/docs';
 
@@ -33,6 +32,7 @@ import { DaffioDocsApiDynamicContentFragmentService } from '../../../api/dynamic
 import {
   daffioDocsApiFragment,
   DaffioDocsApiFragment,
+  DaffioDocsApiFragmentDoc,
 } from '../../../api/dynamic-content/fragment.type';
 import { provideDaffioDocsApiFragments } from '../../../api/dynamic-content/fragments.token';
 import { DAFFIO_DOCS_API_FRAGMENT_REGISTRY } from '../../../api/roles/api-roles.provider';
@@ -42,10 +42,10 @@ import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-vie
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-class TestFragmentComponent implements DaffioDocsApiFragment<DaffApiDocBase> {
+class TestFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc> {
   toc = input.required<WritableSignal<DaffDocTableOfContents>>();
   child = input(false);
-  doc = input.required<DaffApiDocBase>();
+  doc = input.required<DaffioDocsApiFragmentDoc>();
 }
 
 @Component({
@@ -100,7 +100,6 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
       path: 'path',
       sourcePath: 'sourcePath',
       package: 'package',
-      symbols: [],
       tableOfContents: [{
         content: 'toc',
         lvl: 2,
@@ -115,7 +114,7 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
       contents: '<div id="contents">contents</div>',
       longDescription: '<div id="longDescription">longDescription</div>',
       breadcrumbs: [],
-      kind: DaffDocKind.COMPONENT,
+      type: DaffDocType.COMPONENT,
     };
     fixture.detectChanges();
 

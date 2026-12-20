@@ -7,7 +7,7 @@ import {
   IDaffModelFactory,
 } from '@daffodil/core/testing';
 import {
-  DaffDocsApiDecorator,
+  DaffDocsTsDecorator,
   DaffDocsApiTypeProperty,
 } from '@daffodil/docs';
 
@@ -33,7 +33,7 @@ export class MockDaffDocsApiTypeProperty implements DaffDocsApiTypeProperty {
   decorators = this.decoratorFactory.createMany(faker.number.int(3));
 
   constructor(
-    protected decoratorFactory: IDaffModelFactory<DaffDocsApiDecorator>,
+    protected decoratorFactory: IDaffModelFactory<DaffDocsTsDecorator>,
   ) {}
 }
 

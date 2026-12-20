@@ -5,21 +5,17 @@ import {
 } from '@angular/core';
 import {
   ComponentFixture,
-  fakeAsync,
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { BehaviorSubject } from 'rxjs';
 
-import { DaffDocsDesignExampleFactory } from '@daffodil/docs/testing';
-import { DaffDocsDesignExample } from '@daffodil/docs-utils';
+import { DaffDocsExampleViewerSourceFactory } from '@daffodil/docs/testing';
 
 import { DAFF_DOCS_EXAMPLES_CONTENT_COMPONENT_MAP } from './component-map';
 import { DaffDocsExampleViewerPreviewComponent } from './example-viewer-preview/example-viewer-preview.component';
 import { DaffDocsExampleViewerComponent } from './example-viewer.component';
-import { DAFF_DOCS_EXAMPLE_SERVICE } from './service/example-docs.service';
-import { DaffDocsExampleServiceInterface } from './service/example-docs.service.interface';
+import { DaffDocsExampleViewerSource } from './source.type';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
@@ -31,19 +27,13 @@ describe('@daffodil/docs | DaffDocsExampleViewerComponent', () => {
   let component: DaffDocsExampleViewerComponent;
   let fixture: ComponentFixture<DaffDocsExampleViewerComponent>;
   let mockComponentMap: Map<string, () => Promise<any>>;
-  let getSpy: BehaviorSubject<any>;
-  let mockExampleService: jasmine.SpyObj<DaffDocsExampleServiceInterface>;
-  let sourceFileFactory: DaffDocsDesignExampleFactory;
-  let sourceFile: DaffDocsDesignExample;
+  let sourceFileFactory: DaffDocsExampleViewerSourceFactory;
+  let sourceFile: DaffDocsExampleViewerSource;
 
   beforeEach(waitForAsync(() => {
     mockComponentMap = new Map([
       ['test-example', () => Promise.resolve(MockExampleComponent)],
     ]);
-    getSpy = new BehaviorSubject(undefined);
-    mockExampleService = jasmine.createSpyObj<DaffDocsExampleServiceInterface>('DaffDocsExampleService', {
-      get: getSpy,
-    });
 
     TestBed.configureTestingModule({
       imports: [
@@ -53,10 +43,6 @@ describe('@daffodil/docs | DaffDocsExampleViewerComponent', () => {
         {
           provide: DAFF_DOCS_EXAMPLES_CONTENT_COMPONENT_MAP,
           useValue: mockComponentMap,
-        },
-        {
-          provide: DAFF_DOCS_EXAMPLE_SERVICE,
-          useValue: mockExampleService,
         },
       ],
     })
@@ -75,7 +61,7 @@ describe('@daffodil/docs | DaffDocsExampleViewerComponent', () => {
 
   beforeEach(async () => {
     const appRef = TestBed.inject(ApplicationRef);
-    sourceFileFactory = TestBed.inject(DaffDocsDesignExampleFactory);
+    sourceFileFactory = TestBed.inject(DaffDocsExampleViewerSourceFactory);
 
     sourceFile = sourceFileFactory.create();
     fixture = TestBed.createComponent(DaffDocsExampleViewerComponent);
@@ -90,17 +76,18 @@ describe('@daffodil/docs | DaffDocsExampleViewerComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should not render daff-docs-example-viewer-preview when the example has not loaded', () => {
+  it('should not render daff-docs-example-viewer-code without the source files', () => {
     expect(fixture.debugElement.query(By.css('daff-docs-example-viewer-code'))).toBeFalsy();
   });
 
-  it('should render daff-docs-example-viewer-preview when the example and source files have loaded', fakeAsync(() => {
-    getSpy.next(sourceFile);
+  it('should render the preview and the source files when it has them', () => {
+    fixture.componentRef.setInput('source', sourceFile);
     fixture.detectChanges();
     const preview: DaffDocsExampleViewerPreviewComponent = fixture.debugElement.query(By.directive(DaffDocsExampleViewerPreviewComponent)).componentInstance;
     expect(preview).toBeTruthy();
     expect(preview.exampleComponent()).toEqual(MockExampleComponent);
-  }));
+    expect(fixture.debugElement.query(By.css('daff-docs-example-viewer-code'))).toBeTruthy();
+  });
 
   it('should not render the preview when the example does not exist', () => {
     fixture.componentRef.setInput('example', 'i-dont-exist');
@@ -114,6 +101,8 @@ describe('@daffodil/docs | DaffDocsExampleViewerComponent', () => {
     });
 
     it('should not render daff-docs-example-viewer-code', () => {
+      fixture.componentRef.setInput('source', sourceFile);
+      fixture.detectChanges();
       expect(fixture.debugElement.query(By.css('daff-docs-example-viewer-code'))).toBeFalsy();
     });
 

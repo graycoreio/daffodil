@@ -41,10 +41,32 @@ describe('DaffioDocsService', () => {
   it('should be able to retrieve a doc', (done) => {
     fetchAssetServiceSpy.fetch.and.returnValue(of(doc));
 
-    service.get('docs/my/path').subscribe((apiDoc) => {
+    service.get('/docs/my/path').subscribe((apiDoc) => {
       expect(apiDoc).toEqual(doc);
-      expect(fetchAssetServiceSpy.fetch).toHaveBeenCalledWith('/assets/docs/my/path.json', 'my/path');
+      expect(fetchAssetServiceSpy.fetch).toHaveBeenCalledWith('/assets/docs/my/path.json', '/docs/my/path');
       done();
     });
+  });
+
+  it('should fetch an API doc from its case-safe file', (done) => {
+    fetchAssetServiceSpy.fetch.and.returnValue(of(doc));
+
+    service.get('/docs/api/cart/DaffCart').subscribe(() => {
+      expect(fetchAssetServiceSpy.fetch).toHaveBeenCalledWith('/assets/docs/api/cart/d_affc_art.json', '/docs/api/cart/DaffCart');
+      done();
+    });
+  });
+
+  it('should fetch a page outside /docs from the file at its path', (done) => {
+    fetchAssetServiceSpy.fetch.and.returnValue(of(doc));
+
+    service.get('/handbook/intro').subscribe(() => {
+      expect(fetchAssetServiceSpy.fetch).toHaveBeenCalledWith('/assets/handbook/intro.json', '/handbook/intro');
+      done();
+    });
+  });
+
+  it('should refuse a path that leaves the docs assets folder', () => {
+    expect(() => service.get('/docs/../../other')).toThrowError();
   });
 });

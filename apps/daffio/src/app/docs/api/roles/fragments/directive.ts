@@ -9,9 +9,10 @@ import { DaffioDocsApiPropsFragmentComponent } from '../../components/fragments/
 import {
   daffioDocsApiFragment,
   DaffioDocsApiFragmentDef,
+  DaffioDocsApiFragmentDoc,
 } from '../../dynamic-content/fragment.type';
 
-export const DAFFIO_DOCS_API_DIRECTIVE_FRAGMENTS: ReadonlyArray<DaffioDocsApiFragmentDef<DaffApiDirective>> = [
+export const DAFFIO_DOCS_API_DIRECTIVE_FRAGMENTS: ReadonlyArray<DaffioDocsApiFragmentDef<DaffioDocsApiFragmentDoc<DaffApiDirective>>> = [
   daffioDocsApiFragment(DaffioDocsApiBaseFragmentComponent),
   daffioDocsApiFragment(DaffioDocsApiInputsFragmentComponent),
   daffioDocsApiFragment(DaffioDocsApiOutputsFragmentComponent),
