@@ -13,7 +13,7 @@ import {
 } from '@daffodil/docs';
 
 import { DaffioDocsService } from './docs.service';
-import { DAFFIO_DOCS_DESIGN_SECTION } from '../design/services/index.service';
+import { DAFFIO_DOCS_DESIGN_SECTION } from '../design/section.token';
 
 @Injectable()
 export class DaffioDocsExampleService implements DaffDocsExampleServiceInterface {
