@@ -12,7 +12,11 @@
     "url": "https://github.com/graycoreio/daffodil/issues"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
-  "optionalDependencies": {
+  "peerDependencies": {
+    "@angular/common": "0.0.0-PLACEHOLDER",
+    "@angular/core": "0.0.0-PLACEHOLDER",
+    "rxjs": "0.0.0-PLACEHOLDER",
+    "@daffodil/core": "0.0.0-PLACEHOLDER",
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER",
     "@angular/platform-browser": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER",
@@ -21,11 +25,34 @@
     "graphql": "0.0.0-PLACEHOLDER",
     "apollo-angular": "0.0.0-PLACEHOLDER"
   },
-  "peerDependencies": {
-    "@angular/common": "0.0.0-PLACEHOLDER",
-    "@angular/core": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER",
-    "@daffodil/core": "0.0.0-PLACEHOLDER"
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "@angular/platform-browser": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "@apollo/client": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    }
   },
   "exports": {
     "./magento/auto": {

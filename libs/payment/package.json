@@ -17,12 +17,39 @@
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
-    "@daffodil/geography": "0.0.0-PLACEHOLDER"
-  },
-  "optionalDependencies": {
+    "@daffodil/geography": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@daffodil/core": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "@daffodil/geography": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    }
   }
 }

@@ -24,16 +24,35 @@
     "mermaid": "0.0.0-PLACEHOLDER",
     "modern-normalize": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
-    "@angular/platform-browser": "0.0.0-PLACEHOLDER"
-  },
-  "peerDependenciesMeta": {
-    "mermaid": {
-      "optional": true
-    }
-  },
-  "optionalDependencies": {
+    "@angular/platform-browser": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "@angular/animations": {
+      "optional": true
+    },
+    "@angular/forms": {
+      "optional": true
+    },
+    "@fortawesome/angular-fontawesome": {
+      "optional": true
+    },
+    "@fortawesome/free-solid-svg-icons": {
+      "optional": true
+    },
+    "mermaid": {
+      "optional": true
+    },
+    "@angular/platform-browser": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
   },
   "exports": {
     "./scss/global": {

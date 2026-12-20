@@ -18,15 +18,51 @@
     "@daffodil/auth": "0.0.0-PLACEHOLDER",
     "@daffodil/cart": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
-    "@daffodil/core": "0.0.0-PLACEHOLDER"
-  },
-  "optionalDependencies": {
+    "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@apollo/client": "0.0.0-PLACEHOLDER",
     "apollo-angular": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER",
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@daffodil/auth": {
+      "optional": true
+    },
+    "@daffodil/cart": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "@daffodil/core": {
+      "optional": true
+    },
+    "@apollo/client": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    }
   },
   "exports": {
     "./driver/magento/auto": {

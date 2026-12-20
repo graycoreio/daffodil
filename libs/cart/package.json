@@ -19,9 +19,7 @@
     "@daffodil/product": "0.0.0-PLACEHOLDER",
     "@daffodil/geography": "0.0.0-PLACEHOLDER",
     "@daffodil/payment": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
-  },
-  "optionalDependencies": {
+    "rxjs": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER",
     "apollo-angular": "0.0.0-PLACEHOLDER",
@@ -32,6 +30,44 @@
     "@ngrx/entity": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@daffodil/payment": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@apollo/client": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
   },
   "exports": {
     "./driver/magento/auto": {

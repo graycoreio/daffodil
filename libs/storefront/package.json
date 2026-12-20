@@ -23,6 +23,35 @@
     "rxjs": "0.0.0-PLACEHOLDER",
     "swiper": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@daffodil/design": {
+      "optional": true
+    },
+    "@angular/cdk": {
+      "optional": true
+    },
+    "@angular/forms": {
+      "optional": true
+    },
+    "@fortawesome/angular-fontawesome": {
+      "optional": true
+    },
+    "@fortawesome/free-solid-svg-icons": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "swiper": {
+      "optional": true
+    }
+  },
   "dependencies": {
     "tslib": "^2.3.0"
   },

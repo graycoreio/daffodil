@@ -15,9 +15,7 @@
   "peerDependencies": {
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@angular/common": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
-  },
-  "optionalDependencies": {
+    "rxjs": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER",
     "@apollo/client": "0.0.0-PLACEHOLDER",
@@ -26,6 +24,32 @@
     "apollo-angular": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "enforce-unique": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "graphql": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    },
+    "@apollo/client": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "enforce-unique": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@daffodil/jasmine": "0.0.0-PLACEHOLDER"

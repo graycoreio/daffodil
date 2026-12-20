@@ -17,12 +17,27 @@
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
-  },
-  "optionalDependencies": {
+    "rxjs": "0.0.0-PLACEHOLDER",
     "apollo-angular": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    }
   },
 	"exports": {
 		"./driver/magento/auto": {

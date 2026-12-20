@@ -16,12 +16,30 @@
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@angular/platform-browser": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
-  },
-  "optionalDependencies": {
+    "rxjs": "0.0.0-PLACEHOLDER",
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@ngrx/router-store": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@daffodil/core": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@ngrx/router-store": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
   }
 }

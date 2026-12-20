@@ -18,13 +18,43 @@
     "@daffodil/auth": "0.0.0-PLACEHOLDER",
     "@daffodil/order": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
-  },
-  "optionalDependencies": {
+    "rxjs": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "apollo-angular": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@angular/common": {
+      "optional": true
+    },
+    "@angular/core": {
+      "optional": true
+    },
+    "@daffodil/auth": {
+      "optional": true
+    },
+    "@daffodil/order": {
+      "optional": true
+    },
+    "@daffodil/core": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    }
   },
 	"exports": {
 		"./driver/magento/auto": {
