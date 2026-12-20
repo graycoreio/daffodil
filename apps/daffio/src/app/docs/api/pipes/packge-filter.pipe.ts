@@ -3,7 +3,7 @@ import {
   PipeTransform,
 } from '@angular/core';
 
-import { DaffApiDoc } from '@daffodil/docs';
+import { DaffApiDoc } from '@daffodil/docs-compiler/contract';
 
 /**
  * Filters packages from a list of API docs.

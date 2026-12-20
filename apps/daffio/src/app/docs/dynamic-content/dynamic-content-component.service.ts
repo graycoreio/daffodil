@@ -8,7 +8,7 @@ import { daffArrayToDict } from '@daffodil/core';
 import {
   DaffDoc,
   DaffDocType,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import {
   DAFFIO_DOCS_DYNAMIC_CONTENT_COMPONENTS,

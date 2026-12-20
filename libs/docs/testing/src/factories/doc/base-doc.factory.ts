@@ -10,7 +10,7 @@ import {
   DaffBaseDoc,
   DaffBreadcrumb,
   DaffDocType,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffBreadcrumbFactory } from '../nav/breadcrumb.factory';
 

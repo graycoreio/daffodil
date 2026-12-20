@@ -8,10 +8,8 @@ import {
   effect,
 } from '@angular/core';
 
-import {
-  DaffDocsApiRoleTagLabelPipe,
-  DaffDocTableOfContents,
-} from '@daffodil/docs';
+import { DaffDocsApiRoleTagLabelPipe } from '@daffodil/docs';
+import { DaffDocTableOfContents } from '@daffodil/docs-compiler/contract';
 
 import { DaffioSafeHtmlPipe } from '../../../../../core/html-sanitizer/safe.pipe';
 import { DaffioInterceptNavigationDirective } from '../../../../../core/router/intercept-navigation.directive';

@@ -9,7 +9,7 @@ import {
 import {
   DaffDocsTsDecorator,
   DaffDocsApiTypeProperty,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiDecoratorFactory } from '../decorator.factory';
 

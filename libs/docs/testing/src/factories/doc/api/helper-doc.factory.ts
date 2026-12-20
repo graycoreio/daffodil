@@ -6,7 +6,7 @@ import {
   DaffApiHelperDoc,
   DaffDocsApiRole,
   DaffDocsApiType,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffDocsApiClassFactory } from './class.factory';
 import { DaffDocsApiFunctionFactory } from './function.factory';

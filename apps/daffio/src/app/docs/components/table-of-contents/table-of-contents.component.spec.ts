@@ -6,8 +6,8 @@ import {
 import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { DaffDoc } from '@daffodil/docs';
 import { DaffDocFactory } from '@daffodil/docs/testing';
+import { DaffDoc } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsTableOfContentsComponent } from './table-of-contents.component';
 import { DaffioActiveHeaderService } from '../../../core/dynamic-fragment/service';

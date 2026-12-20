@@ -7,7 +7,7 @@ import {
   DaffDocsApiRole,
   DaffDocsApiType,
   DaffDocType,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffBreadcrumbFactory } from '../../nav/public_api';
 import { MockBaseDoc } from '../base-doc.factory';

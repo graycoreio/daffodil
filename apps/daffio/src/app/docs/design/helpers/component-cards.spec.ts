@@ -1,4 +1,4 @@
-import { DaffDocsAngularComponentNavList } from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs-compiler/angular-components/contract';
 
 import { daffioDocsComponentCards } from './component-cards';
 

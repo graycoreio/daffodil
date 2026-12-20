@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
-import { DaffDocsAngularComponentNavList } from '@daffodil/docs';
+import { DaffDocsAngularComponentNavList } from '@daffodil/docs-compiler/angular-components/contract';
 
 import { provideDaffioStorefrontExamplesContent } from './examples/content.provider';
 import { DaffioDocsStorefrontOverviewPageComponent } from './pages/overview/overview.component';

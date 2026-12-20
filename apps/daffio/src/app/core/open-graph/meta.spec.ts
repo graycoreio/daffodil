@@ -1,4 +1,4 @@
-import { DaffDocType } from '@daffodil/docs';
+import { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import {
   daffioGetOgImageMeta,

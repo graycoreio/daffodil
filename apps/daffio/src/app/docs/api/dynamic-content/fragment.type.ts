@@ -11,7 +11,7 @@ import {
   DaffDocsApiRole,
   DaffDocTableOfContents,
   DaffEmbeddedApiDoc,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 /**
  * An API doc without the fields of its page.

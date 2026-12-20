@@ -10,7 +10,7 @@ import {
 import { By } from '@angular/platform-browser';
 import { RouterTestingModule } from '@angular/router/testing';
 
-import { DaffApiNavDoc } from '@daffodil/docs';
+import { DaffApiNavDoc } from '@daffodil/docs-compiler/contract';
 
 import { DaffioApiListSectionComponent } from './api-list-section.component';
 

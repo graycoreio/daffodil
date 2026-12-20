@@ -1,7 +1,7 @@
 import {
   DAFF_DOCS_OG_IMAGE_DEFAULT_PATH,
   DaffBaseDoc,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 import { DaffSeoMetaDefinition } from '@daffodil/seo';
 
 /**

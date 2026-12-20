@@ -6,7 +6,7 @@ import {
   DaffApiConstantDoc,
   DaffDocsApiRole,
   DaffApiConstant,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { MockDaffApiDocBase } from './base.factory';
 import { DaffBreadcrumbFactory } from '../../nav/public_api';

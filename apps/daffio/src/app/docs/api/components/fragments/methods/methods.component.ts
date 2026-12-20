@@ -11,7 +11,7 @@ import {
 import {
   DaffApiType,
   DaffDocTableOfContents,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsTocHeaderDirective } from '../../../../toc/header.directive';
 import {

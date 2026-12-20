@@ -8,7 +8,7 @@ import {
   DaffEmbeddedApiDoc,
   DaffDocsApiRole,
   DaffDocTableOfContents,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import {
   DaffioDocsApiBoundFragment,

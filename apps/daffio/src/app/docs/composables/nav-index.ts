@@ -5,7 +5,7 @@ import {
   Observable,
 } from 'rxjs';
 
-import { DaffDocsNavList } from '@daffodil/docs';
+import { DaffDocsNavList } from '@daffodil/docs-compiler/contract';
 import { DaffRouterDataService } from '@daffodil/router';
 
 export const useDaffioNavList = <T extends DaffDocsNavList = DaffDocsNavList>() => {

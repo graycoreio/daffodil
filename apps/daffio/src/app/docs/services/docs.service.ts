@@ -8,7 +8,7 @@ import {
   DaffBaseDoc,
   DaffDoc,
   daffDocsGetAssetPath,
-} from '@daffodil/docs';
+} from '@daffodil/docs-compiler/contract';
 
 import { DAFFIO_DOCS_PATH_TOKEN } from './docs-path.token';
 import { DaffioDocsServiceInterface } from './docs-service.interface';
