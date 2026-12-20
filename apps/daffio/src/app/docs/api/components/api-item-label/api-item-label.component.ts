@@ -7,7 +7,10 @@ import {
 
 import { DaffDocsApiRole } from '@daffodil/docs-compiler/contract';
 
-export type DaffioDocsApiItemLabelType = `${DaffDocsApiRole}` | 'package' | 'deprecated';
+/**
+ * The kind of label. The known kinds are styled; a role that the builder of a source added is also accepted.
+ */
+export type DaffioDocsApiItemLabelType = `${DaffDocsApiRole}` | 'package' | 'deprecated' | (string & {});
 
 @Component({
   selector: 'daffio-docs-api-item-label',

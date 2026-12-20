@@ -40,8 +40,9 @@ export interface DaffioDocsApiFragment<T extends DaffioDocsApiFragmentDoc> {
 
 /**
  * The inputs of a fragment component.
+ * It extends `Record<string, unknown>` so that it fits `ngComponentOutletInputs`.
  */
-export interface DaffioDocsApiFragmentInputs {
+export interface DaffioDocsApiFragmentInputs extends Record<string, unknown> {
   doc: DaffioDocsApiFragmentDoc;
   child: boolean;
   toc: WritableSignal<DaffDocTableOfContents>;
