@@ -34,7 +34,8 @@
         "{workspaceRoot}/dist/docs-assets/docs",
         "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
         "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
-        "{workspaceRoot}/dist/docs-assets/og"
+        "{workspaceRoot}/dist/docs-assets/og",
+        "{workspaceRoot}/dist/docs-assets/sassdoc"
       ],
       "dependsOn": [
         "^build",
@@ -69,7 +70,8 @@
         "{workspaceRoot}/dist/docs-assets/docs",
         "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
         "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
-        "{workspaceRoot}/dist/docs-assets/og"
+        "{workspaceRoot}/dist/docs-assets/og",
+        "{workspaceRoot}/dist/docs-assets/sassdoc"
       ],
       "dependsOn": [
         {
