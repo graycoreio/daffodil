@@ -170,6 +170,9 @@
     },
     "test": {
       "executor": "@angular/build:karma",
+      "dependsOn": [
+        "^build"
+      ],
       "options": {
         "codeCoverage": true,
         "polyfills": [

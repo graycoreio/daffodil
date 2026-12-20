@@ -226,7 +226,7 @@
         "^productionExcludingReadme"
       ],
       "dependsOn": [
-        "build"
+        "^build"
       ],
       "options": {
         "codeCoverage": true,
