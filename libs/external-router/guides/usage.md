@@ -5,18 +5,13 @@ This guide walks you through setting up `@daffodil/external-router` to enable dy
 ## Quick start
 
 ### Installation
-To install `@daffodil/external-router`, use the following commands in your terminal.
-
-Install with npm:
-```bash
-npm install @daffodil/external-router --save
-```
-
-Install with yarn:
+<install>
 
 ```bash
-yarn add @daffodil/external-router
+npm install @daffodil/external-router
 ```
+
+</install>
 
 ### Basic setup
 

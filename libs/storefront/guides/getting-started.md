@@ -7,17 +7,13 @@ This guide is designed to touch upon the very basics of `@daffodil/storefront` t
 `@daffodil/storefront` is built with [Sass](https://sass-lang.com/), so we recommend you learn it!
 
 ## Installation
-To install `@daffodil/storefront`, use the following commands in your terminal:
+<install package="@daffodil/storefront">
 
-Install with npm:
 ```bash
-npm install @daffodil/storefront --save 
+npm install @daffodil/storefront
 ```
 
-Install with Yarn:
-```bash
-yarn add @daffodil/storefront
-```
+</install>
 
 ## Set up your style environment
 1. Create a `styles.scss` in the root of your Angular app.

@@ -7,19 +7,13 @@ It's useful when generating user-friendly routes in external applications and re
 
 ## Installation
 
-To install `@daffodil/external-router`, use the following commands in your terminal.
-
-Install with npm:
+<install>
 
 ```bash
-npm install @daffodil/external-router --save
+npm install @daffodil/external-router
 ```
 
-Install with yarn:
-
-```bash
-yarn add @daffodil/external-router
-```
+</install>
 
 ## Getting Started
 

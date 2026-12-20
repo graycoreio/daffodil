@@ -2,15 +2,11 @@
 `@daffodil/order` provides platform-agnostic drivers as well as useful models and functions for managing customer orders.
 
 ## Installation
-To install `@daffodil/order`, use the following commands in your terminal.
 
-Install with npm:
-```bash
-npm install @daffodil/order --save
-```
-
-Install with yarn:
+<install>
 
 ```bash
-yarn add @daffodil/order
+npm install @daffodil/order
 ```
+
+</install>

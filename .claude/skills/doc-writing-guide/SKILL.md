@@ -119,23 +119,30 @@ Code is highlighted with highlight.js, which knows most languages, such as `json
 
 Use `bash` for commands, not `shell` or `sh`, so that commands look the same everywhere. Only `ts` and `typescript` blocks link symbols.
 
-Show install commands for both npm and yarn, matching existing package READMEs:
+There is no code block metadata (no titles, line highlighting, or file includes). Put the file name in the sentence before the block if it matters.
+
+### Install commands
+
+Show how to install a package with an `install` element. daff.io replaces it with tabs for npm, pnpm, and Yarn. Each tab names only the packages that its package manager won't install on its own, with the version ranges of the root `package.json`. The reader can pick the package's features, its driver, and whether to install what its tests need.
+
+The docs build reads what each entry point imports to work out the packages, so nothing in the element needs updating when a package's peers change. Put the npm command for the main entry point inside the element, without versions. GitHub and npm don't render the element and show that code block instead.
 
 ````markdown
-Install with npm:
+<install>
 
 ```bash
-npm install @daffodil/cart --save
+npm install @daffodil/cart
 ```
 
-Install with yarn:
-
-```bash
-yarn add @daffodil/cart
-```
+</install>
 ````
 
-There is no code block metadata (no titles, line highlighting, or file includes). Put the file name in the sentence before the block if it matters.
+| Attribute | Use                                                                                                                      |
+| --------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `package` | The package to install. Leave it out in a package's own README and guides. Required anywhere else.                       |
+| `select`  | Space-separated features and driver to start selected, such as `select="state magento"`. Use the ids on its buttons.     |
+
+Keep the blank lines around the code block, or the markdown inside the element isn't rendered. The build fails when an element names a package that has no docs, or selects a feature or driver that the package doesn't have.
 
 ### Notes and callouts
 
@@ -170,7 +177,7 @@ Use alerts sparingly. If every section has one, none of them stand out.
 
 ### Raw HTML
 
-Markdown is parsed with `marked`, so raw HTML passes through. The only custom element supported in docs is the design example viewer (see below). Don't add other Angular components to markdown; they won't render.
+Markdown is parsed with `marked`, so raw HTML passes through. The only custom elements supported in docs are the design example viewer (see below) and the [install element](#install-commands). Don't add other Angular components to markdown; they won't render.
 
 Leave `<!-- TODO: ... -->` comments for missing links instead of linking to a non-existent page.
 
@@ -183,7 +190,7 @@ The landing page for a package. Structure:
 1. `# @daffodil/<pkg>`
 2. One or two sentences on what the package does and who it's for.
 3. `## Overview` (optional) for more context.
-4. `## Installation` with npm and yarn commands.
+4. `## Installation` with an [install element](#install-commands).
 5. `## Getting started`, `## Features`, or `## Drivers` linking out to the package's guides.
 
 Keep the README short. Put detailed how-tos in `libs/<pkg>/guides/`.

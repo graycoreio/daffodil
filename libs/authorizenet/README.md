@@ -2,17 +2,14 @@
 `@daffodil/authorizenet` manages the acceptJs calls, state, selectors, and models for making a payment token request to Authorize.net.
 
 ## Installation
-To install `@daffodil/authorizenet`, use the following commands in the terminal.
 
-Install with npm:
-```
-npm install @daffodil/authorizenet --save
+<install>
+
+```bash
+npm install @daffodil/authorizenet
 ```
 
-Install with yarn:
-```
-yarn add @daffodil/authorizenet
-```
+</install>
 
 ## Getting started
 `@daffodil/authorizenet` does most of the setup for you. All you need to do is:

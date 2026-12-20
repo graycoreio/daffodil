@@ -4,9 +4,13 @@ This guide provides instructions on how to use various Magento drivers with `@da
 
 ## Installation
 
+<install select="magento">
+
 ```bash
-npm install @daffodil/external-router --save
+npm install @daffodil/external-router @daffodil/driver apollo-angular
 ```
+
+</install>
 
 ## Getting started
 

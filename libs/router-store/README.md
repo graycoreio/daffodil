@@ -11,9 +11,13 @@ This library provides NgRx features that interact with Daffodil state constructo
 
 ## Installation
 
+<install>
+
 ```bash
-npm install --save @daffodil/router-store
+npm install @daffodil/router-store
 ```
+
+</install>
 
 ## Usage
 

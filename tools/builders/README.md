@@ -3,9 +3,13 @@ Custom Angular builders for Daffodil projects.
 
 ## Installation
 
+<install>
+
 ```bash
-npm install --save @daffodil/builders
+npm install @daffodil/builders
 ```
+
+</install>
 
 ## Usage
 

@@ -82,9 +82,13 @@ Drivers maintained by the Daffodil team are included as subpackages of feature d
 
 1. Install the driver package
 
+<install package="@daffodil/product" select="magento">
+
 ```bash
-npm install @daffodil/product --save
+npm install @daffodil/product @angular/router apollo-angular
 ```
+
+</install>
 
 2. Configure the driver providers in your app config:
 ```ts

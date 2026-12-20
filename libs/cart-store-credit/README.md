@@ -3,11 +3,10 @@
 
 ## Installation
 
-```
-npm install @daffodil/cart-store-credit --save
+<install>
+
+```bash
+npm install @daffodil/cart-store-credit
 ```
 
-Install with yarn:
-```
-yarn add @daffodil/cart-store-credit
-```
+</install>

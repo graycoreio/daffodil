@@ -5,18 +5,14 @@
 `@daffodil/category` currently supports both a Magento driver and an in-memory driver for local development.
 
 ## Installation
-To install `@daffodil/category`, use the following commands in the terminal.
 
-Install with npm:
-```bash
-npm install @daffodil/category --save
-```
-
-Install with yarn:
+<install>
 
 ```bash
-yarn add @daffodil/category
+npm install @daffodil/category
 ```
+
+</install>
 
 ## Getting started
 

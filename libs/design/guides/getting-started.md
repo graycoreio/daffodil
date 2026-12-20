@@ -7,17 +7,13 @@ This guide is designed to touch upon the very basics of `@daffodil/design` to ge
 `@daffodil/design` is built with [Sass](https://sass-lang.com/), so we recommend you learn it!
 
 ## Installation
-To install `@daffodil/design`, use the following commands in your terminal:
+<install package="@daffodil/design">
 
-Install with npm:
 ```bash
-npm install @daffodil/design --save 
+npm install @daffodil/design
 ```
 
-Install with Yarn:
-```bash
-yarn add @daffodil/design
-```
+</install>
 
 ## Set up your style environment
 1. Create a `styles.scss` in the root of your Angular app.

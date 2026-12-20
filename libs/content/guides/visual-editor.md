@@ -15,9 +15,13 @@ The visual editor provides an interface that you can use to enable:
 
 ## Installation
 
+<install select="editor">
+
 ```bash
-npm install @daffodil/content monaco-editor --save
+npm install @daffodil/content @angular/forms monaco-editor
 ```
+
+</install>
 
 ## See Also
 

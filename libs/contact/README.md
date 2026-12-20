@@ -5,18 +5,14 @@
 It provides state management and drivers that simplify the process of integrating your UI with your backend contact features.
 
 ## Installation
-To install `@daffodil/contact`, use the following commands in your terminal.
 
-Install with npm:
-```bash
-npm install @daffodil/contact --save
-```
-
-Install with yarn:
+<install>
 
 ```bash
-yarn add @daffodil/contact
+npm install @daffodil/contact
 ```
+
+</install>
 
 > After installing, an ecommerce platform driver needs to be set up. We highly recommend installing the [in-memory web api](/libs/contact/guides/drivers.md) for fast, out-of-the-box development.
 

@@ -2,6 +2,16 @@
 
 The `@daffodil/driver` package provides core driver interfaces, models, and utilities for integrating Daffodil with various ecommerce platforms.
 
+## Installation
+
+<install>
+
+```bash
+npm install @daffodil/driver
+```
+
+</install>
+
 ## Available drivers
 
 - **[Magento/MageOS](/libs/driver/guides/magento.md)** - GraphQL integration with Magento 2.x and MageOS

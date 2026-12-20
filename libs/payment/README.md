@@ -7,15 +7,11 @@
 See [@daffodil/authorizenet](/libs/authorizenet/README.md) for an example of such a library.
 
 ## Installation
-To install `@daffodil/payment`, use the following commands in your terminal.
 
-Install with npm:
-```bash
-npm install @daffodil/payment --save
-```
-
-Install with yarn:
+<install>
 
 ```bash
-yarn add @daffodil/payment
+npm install @daffodil/payment
 ```
+
+</install>

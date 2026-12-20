@@ -5,17 +5,14 @@
 talk about supported platforms -->
 
 ## Installation
-To install `@daffodil/newsletter`, use the following commands in the terminal.
 
-Install with npm:
-```
-npm install @daffodil/newsletter --save
+<install>
+
+```bash
+npm install @daffodil/newsletter
 ```
 
-Install with yarn:
-```
-yarn add @daffodil/newsletter
-```
+</install>
 
 > After installing, a platform driver needs to be set up. We highly recommend installing the [in-memory web api](/libs/newsletter/guides/drivers.md) for getting started quickly.
 

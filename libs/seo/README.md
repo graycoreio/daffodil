@@ -5,17 +5,14 @@
 In addition to the services, `@daffodil/seo/state` includes effects that automatically manage adding and removing SEO data as users navigate through the app.
 
 ## Installation
-To install `@daffodil/seo`, use the following commands in your terminal.
 
-Install with npm:
-```
-npm install @daffodil/seo --save
+<install>
+
+```bash
+npm install @daffodil/seo
 ```
 
-Install with yarn:
-```
-yarn add @daffodil/seo
-```
+</install>
 
 ## Providing SEO state
 

@@ -2,17 +2,14 @@
 `@daffodil/geography` provides platform-agnostic drivers for retrieving the list of available "regions" or "states" for a given country supported by a platform, along with useful models and functions for working with physical addresses.
 
 ## Installation
-To install `@daffodil/geography`, use the following commands in your terminal.
 
-Install with npm:
+<install>
+
 ```bash
-npm install @daffodil/geography --save
+npm install @daffodil/geography
 ```
 
-Install with yarn:
-```bash
-yarn add @daffodil/geography
-```
+</install>
 
 ## Supported Platforms
 Coming soon!

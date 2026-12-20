@@ -9,9 +9,13 @@ Developer tools for Daffodil e-commerce framework applications.
 
 ## Installation
 
+<install>
+
 ```bash
 npm install @daffodil/dev-tools
 ```
+
+</install>
 
 ## Usage
 

@@ -2,18 +2,14 @@
 `@daffodil/router` contains utilities useful for dealing with and adding features to the Angular router.
 
 ## Installation
-To install `@daffodil/router`, use the following commands in your terminal.
 
-Install with npm:
-```bash
-npm install @daffodil/router --save
-```
-
-Install with yarn:
+<install>
 
 ```bash
-yarn add @daffodil/router
+npm install @daffodil/router
 ```
+
+</install>
 
 ## Features
 

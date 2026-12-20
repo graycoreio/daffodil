@@ -3,6 +3,14 @@
 
 ## Installation
 
+<install>
+
+```bash
+npm install @daffodil/product-composite
+```
+
+</install>
+
 ## Installation
 To install `@daffodil/product-composite`, use the following commands in the terminal.
 

@@ -7,18 +7,14 @@ Requests should be made through the `DaffGeneratePaypalExpressToken` action thro
 `@daffodil/paypal` currently supports both a Magento driver and an in-memory driver for local development, but this will not enable an entire workflow of the PayPal process because it requires a configured sandbox url.
 
 ## Installation
-To install `@daffodil/paypal`, use the following commands in the terminal.
 
-Install with npm:
-```bash
-npm install @daffodil/paypal --save
-```
-
-Install with yarn:
+<install>
 
 ```bash
-yarn add @daffodil/paypal
+npm install @daffodil/paypal
 ```
+
+</install>
 
 ## Getting started
 
