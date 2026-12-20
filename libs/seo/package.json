@@ -21,5 +21,16 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@ngrx/router-store": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@ngrx/router-store": {
+      "optional": true
+    }
   }
 }

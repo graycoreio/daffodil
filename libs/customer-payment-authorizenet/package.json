@@ -30,6 +30,26 @@
     "@daffodil/customer": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@apollo/client": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    }
+  },
   "exports": {
     "./driver/magento/auto": {
       "customer-payment-authorizenet-magento-2.4.7": {

@@ -26,6 +26,26 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@apollo/client": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    }
+  },
   "exports": {
     "./driver/magento/auto": {
       "cart-customer-magento-2.4.7": {

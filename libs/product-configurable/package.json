@@ -28,6 +28,26 @@
     "@ngrx/entity": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    }
+  },
   "exports": {
     "./driver/magento/auto": {
       "product-configurable-magento-2.4.7": {

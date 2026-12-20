@@ -25,6 +25,32 @@
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
     "enforce-unique": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "graphql": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    },
+    "@apollo/client": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "enforce-unique": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@daffodil/jasmine": "0.0.0-PLACEHOLDER"
   }

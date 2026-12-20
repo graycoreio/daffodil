@@ -25,6 +25,29 @@
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
     "@ngrx/entity": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    }
+  },
   "exports": {
     "./driver/magento/auto": {
       "geography-magento-2.4.7": {

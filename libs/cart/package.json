@@ -31,6 +31,38 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@apollo/client": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
+  },
   "exports": {
     "./driver/magento/auto": {
       "cart-magento-2.4.7": {

@@ -32,6 +32,35 @@
     "graphql": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@apollo/client": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "graphql": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
+  },
   "exports": {
     "./driver/magento/auto": {
       "search-product-magento-2.4.7": {

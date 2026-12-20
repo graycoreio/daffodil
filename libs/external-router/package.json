@@ -22,6 +22,17 @@
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "apollo-angular": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    }
+  },
 	"exports": {
 		"./driver/magento/auto": {
 			"external-router-magento-2.4.1": {

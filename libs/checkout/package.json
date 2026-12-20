@@ -27,6 +27,29 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
+  },
 	"exports": {
 		"./driver/magento/auto": {
 			"checkout-magento-2.4.7": {

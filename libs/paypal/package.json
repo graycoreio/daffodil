@@ -30,6 +30,29 @@
     "@angular/router": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "apollo-angular": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    },
+    "@daffodil/driver": {
+      "optional": true
+    }
+  },
   "exports": {
     "./driver/magento/auto": {
       "paypal-magento-2.4.7": {

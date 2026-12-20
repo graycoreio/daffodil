@@ -23,5 +23,13 @@
     "@daffodil/product": "0.0.0-PLACEHOLDER",
     "@ngrx/entity": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    }
   }
 }

@@ -27,5 +27,28 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@ngrx/entity": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@daffodil/driver": {
+      "optional": true
+    },
+    "@faker-js/faker": {
+      "optional": true
+    },
+    "angular-in-memory-web-api": {
+      "optional": true
+    },
+    "@ngrx/effects": {
+      "optional": true
+    },
+    "@ngrx/store": {
+      "optional": true
+    },
+    "@ngrx/entity": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
   }
 }
