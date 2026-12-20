@@ -32,6 +32,12 @@ describe('@daffodil/docs | DaffDocsInstallComponent', () => {
   const button = (text: string): HTMLButtonElement | undefined =>
     Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll('button')).find((el) => el.textContent?.trim() === text);
 
+  const selectDriver = (id: string) => {
+    const select = <HTMLSelectElement>fixture.nativeElement.querySelector('select');
+    select.value = id;
+    select.dispatchEvent(new Event('change'));
+  };
+
   beforeEach(() => {
     fixture = TestBed.createComponent(DaffDocsInstallComponent);
     fixture.componentRef.setInput('install', install);
@@ -51,17 +57,26 @@ describe('@daffodil/docs | DaffDocsInstallComponent', () => {
 
   it('should add what a feature and a driver need when they are clicked', () => {
     button('state')?.click();
-    button('magento')?.click();
+    selectDriver('magento');
     fixture.detectChanges();
 
     expect(lines()).toEqual(['npm install @daffodil/cart @ngrx/store@^22 apollo-angular@^14.0.0']);
   });
 
-  it('should add a dev command when testing is clicked', () => {
-    button('testing')?.click();
+  it('should add a dev command when test packages is clicked', () => {
+    button('test packages')?.click();
     fixture.detectChanges();
 
     expect(lines()).toEqual(['npm install @daffodil/cart', 'npm install -D @faker-js/faker@^10.3.0']);
+  });
+
+  it('should drop the driver when none is selected', () => {
+    fixture.componentRef.setInput('select', ['magento']);
+    fixture.detectChanges();
+    selectDriver('');
+    fixture.detectChanges();
+
+    expect(lines()).toEqual(['npm install @daffodil/cart']);
   });
 
   it('should start with the features and driver of select', () => {

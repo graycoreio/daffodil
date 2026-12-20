@@ -20,6 +20,12 @@
 				border-bottom: 2px solid daff-color($neutral, 10);
 			}
 
+			&__select {
+				border: thin solid daff-color($neutral, 30);
+				background-color: daff-color($neutral, 10);
+				color: currentColor;
+			}
+
 			&__chip {
 				border: thin solid daff-color($neutral, 30);
 
@@ -42,6 +48,12 @@
 
 			&__tab {
 				border-bottom: 2px solid daff-color($neutral, 90);
+			}
+
+			&__select {
+				border: thin solid daff-color($neutral, 70);
+				background-color: daff-color($neutral, 90);
+				color: currentColor;
 			}
 
 			&__chip {

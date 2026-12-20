@@ -27,23 +27,24 @@
 			</div>
 		}
 		@if (install().drivers.length) {
-			<div class="daff-docs-install__group" role="radiogroup" aria-label="Driver">
-				<span class="daff-docs-install__label">Driver</span>
-				<button class="daff-docs-install__chip" type="button" role="radio"
-					[attr.aria-checked]="driver() === undefined"
-					(click)="driver.set(undefined)">none</button>
-				@for (option of install().drivers; track option.id) {
-					<button class="daff-docs-install__chip" type="button" role="radio"
-						[attr.aria-checked]="driver() === option.id"
-						(click)="driver.set(option.id)">{{ option.id }}</button>
-				}
+			<div class="daff-docs-install__group">
+				<label class="daff-docs-install__label" [for]="driverId">Driver</label>
+				<select class="daff-docs-install__select" [id]="driverId"
+					(change)="selectDriver($event)">
+					<option value="" [selected]="driver() === undefined">none</option>
+					@for (option of install().drivers; track option.id) {
+						<option [value]="option.id" [selected]="driver() === option.id">{{ option.id }}</option>
+					}
+				</select>
 			</div>
 		}
 		@if (hasTesting()) {
 			<div class="daff-docs-install__group">
+				<span class="daff-docs-install__label" [id]="testingId">Testing</span>
 				<button class="daff-docs-install__chip" type="button"
 					[attr.aria-pressed]="testing()"
-					(click)="testing.set(!testing())">testing</button>
+					[attr.aria-describedby]="testingId"
+					(click)="testing.set(!testing())">test packages</button>
 			</div>
 		}
 	</div>

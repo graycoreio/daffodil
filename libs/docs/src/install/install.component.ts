@@ -66,6 +66,8 @@ export const daffDocsHighlightInstallCommand = (command: string): Array<DaffDocs
     ...highlightWord(word, index),
   ]);
 
+let installIncrementalId = 0;
+
 /**
  * Shows the commands that install a package with npm, pnpm and Yarn, one tab each.
  * A reader picks the package's features and driver, and whether to install what its tests need,
@@ -86,6 +88,9 @@ export const daffDocsHighlightInstallCommand = (command: string): Array<DaffDocs
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DaffDocsInstallComponent implements OnDestroy {
+  private readonly uid = installIncrementalId++;
+  readonly driverId = `daff-docs-install-${this.uid}-driver`;
+  readonly testingId = `daff-docs-install-${this.uid}-testing`;
   readonly managers = DAFF_DOCS_PACKAGE_MANAGERS;
   readonly faCopy = faCopy;
   readonly faCheck = faCheck;
@@ -141,6 +146,13 @@ export class DaffDocsInstallComponent implements OnDestroy {
 
   toggleFeature(id: string) {
     this.features.update((features) => features.includes(id) ? features.filter((feature) => feature !== id) : [...features, id]);
+  }
+
+  /**
+   * Selects the driver that a reader picks from the driver list, or none.
+   */
+  selectDriver(event: Event) {
+    this.driver.set((<HTMLSelectElement>event.target).value || undefined);
   }
 
   onCopied(success: boolean) {
