@@ -9,7 +9,10 @@ import { provideDaffioDesignExamplesContent } from './examples/content.provider'
 import { DaffioDocsDesignComponentOverviewPageComponent } from './pages/components-overview/component-overview.component';
 import { DaffioDocsDesignOverviewPageComponent } from './pages/overview/overview.component';
 import { daffioDocsDesignComponentDocResolver } from './resolvers/component-doc.resolver';
-import { DAFFIO_DOC_KIND_PATH_SEGMENT_MAP } from '../../../../docs/paths';
+import {
+  DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
+  DAFFIO_DOC_KIND_PATH_SEGMENT_MAP,
+} from '../../../../docs/paths';
 import { DaffioRoute } from '../../core/router/route.type';
 import { daffioDocsApiRolesProvider } from '../api/roles/api-roles.provider';
 import { daffioDocsIndexResolver } from '../index/resolver';
@@ -67,7 +70,7 @@ export const daffioDocsDesignRoutes = <Routes>[
         ],
       },
       {
-        path: 'behaviors',
+        path: DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
         children: [
           {
             path: '',
@@ -75,7 +78,7 @@ export const daffioDocsDesignRoutes = <Routes>[
             component: DaffioDocsDesignComponentOverviewPageComponent,
             title: 'Behaviors',
             data: {
-              folder: 'behaviors',
+              folder: DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
               title: 'Behaviors',
               subtitle: 'Behaviors are reusable, composable traits for building UI components that enforce consistent inputs, types, and patterns across both Daffodil and custom components.',
             },

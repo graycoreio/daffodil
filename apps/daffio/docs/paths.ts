@@ -17,6 +17,11 @@ export const DAFFIO_DOCS_DESIGN_PATH = 'design';
 export const DAFFIO_DOCS_STOREFRONT_PATH = 'storefront';
 
 /**
+ * The path segment, below {@link DAFFIO_DOCS_DESIGN_PATH}, of the behavior pages.
+ */
+export const DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH = 'behaviors';
+
+/**
  * The path segment, below {@link DAFFIO_DOCS_PATH}, of each kind of docs, such as `guides` for the guides.
  * The component pages are at `components` below the design and storefront paths.
  */
