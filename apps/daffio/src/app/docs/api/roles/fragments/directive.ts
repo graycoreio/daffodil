@@ -1,4 +1,3 @@
-
 import { DaffApiDirective } from '@daffodil/docs';
 
 import { DaffioDocsApiBaseFragmentComponent } from '../../components/fragments/base/base.component';
@@ -7,15 +6,16 @@ import { DaffioDocsApiInputsFragmentComponent } from '../../components/fragments
 import { DaffioDocsApiMethodsFragmentComponent } from '../../components/fragments/methods/methods.component';
 import { DaffioDocsApiOutputsFragmentComponent } from '../../components/fragments/outputs/outputs.component';
 import { DaffioDocsApiPropsFragmentComponent } from '../../components/fragments/props/props.component';
-import { DaffioDocsApiDynamicContentFragments } from '../../dynamic-content/fragment.type';
+import {
+  daffioDocsApiFragment,
+  DaffioDocsApiFragmentDef,
+} from '../../dynamic-content/fragment.type';
 
-export const DAFFIO_DOCS_API_DIRECTIVE_FRAGMENTS: DaffioDocsApiDynamicContentFragments<DaffApiDirective> = {
-  components: [
-    DaffioDocsApiBaseFragmentComponent,
-    DaffioDocsApiInputsFragmentComponent,
-    DaffioDocsApiOutputsFragmentComponent,
-    DaffioDocsApiPropsFragmentComponent,
-    DaffioDocsApiMethodsFragmentComponent,
-    DaffioDocsApiExamplesFragmentComponent,
-  ],
-};
+export const DAFFIO_DOCS_API_DIRECTIVE_FRAGMENTS: ReadonlyArray<DaffioDocsApiFragmentDef<DaffApiDirective>> = [
+  daffioDocsApiFragment(DaffioDocsApiBaseFragmentComponent),
+  daffioDocsApiFragment(DaffioDocsApiInputsFragmentComponent),
+  daffioDocsApiFragment(DaffioDocsApiOutputsFragmentComponent),
+  daffioDocsApiFragment(DaffioDocsApiPropsFragmentComponent),
+  daffioDocsApiFragment(DaffioDocsApiMethodsFragmentComponent),
+  daffioDocsApiFragment(DaffioDocsApiExamplesFragmentComponent),
+];

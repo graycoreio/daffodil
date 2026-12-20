@@ -4,7 +4,6 @@ import {
   ChangeDetectionStrategy,
   input,
   computed,
-  signal,
   effect,
 } from '@angular/core';
 
@@ -33,8 +32,7 @@ export class DaffioDocsApiContentComponent implements DaffioDocsDynamicContent<D
 
   doc = input<DaffApiDoc>();
   fragments = computed(() => this.fragmentsService.get(this.doc()));
-  fragmentTocs = computed(() => this.fragments().components.map(() => signal<DaffDocTableOfContents>([])));
-  toc = computed(() => this.fragmentTocs().reduce((acc, fragmentToc) => acc.concat(fragmentToc()), []));
+  toc = computed<DaffDocTableOfContents>(() => this.fragments().flatMap((fragment) => fragment.toc()));
 
   constructor(
     private fragmentsService: DaffioDocsApiDynamicContentFragmentService,
