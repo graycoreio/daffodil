@@ -46,8 +46,6 @@ These rules override that:
 - Every `@daffodil/*` peer is always required, except `@daffodil/driver`.
 - `@daffodil/driver` is optional unless the lib's main entry point imports it.
 
-`@daffodil/ssr/express` isn't in the table, so `express` is a required peer of `@daffodil/ssr`. Apps install `@daffodil/ssr` to serve with Express.
-
 ## Adding an entry point
 
 When you add an entry point that imports a new package, decide whether most apps that use the lib need it.
