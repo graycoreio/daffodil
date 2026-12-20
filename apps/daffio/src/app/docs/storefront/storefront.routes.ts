@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
 import {
   DaffDocKind,
-  DaffDocsDesignGuideNavList,
+  DaffDocsAngularComponentNavList,
 } from '@daffodil/docs';
 
 import { provideDaffioStorefrontExamplesContent } from './examples/content.provider';
@@ -35,7 +35,7 @@ export const daffioDocsStorefrontRoutes = <Routes>[
       provideDaffioStorefrontExamplesContent(),
     ],
     resolve: {
-      index: daffioDocsIndexResolver<DaffDocsDesignGuideNavList>(() => import('@daffodil/docs-assets/docs/storefront/index.json')),
+      index: daffioDocsIndexResolver<DaffDocsAngularComponentNavList>(() => import('@daffodil/docs-assets/docs/storefront/index.json')),
     },
     data: {
       daffioSidebars: {

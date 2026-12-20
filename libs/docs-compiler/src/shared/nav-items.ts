@@ -1,4 +1,4 @@
-import type { DaffDesignGuideNavDoc } from '../builders/angular-components/contract';
+import type { DaffAngularComponentNavDoc } from '../builders/angular-components/contract';
 import type { DaffNavDoc } from '../contract';
 import type { DaffodilDocRecord } from './record';
 
@@ -14,7 +14,7 @@ export const guideNavItem = (record: DaffodilDocRecord): DaffNavDoc => ({
 /**
  * The nav item of a component page, with the component's description.
  */
-export const componentNavItem = (record: DaffodilDocRecord): DaffDesignGuideNavDoc => ({
+export const componentNavItem = (record: DaffodilDocRecord): DaffAngularComponentNavDoc => ({
   id: record.id,
   title: record.title,
   path: record.path,
@@ -24,9 +24,8 @@ export const componentNavItem = (record: DaffodilDocRecord): DaffDesignGuideNavD
 /**
  * A folder of a component library's navigation that is listed even when no doc has its id.
  */
-export const staticNavRoot = (id: string, title: string, sectionPath: string): DaffDesignGuideNavDoc => ({
+export const staticNavRoot = (id: string, title: string, sectionPath: string): DaffNavDoc => ({
   id,
   title,
   path: `${sectionPath}/${id}`,
-  description: '',
 });

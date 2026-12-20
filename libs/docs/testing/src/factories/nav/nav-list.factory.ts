@@ -3,13 +3,13 @@ import { faker } from '@faker-js/faker/locale/en_US';
 
 import {
   DaffDocsNavList,
-  DaffDocsDesignGuideNavList,
+  DaffDocsAngularComponentNavList,
   DaffDocsApiNavList,
 } from '@daffodil/docs';
 
+import { DaffAngularComponentNavDocFactory } from './angular-component-nav-doc.factory';
 import { DaffApiNavDocFactory } from './api-nav-doc.factory';
 import { DaffApiNavPackageDocFactory } from './api-nav-package-doc.factory';
-import { DaffDesignGuideNavDocFactory } from './design-guide-nav-doc.factory';
 import { DaffNavDocFactory } from './nav-doc.factory';
 
 /**
@@ -53,18 +53,18 @@ export class DaffDocsNavListFactory {
 }
 
 /**
- * A factory for creating a {@link DaffDocsDesignGuideNavList}.
+ * A factory for creating a {@link DaffDocsAngularComponentNavList}.
  */
 @Injectable({
   providedIn: 'root',
 })
-export class DaffDocsDesignGuideNavListFactory {
+export class DaffDocsAngularComponentNavListFactory {
   constructor(
-    private designGuideNavDocFactory: DaffDesignGuideNavDocFactory,
+    private angularComponentNavDocFactory: DaffAngularComponentNavDocFactory,
   ) {}
 
-  create(partial: Partial<DaffDocsDesignGuideNavList> = {}): DaffDocsDesignGuideNavList {
-    const baseDoc = this.designGuideNavDocFactory.create();
+  create(partial: Partial<DaffDocsAngularComponentNavList> = {}): DaffDocsAngularComponentNavList {
+    const baseDoc = this.angularComponentNavDocFactory.create();
     return {
       ...baseDoc,
       children: this._createChildren(faker.number.int({ min: 0, max: 3 })),
@@ -72,18 +72,18 @@ export class DaffDocsDesignGuideNavListFactory {
     };
   }
 
-  createMany(qty = 1, partial: Partial<DaffDocsDesignGuideNavList> = {}): DaffDocsDesignGuideNavList[] {
+  createMany(qty = 1, partial: Partial<DaffDocsAngularComponentNavList> = {}): DaffDocsAngularComponentNavList[] {
     return Array.from({ length: qty }, () => this.create(partial));
   }
 
-  private _createChildren(depth: number): DaffDocsDesignGuideNavList[] {
+  private _createChildren(depth: number): DaffDocsAngularComponentNavList[] {
     if (depth <= 0) {
       return [];
     }
 
     const childCount = faker.number.int({ min: 1, max: 4 });
     return Array.from({ length: childCount }, () => {
-      const child = this.designGuideNavDocFactory.create();
+      const child = this.angularComponentNavDocFactory.create();
       return {
         ...child,
         children: this._createChildren(depth - 1),
