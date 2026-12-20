@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 
 import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
-import { DaffDocKind } from '@daffodil/docs';
 
 import { DaffioPackagesOverviewPageComponent } from './pages/packages-overview/packages-overview.component';
 import { DaffioRoute } from '../../core/router/route.type';
@@ -13,11 +12,8 @@ import { DocsResolver } from '../resolvers/docs-resolver.service';
 export const daffioDocsPackagesRoutes = <Routes> [
   <DaffioRoute>{
     path: '',
-    data: {
-      docKind: DaffDocKind.PACKAGE,
-    },
     resolve: {
-      index: daffioDocsIndexResolver,
+      index: daffioDocsIndexResolver(() => import('@daffodil/docs-assets/docs/packages/index.json')),
     },
     children: [
       {
