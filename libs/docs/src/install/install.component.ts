@@ -23,6 +23,50 @@ import {
 } from '@daffodil/docs-compiler/contract';
 
 /**
+ * A part of a command, with the highlight.js class that colors it, if any.
+ */
+export interface DaffDocsInstallToken {
+  text: string;
+  class?: string;
+}
+
+/**
+ * Returns the highlighted parts of one word of a command, by its position.
+ */
+const highlightWord = (word: string, index: number): Array<DaffDocsInstallToken> => {
+  if (index === 0) {
+    return [{ text: word, class: 'hljs-built_in' }];
+  }
+  if (index === 1) {
+    return [{ text: word }];
+  }
+  if (word.startsWith('-')) {
+    return [{ text: word, class: 'hljs-attr' }];
+  }
+  const quote = word.startsWith('"') ? '"' : '';
+  const spec = quote ? word.slice(1, -1) : word;
+  // a scoped name starts with `@`, so the range starts at the next one
+  const at = spec.indexOf('@', 1);
+  const name = at < 0 ? spec : spec.slice(0, at);
+  return [
+    { text: `${quote}${name}`, class: 'hljs-string' },
+    ...at < 0 ? [] : [{ text: spec.slice(at), class: 'hljs-number' }],
+    ...quote ? [{ text: quote, class: 'hljs-string' }] : [],
+  ];
+};
+
+/**
+ * Splits a command into parts that the site's highlight.js theme colors:
+ * the package manager as a built-in, flags as attributes, package names as strings, and version ranges as numbers.
+ * The commands are made in the browser, so the compiler can't highlight them like the code blocks of a page.
+ */
+export const daffDocsHighlightInstallCommand = (command: string): Array<DaffDocsInstallToken> =>
+  (command.match(/"[^"]*"|\S+/g) ?? []).flatMap((word, index) => [
+    ...index ? [{ text: ' ' }] : [],
+    ...highlightWord(word, index),
+  ]);
+
+/**
  * Shows the commands that install a package with npm, pnpm and Yarn, one tab each.
  * A reader picks the package's features and driver, and whether to install what its tests need,
  * and the commands name the packages that each package manager won't install on its own.
@@ -79,6 +123,13 @@ export class DaffDocsInstallComponent implements OnDestroy {
     { features: this.features(), driver: this.driver(), testing: this.testing() },
     this.manager(),
   ));
+
+  /**
+   * The commands, split into highlighted parts, one command per line.
+   */
+  readonly lines = computed(() => [this.commands().install, this.commands().dev]
+    .filter((command): command is string => !!command)
+    .map(daffDocsHighlightInstallCommand));
 
   /**
    * The commands as they are copied, one per line.

@@ -5,7 +5,10 @@ import {
 
 import { DaffDocInstall } from '@daffodil/docs-compiler/contract';
 
-import { DaffDocsInstallComponent } from './install.component';
+import {
+  DaffDocsInstallComponent,
+  daffDocsHighlightInstallCommand,
+} from './install.component';
 
 describe('@daffodil/docs | DaffDocsInstallComponent', () => {
   let fixture: ComponentFixture<DaffDocsInstallComponent>;
@@ -66,5 +69,26 @@ describe('@daffodil/docs | DaffDocsInstallComponent', () => {
     fixture.detectChanges();
 
     expect(lines()).toEqual(['npm install @daffodil/cart @ngrx/store@^22 apollo-angular@^14.0.0']);
+  });
+});
+
+describe('@daffodil/docs | daffDocsHighlightInstallCommand', () => {
+  it('should color the package manager, flags, package names and ranges', () => {
+    expect(daffDocsHighlightInstallCommand('npm install -D @daffodil/cart @ngrx/store@^22 "graphql@>=16 <17"')).toEqual([
+      { text: 'npm', class: 'hljs-built_in' },
+      { text: ' ' },
+      { text: 'install' },
+      { text: ' ' },
+      { text: '-D', class: 'hljs-attr' },
+      { text: ' ' },
+      { text: '@daffodil/cart', class: 'hljs-string' },
+      { text: ' ' },
+      { text: '@ngrx/store', class: 'hljs-string' },
+      { text: '@^22', class: 'hljs-number' },
+      { text: ' ' },
+      { text: '"graphql', class: 'hljs-string' },
+      { text: '@>=16 <17', class: 'hljs-number' },
+      { text: '"', class: 'hljs-string' },
+    ]);
   });
 });
