@@ -28,35 +28,6 @@
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER",
     "graphql": "0.0.0-PLACEHOLDER"
   },
-  "peerDependenciesMeta": {
-    "@angular/common": {
-      "optional": true
-    },
-    "@angular/core": {
-      "optional": true
-    },
-    "@daffodil/core": {
-      "optional": true
-    },
-    "rxjs": {
-      "optional": true
-    },
-    "@apollo/client": {
-      "optional": true
-    },
-    "@daffodil/driver": {
-      "optional": true
-    },
-    "apollo-angular": {
-      "optional": true
-    },
-    "angular-in-memory-web-api": {
-      "optional": true
-    },
-    "graphql": {
-      "optional": true
-    }
-  },
   "exports": {
     "./driver/magento/auto": {
       "search-category-magento-2.4.7": {

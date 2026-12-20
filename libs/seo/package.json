@@ -21,25 +21,5 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@ngrx/router-store": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER"
-  },
-  "peerDependenciesMeta": {
-    "@daffodil/core": {
-      "optional": true
-    },
-    "rxjs": {
-      "optional": true
-    },
-    "@ngrx/effects": {
-      "optional": true
-    },
-    "@ngrx/store": {
-      "optional": true
-    },
-    "@ngrx/router-store": {
-      "optional": true
-    },
-    "@angular/router": {
-      "optional": true
-    }
   }
 }

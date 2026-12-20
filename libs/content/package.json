@@ -25,32 +25,6 @@
     "@angular/router": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
-  "peerDependenciesMeta": {
-    "rxjs": {
-      "optional": true
-    },
-    "@angular/forms": {
-      "optional": true
-    },
-    "@angular/platform-browser": {
-      "optional": true
-    },
-    "monaco-editor": {
-      "optional": true
-    },
-    "apollo-angular": {
-      "optional": true
-    },
-    "@faker-js/faker": {
-      "optional": true
-    },
-    "@angular/router": {
-      "optional": true
-    },
-    "@daffodil/driver": {
-      "optional": true
-    }
-  },
   "exports": {
     "./driver/magento/auto": {
       "content-magento-2.4.7": {

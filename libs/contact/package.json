@@ -20,34 +20,5 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER"
   },
-  "peerDependenciesMeta": {
-    "@angular/common": {
-      "optional": true
-    },
-    "@angular/core": {
-      "optional": true
-    },
-    "rxjs": {
-      "optional": true
-    },
-    "@angular/platform-browser": {
-      "optional": true
-    },
-    "@angular/router": {
-      "optional": true
-    },
-    "@daffodil/driver": {
-      "optional": true
-    },
-    "@ngrx/effects": {
-      "optional": true
-    },
-    "@ngrx/store": {
-      "optional": true
-    },
-    "angular-in-memory-web-api": {
-      "optional": true
-    }
-  },
   "description": "Platform-agnostic models, state management, and drivers for contact form features. Part of the Daffodil ecommerce framework."
 }

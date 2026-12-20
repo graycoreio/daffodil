@@ -29,35 +29,6 @@
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
-  "peerDependenciesMeta": {
-    "@angular/common": {
-      "optional": true
-    },
-    "@daffodil/cart": {
-      "optional": true
-    },
-    "rxjs": {
-      "optional": true
-    },
-    "@daffodil/geography": {
-      "optional": true
-    },
-    "angular-in-memory-web-api": {
-      "optional": true
-    },
-    "@faker-js/faker": {
-      "optional": true
-    },
-    "@ngrx/effects": {
-      "optional": true
-    },
-    "@ngrx/store": {
-      "optional": true
-    },
-    "@daffodil/driver": {
-      "optional": true
-    }
-  },
   "exports": {
     "./driver/magento/auto": {
       "authorizenet-magento-2.4.7": {

@@ -18,22 +18,5 @@
     "@daffodil/customer": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER"
-  },
-  "peerDependenciesMeta": {
-    "@angular/core": {
-      "optional": true
-    },
-    "@daffodil/auth": {
-      "optional": true
-    },
-    "@daffodil/customer": {
-      "optional": true
-    },
-    "@daffodil/core": {
-      "optional": true
-    },
-    "@ngrx/store": {
-      "optional": true
-    }
   }
 }

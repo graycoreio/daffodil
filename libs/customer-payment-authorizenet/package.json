@@ -30,47 +30,6 @@
     "@daffodil/customer": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER"
   },
-  "peerDependenciesMeta": {
-    "@angular/common": {
-      "optional": true
-    },
-    "@angular/core": {
-      "optional": true
-    },
-    "@daffodil/core": {
-      "optional": true
-    },
-    "rxjs": {
-      "optional": true
-    },
-    "@daffodil/geography": {
-      "optional": true
-    },
-    "@daffodil/cart": {
-      "optional": true
-    },
-    "@apollo/client": {
-      "optional": true
-    },
-    "@daffodil/driver": {
-      "optional": true
-    },
-    "apollo-angular": {
-      "optional": true
-    },
-    "@faker-js/faker": {
-      "optional": true
-    },
-    "graphql": {
-      "optional": true
-    },
-    "@daffodil/customer": {
-      "optional": true
-    },
-    "@ngrx/store": {
-      "optional": true
-    }
-  },
   "exports": {
     "./driver/magento/auto": {
       "customer-payment-authorizenet-magento-2.4.7": {

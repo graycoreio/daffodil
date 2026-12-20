@@ -25,35 +25,6 @@
     "graphql": "0.0.0-PLACEHOLDER",
     "apollo-angular": "0.0.0-PLACEHOLDER"
   },
-  "peerDependenciesMeta": {
-    "@angular/common": {
-      "optional": true
-    },
-    "rxjs": {
-      "optional": true
-    },
-    "angular-in-memory-web-api": {
-      "optional": true
-    },
-    "@angular/platform-browser": {
-      "optional": true
-    },
-    "@angular/router": {
-      "optional": true
-    },
-    "@faker-js/faker": {
-      "optional": true
-    },
-    "@apollo/client": {
-      "optional": true
-    },
-    "graphql": {
-      "optional": true
-    },
-    "apollo-angular": {
-      "optional": true
-    }
-  },
   "exports": {
     "./magento/auto": {
       "driver-magento-2.4.7": {
