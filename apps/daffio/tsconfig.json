@@ -7,7 +7,8 @@
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,
     "importHelpers": true,
-    "module": "preserve"
+    "module": "preserve",
+    "emitDecoratorMetadata": false
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
