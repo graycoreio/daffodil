@@ -302,7 +302,7 @@ jobs:
         with:
           name: commerce-demo
 
-      - uses: graycoreio/github-actions/angular-universal-vercel@v3.0.0
+      - uses: graycoreio/github-actions/angular-universal-vercel@v3.0.1
         id: vercel-deploy
         with:
           prod: true
