@@ -20,6 +20,7 @@ import { RouterTestingModule } from '@angular/router/testing';
 
 import { DaffTabsComponent } from '@daffodil/design/tabs';
 import {
+  DaffApiDocBase,
   DaffDocKind,
   DaffDocsApiRole,
   DaffDocTableOfContents,
@@ -29,20 +30,22 @@ import {
 import { DaffioDocsDesignComponentContentComponent } from './component-content.component';
 import { DaffioActiveHeaderService } from '../../../../core/dynamic-fragment/service';
 import { DaffioDocsApiDynamicContentFragmentService } from '../../../api/dynamic-content/fragment.service';
-import { DaffioDocsApiDynamicContentFragment } from '../../../api/dynamic-content/fragment.type';
-import { provideDaffioDocsApiDynamicFragments } from '../../../api/dynamic-content/fragments.token';
+import {
+  daffioDocsApiFragment,
+  DaffioDocsApiFragment,
+} from '../../../api/dynamic-content/fragment.type';
+import { provideDaffioDocsApiFragments } from '../../../api/dynamic-content/fragments.token';
+import { DAFFIO_DOCS_API_FRAGMENT_REGISTRY } from '../../../api/roles/api-roles.provider';
 import { DaffioDocViewerComponent } from '../../../components/doc-viewer/doc-viewer.component';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-class TestFragmentComponent implements DaffioDocsApiDynamicContentFragment {
-  static shouldRender = () => true;
-
-  toc = input<WritableSignal<DaffDocTableOfContents>>();
+class TestFragmentComponent implements DaffioDocsApiFragment<DaffApiDocBase> {
+  toc = input.required<WritableSignal<DaffDocTableOfContents>>();
   child = input(false);
-  doc = input();
+  doc = input.required<DaffApiDocBase>();
 }
 
 @Component({
@@ -77,10 +80,10 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
         DaffioDocsApiDynamicContentFragmentService,
         provideHttpClient(withInterceptorsFromDi()),
         provideHttpClientTesting(),
-        provideDaffioDocsApiDynamicFragments({
-          role: DaffDocsApiRole.COMPONENT,
-          components: [
-            TestFragmentComponent,
+        provideDaffioDocsApiFragments({
+          ...DAFFIO_DOCS_API_FRAGMENT_REGISTRY,
+          [DaffDocsApiRole.COMPONENT]: [
+            daffioDocsApiFragment(TestFragmentComponent),
           ],
         }),
       ],
