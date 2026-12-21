@@ -1,3 +1,7 @@
+---
+description: Daffodil is an Angular ecommerce framework. Build one storefront and switch between Magento, Shopify, and other backends with drivers.
+---
+
 # What is Daffodil?
 Daffodil is an Angular-based frontend framework that provides the driver architecture to build, scale, and switch backends for a faster and more adaptable ecommerce storefront.
 

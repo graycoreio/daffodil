@@ -1,3 +1,7 @@
+---
+description: Generate random navigation menus for local development and tests with the @daffodil/navigation in-memory driver for Angular.
+---
+
 # In Memory
 The `@daffodil/navigation` in-memory driver provides randomly generated menus for local development and testing when a backend is unavailable.
 

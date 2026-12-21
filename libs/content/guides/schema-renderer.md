@@ -1,3 +1,7 @@
+---
+description: Render a @daffodil/content schema to the DOM of your Angular app with the DaffContentSchemaRenderer component.
+---
+
 # Rendering Content Schema
 
 The `DaffContentSchemaRenderer` component renders a `DaffContentSchema` to the DOM.

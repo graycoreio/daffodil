@@ -1,3 +1,7 @@
+---
+description: Learn how the Daffodil docs compiler turns markdown and TypeScript into JSON docs, with trees, sources, builders, and plugins.
+---
+
 # Architecture
 
 This guide explains the parts of the docs compiler and how they fit together. Read it before you change the compiler, or write a builder or a plugin. For every option of a config, refer to the [docs config guide](/libs/docs-compiler/guides/docs-config.md).

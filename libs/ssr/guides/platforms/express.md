@@ -1,3 +1,7 @@
+---
+description: Set up @daffodil/ssr on an Express server so that your Angular app can set the status code and headers of server-rendered responses.
+---
+
 # Express
 Express is the default and recommended Angular SSR platform.
 

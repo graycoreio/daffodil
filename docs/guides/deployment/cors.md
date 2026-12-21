@@ -1,3 +1,7 @@
+---
+description: Learn when an Angular storefront needs CORS to reach its commerce API, and how to serve the API from the same origin or allow it.
+---
+
 # CORS
 
 Browsers don't let a page read responses from another origin unless that origin allows it with Cross-Origin Resource Sharing (CORS) headers. This guide explains when a Daffodil storefront runs into CORS, and the two ways to deal with it.

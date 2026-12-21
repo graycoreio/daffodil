@@ -1,3 +1,7 @@
+---
+description: Configure the driver that connects an Angular storefront to Magento or Mage-OS, with Varnish caching and query limits.
+---
+
 
 # Magento/MageOS
 

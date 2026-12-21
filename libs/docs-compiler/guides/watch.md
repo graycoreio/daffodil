@@ -1,3 +1,7 @@
+---
+description: Rebuild your docs each time a source file changes with the watch mode of the Daffodil docs compiler, from the CLI or a script.
+---
+
 # Watch mode
 
 Watch mode builds the docs, then builds them again each time a source file changes. Use it while you write docs.

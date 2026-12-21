@@ -1,3 +1,7 @@
+---
+description: Configure how @daffodil/external-router resolves URLs from your ecommerce platform to routes in your Angular app.
+---
+
 # Configuration
 
 `@daffodil/external-router` can be configured by passing a `DaffExternalRouterConfiguration` to `provideExternalRouter`.

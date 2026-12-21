@@ -1,3 +1,7 @@
+---
+description: Learn how the @daffodil/product selectors decide which configurable product attributes can be selected, and how to add meta-reducers.
+---
+
 # State
 
 ## Configurable product attributes selection

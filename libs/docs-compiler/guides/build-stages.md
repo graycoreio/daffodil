@@ -1,3 +1,7 @@
+---
+description: Learn the extract, link, and emit stages of a Daffodil docs compiler build, the plugin hooks that run in each, and why a stage can fail.
+---
+
 # Build stages
 
 A build turns source files into JSON docs in three stages: extract, link, and emit. This guide explains what each stage does, which plugin hooks run in it, and what can make it fail. For the terms, refer to the [architecture guide](/libs/docs-compiler/guides/architecture.md).

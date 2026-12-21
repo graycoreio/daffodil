@@ -1,3 +1,7 @@
+---
+description: Daffodil Design scopes its styles to its own Angular components and leaves the base styles of your app alone, global styles are optional.
+---
+
 # Global Styles
 We intentionally do not touch base styles of dependent applications. The vast majority of our global style are a recommendation, not a necessity. If it makes sense for you to use our global styles, use them.
 

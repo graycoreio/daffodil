@@ -1,3 +1,7 @@
+---
+description: Connect an Angular storefront to your Shopify store through the Shopify Storefront API, then deploy it.
+---
+
 # Shopify
 
 This tutorial connects a local Daffodil storefront to your [Shopify](https://www.shopify.com/) store through Shopify's [Storefront API](https://shopify.dev/docs/api/storefront).

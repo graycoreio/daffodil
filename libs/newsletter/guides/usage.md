@@ -1,3 +1,7 @@
+---
+description: Send newsletter subscriptions from your Angular app and build the subscription form with the facade of @daffodil/newsletter.
+---
+
 # Usage
 `@daffodil/newsletter` provides a `DaffNewsletterFacade` that centralizes the complexities of the library into one place. It manages the process of sending newsletter subscriptions to your application's backend and can also be used to build your UI with behaviors common to a newsletter.
 

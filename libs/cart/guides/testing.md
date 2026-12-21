@@ -1,3 +1,7 @@
+---
+description: Unit test Angular components that use @daffodil/cart with its model factories, mock facade, and driver mocks.
+---
+
 # Testing
 `@daffodil/cart` provides a testing package accessible at `@daffodil/cart/testing`. It provides model factories, facade mocks, and driver mocks to facilitate unit testing.
 

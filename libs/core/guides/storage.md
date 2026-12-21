@@ -1,3 +1,7 @@
+---
+description: Choose a @daffodil/core storage service for your Angular app, and provide a different one for each environment, such as the browser or the server.
+---
+
 # Storage
 Daffodil abstracts the storage layer behind the `DaffPersistenceService` interface. A number of different services implement this interface and suit different use cases.
 

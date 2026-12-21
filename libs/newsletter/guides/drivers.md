@@ -1,3 +1,7 @@
+---
+description: Set up a @daffodil/newsletter driver to send newsletter subscriptions from your Angular app to HubSpot, or to the in-memory driver.
+---
+
 # Drivers
 
 ## In-memory web API

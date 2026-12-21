@@ -1,3 +1,7 @@
+---
+description: Drivers connect your Angular storefront to Magento, Shopify, and other ecommerce platforms. Learn how they work and how to set them up.
+---
+
 # Drivers
 
 Drivers are the backbone of Daffodil's flexible architecture, acting as bridges between your Angular application and various ecommerce backends. They provide a consistent interface for interacting with different platforms while abstracting away platform-specific implementation details.

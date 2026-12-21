@@ -1,3 +1,7 @@
+---
+description: Run an Angular storefront with server-side rendering on Kubernetes. Deploy it, route its domain and commerce API, and cache its pages.
+---
+
 # Kubernetes
 
 This guide runs a Daffodil storefront with server-side rendering (SSR) on [Kubernetes](https://kubernetes.io/). It uses the container image from the [Docker guide](/docs/guides/deployment/hosting/docker.md).

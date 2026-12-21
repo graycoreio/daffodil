@@ -1,3 +1,7 @@
+---
+description: Deploy an Angular storefront to Netlify with server-side rendering in an Edge Function, starting from a new Angular project.
+---
+
 # Netlify
 
 This guide takes you from a new Angular project to the Daffodil demo running on [Netlify](https://www.netlify.com/) with server-side rendering (SSR). It uses the demo's in-memory driver, so you don't need a Magento or Shopify backend to complete it.

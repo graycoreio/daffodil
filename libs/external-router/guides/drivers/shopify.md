@@ -1,3 +1,7 @@
+---
+description: Resolve Shopify product URLs to routes in your Angular storefront with the @daffodil/external-router Shopify driver.
+---
+
 # Shopify
 
 The `@daffodil/external-router` Shopify driver provides URL resolution for Shopify routes, enabling your application to handle Shopify's URL patterns for products and other resources.

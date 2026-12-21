@@ -1,3 +1,7 @@
+---
+description: Build a page for each component of an Angular component library with the Angular components builder of the Daffodil docs compiler.
+---
+
 # Angular components builder
 
 `@daffodil/docs-compiler/angular-components` builds an Angular component library, such as `libs/design`: one page per component.

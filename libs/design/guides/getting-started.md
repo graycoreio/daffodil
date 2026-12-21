@@ -1,3 +1,7 @@
+---
+description: Install @daffodil/design in an Angular app, set up Sass, add a theme, and use your first component.
+---
+
 # Getting started
 This guide is designed to touch upon the very basics of `@daffodil/design` to get you up and running quickly. It includes information on prerequisites, installation steps, and how to use a component.
 

@@ -1,3 +1,7 @@
+---
+description: Edit @daffodil/content schemas with an AI visual editor that takes natural language prompts and previews the result in every viewport.
+---
+
 # Visual Editor
 
 The visual editor (`daff-ai-editor`) is an AI-driven content editing interface that allows users to create and modify content schemas through natural language prompts and visual editing. It combines schema editing, real-time UI preview, and AI assistance in a split-pane interface.

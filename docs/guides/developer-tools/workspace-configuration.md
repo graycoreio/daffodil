@@ -1,3 +1,7 @@
+---
+description: Configure the Angular CLI or Nx builders that @daffodil/commerce adds to build, serve, and test an Angular storefront with versioned drivers.
+---
+
 # Workspace configuration
 
 Your workspace configuration, either [`angular.json`](https://angular.dev/reference/configs/workspace-config) for the Angular CLI or [`project.json`](https://nx.dev/docs/reference/project-configuration) files for Nx, defines the targets that build, serve, and test your app, and the builder each target runs. 

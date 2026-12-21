@@ -1,3 +1,7 @@
+---
+description: Learn how the Daffodil docs compiler skips unchanged builds and caches docs in memory, including Open Graph images.
+---
+
 # Caching
 
 The compiler avoids repeating work in two ways:

@@ -1,3 +1,7 @@
+---
+description: Learn how theming works in Daffodil Design, and set up a theme so that its Angular components render with your brand's styles.
+---
+
 # Introduction
 Daffodil's extensible theming architecture allows you to customize our components to match your brand or product's visual style using a set of universal variables, eliminating the need for individual component modifications.
 

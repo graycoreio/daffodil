@@ -1,3 +1,7 @@
+---
+description: Define page content as a typed tree of text, elements, and Angular components with the content schema of @daffodil/content.
+---
+
 # Content Schema
 
 The schema system provides a flexible, type-safe way to define content structure in `@daffodil/content`. Schemas are hierarchical definitions that can represent elements, components, and text, allowing you to build complex page layouts programmatically. 

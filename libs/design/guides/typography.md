@@ -1,3 +1,7 @@
+---
+description: Use the type scale, font stack, Sass mixins, and variables of Daffodil Design's typography in your Angular app.
+---
+
 # Typography
 Daffodil uses typography to establish hierarchy, organize information, and guide our users through a product or experience.
 

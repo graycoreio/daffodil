@@ -1,3 +1,7 @@
+---
+description: Write the color palettes of a folder of Sass files to a JSON file with the color palettes builder of the Daffodil docs compiler.
+---
+
 # Color palettes builder
 
 `@daffodil/docs-compiler/color-palettes` writes the color palettes of a folder of `.scss` files to one JSON file that your site reads, such as for a page that shows the colors of a design system.

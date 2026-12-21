@@ -1,3 +1,7 @@
+---
+description: Change docs during a build with the plugin hooks of the Daffodil docs compiler, including transforms, resolvers, and custom markdown rendering.
+---
+
 # Plugin hooks
 
 A plugin changes what happens to docs during a build. It is an object with a `name` and any of the hooks on this page. For when each hook runs, refer to [Build stages](/libs/docs-compiler/guides/build-stages.md).

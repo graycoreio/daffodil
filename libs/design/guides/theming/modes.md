@@ -1,3 +1,7 @@
+---
+description: Add light and dark modes to Daffodil Design, support both in your own Angular components, and build a theme toggle.
+---
+
 # Modes
 Daffodil Design supports light and dark modes out of the box, allowing you to easily switch between them without additional configuration.
 

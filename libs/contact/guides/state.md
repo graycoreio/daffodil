@@ -1,3 +1,7 @@
+---
+description: Submit contact forms from an Angular app and track their status with the NgRx state and facade of @daffodil/contact.
+---
+
 # State
 `@daffodil/contact/state` provides a fully featured state library to streamline the management of contact form submissions and driver interaction.
 

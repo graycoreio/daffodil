@@ -1,3 +1,7 @@
+---
+description: Manage the cart of an Angular storefront with the NgRx state, facade, and selectors of @daffodil/cart.
+---
+
 # State
 `@daffodil/cart` provides a fully featured state library to streamline the management of an application's state as well as driver interaction.
 

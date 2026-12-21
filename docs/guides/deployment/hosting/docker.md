@@ -1,3 +1,7 @@
+---
+description: Package an Angular storefront with server-side rendering into a Docker image that runs on any container platform, with a health check and Varnish.
+---
+
 # Docker
 
 This guide packages a Daffodil storefront with server-side rendering (SSR) into a Docker image. The image runs the storefront's Node.js server, so you can run it on any platform that runs containers, including [Kubernetes](/docs/guides/deployment/hosting/kubernetes.md).

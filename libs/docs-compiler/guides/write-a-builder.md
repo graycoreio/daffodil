@@ -1,3 +1,7 @@
+---
+description: Write a builder for the Daffodil docs compiler to read docs that no built-in builder reads, or to write files in a format of your own.
+---
+
 # Write a builder
 
 Write a builder when no [built-in builder](/libs/docs-compiler/guides/docs-config.md#source-functions) can read your docs, or when you need a file in a format of your own. To only change docs that a built-in builder already makes, write a [plugin](/libs/docs-compiler/guides/plugin-hooks.md), and return it from a small builder.

@@ -1,3 +1,7 @@
+---
+description: Write a custom @daffodil/external-router driver that resolves URLs from your own backend to routes in your Angular app.
+---
+
 # Create a custom driver
 
 To create a custom driver, write a service that implements `DaffExternalRouterDriverInterface` from `@daffodil/external-router/driver` and provide it with `provideDaffExternalRouterDriver`.

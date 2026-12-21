@@ -1,3 +1,7 @@
+---
+description: Learn how the Daffodil docs compiler uses its output manifest to delete the pages of docs that you removed or renamed.
+---
+
 # The output manifest
 
 `.docs-compiler.json` is a file that the compiler writes to your [`outDir`](/libs/docs-compiler/guides/docs-config.md#outdir). It lists every file that the last build produced. The compiler uses it to delete the pages of docs that you removed or renamed.

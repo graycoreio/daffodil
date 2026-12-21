@@ -1,3 +1,7 @@
+---
+description: Build API docs from the JSDoc of TypeScript packages with the TypeScript API builder of the Daffodil docs compiler.
+---
+
 # TypeScript API builder
 
 `@daffodil/docs-compiler/typescript-api` builds API docs from the JSDoc of the TypeScript packages that `source` matches.

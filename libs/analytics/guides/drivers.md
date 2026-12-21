@@ -1,3 +1,7 @@
+---
+description: Push ecommerce and virtual page view events from your Angular app to a data layer for Google Tag Manager with the @daffodil/analytics driver.
+---
+
 # Drivers
 
 ## Data layer
