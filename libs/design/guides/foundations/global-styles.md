@@ -1,5 +1,5 @@
 ---
-description: Daffodil Design scopes its styles to its own Angular components and leaves the base styles of your app alone. Its global styles are optional.
+description: Daffodil Design scopes its styles to its own Angular components and leaves the base styles of your app alone, global styles are optional.
 ---
 
 # Global Styles
