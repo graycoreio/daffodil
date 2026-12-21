@@ -108,8 +108,10 @@ describe('@daffodil/design/swatch | DaffSwatchGroupComponent | Signal forms', ()
   });
 
   it('should mark the field as touched when focus leaves the group', () => {
-    swatches[1].nativeElement.focus();
-    fixture.debugElement.query(By.css('button')).nativeElement.focus();
+    swatches[1].nativeElement.dispatchEvent(new FocusEvent('focusout', {
+      bubbles: true,
+      relatedTarget: fixture.debugElement.query(By.css('button')).nativeElement,
+    }));
 
     expect(wrapper.colorForm.color().touched()).toBeTrue();
   });
