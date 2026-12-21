@@ -3,7 +3,7 @@
 <daff-sidebar-viewport (backdropClicked)="close()">
 	<daff-sidebar
 		class="daffio-sidebar"
-		[mode]="(mode$ | async) ?? 'side'"
+		[mode]="mode()"
 		[side]="component?.side || 'left'"
 		[open]="showSidebar()"
 		(escapePressed)="close()"

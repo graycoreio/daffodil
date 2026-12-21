@@ -11,6 +11,7 @@ import {
   OnInit,
   Signal,
 } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   ActivatedRoute,
   ChildrenOutletContexts,
@@ -58,6 +59,7 @@ export class DaffioSidebarViewportContainer implements OnInit {
   isBigTablet$!: Observable<boolean>;
   component$!: Observable<DaffioSidebarRegistration | undefined>;
   injector = this._injector;
+  readonly mode = toSignal(this.sidebarService.mode$, { requireSync: true });
 
   ngOnInit() {
     this.component$ = this.sidebarService.activeRegistration$.pipe(
