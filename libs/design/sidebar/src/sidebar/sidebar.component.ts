@@ -1,4 +1,4 @@
-/* eslint-disable quote-props */
+
 import { AnimationEvent } from '@angular/animations';
 import {
   ConfigurableFocusTrap,
@@ -49,7 +49,7 @@ import { DaffSidebarSide } from '../helper/sidebar-side';
 @Component({
   selector: 'daff-sidebar',
   templateUrl: './sidebar.component.html',
-  styleUrls: ['./sidebar.component.scss'],
+  styleUrl: './sidebar.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   hostDirectives: [{
     directive: DaffOpenableDirective,
@@ -57,7 +57,7 @@ import { DaffSidebarSide } from '../helper/sidebar-side';
     outputs: ['toggled'],
   }],
   host: {
-    'class': 'daff-sidebar',
+    class: 'daff-sidebar',
     '[class.side]': 'mode === "side"',
     '[class.over]': 'mode === "over"',
     '[class.under]': 'mode === "under"',
