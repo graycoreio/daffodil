@@ -74,4 +74,14 @@ describe('@daffodil/core/state | daffStateIsLoading', () => {
       expect(result).toBeTrue();
     });
   });
+
+  describe('when the state is the string value of Resolving', () => {
+    beforeEach(() => {
+      result = daffStateIsLoading('Resolving');
+    });
+
+    it('should be true', () => {
+      expect(result).toBeTrue();
+    });
+  });
 });
