@@ -38,6 +38,13 @@ export default defineConfig([
         'error',
         restrictedImports,
       ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector: 'TSEnumDeclaration[const=true]',
+          message: 'Use a regular enum. Apps with isolatedModules on cannot read a const enum from the published declarations.',
+        },
+      ],
     },
   },
   {
