@@ -1,11 +1,9 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import {
-  AsyncPipe,
-  NgComponentOutlet,
-} from '@angular/common';
+import { NgComponentOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   Inject,
   Injector,
 } from '@angular/core';
@@ -15,13 +13,7 @@ import {
   ChildrenOutletContexts,
   PRIMARY_OUTLET,
 } from '@angular/router';
-import {
-  combineLatest,
-  map,
-  Observable,
-  startWith,
-  tap,
-} from 'rxjs';
+import { map } from 'rxjs';
 
 import {
   DaffBreakpoints,
@@ -33,7 +25,6 @@ import {
   DaffSidebarViewportComponent,
 } from '@daffodil/design/sidebar';
 
-import { DaffioSidebarRegistration } from '../../interfaces/registration.type';
 import { DaffioSidebarService } from '../../services/sidebar.service';
 
 @Component({
@@ -44,7 +35,6 @@ import { DaffioSidebarService } from '../../services/sidebar.service';
   imports: [
     DaffSidebarViewportComponent,
     DaffSidebarComponent,
-    AsyncPipe,
     NgComponentOutlet,
   ],
 })
@@ -56,48 +46,45 @@ export class DaffioSidebarViewportContainer {
     private _injector: Injector,
   ) { }
 
-  injector = this._injector;
   readonly showSidebar = this.sidebarService.isOpen;
   readonly mode = toSignal(this.sidebarService.mode$, { requireSync: true });
+  readonly registration = toSignal(this.sidebarService.activeRegistration$);
 
-  readonly component$: Observable<DaffioSidebarRegistration | undefined> = this.sidebarService.activeRegistration$.pipe(
-    tap(() => {
-      const outlet = this.childrenOutletContext.getContext(PRIMARY_OUTLET);
-      this.injector = outlet?.injector
-        ? Injector.create({
-          parent: outlet.injector,
-          providers: [
-            { provide: ActivatedRoute, useValue: outlet.route },
-          ],
-        })
-        : this._injector;
-    }),
+  private readonly isBigTablet = toSignal(
+    this.breakpointObserver.observe(DaffBreakpoints.BIG_TABLET).pipe(map((result) => result.matches)),
+    { initialValue: true },
   );
 
-  private readonly isBigTablet$ = this.breakpointObserver.observe(DaffBreakpoints.BIG_TABLET).pipe(
-    startWith({ matches: true }),
-    map((result) => result.matches),
-  );
+  /**
+   * The injector for the registration's components. It is rebuilt whenever the registration changes,
+   * so that they can inject the route of the primary outlet.
+   */
+  readonly injector = computed(() => {
+    this.registration();
+    const outlet = this.childrenOutletContext.getContext(PRIMARY_OUTLET);
+    return outlet?.injector
+      ? Injector.create({
+        parent: outlet.injector,
+        providers: [
+          { provide: ActivatedRoute, useValue: outlet.route },
+        ],
+      })
+      : this._injector;
+  });
 
-  readonly showSidebarHeader$: Observable<boolean> = combineLatest([
-    this.component$,
-    this.sidebarService.mode$,
-    this.isBigTablet$,
-  ]).pipe(
-    map(([component, mode, isBigTablet]) => component?.header
-      ? component.headerStrategy?.(isBigTablet, mode) ?? daffSidebarIsFloatingMode(mode)
-      : false),
-  );
+  readonly showSidebarHeader = computed(() => {
+    const registration = this.registration();
+    return registration?.header
+      ? registration.headerStrategy?.(this.isBigTablet(), this.mode()) ?? daffSidebarIsFloatingMode(this.mode())
+      : false;
+  });
 
-  readonly showSidebarFooter$: Observable<boolean> = combineLatest([
-    this.component$,
-    this.sidebarService.mode$,
-    this.isBigTablet$,
-  ]).pipe(
-    map(([component, mode, isBigTablet]) => component?.footer
-      ? component.footerStrategy?.(isBigTablet, mode) ?? daffSidebarIsFloatingMode(mode)
-      : false),
-  );
+  readonly showSidebarFooter = computed(() => {
+    const registration = this.registration();
+    return registration?.footer
+      ? registration.footerStrategy?.(this.isBigTablet(), this.mode()) ?? daffSidebarIsFloatingMode(this.mode())
+      : false;
+  });
 
   close() {
     this.sidebarService.close();

@@ -1,4 +1,4 @@
-@let component = component$ | async;
+@let component = registration();
 
 <daff-sidebar-viewport (backdropClicked)="close()">
 	<daff-sidebar
@@ -8,23 +8,23 @@
 		[open]="showSidebar()"
 		(escapePressed)="close()"
 	>
-		@if (showSidebarHeader$ | async) {
+		@if (showSidebarHeader()) {
 			<ng-container
 				[ngComponentOutlet]="component?.header ?? null"
-				[ngComponentOutletInjector]="injector"
+				[ngComponentOutletInjector]="injector()"
 				ngProjectAs="daff-sidebar-header"
 			></ng-container>
 		}
 		@if (component?.body) {
 			<ng-container
 				[ngComponentOutlet]="component.body"
-				[ngComponentOutletInjector]="injector"
+				[ngComponentOutletInjector]="injector()"
 			></ng-container>
 		}
-		@if (showSidebarFooter$ | async) {
+		@if (showSidebarFooter()) {
 			<ng-container
 				[ngComponentOutlet]="component?.footer ?? null"
-				[ngComponentOutletInjector]="injector"
+				[ngComponentOutletInjector]="injector()"
 				ngProjectAs="daff-sidebar-footer"
 			></ng-container>
 		}
