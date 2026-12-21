@@ -19,6 +19,6 @@ import { DaffioDocViewerComponent } from '../doc-viewer/doc-viewer.component';
     DaffDocsDocRendererComponent,
   ],
 })
-export class DaffioDocsDefaultContentComponent<T extends DaffDoc = DaffDoc> implements DaffioDocsDynamicContent<T> {
-  doc = input.required<T>();
+export class DaffioDocsDefaultContentComponent implements DaffioDocsDynamicContent<DaffDoc> {
+  doc = input.required<DaffDoc>();
 }

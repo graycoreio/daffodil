@@ -14,9 +14,8 @@ import {
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { DaffDoc } from '@daffodil/docs-compiler/contract';
-
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
+import { DaffioDocsDoc } from '../../dynamic-content/dynamic-content-components.token';
 
 @Component({
   selector: 'daffio-docs-page',
@@ -37,7 +36,7 @@ export class DaffioDocsPageComponent {
     private componentService: DaffioDocsDynamicContentComponentService,
   ) {}
 
-  readonly doc$: Observable<DaffDoc> = this.route.data.pipe(map((data) => <DaffDoc>data['doc']));
+  readonly doc$: Observable<DaffioDocsDoc> = this.route.data.pipe(map((data): DaffioDocsDoc => data['doc']));
   readonly component$: Observable<Type<unknown>> = this.doc$.pipe(
     map((doc) => this.componentService.getComponent(doc)),
   );

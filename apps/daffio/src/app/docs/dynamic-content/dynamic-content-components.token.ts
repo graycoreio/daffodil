@@ -22,6 +22,11 @@ export interface DaffioDocsDocByType {
 }
 
 /**
+ * A doc that daff.io renders as a page.
+ */
+export type DaffioDocsDoc = DaffioDocsDocByType[DaffDocType];
+
+/**
  * An injection of a dynamic content component.
  * It is a component class with the `type` of the docs it renders as a static field.
  * Its `doc` input must take the doc of that type.

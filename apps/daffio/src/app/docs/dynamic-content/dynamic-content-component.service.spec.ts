@@ -47,7 +47,9 @@ describe('DaffioDocsDynamicContentComponentService', () => {
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
       contents: '',
+      longDescription: '',
       tableOfContents: [],
+      api: {},
     })).toBe(TestComponentContentComponent);
   });
 
