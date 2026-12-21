@@ -25,6 +25,7 @@ export class DaffioDocsApiDynamicContentFragmentService {
 
   /**
    * Returns the fragments that draw the doc, each bound to the doc and to a table of contents of its own.
+   * Fragments that have nothing to draw for the doc are left out.
    *
    * @param child Whether the doc is drawn inside the page of another doc, such as a component page.
    */
@@ -33,7 +34,7 @@ export class DaffioDocsApiDynamicContentFragmentService {
   }
 
   private bind<R extends DaffDocsApiRole>(role: R, doc: DaffioDocsApiRoleDoc<R>, child: boolean): Array<DaffioDocsApiBoundFragment> {
-    return this.registry[role].map((fragment) => {
+    return this.registry[role].filter((fragment) => fragment.hasContent(doc, child)).map((fragment) => {
       const toc = signal<DaffDocTableOfContents>([]);
       return {
         component: fragment.component,

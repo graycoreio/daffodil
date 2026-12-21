@@ -29,6 +29,13 @@ import {
   ],
 })
 export class DaffioDocsApiExamplesFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc> {
+  /**
+   * Whether the doc has examples. Examples are only drawn on the doc's own page.
+   */
+  static hasContent(doc: DaffioDocsApiFragmentDoc, child: boolean): boolean {
+    return !child && doc.examples.length > 0;
+  }
+
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
   private readonly _toc = computed(() => this.viewHeaders().reduce((toc, directive) => {
     toc.push(directive.entry());
