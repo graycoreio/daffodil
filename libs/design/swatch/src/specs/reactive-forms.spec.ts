@@ -88,15 +88,19 @@ describe('@daffodil/design/swatch | DaffSwatchGroupComponent | Reactive forms', 
   });
 
   it('should mark the control as touched when focus leaves the group', () => {
-    swatches[1].nativeElement.focus();
-    fixture.debugElement.query(By.css('button')).nativeElement.focus();
+    swatches[1].nativeElement.dispatchEvent(new FocusEvent('focusout', {
+      bubbles: true,
+      relatedTarget: fixture.debugElement.query(By.css('button')).nativeElement,
+    }));
 
     expect(wrapper.control.touched).toBeTrue();
   });
 
   it('should not mark the control as touched when focus moves between swatches', () => {
-    swatches[1].nativeElement.focus();
-    swatches[0].nativeElement.focus();
+    swatches[1].nativeElement.dispatchEvent(new FocusEvent('focusout', {
+      bubbles: true,
+      relatedTarget: swatches[0].nativeElement,
+    }));
 
     expect(wrapper.control.touched).toBeFalse();
   });
