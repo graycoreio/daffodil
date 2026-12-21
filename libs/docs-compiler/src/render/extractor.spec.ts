@@ -88,4 +88,61 @@ describe('DAFF_DOCS_MARKDOWN_EXTRACTOR', () => {
       content: 'Text.\n',
     })).toThrowError('/docs/guides/drivers.md is missing a title');
   });
+
+  it('should read the description from the front matter and remove the front matter from the markdown', () => {
+    const [record] = DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/drivers.md',
+      relativePath: 'drivers.md',
+      content: '---\ndescription: >-\n  Connect an Angular storefront\n  to Magento or Shopify.\n---\n\n# Drivers\n\nText.\n',
+    });
+
+    expect(record.description).toEqual('Connect an Angular storefront to Magento or Shopify.');
+    expect(record.title).toEqual('Drivers');
+    expect(record.markdown).toEqual('\n# Drivers\n\nText.\n');
+    expect(record.tableOfContents).toEqual([{ content: 'Drivers', slug: 'drivers', lvl: 1 }]);
+  });
+
+  it('should fail for a field of the front matter that it does not know', () => {
+    expect(() => DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/drivers.md',
+      relativePath: 'drivers.md',
+      content: '---\ndesciption: Connect a storefront.\n---\n# Drivers\n',
+    })).toThrowError('The front matter of /docs/guides/drivers.md has "desciption", but only "description" can be set.');
+  });
+
+  it('should fail for a description that is not text', () => {
+    expect(() => DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/drivers.md',
+      relativePath: 'drivers.md',
+      content: '---\ndescription: 42\n---\n# Drivers\n',
+    })).toThrowError('The "description" in the front matter of /docs/guides/drivers.md needs to be text.');
+  });
+
+  it('should fail for a description that is longer than a search engine shows', () => {
+    expect(() => DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/drivers.md',
+      relativePath: 'drivers.md',
+      content: `---\ndescription: ${'a'.repeat(161)}\n---\n# Drivers\n`,
+    })).toThrowError('The "description" in the front matter of /docs/guides/drivers.md is 161 characters long. Shorten it to at most 160, since search engines cut off the rest.');
+  });
+
+  it('should accept a description of the longest length', () => {
+    const [record] = DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/drivers.md',
+      relativePath: 'drivers.md',
+      content: `---\ndescription: ${'a'.repeat(160)}\n---\n# Drivers\n`,
+    });
+
+    expect(record.description).toEqual('a'.repeat(160));
+  });
 });

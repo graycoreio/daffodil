@@ -164,6 +164,22 @@ describe('validatePageDoc', () => {
     expect(validatePageDoc({ ...guide, og: {}})).toEqual(['og.image: missing required key']);
   });
 
+  it('should check the meta values of a page', () => {
+    const guide = {
+      type: 'article',
+      breadcrumbs: [],
+      id: '/docs/guides/buttons',
+      title: 'Buttons',
+      contents: '',
+      tableOfContents: [],
+      path: '/docs/guides/buttons',
+      sourcePath: '/docs/guides/buttons.md',
+    };
+
+    expect(validatePageDoc({ ...guide, meta: { description: 'Buttons run an action.' }})).toEqual([]);
+    expect(validatePageDoc({ ...guide, meta: {}})).toEqual(['meta.description: missing required key']);
+  });
+
   it('should report a missing required key', () => {
     expect(validatePageDoc({
       type: 'article',

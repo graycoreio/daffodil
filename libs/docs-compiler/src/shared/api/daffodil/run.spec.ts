@@ -101,6 +101,21 @@ describe('runApiPipelines', () => {
     expect(output(cartEdited)).toEqual(output(runApiPipelines(ts, configs, libraries, root)));
   });
 
+  it('should describe the page of a symbol by the first paragraph of its JSDoc, and not the docs that a component page embeds', () => {
+    fs.writeFileSync(path.join(root, 'libs/design/button/README.md'), '# Button\n');
+    fs.writeFileSync(path.join(root, 'libs/cart/package.json'), JSON.stringify({ name: '@daffodil/cart', description: `Cart state and drivers. ${'Part of the Daffodil ecommerce framework. '.repeat(4).trim()}` }));
+    fs.writeFileSync(path.join(root, 'libs/cart/src/index.ts'), '/**\n * A cart with `items`.\n *\n * More about carts.\n */\nexport interface DaffCart {\n  id: string;\n}\n\nexport interface DaffCoupon {\n  code: string;\n}\n');
+    fs.writeFileSync(path.join(root, 'libs/design/button/src/index.ts'), '/**\n * A button.\n */\nexport interface DaffButton {\n  size: string;\n}\n');
+
+    const result = runApiPipelines(ts, configs, libraries, root);
+    const files = new Map(result.groups.flatMap((group) => group.files.map(({ path: file, content }) => [file, JSON.parse(content)])));
+
+    expect(files.get('docs/api/cart/d_affc_art.json').meta).toEqual({ description: 'A cart with items.' });
+    expect(files.get('docs/api/cart/d_affc_oupon.json')).not.toHaveProperty('meta');
+    expect(files.get('docs/api/cart.json').meta).toEqual({ description: 'Cart state and drivers. Part of the Daffodil ecommerce framework. Part of the Daffodil ecommerce framework. Part of the Daffodil ecommerce framework.' });
+    expect(result.embedded.get('/docs/design:button')?.[0]).not.toHaveProperty('meta');
+  });
+
   it('should generate the docs of a clean run after a base class of another pipeline changes', () => {
     const base = path.join(root, 'libs/cart/src/base.ts');
     fs.writeFileSync(path.join(root, 'libs/design/button/README.md'), '# Button\n');

@@ -4,6 +4,8 @@ import { Meta } from '@angular/platform-browser';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
+import { daffSeoRouterMetaProvider } from '@daffodil/seo/router';
+
 import { provideDaffioOpenGraph } from './provider';
 
 @Component({
@@ -43,6 +45,7 @@ describe('provideDaffioOpenGraph', () => {
             component: TestPageComponent,
           },
         ]),
+        daffSeoRouterMetaProvider(),
         provideDaffioOpenGraph('https://www.daff.io'),
       ],
     });

@@ -6,7 +6,7 @@ export const homeRoute: Route = {
   loadComponent: () => import('./view/home-view.component').then(m => m.DaffioHomeViewComponent),
   data: {
     title: 'Modern front-end development toolkit for ecommerce PWAs',
-    description: 'Build your store with ease and flexibility — take advantage of the cutting edge with Angular (6+), Redux and Progressive Web Apps.',
+    description: 'Open-source Angular framework for building ecommerce storefronts. Connect to Magento, Adobe Commerce, Mage-OS, or Shopify through swappable drivers.',
     daffSeoData: {
       schema: {
         '@context': 'https://schema.org',

@@ -28,6 +28,10 @@ import type {
   DaffDocsTsDecorator,
 } from '../../../contract';
 import {
+  daffDocsDescribeHtml,
+  daffDocsShortenDescription,
+} from '../../../render/description';
+import {
   arraySerializer,
   type Indexer,
   indexerFactory,
@@ -159,8 +163,18 @@ export const createApiSerializers = (renderMarkdown: (markdown: string) => strin
     { description: markdownSerialize },
     [sourcePathSerializer(projectRoot)],
   );
-  // the id of an export doc is the path of its page, and its title is the name of its symbol
-  const baseSerialize: Serializer<SourceDoc, ApiDocContents<DaffApiDocBase>> = (doc) => ({ ...baseFields(doc), id: <string>doc.path, title: <string>doc.name });
+  // the id of an export doc is the path of its page, its title is the name of its symbol,
+  // and the description of its meta tags is the first paragraph of its rendered description
+  const baseSerialize: Serializer<SourceDoc, ApiDocContents<DaffApiDocBase>> = (doc) => {
+    const fields = baseFields(doc);
+    const description = daffDocsDescribeHtml(fields.description ?? '');
+    return {
+      ...fields,
+      id: <string>doc.path,
+      title: <string>doc.name,
+      ...description && { meta: { description }},
+    };
+  };
 
   const defaultIndexer: Indexer<ApiDoc, Pick<ApiSearchEntry, 'id' | 'title'>, ApiSearchEntry> = (doc) => ({
     doc: {
@@ -262,6 +276,7 @@ export const createApiSerializers = (renderMarkdown: (markdown: string) => strin
 
 /**
  * Creates what is written for a package doc. Its id is the path of its page, and its source is its entry point.
+ * The description of its meta tags is the description of the package, shortened to the sentences that fit.
  *
  * @param projectRoot the absolute path that source paths are made relative to.
  */
@@ -271,7 +286,14 @@ export const createPackageSerializer = (projectRoot: string): Serializer<SourceD
     {},
     [sourcePathSerializer(projectRoot)],
   );
-  return (doc) => ({ ...fields(doc), id: <string>doc.path });
+  return (doc) => {
+    const contents = fields(doc);
+    return {
+      ...contents,
+      id: <string>doc.path,
+      ...contents.description && { meta: { description: daffDocsShortenDescription(contents.description) }},
+    };
+  };
 };
 
 /**

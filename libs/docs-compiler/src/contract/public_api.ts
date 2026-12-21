@@ -5,6 +5,7 @@ export * from './api/public_api';
 export * from './breadcrumb/public_api';
 export * from './doc/public_api';
 export * from './example/public_api';
+export * from './meta/public_api';
 export * from './nav/public_api';
 export * from './og/public_api';
 export * from './search/public_api';

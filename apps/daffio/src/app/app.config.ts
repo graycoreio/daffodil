@@ -33,7 +33,10 @@ import { DAFF_THEME_INITIALIZER } from '@daffodil/design';
 import { provideDaffArticle } from '@daffodil/design/article';
 import { withMermaid } from '@daffodil/design/article/mermaid';
 import { provideDaffRouterDataServiceConfig } from '@daffodil/router';
-import { provideDaffSeoRouterSchema } from '@daffodil/seo/router';
+import {
+  daffSeoRouterMetaProvider,
+  provideDaffSeoRouterSchema,
+} from '@daffodil/seo/router';
 
 import { appRoutes } from './app.routes';
 import { environment } from '../environments/environment';
@@ -43,6 +46,7 @@ import { provideScrollOffset } from './core/scrolling/provide-scroll-offset';
 import { provideDaffioSidebarFeature } from './core/sidebar/provider';
 import { DaffioTitleStrategy } from './core/title/strategy';
 import { provideDaffioCanonical } from './seo/canonical/provider';
+import { provideDaffioDescription } from './seo/description/provider';
 import { provideDaffioIndexing } from './seo/indexing/provider';
 
 export const appConfig: ApplicationConfig = {
@@ -89,7 +93,9 @@ export const appConfig: ApplicationConfig = {
       useValue: 'serverApp',
     },
     provideDaffSeoRouterSchema(),
+    daffSeoRouterMetaProvider(),
     provideDaffioOpenGraph(environment.siteUrl),
+    provideDaffioDescription(),
     provideDaffioIndexing(environment.indexable),
     provideDaffioCanonical(environment.siteUrl),
     { provide: TitleStrategy, useClass: DaffioTitleStrategy },
