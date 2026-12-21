@@ -26,7 +26,6 @@
         "tools/eslint/daff-docs",
         "tools/eslint/daff-packages",
         "tools/eslint/daff-tsconfig",
-        "tools/marketing",
         "tools/terraform"
       ]
     }
