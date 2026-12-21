@@ -5,6 +5,6 @@ import { DaffioRouteData } from './route.type';
 
 export const daffioRouterDataServiceConfig: DaffRouterDataServiceConfig<DaffioRouteData> = {
   mergeStrategy: {
-    daffioSidebars: (a, b) => daffDictAssignMerger(a ?? {}, b ?? {}),
+    daffioSidebars: daffDictAssignMerger,
   },
 };
