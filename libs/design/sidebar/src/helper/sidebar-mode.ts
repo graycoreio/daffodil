@@ -14,7 +14,7 @@ export type DaffSidebarMode = 'side' | 'over' | 'under' | 'side-fixed';
  * Enum for representing the available sidebar display modes.
  * See {@link DaffSidebarMode} for descriptions of each mode.
  */
-export const enum DaffSidebarModeEnum  {
+export enum DaffSidebarModeEnum  {
   Side = 'side',
   SideFixed = 'side-fixed',
   Over = 'over',
