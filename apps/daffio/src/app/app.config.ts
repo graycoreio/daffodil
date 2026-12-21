@@ -42,6 +42,7 @@ import { daffioRouterDataServiceConfig } from './core/router/data-service-config
 import { provideScrollOffset } from './core/scrolling/provide-scroll-offset';
 import { provideDaffioSidebarFeature } from './core/sidebar/provider';
 import { DaffioTitleStrategy } from './core/title/strategy';
+import { provideDaffioIndexing } from './seo/indexing/provider';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -88,6 +89,7 @@ export const appConfig: ApplicationConfig = {
     },
     provideDaffSeoRouterSchema(),
     provideDaffioOpenGraph(environment.siteUrl),
+    provideDaffioIndexing(environment.indexable),
     { provide: TitleStrategy, useClass: DaffioTitleStrategy },
     provideHttpClient(withInterceptorsFromDi()),
     provideDaffRouterDataServiceConfig(daffioRouterDataServiceConfig),
