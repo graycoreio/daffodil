@@ -1,5 +1,5 @@
 ---
-description: Learn when an Angular storefront needs CORS to reach its Magento or Shopify API, and how to serve the API from the same origin or allow it.
+description: Learn when an Angular storefront needs CORS to reach its commerce API, and how to serve the API from the same origin or allow it.
 ---
 
 # CORS
