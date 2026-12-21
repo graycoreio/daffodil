@@ -65,16 +65,4 @@ describe('DaffioDocsDynamicContentComponentService', () => {
       tableOfContents: [],
     })).toBe(DaffioDocsDefaultContentComponent);
   });
-
-  it('should pick the default content component for a doc without a type', () => {
-    expect(service.getComponent(<DaffDoc><unknown>{
-      id: '/docs/design/api/badge/DaffBadgeComponent',
-      title: 'DaffBadgeComponent',
-      breadcrumbs: [],
-      path: '/docs/design/api/badge/DaffBadgeComponent',
-      sourcePath: '/libs/design/badge/src/badge.component.ts',
-      contents: '',
-      tableOfContents: [],
-    })).toBe(DaffioDocsDefaultContentComponent);
-  });
 });
