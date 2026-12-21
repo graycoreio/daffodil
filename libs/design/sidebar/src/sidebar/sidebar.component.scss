@@ -2,6 +2,9 @@
 @use '../../../scss/layout';
 
 $default-sidebar-width: 15rem;
+$animation-duration: 200ms;
+$animate-in-transition: cubic-bezier(0, 0, 0.2, 1);
+$animate-out-transition: cubic-bezier(0.4, 0, 1, 1);
 
 // stylelint-disable selector-class-pattern
 // stylelint-disable unit-no-unknown
@@ -36,8 +39,10 @@ $default-sidebar-width: 15rem;
 			right: 0;
 		}
 
-		@include layout.breakpoint(big-tablet) {
-			visibility: visible;
+		&.open {
+			@include layout.breakpoint(big-tablet) {
+				visibility: visible;
+			}
 		}
 	}
 
@@ -56,8 +61,38 @@ $default-sidebar-width: 15rem;
 		}
 	}
 
+	// the sidebar stays visible until it has finished closing
+	&.over,
+	&.under {
+		visibility: hidden;
+		transition: visibility 0ms $animation-duration;
+
+		&.open {
+			visibility: visible;
+			transition: visibility 0ms;
+		}
+	}
+
 	&.over {
 		z-index: variables.$daff-sidebar-sidebar-over-z-index;
+		transition:
+			transform $animation-duration $animate-out-transition,
+			visibility 0ms $animation-duration;
+
+		&.left {
+			transform: translateX(-100%);
+		}
+
+		&.right {
+			transform: translateX(100%);
+		}
+
+		&.open {
+			transform: none;
+			transition:
+				transform $animation-duration $animate-in-transition,
+				visibility 0ms;
+		}
 	}
 
 	&.under {

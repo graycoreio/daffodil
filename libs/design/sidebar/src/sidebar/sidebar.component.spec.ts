@@ -10,7 +10,6 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { DaffSidebarComponent } from './sidebar.component';
 
@@ -21,7 +20,6 @@ describe('@daffodil/design/sidebar | DaffSidebarComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         DaffSidebarComponent,
       ],
     })
@@ -90,7 +88,6 @@ describe('DaffSidebarComponent | Defaults', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         DefaultsWrapperComponent,
       ],
     })
@@ -159,7 +156,6 @@ describe('DaffSidebarComponent | Usage', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         UsageWrapperComponent,
       ],
     })
@@ -217,6 +213,58 @@ describe('DaffSidebarComponent | Usage', () => {
 
   it('should be able to bind to the input `open`', () => {
     expect(component.open()).toEqual(false);
+  });
+
+  describe('when the sidebar is open', () => {
+    it('should add a class of "open" to the host element', () => {
+      wrapper.open.set(true);
+      fixture.detectChanges();
+
+      expect(de.classes.open).toBeTrue();
+    });
+  });
+
+  describe('when the sidebar is closed', () => {
+    it('should not add a class of "open" to the host element', () => {
+      expect(de.classes.open).toBeUndefined();
+    });
+  });
+
+  describe('when an "over" sidebar opens', () => {
+    it('should focus the sidebar', () => {
+      wrapper.mode.set('over');
+      wrapper.open.set(true);
+      fixture.detectChanges();
+
+      expect(document.activeElement).toEqual(de.nativeElement);
+    });
+  });
+
+  describe('when an "over" sidebar closes', () => {
+    it('should restore focus to the previously focused element', () => {
+      const button = document.createElement('button');
+      document.body.appendChild(button);
+      button.focus();
+
+      wrapper.mode.set('over');
+      wrapper.open.set(true);
+      fixture.detectChanges();
+      wrapper.open.set(false);
+      fixture.detectChanges();
+
+      expect(document.activeElement).toEqual(button);
+
+      button.remove();
+    });
+  });
+
+  describe('when a "side" sidebar opens', () => {
+    it('should not focus the sidebar', () => {
+      wrapper.open.set(true);
+      fixture.detectChanges();
+
+      expect(document.activeElement).not.toEqual(de.nativeElement);
+    });
   });
 });
 

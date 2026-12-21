@@ -12,22 +12,9 @@ const sidebarAnimateInTransition = 'cubic-bezier(0.0, 0.0, 0.2, 1)';
 const sidebarAnimateOutTransition = 'cubic-bezier(0.4, 0.0, 1, 1)';
 
 export const daffSidebarAnimations: {
-  readonly transformSidebar: AnimationTriggerMetadata;
   readonly transformContent: AnimationTriggerMetadata;
   readonly backdropTrigger: AnimationTriggerMetadata;
 } = {
-  transformSidebar: trigger('transformSidebar', [
-    // We remove the `transform` here completely, rather than setting it to zero, because
-    // 3d transforms causes text to appear blurry on IE and Edge.
-    state('open', style({
-      transform: 'none',
-    })),
-    state('closed', style({
-      transform: 'translateX({{width}})',
-    }), { params: { width: '-240px' }}),
-    transition('open => closed', animate(duration + ' ' + sidebarAnimateOutTransition)),
-    transition('closed => open', animate(duration + ' ' + sidebarAnimateInTransition)),
-  ]),
   transformContent: trigger('transformContent', [
     // We remove the `transform` here completely, rather than setting it to zero, because
     // 3d transforms causes text to appear blurry on IE and Edge.
