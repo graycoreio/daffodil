@@ -1,6 +1,6 @@
 # DigitalOcean
 
-This guide takes you from a new Angular project to the Daffodil demo running as a Node.js web service on [DigitalOcean App Platform](https://docs.digitalocean.com/products/app-platform/), with server-side rendering (SSR). It uses the demo's in-memory driver, so you don't need a commerce backend to complete it.
+This guide takes you from a new Angular project to a Daffodil storefront running as a Node.js web service on [DigitalOcean App Platform](https://docs.digitalocean.com/products/app-platform/), with server-side rendering (SSR). It uses the in-memory driver, so you don't need a commerce backend to complete it.
 
 ## Overview
 
@@ -19,15 +19,13 @@ Create an Angular project with SSR, and add Daffodil to it. The rest of this gui
 ```bash
 npx @angular/cli@22 new daffodil-digitalocean --ssr --style=scss --routing=true
 cd daffodil-digitalocean
-npx ng add @daffodil/commerce --is-new-project --driver=demo
+npx ng add @daffodil/commerce --is-new-project --driver=in-memory
 ```
 
 ### Check the app locally
 
 1. Start the app with `npm start`.
 2. Open `http://localhost:4200`, and confirm that the home page and sample products appear.
-
-The demo's driver switcher starts on **In-Memory Driver**, which needs no commerce backend. Leave it on that driver for this guide.
 
 ## Set the Node.js version and start command
 
@@ -50,7 +48,7 @@ npm install --package-lock-only
 
 ## Configure rendering
 
-The following example renders every route on the server, instead of trying to prerender the demo's product URLs at build time. Replace `src/app/app.routes.server.ts` with it:
+The following example renders every route on the server, instead of trying to prerender the app's product URLs at build time. Replace `src/app/app.routes.server.ts` with it:
 
 ```ts
 import {
@@ -75,18 +73,6 @@ You don't need to change `src/server.ts`. It already:
 - Reads the host names it renders for from the `NG_ALLOWED_HOSTS` environment variable, which you set in [create the App Platform app](#create-the-app-platform-app). You don't need to change `angular.json`. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
 
 ## Build and test locally
-
-The demo is larger than a new Angular app's default bundle budget. The following example raises the budget. In `angular.json`, under `projects.daffodil-digitalocean.architect.build.configurations.production.budgets`, change the entry with `"type": "initial"`:
-
-```json
-{
-  "type": "initial",
-  "maximumWarning": "2MB",
-  "maximumError": "3MB"
-}
-```
-
-Then test the build:
 
 1. Build the app, and start the server the same way App Platform will. On Windows, set the environment variables with your shell's syntax.
 
@@ -181,7 +167,7 @@ Open the `https://<app-name>.ondigitalocean.app` URL from the app's overview:
 1. Request `/healthz`, and confirm that it returns `ok`.
 2. Open the home page, and confirm that products and images load.
 
-   ![The home page of the Daffodil demo on App Platform, with its sample products](/docs/guides/deployment/hosting/digitalocean/home-page.webp)
+   ![The home page of the storefront on App Platform, with its sample products](/docs/guides/deployment/hosting/digitalocean/home-page.webp)
 
 ### Use your own domain
 
