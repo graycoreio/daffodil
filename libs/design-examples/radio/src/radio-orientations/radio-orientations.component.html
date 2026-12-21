@@ -1,0 +1,13 @@
+<daff-radio-group value="none">
+  <daff-form-label>Vertical</daff-form-label>
+  @for (option of options; track option.value) {
+    <daff-radio [value]="option.value">{{ option.label }}</daff-radio>
+  }
+</daff-radio-group>
+
+<daff-radio-group orientation="horizontal" value="none">
+  <daff-form-label>Horizontal</daff-form-label>
+  @for (option of options; track option.value) {
+    <daff-radio [value]="option.value">{{ option.label }}</daff-radio>
+  }
+</daff-radio-group>

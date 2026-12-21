@@ -72,8 +72,8 @@ describe('DemoCheckoutShippingOptionsComponent', () => {
     expect(shippingOptionsComponent.options).toEqual(wrapper.optionsValue);
   });
 
-  it('should render the shipping options as radios in a radio set', () => {
-    const options = fixture.debugElement.queryAll(By.css(`daff-radio-set daff-radio`));
+  it('should render the shipping options as radios in a radio group', () => {
+    const options = fixture.debugElement.queryAll(By.css(`daff-radio-group daff-radio`));
     wrapper.optionsValue.forEach((option, i) => {
       expect(options[i]).toBeTruthy();
     });

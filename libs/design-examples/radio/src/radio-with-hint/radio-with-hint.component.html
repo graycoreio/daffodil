@@ -1,0 +1,7 @@
+<daff-radio-group [(value)]="selected">
+  <daff-form-label>Shipping method</daff-form-label>
+  @for (method of methods; track method.value) {
+    <daff-radio [value]="method.value">{{ method.label }}</daff-radio>
+  }
+  <daff-hint>Delivery times may vary during peak seasons.</daff-hint>
+</daff-radio-group>
