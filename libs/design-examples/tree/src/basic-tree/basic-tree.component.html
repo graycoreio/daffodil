@@ -4,6 +4,6 @@
   </ng-template>
 
   <ng-template #daffTreeItemTpl let-node>
-    <a daffTreeItem [node]="node" [routerLink]="node.url">{{ node.title }}</a>
+    <a daffTreeItem [node]="node" [href]="node.url">{{ node.title }}</a>
   </ng-template>
 </ul>
