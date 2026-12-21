@@ -59,13 +59,13 @@
 	}
 
 	@include stopsArticleCascade(h2) {
-		font-size: 1.75rem;
+		font-size: 1.5rem;
 		line-height: 2rem;
-		margin-top: 2.5rem;
+		margin-top: 3.5rem;
 
 		@include layout.breakpoint(tablet) {
-			font-size: 2rem;
-			line-height: 2.5rem;
+			font-size: 1.75rem;
+			line-height: 2.25rem;
 		}
 
 		&:first-child {
@@ -76,13 +76,15 @@
 	@include stopsArticleCascade(h3) {
 		font-size: var(--daff-font-size-lg);
 		line-height: 2rem;
-		margin-top: 2.5rem;
+		margin-top: 2rem;
+		margin-bottom: 0.5rem;
 	}
 
 	@include stopsArticleCascade(h4) {
 		font-size: var(--daff-font-size-md);
 		line-height: 1.5rem;
-		margin-top: 2rem;
+		margin-top: 1.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	@include stopsArticleCascade(h5) {
@@ -103,12 +105,44 @@
 		margin: 0 0 1rem;
 	}
 
+	@include stopsArticleCascade(ul, ol) {
+		margin: 0 0 1rem;
+		padding-left: 1.5rem;
+	}
+
+	@include stopsArticleCascade(li) {
+		> ul,
+		> ol {
+			margin: 0.5rem 0 0;
+		}
+
+		// a block that ends a list item keeps its space, so that the next item doesn't sit against it
+		> pre,
+		> table,
+		> blockquote,
+		> .daff-article-alert,
+		> .daff-article-mermaid {
+			&:last-child {
+				margin-bottom: 1.5rem;
+			}
+		}
+	}
+
+	@include stopsArticleCascade(ol) {
+		> li {
+			&::marker {
+				font-weight: 600;
+			}
+		}
+	}
+
 	strong {
 		font-weight: 600;
 	}
 
 	pre {
 		border-radius: 0.5rem;
+		margin: 1.5rem 0;
 		position: relative;
 
 		&:last-child {
@@ -142,7 +176,7 @@
 	}
 
 	blockquote {
-		border-radius: 0.25rem;
+		border-radius: 0.5rem;
 		margin: 1.5rem 0;
 		padding: 1rem;
 
@@ -171,7 +205,7 @@
 		display: table;
 		border-collapse: separate;
 		border-spacing: 0;
-		border-radius: 0.25rem;
+		border-radius: 0.5rem;
 		font-size: 1rem;
 		line-height: 1.25rem;
 		margin: 1.5rem 0;
@@ -204,15 +238,18 @@
 		}
 	}
 
+	// less space above an image than below it, so that it reads as part of the text before it
 	.daff-article-image {
 		display: block;
+		border-radius: 0.5rem;
+		box-sizing: border-box;
 		height: auto;
-		margin: 1.5rem 0;
+		margin: 0.5rem 0 2rem;
 		max-width: 100%;
 	}
 
 	.daff-article-alert {
-		border-radius: 0.25rem;
+		border-radius: 0.5rem;
 		margin: 1.5rem 0;
 		padding: 1rem;
 
