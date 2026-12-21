@@ -31,7 +31,7 @@ export class DaffioApiListPageComponent implements OnInit {
   /**
    * A list of references for API documents.
    */
-  apiList$: Observable<DaffDocsApiNavList>;
+  apiList$!: Observable<DaffDocsApiNavList>;
 
   constructor(
     private route: ActivatedRoute,

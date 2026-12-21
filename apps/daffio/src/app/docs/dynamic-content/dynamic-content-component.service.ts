@@ -14,7 +14,6 @@ import {
   DAFFIO_DOCS_DYNAMIC_CONTENT_COMPONENTS,
   DaffioDocsDynamicContentComponentInjection,
 } from './dynamic-content-components.token';
-import { DaffioDocsDynamicContent } from './dynamic-content.type';
 import { DaffioDocsDefaultContentComponent } from '../components/default-content/default-content.component';
 
 /**
@@ -23,13 +22,13 @@ import { DaffioDocsDefaultContentComponent } from '../components/default-content
  */
 @Injectable()
 export class DaffioDocsDynamicContentComponentService<T extends DaffDoc = DaffDoc> {
-  private readonly _map: Partial<Record<DaffDocType, DaffioDocsDynamicContentComponentInjection<T>>> = daffArrayToDict(this.components, (c) => c.type);
+  private readonly _map: Partial<Record<DaffDocType, DaffioDocsDynamicContentComponentInjection>> = daffArrayToDict(this.components, (c) => c.type);
 
   constructor(
-    @Inject(DAFFIO_DOCS_DYNAMIC_CONTENT_COMPONENTS) private components: Array<DaffioDocsDynamicContentComponentInjection<T>>,
+    @Inject(DAFFIO_DOCS_DYNAMIC_CONTENT_COMPONENTS) private components: Array<DaffioDocsDynamicContentComponentInjection>,
   ) {}
 
-  getComponent(doc: T): Type<DaffioDocsDynamicContent<T>> {
+  getComponent(doc: T): Type<unknown> {
     return this._map[doc.type] || DaffioDocsDefaultContentComponent<T>;
   }
 }

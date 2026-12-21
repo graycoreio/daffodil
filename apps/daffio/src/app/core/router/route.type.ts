@@ -14,3 +14,8 @@ export interface DaffioRoute extends Route {
   & DaffioRouteWithNavLinks['data']
   & DaffioRouteWithSidebars['data'];
 }
+
+/**
+ * The data of a {@link DaffioRoute}.
+ */
+export type DaffioRouteData = NonNullable<DaffioRoute['data']>;

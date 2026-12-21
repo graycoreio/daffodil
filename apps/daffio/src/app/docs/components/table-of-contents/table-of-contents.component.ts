@@ -28,7 +28,7 @@ export class DaffioDocsTableOfContentsComponent {
   /**
    * The doc to render
    */
-  @Input() tableOfContents: DaffDocTableOfContents;
+  @Input() tableOfContents!: DaffDocTableOfContents;
   @Input() inSidebar = false;
 
   constructor(

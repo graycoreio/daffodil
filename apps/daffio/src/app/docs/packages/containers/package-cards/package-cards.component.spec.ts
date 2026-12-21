@@ -9,12 +9,12 @@ import { TestScheduler } from 'rxjs/testing';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioDocsPackageCardsContainer } from './package-cards.component';
-import { DaffioRoute } from '../../../../core/router/route.type';
+import { DaffioRouteData } from '../../../../core/router/route.type';
 
 describe('DaffioDocsPackageCardsContainer', () => {
   let component: DaffioDocsPackageCardsContainer;
   let fixture: ComponentFixture<DaffioDocsPackageCardsContainer>;
-  let dataSpy: BehaviorSubject<DaffioRoute['data']>;
+  let dataSpy: BehaviorSubject<DaffioRouteData>;
 
   beforeEach(waitForAsync(() => {
     dataSpy = new BehaviorSubject({});

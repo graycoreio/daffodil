@@ -23,7 +23,7 @@ import { DaffioDocsDefaultContentComponent } from '../components/default-content
 class TestComponentContentComponent implements DaffioDocsDynamicContent<DaffDoc> {
   static readonly type = DaffDocType.COMPONENT;
 
-  doc = input<DaffDoc>();
+  doc = input.required<DaffDoc>();
 }
 
 describe('DaffioDocsDynamicContentComponentService', () => {
@@ -67,7 +67,7 @@ describe('DaffioDocsDynamicContentComponentService', () => {
   });
 
   it('should pick the default content component for a doc without a type', () => {
-    expect(service.getComponent(<DaffDoc>{
+    expect(service.getComponent(<DaffDoc><unknown>{
       id: '/docs/design/api/badge/DaffBadgeComponent',
       title: 'DaffBadgeComponent',
       breadcrumbs: [],

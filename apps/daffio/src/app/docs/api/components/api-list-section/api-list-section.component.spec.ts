@@ -1,6 +1,7 @@
 import {
   Component,
   ChangeDetectionStrategy,
+  DebugElement,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -44,7 +45,7 @@ describe('DaffioApiListSectionComponent', () => {
   let wrapper: WrapperComponent;
   let fixture: ComponentFixture<WrapperComponent>;
   let component: DaffioApiListSectionComponent;
-  let links;
+  let links: DebugElement[];
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -74,12 +75,12 @@ describe('DaffioApiListSectionComponent', () => {
   });
 
   it('should render a link for every doc in children', () => {
-    expect(links.length).toEqual(component.children().length);
+    expect(links.length).toEqual(component.children()?.length ?? 0);
   });
 
   describe('on link', () => {
     it('should set routerLink', () => {
-      expect(links[0].attributes['href'].slice(1)).toEqual(component.children()[0].path);
+      expect(links[0].attributes['href']?.slice(1)).toEqual(component.children()?.[0].path);
     });
   });
 });

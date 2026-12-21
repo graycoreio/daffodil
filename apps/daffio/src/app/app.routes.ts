@@ -51,7 +51,7 @@ export const appRoutes: Routes = [
 			  path: DAFFIO_DOCS_PATH,
 			  loadChildren: () => import('./docs/docs.routes').then(r => r.daffioDocsRoutes),
 			},
-			...DOCS_REDIRECTED_ROUTES.map((path) => ({
+			...DOCS_REDIRECTED_ROUTES.map((path): DaffioRoute => ({
 			  path,
 			  children: [
 			    {

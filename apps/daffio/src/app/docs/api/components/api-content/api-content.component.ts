@@ -30,7 +30,7 @@ import { DaffioDocsApiDynamicContentFragmentService } from '../../dynamic-conten
 export class DaffioDocsApiContentComponent implements DaffioDocsDynamicContent<DaffApiDoc> {
   static readonly type = DaffDocType.API;
 
-  doc = input<DaffApiDoc>();
+  doc = input.required<DaffApiDoc>();
   fragments = computed(() => this.fragmentsService.get(this.doc()));
   toc = computed<DaffDocTableOfContents>(() => this.fragments().flatMap((fragment) => fragment.toc()));
 

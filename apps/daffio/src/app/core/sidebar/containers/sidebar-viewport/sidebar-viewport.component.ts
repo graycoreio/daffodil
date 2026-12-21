@@ -51,12 +51,12 @@ import { DaffioSidebarService } from '../../services/sidebar.service';
   ],
 })
 export class DaffioSidebarViewportContainer implements OnInit {
-  showSidebar: Signal<boolean>;
-  mode$: Observable<DaffSidebarModeEnum>;
-  showSidebarHeader$: Observable<boolean>;
-  showSidebarFooter$: Observable<boolean>;
-  isBigTablet$: Observable<boolean>;
-  component$: Observable<DaffioSidebarRegistration>;
+  showSidebar!: Signal<boolean>;
+  mode$!: Observable<DaffSidebarModeEnum>;
+  showSidebarHeader$!: Observable<boolean>;
+  showSidebarFooter$!: Observable<boolean>;
+  isBigTablet$!: Observable<boolean>;
+  component$!: Observable<DaffioSidebarRegistration | undefined>;
   injector = this._injector;
 
   ngOnInit() {
@@ -84,14 +84,14 @@ export class DaffioSidebarViewportContainer implements OnInit {
       this.mode$,
       this.isBigTablet$,
     ]).pipe(
-      map(([component, mode, isBigTablet]) => component?.header && (component.headerStrategy ? component.headerStrategy(isBigTablet, mode) : daffSidebarIsFloatingMode(mode))),
+      map(([component, mode, isBigTablet]) => !!component?.header && (component.headerStrategy ? component.headerStrategy(isBigTablet, mode) : daffSidebarIsFloatingMode(mode))),
     );
     this.showSidebarFooter$ = combineLatest([
       this.component$,
       this.mode$,
       this.isBigTablet$,
     ]).pipe(
-      map(([component, mode, isBigTablet]) => component?.footer && (component.footerStrategy ? component.footerStrategy(isBigTablet, mode) : daffSidebarIsFloatingMode(mode))),
+      map(([component, mode, isBigTablet]) => !!component?.footer && (component.footerStrategy ? component.footerStrategy(isBigTablet, mode) : daffSidebarIsFloatingMode(mode))),
     );
   }
 

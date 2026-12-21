@@ -15,16 +15,16 @@ import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioSidebarService } from './sidebar.service';
 import { DAFFIO_NAV_SIDEBAR_ID } from '../../nav/header/sidebar-id';
-import { DaffioRoute } from '../../router/route.type';
+import { DaffioRouteData } from '../../router/route.type';
 
 describe('DaffioSidebarService', () => {
   let service: DaffioSidebarService;
-  let dataSpy: BehaviorSubject<DaffioRoute['data']>;
+  let dataSpy: BehaviorSubject<DaffioRouteData>;
   let breakpointSpy: BehaviorSubject<BreakpointState>;
 
   beforeEach(() => {
     dataSpy = new BehaviorSubject({});
-    breakpointSpy = new BehaviorSubject({
+    breakpointSpy = new BehaviorSubject<BreakpointState>({
       matches: false,
       breakpoints: {},
     });

@@ -44,5 +44,5 @@ export class DaffioApiPackageComponent implements DaffioDocsDynamicContent<DaffA
   /**
    * A list of references for API documents.
    */
-  doc = input<DaffApiPackageDoc>();
+  doc = input.required<DaffApiPackageDoc>();
 }

@@ -1,1 +1,3 @@
-<daffio-docs-package-cards [packagesList]="packagesList$ | async"></daffio-docs-package-cards>
+@if (packagesList$ | async; as packagesList) {
+	<daffio-docs-package-cards [packagesList]="packagesList"></daffio-docs-package-cards>
+}

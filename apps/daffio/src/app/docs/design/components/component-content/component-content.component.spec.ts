@@ -58,7 +58,7 @@ class TestFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragme
   ],
 })
 class WrapperComponent {
-  docValue: DaffPackageGuideDoc;
+  docValue!: DaffPackageGuideDoc;
 }
 
 describe('DaffioDocsDesignComponentContentComponent', () => {

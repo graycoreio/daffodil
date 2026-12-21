@@ -26,7 +26,7 @@ import { DAFFIO_DOCS_MEMBER_HEADING_COMPONENTS } from '../../../components/membe
   ],
 })
 export class DaffioDocsApiInterfaceBlockComponent {
-  @Input() prop: DaffDocsApiTypeProperty | DaffDocsApiClassProperty;
+  @Input() prop!: DaffDocsApiTypeProperty | DaffDocsApiClassProperty;
   @Input() child = false;
 
   @HostBinding('id')

@@ -76,7 +76,9 @@ describe('DaffioApiNavListSidebarContainer', () => {
 
     const link: HTMLElement = fixture.nativeElement.querySelector('a[href="/docs/api/analytics/DaffAnalyticsModule"]');
     expect(link.classList).toContain('selected');
-    expect(link.closest('li').classList).not.toContain('hidden');
+    const item = link.closest('li');
+    expect(item).not.toBeNull();
+    expect(item?.classList).not.toContain('hidden');
     expect(fixture.nativeElement.querySelector('button').getAttribute('aria-expanded')).toEqual('true');
   });
 

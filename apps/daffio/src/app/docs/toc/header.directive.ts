@@ -4,6 +4,8 @@ import {
   input,
 } from '@angular/core';
 
+import { DaffDocTableOfContentsEntry } from '@daffodil/docs-compiler/contract';
+
 @Directive({
   selector: '[daffioDocsTocHeader]',
   host: {
@@ -11,10 +13,10 @@ import {
   },
 })
 export class DaffioDocsTocHeaderDirective {
-  readonly entry = computed(() => ({
+  readonly entry = computed((): DaffDocTableOfContentsEntry => ({
     content: this.content(),
     lvl: this.level(),
-    slug: this.id(),
+    slug: this.id() ?? '',
   }));
 
   level = input.required<number, number | string>({ transform: Number });

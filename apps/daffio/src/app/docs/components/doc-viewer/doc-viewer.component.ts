@@ -62,7 +62,7 @@ export class DaffioDocViewerComponent {
   @Input() toc: DaffDocTableOfContents = [];
   @Input() breadcrumbs: Array<DaffBreadcrumb> = [];
 
-  sourcePath = input.required<string>();
+  sourcePath = input.required<string | null>();
 
   readonly editLink = computed(() => `${GITHUB_LINK}${this.sourcePath()}`);
 

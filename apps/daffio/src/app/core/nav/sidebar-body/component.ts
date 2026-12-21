@@ -2,7 +2,6 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit,
   Type,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -38,18 +37,14 @@ const isComponent = (link: DaffioNavLink | Type<unknown>): link is Type<unknown>
     DAFF_TREE_COMPONENTS,
   ],
 })
-export class DaffioNavSidebarBodyComponent implements OnInit {
-  tree$: Observable<DaffTreeData<unknown>>;
-
+export class DaffioNavSidebarBodyComponent {
   constructor(
-    private routerData: DaffRouterDataService<DaffioRouteWithNavLinks['data']>,
+    private routerData: DaffRouterDataService<NonNullable<DaffioRouteWithNavLinks['data']>>,
   ) {}
 
-  ngOnInit(): void {
-    this.tree$ = this.routerData.data$.pipe(
-      map((data) => this.buildTree(data.daffioNavLinks)),
-    );
-  }
+  readonly tree$: Observable<DaffTreeData<unknown>> = this.routerData.data$.pipe(
+    map((data) => this.buildTree(data.daffioNavLinks ?? [])),
+  );
 
   private buildTree(links: Array<DaffioNavLink | Type<unknown>>): DaffTreeData<unknown> {
     return {

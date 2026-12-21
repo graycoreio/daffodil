@@ -1,10 +1,10 @@
 import { daffDictAssignMerger } from '@daffodil/core';
 import { DaffRouterDataServiceConfig } from '@daffodil/router';
 
-import { DaffioRoute } from './route.type';
+import { DaffioRouteData } from './route.type';
 
-export const daffioRouterDataServiceConfig: DaffRouterDataServiceConfig<DaffioRoute['data']> = {
+export const daffioRouterDataServiceConfig: DaffRouterDataServiceConfig<DaffioRouteData> = {
   mergeStrategy: {
-    daffioSidebars: daffDictAssignMerger,
+    daffioSidebars: (a, b) => daffDictAssignMerger(a ?? {}, b ?? {}),
   },
 };

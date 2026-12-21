@@ -30,7 +30,7 @@ export class DaffioColorPalettesComponent implements OnInit {
   /**
    * The color palettes of the design system.
    */
-  colorPalettes$: Observable<Array<DaffDocsColorPalette>>;
+  colorPalettes$!: Observable<Array<DaffDocsColorPalette>>;
 
   ngOnInit(): void {
     this.colorPalettes$ = this.service.get();

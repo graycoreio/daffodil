@@ -22,7 +22,7 @@ export enum DaffioDocsApiMemberHeadingEnum {
   encapsulation: ViewEncapsulation.None,
 })
 export class DaffioDocsMemberHeadingComponent {
-  @Input() type: DaffioDocsApiMemberHeading;
+  @Input() type!: DaffioDocsApiMemberHeading;
 
   @HostBinding('class.daffio-docs-member-heading') hostClass = true;
 

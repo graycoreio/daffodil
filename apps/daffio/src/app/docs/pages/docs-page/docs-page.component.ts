@@ -18,7 +18,6 @@ import { map } from 'rxjs/operators';
 import { DaffDoc } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
-import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.type';
 
 @Component({
   selector: 'daffio-docs-page',
@@ -34,8 +33,8 @@ import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.
   ],
 })
 export class DaffioDocsPageComponent implements OnInit {
-  doc$: Observable<DaffDoc>;
-  component$: Observable<Type<DaffioDocsDynamicContent>>;
+  doc$!: Observable<DaffDoc>;
+  component$!: Observable<Type<unknown>>;
 
   constructor(
     private route: ActivatedRoute,
@@ -43,7 +42,7 @@ export class DaffioDocsPageComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.doc$ = this.route.data.pipe(map((data: { doc: DaffDoc }) => data.doc));
+    this.doc$ = this.route.data.pipe(map((data) => <DaffDoc>data['doc']));
     this.component$ = this.doc$.pipe(
       map((doc) => this.componentService.getComponent(doc)),
     );

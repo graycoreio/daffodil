@@ -19,7 +19,7 @@ export type DaffioDocsApiItemLabelType = `${DaffDocsApiRole}` | 'package' | 'dep
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DaffioDocsApiItemLabelComponent {
-  @Input() type: DaffioDocsApiItemLabelType;
+  @Input() type!: DaffioDocsApiItemLabelType;
 
   @HostBinding('class.daffio-docs-api-item-label') hostClass = true;
 

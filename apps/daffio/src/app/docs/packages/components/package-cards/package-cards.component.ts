@@ -25,5 +25,5 @@ export interface DaffioPackage {
 })
 export class DaffioDocsPackageCardsComponent {
 
-  @Input() packagesList: DaffioPackage[];
+  @Input() packagesList!: DaffioPackage[];
 }

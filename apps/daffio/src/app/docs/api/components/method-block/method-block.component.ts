@@ -32,7 +32,7 @@ import { DaffioDocsMemberHeadingComponent } from '../../../components/member-hea
 export class DaffioDocsApiMethodBlockComponent {
   readonly faCode = faCode;
 
-  @Input() method: DaffDocsApiTypeMethod;
+  @Input() method!: DaffDocsApiTypeMethod;
   @Input() child = false;
 
   @HostBinding('id')

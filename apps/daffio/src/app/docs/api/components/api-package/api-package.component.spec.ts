@@ -32,7 +32,7 @@ import { DaffioApiListSectionComponent } from '../api-list-section/api-list-sect
   ],
 })
 class WrapperComponent {
-  apiListValue: DaffApiPackageDoc;
+  apiListValue!: DaffApiPackageDoc;
 }
 
 describe('DaffioApiPackageComponent', () => {
@@ -122,7 +122,7 @@ describe('DaffioApiPackageComponent', () => {
     it('should render a link with the title', () => {
       packageLinks.forEach((de, i) => {
         expect(de.nativeElement.innerText).toEqual(subpackages[i].title);
-        expect(de.attributes['href'].slice(1)).toEqual(subpackages[i].path);
+        expect(de.attributes['href']?.slice(1)).toEqual(subpackages[i].path);
       });
     });
 

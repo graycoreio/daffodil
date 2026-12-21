@@ -17,19 +17,19 @@ import {
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioSidebarRoutingModeEffects } from './sidebar-routing-mode.effects';
-import { DaffioRoute } from '../../router/route.type';
+import { DaffioRouteData } from '../../router/route.type';
 import { DaffioSidebarService } from '../services/sidebar.service';
 
 describe('DaffioSidebarRoutingModeEffects', () => {
   let effects: DaffioSidebarRoutingModeEffects;
   let actions$: Observable<any>;
   let mode: BehaviorSubject<DaffSidebarModeEnum>;
-  let dataSpy: BehaviorSubject<DaffioRoute['data']>;
+  let dataSpy: BehaviorSubject<DaffioRouteData>;
   let sidebarServiceSpy: jasmine.SpyObj<DaffioSidebarService>;
 
   beforeEach(() => {
     dataSpy = new BehaviorSubject({});
-    mode = new BehaviorSubject(DaffSidebarModeEnum.Side);
+    mode = new BehaviorSubject<DaffSidebarModeEnum>(DaffSidebarModeEnum.Side);
     sidebarServiceSpy = jasmine.createSpyObj(
       'DaffioSidebarService',
       ['close', 'open'],

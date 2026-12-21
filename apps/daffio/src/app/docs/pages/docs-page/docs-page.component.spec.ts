@@ -27,8 +27,8 @@ import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-class MockContentComponent implements DaffioDocsDynamicContent {
-  doc = input<DaffDoc>();
+class MockContentComponent implements DaffioDocsDynamicContent<DaffDoc> {
+  doc = input.required<DaffDoc>();
 }
 
 describe('DaffioDocsPageComponent', () => {

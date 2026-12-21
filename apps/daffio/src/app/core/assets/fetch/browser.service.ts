@@ -21,7 +21,7 @@ export class DaffioAssetFetchBrowserService implements DaffioAssetFetchServiceIn
   fetch<T = unknown>(path: string, key: string): Observable<T> {
     const stateKey = makeStateKey<T>(key);
     if (this.transferState.hasKey(stateKey)) {
-      return of(this.transferState.get(stateKey, null));
+      return of(<T>this.transferState.get(stateKey, null));
     }
     return this.http.get<T>(path.replaceAll('//', '/'));
   }

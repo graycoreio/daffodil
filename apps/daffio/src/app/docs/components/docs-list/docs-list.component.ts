@@ -55,7 +55,7 @@ const visitForUrl = (url: string) => (guide: DaffDocsNavList): DaffTreeData<unkn
 })
 export class DaffioDocsListComponent implements OnInit {
   private router = inject(Router);
-  private _list$ = new BehaviorSubject<DaffDocsNavList>(null);
+  private _list$ = new BehaviorSubject<DaffDocsNavList | null>(null);
 
   readonly ROUTER_LINK_ACTIVE_CONFIG = DEFAULT_ROUTER_LINK_ACTIVE_CONFIG;
 
@@ -63,7 +63,7 @@ export class DaffioDocsListComponent implements OnInit {
    * The guide list to render
    */
   @Input()
-  set list(val: DaffDocsNavList) {
+  set list(val: DaffDocsNavList | null) {
     this._list$.next(val);
   }
 
@@ -72,11 +72,11 @@ export class DaffioDocsListComponent implements OnInit {
    */
   @Input() renderMode: DaffTreeRenderMode = 'in-dom';
 
-  tree$: Observable<DaffTreeData<unknown>>;
+  tree$!: Observable<DaffTreeData<unknown>>;
 
   ngOnInit(): void {
     this.tree$ = this._list$.pipe(
-      filter((list) => !!list),
+      filter((list): list is DaffDocsNavList => !!list),
       distinctUntilChanged(),
       map((list) => daffTransformTree(list, visitForUrl(this.router.url.split(/[?#]/)[0]), 'children')),
     );
