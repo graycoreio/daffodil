@@ -101,6 +101,65 @@ describe('transformPackageDoc', () => {
     }));
   });
 
+  it('should describe the overview of a package by the description of the package', () => {
+    const transform = transformPackageDoc(
+      { name: 'packages', path: '/docs/packages' },
+      (pkg) => `@daffodil/${pkg}`,
+      () => 'Platform-agnostic models, state management, and drivers for ecommerce search with extension points for category and product search. Part of the Daffodil ecommerce framework.',
+    );
+
+    const record = transform({
+      collection: 'packages',
+      type: 'article',
+      id: 'search',
+      title: '@daffodil/search',
+      sourcePath: '/libs/search/README.md',
+      relativePath: 'search/README.md',
+    });
+
+    expect(record.description).toEqual('Platform-agnostic models, state management, and drivers for ecommerce search with extension points for category and product search.');
+  });
+
+  it('should prefer the description in the front matter of the overview', () => {
+    const transform = transformPackageDoc({ name: 'packages', path: '/docs/packages' }, (pkg) => `@daffodil/${pkg}`, () => 'Cart state and drivers.');
+
+    const record = transform({
+      collection: 'packages',
+      type: 'article',
+      id: 'cart',
+      title: '@daffodil/cart',
+      sourcePath: '/libs/cart/README.md',
+      relativePath: 'cart/README.md',
+      description: 'Add a cart to an Angular storefront.',
+    });
+
+    expect(record.description).toEqual('Add a cart to an Angular storefront.');
+  });
+
+  it('should not describe the guides and nested READMEs of a package by the description of the package', () => {
+    const transform = transformPackageDoc({ name: 'packages', path: '/docs/packages' }, (pkg) => `@daffodil/${pkg}`, () => 'Cart state and drivers.');
+
+    const guide = transform({
+      collection: 'packages',
+      type: 'article',
+      id: 'cart/guides/drivers',
+      title: 'Drivers',
+      sourcePath: '/libs/cart/guides/drivers.md',
+      relativePath: 'cart/guides/drivers.md',
+    });
+    const nested = transform({
+      collection: 'packages',
+      type: 'article',
+      id: 'cart/driver/magento',
+      title: '@daffodil/cart/driver/magento',
+      sourcePath: '/libs/cart/driver/magento/README.md',
+      relativePath: 'cart/driver/magento/README.md',
+    });
+
+    expect(guide).not.toHaveProperty('description');
+    expect(nested).not.toHaveProperty('description');
+  });
+
   it('should keep the heading of a nested README as its title', () => {
     const transform = transformPackageDoc({ name: 'packages', path: '/docs/packages' }, (pkg) => `@daffodil/${pkg}`);
 

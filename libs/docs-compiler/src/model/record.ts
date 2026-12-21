@@ -61,6 +61,13 @@ export interface DaffDocsRecord {
    */
   aliases?: Array<string>;
   /**
+   * A summary of the page in plain text, which the author wrote for its `description` meta tag.
+   * The markdown extractor sets this from the `description` in the front matter of a file,
+   * which is at most `DAFF_DOCS_META_DESCRIPTION_MAX_LENGTH` characters long.
+   * A page without one is described by its first paragraph.
+   */
+  description?: string;
+  /**
    * Markdown that the link stage renders into `contents`.
    */
   markdown?: string;

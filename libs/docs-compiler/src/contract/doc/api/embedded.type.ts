@@ -3,7 +3,7 @@ import { DaffApiDoc } from './doc.type';
 /**
  * The fields of an API doc that only a page has: its identity and place on the site.
  */
-export type DaffApiDocPageField = 'id' | 'type' | 'path' | 'title' | 'breadcrumbs' | 'tableOfContents';
+export type DaffApiDocPageField = 'id' | 'type' | 'path' | 'title' | 'breadcrumbs' | 'tableOfContents' | 'meta';
 
 /**
  * An API doc that a component page shows in its API tab, such as the doc of `DaffButtonComponent`.

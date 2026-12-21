@@ -80,7 +80,7 @@ const pageType = (doc: ApiDoc): DaffDocType.API | DaffDocType.API_PACKAGE | unde
 /**
  * The fields of an API doc that a component page does not need, since the doc has no page of its own.
  */
-const PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'tableOfContents'];
+const PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'tableOfContents', 'meta'];
 
 /**
  * Returns an API doc as a component page embeds it, without the fields of a page.

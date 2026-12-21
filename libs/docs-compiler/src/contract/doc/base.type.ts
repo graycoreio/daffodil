@@ -1,5 +1,6 @@
 import { DaffDocType } from './doc-type';
 import { DaffBreadcrumb } from '../breadcrumb/type';
+import { DaffDocMeta } from '../meta/type';
 import { DaffDocOpenGraph } from '../og/type';
 
 /**
@@ -31,4 +32,10 @@ export interface DaffBaseDoc {
    * For any other page, use {@link DAFF_DOCS_OG_IMAGE_DEFAULT_PATH}.
    */
   og?: DaffDocOpenGraph;
+  /**
+   * The values of the page's meta tags. Only a page with a description has them.
+   * The description of a markdown page is the `description` of its front matter, or else its first paragraph.
+   * The description of an API page is the first paragraph of its symbol's JSDoc.
+   */
+  meta?: DaffDocMeta;
 }

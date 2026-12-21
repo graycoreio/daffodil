@@ -41,6 +41,7 @@ describe('daffDocsCreateCompiler', () => {
       breadcrumbs: [],
       tableOfContents: [{ content: 'Drivers', slug: 'drivers', lvl: 1 }],
       contents: '<h1 id="drivers">Drivers</h1><p>Text.</p>\n',
+      meta: { description: 'Text.' },
     });
   });
 

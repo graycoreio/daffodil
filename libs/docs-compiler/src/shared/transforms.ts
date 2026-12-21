@@ -21,6 +21,7 @@ import type {
 } from './record';
 import { DaffDocsRecord } from '../model/public_api';
 import { DAFF_DOCS_NAV_ORDER_TYPE } from '../plugins/nav-index';
+import { daffDocsShortenDescription } from '../render/description';
 
 /**
  * The globs of a folder of markdown docs and the `index.json` files that order them.
@@ -62,18 +63,28 @@ export const transformGuide = (source: DocsSource) => (record: DaffDocsRecord): 
 /**
  * Transforms the records of a packages collection, whose base holds one folder per package.
  * The README of a package is the package's overview page. The nav index labels it "Overview".
+ * An overview without a description in its front matter is described by the description of its package,
+ * shortened to the sentences that fit, since the first paragraph of a README is written for people who already found the package.
  *
  * @param packageName returns the name of the package in a folder of the base, such as `@daffodil/cart` for `cart`.
+ * @param packageDescription returns the description of the package in a folder of the base, if it has one.
  */
-export const transformPackageDoc = (source: DocsSource, packageName: (folder: string) => string) => (record: DaffDocsRecord): DaffodilDocRecord => {
+export const transformPackageDoc = (
+  source: DocsSource,
+  packageName: (folder: string) => string,
+  packageDescription: (folder: string) => string | undefined = () => undefined,
+) => (record: DaffDocsRecord): DaffodilDocRecord => {
   if (record.type === DAFF_DOCS_NAV_ORDER_TYPE) {
     return orderRecord(record);
   }
   const [pkg] = (<string>record.relativePath).split('/');
+  const fromPackage = record.relativePath === `${pkg}/README.md` ? packageDescription(pkg)?.trim() : undefined;
+  const description = record.description ?? (fromPackage ? daffDocsShortenDescription(fromPackage) : undefined);
   return {
     ...placeDoc(record, source, sanitizeId(<string>record.relativePath, DOC_ID_SEGMENTS)),
     package: packageName(pkg),
     nestedBreadcrumbs: true,
+    ...description && { description },
   };
 };
 

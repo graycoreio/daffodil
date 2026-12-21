@@ -25,6 +25,7 @@ import {
   DaffDocExample,
   DaffDocExampleSource,
   DaffDocExampleSourceFile,
+  DaffDocMeta,
   DaffDocOpenGraph,
   DaffDocsApiClass,
   DaffDocsApiClassProperty,
@@ -79,6 +80,11 @@ const openGraphShape: Shape<DaffDocOpenGraph> = {
   optional: {},
 };
 
+const metaShape: Shape<DaffDocMeta> = {
+  required: { description: 'string' },
+  optional: {},
+};
+
 const articleDocShape: Shape<DaffArticleDoc> = {
   required: {
     id: 'string',
@@ -90,8 +96,8 @@ const articleDocShape: Shape<DaffArticleDoc> = {
     contents: 'string',
     tableOfContents: 'array',
   },
-  optional: { og: 'object' },
-  nested: { breadcrumbs: breadcrumbShape, tableOfContents: tocEntryShape },
+  optional: { og: 'object', meta: 'object' },
+  nested: { breadcrumbs: breadcrumbShape, tableOfContents: tocEntryShape, meta: metaShape },
 };
 
 const componentDocShape: Shape<DaffPackageGuideDoc> = {
@@ -211,8 +217,8 @@ const apiBaseShape: Shape<ApiDocContents<DaffApiDocBase>> = {
     name: 'string',
     package: 'string',
   },
-  optional: { deprecated: 'string', og: 'object' },
-  nested: { breadcrumbs: breadcrumbShape, tableOfContents: tocEntryShape, examples: exampleShape },
+  optional: { deprecated: 'string', og: 'object', meta: 'object' },
+  nested: { breadcrumbs: breadcrumbShape, tableOfContents: tocEntryShape, examples: exampleShape, meta: metaShape },
 };
 
 const apiTypeShape: Shape<ApiDocContents<DaffApiType>> = {
@@ -287,8 +293,8 @@ const apiPackageShape: Shape<ApiDocContents<DaffApiPackageDoc>> = {
     children: 'array',
     sourcePath: 'string',
   },
-  optional: { role: 'string', og: 'object' },
-  nested: { breadcrumbs: breadcrumbShape, children: apiNavNodeShape },
+  optional: { role: 'string', og: 'object', meta: 'object' },
+  nested: { breadcrumbs: breadcrumbShape, children: apiNavNodeShape, meta: metaShape },
 };
 
 const apiNavListShape: Shape<ApiNavListContents> = {
@@ -460,7 +466,7 @@ const validateApiDocContents = (json: unknown): Array<string> => {
 /**
  * The fields of an API doc that a component page embeds without, since the doc has no page of its own.
  */
-const API_PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'tableOfContents'];
+const API_PAGE_FIELDS: ReadonlyArray<DaffApiDocPageField> = ['id', 'type', 'path', 'title', 'breadcrumbs', 'tableOfContents', 'meta'];
 
 /**
  * Returns a shape without the fields of a page, for an API doc that a component page embeds.

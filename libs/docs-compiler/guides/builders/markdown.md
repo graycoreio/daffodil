@@ -34,13 +34,35 @@ Each `.md` file in the folder is a page. Its URL is the `path` of its tree, foll
 | `guides/testing.md`   | `/docs/guides/testing`       |
 | `README.md`           | `/docs/guides/README`        |
 
-Every file starts with a `# Title` line, which is the title of the page. A file without one fails the build.
+Every file starts with a `# Title` line, which is the title of the page. A file without one fails the build. Only [front matter](#front-matter) can come before the title.
 
 For each page, the builder writes:
 
 - The page as JSON, with its HTML, title, breadcrumbs, and table of contents. Refer to [Pages](/libs/docs-compiler/guides/write-a-builder.md#pages) for all fields.
 - A search entry.
 - An item in the navigation index of its tree. To order the items, refer to [Navigation order](#navigation-order).
+
+## Front matter
+
+To set the description of a page, start its file with front matter, a block of YAML between two `---` lines:
+
+```markdown
+---
+description: Set up a driver to connect your Angular storefront to Magento or Shopify.
+---
+
+# Drivers
+```
+
+The builder removes the front matter from the page and writes the description to the page's `meta.description`. Use it in the `description` meta tag of your site, which search engines show below the title of the page.
+
+| Field         | Description                                                             |
+| ------------- | ----------------------------------------------------------------------- |
+| `description` | A summary of the page in plain text. It is at most 160 characters long. |
+
+The build fails if the front matter is not valid YAML, has any other field, or has a description that is longer than 160 characters.
+
+A page without a description in its front matter gets the text of its first paragraph, shortened to the sentences that fit in 160 characters.
 
 ## Navigation order
 
