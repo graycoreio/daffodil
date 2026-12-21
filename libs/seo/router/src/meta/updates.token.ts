@@ -13,10 +13,11 @@ const {
    */
   token: DAFF_SEO_META_ROUTER_UPDATES,
   provider,
-} = createMultiInjectionToken<DaffSeoUpdateEventPair<Event, DaffSeoMetaDefinition>>('DAFF_SEO_META_ROUTER_UPDATES');
+} = createMultiInjectionToken<DaffSeoUpdateEventPair<Event, DaffSeoMetaDefinition | undefined>>('DAFF_SEO_META_ROUTER_UPDATES');
 
 /**
  * Provides page meta update logic.
+ * A `getData` that returns `undefined` adds no meta tag.
  *
  * See {@link DAFF_SEO_META_ROUTER_UPDATES}.
  *
@@ -29,7 +30,7 @@ const {
  * ]
  * ```
  */
-export function provideDaffMetaRouterUpdates<T extends Event = Event>(...values: DaffSeoUpdateEventPair<T, DaffSeoMetaDefinition>[]): Provider[] {
+export function provideDaffMetaRouterUpdates<T extends Event = Event>(...values: DaffSeoUpdateEventPair<T, DaffSeoMetaDefinition | undefined>[]): Provider[] {
   return provider(...values);
 }
 
