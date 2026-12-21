@@ -86,7 +86,7 @@ description: Set up a driver to connect your Angular storefront to Magento or Sh
 - Write for someone who doesn't know Daffodil. Name Angular and the platform where they apply.
 - Keep it to 160 characters or fewer. The build fails for a longer description, and for any other field in the front matter.
 - A page without front matter gets its first paragraph as its description, cut to 160 characters. An API page gets the first paragraph of its symbol's JSDoc.
-- Don't add front matter to a package or component `README.md`. GitHub and npm show it as a table above the title.
+- Don't add front matter to a package or component `README.md`. GitHub shows it as a table above the title. A package's overview page uses the `description` of its `package.json` instead, and a component page uses the summary line under its title.
 
 ### Headings
 

@@ -34,6 +34,8 @@ As in the markdown builder, `src/`, `docs/`, and `guides/` are left out of the U
 
 All packages share one navigation index. To order it, refer to [Navigation order](#navigation-order).
 
+The overview page of a package gets the `description` of the package's `package.json` as its [description](/libs/docs-compiler/guides/builders/markdown.md#front-matter), shortened to the sentences that fit in 160 characters, unless its `README.md` sets one in its front matter. Every other page of a package gets its first paragraph, like the pages of the markdown builder.
+
 The search entry of a page names its package: the scope of the `package.json` name followed by the folder name, such as `@daffodil/cart`.
 
 For links, code blocks, alerts, and the rest of the markdown, refer to [What you can write](/libs/docs-compiler/guides/builders/markdown.md#what-you-can-write).

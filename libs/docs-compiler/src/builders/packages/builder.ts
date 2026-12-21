@@ -22,6 +22,7 @@ import { transformPackageDoc } from '../../shared/transforms';
  * The packages of all folders share one navigation index.
  * A package's name is the scope of its `package.json` name followed by the name of its folder,
  * so `tools/schematics`, published as `@daffodil/commerce`, is the package `@daffodil/schematics`.
+ * The overview page of a package is described by the `description` of its `package.json`, unless its README has one in its front matter.
  */
 export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex> = {
   name: 'packages',
@@ -32,6 +33,7 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | D
 
     const collections = Array.from(groups, ([base, packages]): DaffDocsCollection => {
       const scopes = new Map(packages.map((pkg) => [pkg.name, daffDocsPackageScope(pkg.packageJson?.name)]));
+      const descriptions = new Map(packages.map((pkg) => [pkg.name, pkg.packageJson?.description]));
       const folders = daffDocsNamesGlob(packages.map((pkg) => pkg.name));
       return {
         name: `${context.name}:${base}`,
@@ -43,7 +45,11 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | D
           `${folders}/guides/**/index.json`,
         ],
         exclude: ['**/node_modules/**'],
-        transform: transformPackageDoc(docsSource, (folder) => [scopes.get(folder), folder].filter(Boolean).join('/')),
+        transform: transformPackageDoc(
+          docsSource,
+          (folder) => [scopes.get(folder), folder].filter(Boolean).join('/'),
+          (folder) => descriptions.get(folder),
+        ),
         fields: pageFields,
       };
     });
