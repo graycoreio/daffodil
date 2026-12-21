@@ -34,6 +34,13 @@ import { DaffioDocsApiPropertyBlockComponent } from '../../property-block/proper
   ],
 })
 export class DaffioDocsApiPropsFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc<DaffApiType>> {
+  /**
+   * Whether the doc has properties with descriptions.
+   */
+  static hasContent(doc: DaffioDocsApiFragmentDoc<DaffApiType>): boolean {
+    return doc.props.some((prop) => prop.description);
+  }
+
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
   private readonly _toc = computed(() => this.viewHeaders().reduce((toc, directive) => {
     toc.push(directive.entry());
@@ -45,7 +52,6 @@ export class DaffioDocsApiPropsFragmentComponent implements DaffioDocsApiFragmen
   toc = input.required<WritableSignal<DaffDocTableOfContents>>();
 
   readonly isConcrete = computed(() => this.doc().docType !== DaffDocsApiType.INTERFACE && this.doc().docType !== DaffDocsApiType.ENUM);
-  readonly hasPropsWithDocs = computed(() => this.doc().props.filter((prop) => prop.description).length > 0);
 
   constructor() {
     effect(() => {

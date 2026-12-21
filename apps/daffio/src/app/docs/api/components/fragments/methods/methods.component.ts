@@ -31,6 +31,13 @@ import { DaffioDocsApiMethodBlockComponent } from '../../method-block/method-blo
   ],
 })
 export class DaffioDocsApiMethodsFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc<DaffApiType>> {
+  /**
+   * Whether the doc has methods.
+   */
+  static hasContent(doc: DaffioDocsApiFragmentDoc<DaffApiType>): boolean {
+    return doc.methods.length > 0;
+  }
+
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
   private readonly _toc = computed(() => this.viewHeaders().reduce((toc, directive) => {
     toc.push(directive.entry());

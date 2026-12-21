@@ -37,6 +37,13 @@ import { DaffioDocsApiPropertyBlockComponent } from '../../property-block/proper
   ],
 })
 export class DaffioDocsApiOutputsFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragmentDoc<DaffApiDirective>> {
+  /**
+   * Whether the doc has outputs.
+   */
+  static hasContent(doc: DaffioDocsApiFragmentDoc<DaffApiDirective>): boolean {
+    return doc.outputs.length > 0;
+  }
+
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
   private readonly _toc = computed(() => this.viewHeaders().reduce((toc, directive) => {
     toc.push(directive.entry());

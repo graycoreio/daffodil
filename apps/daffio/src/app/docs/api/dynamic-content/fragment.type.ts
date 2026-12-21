@@ -21,7 +21,6 @@ export type DaffioDocsApiFragmentDoc<T extends DaffApiDocBase = DaffApiDocBase> 
 
 /**
  * A component that draws one section of the docs of an API symbol, such as its inputs or its parameters.
- * Its template draws nothing when the doc has nothing for its section.
  */
 export interface DaffioDocsApiFragment<T extends DaffioDocsApiFragmentDoc> {
   /**
@@ -49,6 +48,18 @@ export interface DaffioDocsApiFragmentInputs extends Record<string, unknown> {
 }
 
 /**
+ * The class of a fragment component.
+ */
+export interface DaffioDocsApiFragmentType<T extends DaffioDocsApiFragmentDoc> extends Type<DaffioDocsApiFragment<T>> {
+  /**
+   * Whether the doc has anything for the fragment's section.
+   * The fragment is not drawn when this returns false, so an empty section adds no element to the page.
+   * A fragment without it is always drawn.
+   */
+  hasContent?(doc: T, child: boolean): boolean;
+}
+
+/**
  * A fragment component and how to pass it a doc of type `T`.
  *
  * `T` only appears as a parameter, so a definition for a doc type also fits any narrower doc type.
@@ -57,14 +68,19 @@ export interface DaffioDocsApiFragmentInputs extends Record<string, unknown> {
 export interface DaffioDocsApiFragmentDef<in T extends DaffioDocsApiFragmentDoc> {
   readonly component: Type<unknown>;
   readonly inputs: (doc: T, child: boolean, toc: WritableSignal<DaffDocTableOfContents>) => DaffioDocsApiFragmentInputs;
+  /**
+   * Whether the fragment has anything to draw for the doc.
+   */
+  readonly hasContent: (doc: T, child: boolean) => boolean;
 }
 
 /**
  * Defines a fragment from its component. The component's `doc` input decides which docs it fits.
  */
-export const daffioDocsApiFragment = <T extends DaffioDocsApiFragmentDoc>(component: Type<DaffioDocsApiFragment<T>>): DaffioDocsApiFragmentDef<T> => ({
+export const daffioDocsApiFragment = <T extends DaffioDocsApiFragmentDoc>(component: DaffioDocsApiFragmentType<T>): DaffioDocsApiFragmentDef<T> => ({
   component,
   inputs: (doc, child, toc) => ({ doc, child, toc }),
+  hasContent: (doc, child) => component.hasContent?.(doc, child) ?? true,
 });
 
 /**

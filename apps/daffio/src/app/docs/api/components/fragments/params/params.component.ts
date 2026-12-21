@@ -42,6 +42,13 @@ export type DaffioDocsApiParamsFragmentDoc = DaffioDocsApiFragmentDoc & Partial<
   ],
 })
 export class DaffioDocsApiParamsFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiParamsFragmentDoc> {
+  /**
+   * Whether the doc has parameters.
+   */
+  static hasContent(doc: DaffioDocsApiParamsFragmentDoc): boolean {
+    return !!doc.parameterDocs?.length;
+  }
+
   readonly faCode = faCode;
 
   private readonly viewHeaders = viewChildren(DaffioDocsTocHeaderDirective);
