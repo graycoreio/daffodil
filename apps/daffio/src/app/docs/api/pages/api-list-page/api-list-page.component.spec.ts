@@ -12,13 +12,13 @@ import { BehaviorSubject } from 'rxjs';
 import { DaffDocsApiNavList } from '@daffodil/docs-compiler/contract';
 
 import { DaffioApiListPageComponent } from './api-list-page.component';
-import { DaffioRoute } from '../../../../core/router/route.type';
+import { DaffioRouteData } from '../../../../core/router/route.type';
 import { DaffioApiListComponent } from '../../components/api-list/api-list.component';
 
 describe('DaffioApiListPageComponent', () => {
   let component: DaffioApiListPageComponent;
   let fixture: ComponentFixture<DaffioApiListPageComponent>;
-  let dataSpy: BehaviorSubject<DaffioRoute['data']>;
+  let dataSpy: BehaviorSubject<DaffioRouteData>;
 
   const stubDocsList: DaffDocsApiNavList = {
     id: 'id',

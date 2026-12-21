@@ -4,6 +4,7 @@ import {
   HostBinding,
   Input,
   ViewEncapsulation,
+  input,
 } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faCode } from '@fortawesome/free-solid-svg-icons';
@@ -32,11 +33,11 @@ import { DaffioDocsMemberHeadingComponent } from '../../../components/member-hea
 export class DaffioDocsApiMethodBlockComponent {
   readonly faCode = faCode;
 
-  @Input() method: DaffDocsApiTypeMethod;
+  readonly method = input.required<DaffDocsApiTypeMethod>();
   @Input() child = false;
 
   @HostBinding('id')
   get id(): string {
-    return this.method.anchor;
+    return this.method().anchor;
   }
 }

@@ -16,7 +16,10 @@ import { cold } from 'jasmine-marbles';
 import { BehaviorSubject } from 'rxjs';
 
 import { DaffDocFactory } from '@daffodil/docs/testing';
-import { DaffDoc } from '@daffodil/docs-compiler/contract';
+import {
+  DaffArticleDoc,
+  DaffDocType,
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsPageComponent } from './docs-page.component';
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
@@ -27,15 +30,15 @@ import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.
   changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-class MockContentComponent implements DaffioDocsDynamicContent {
-  doc = input<DaffDoc>();
+class MockContentComponent implements DaffioDocsDynamicContent<DaffArticleDoc> {
+  doc = input.required<DaffArticleDoc>();
 }
 
 describe('DaffioDocsPageComponent', () => {
   let component: DaffioDocsPageComponent;
   let fixture: ComponentFixture<DaffioDocsPageComponent>;
   let docFactory: DaffDocFactory;
-  let doc: DaffDoc;
+  let doc: DaffArticleDoc;
   const stubActivatedRoute = {
     data: new BehaviorSubject({}),
   };
@@ -76,7 +79,7 @@ describe('DaffioDocsPageComponent', () => {
 
     docFactory = TestBed.inject(DaffDocFactory);
 
-    doc = docFactory.create();
+    doc = { ...docFactory.create(), type: DaffDocType.ARTICLE };
 
     componentServiceSpy.getComponent.and.returnValue(MockContentComponent);
     fixture = TestBed.createComponent(DaffioDocsPageComponent);

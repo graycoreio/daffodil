@@ -1,12 +1,9 @@
-import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import {
-  map,
-  Observable,
-} from 'rxjs';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 
 import { DaffDocsNavList } from '@daffodil/docs-compiler/contract';
 
@@ -26,15 +23,17 @@ function getPath(doc: DaffDocsNavList): string {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DaffioDocsPackageCardsComponent,
-    AsyncPipe,
   ],
 })
 export class DaffioDocsPackageCardsContainer {
-  packagesList$: Observable<Array<DaffioPackage>> = useDaffioNavList().list.pipe(
-    map((guidesTree) => guidesTree.children.map((p) => ({
-      title: p.title,
-      path: getPath(p),
-      description: '',
-    }))),
+  readonly packagesList = toSignal(
+    useDaffioNavList().list.pipe(
+      map((guidesTree): Array<DaffioPackage> => guidesTree.children.map((p) => ({
+        title: p.title,
+        path: getPath(p),
+        description: '',
+      }))),
+    ),
+    { initialValue: []},
   );
 }

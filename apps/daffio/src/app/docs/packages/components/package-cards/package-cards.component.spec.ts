@@ -24,6 +24,7 @@ describe('DaffioDocsPackageCardsComponent', () => {
   beforeEach(() => {
     fixture = TestBed.createComponent(DaffioDocsPackageCardsComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('packagesList', []);
 
     fixture.detectChanges();
   });

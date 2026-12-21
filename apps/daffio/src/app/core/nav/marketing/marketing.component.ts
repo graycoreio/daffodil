@@ -5,7 +5,6 @@ import {
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit,
   Type,
 } from '@angular/core';
 import {
@@ -30,7 +29,7 @@ import { DaffSfThemeToggleComponent } from '@daffodil/storefront/theme-toggle';
 import { DAFFIO_DOCS_PATH } from '../../../../../docs/paths';
 import { DaffioHeaderComponent } from '../../header/components/header/header.component';
 import { DaffioHeaderItemDirective } from '../../header/components/header-item/header-item.directive';
-import { DaffioRoute } from '../../router/route.type';
+import { DaffioRouteData } from '../../router/route.type';
 import { DaffioSidebarService } from '../../sidebar/services/sidebar.service';
 import { isComponent } from '../../utils/is-component';
 import { DAFFIO_NAV_SIDEBAR_ID } from '../header/sidebar-id';
@@ -54,23 +53,19 @@ import { DaffioNavLink } from '../link/type';
     DaffSfThemeToggleComponent,
   ],
 })
-export class DaffioMarketingNavContainer implements OnInit {
+export class DaffioMarketingNavContainer {
   readonly isComponent = isComponent;
   faBars = faBars;
   docsLink = DAFFIO_DOCS_PATH;
 
-  links$: Observable<Array<DaffioNavLink | Type<unknown>>>;
-
   constructor(
-    private routerData: DaffRouterDataService<DaffioRoute['data']>,
+    private routerData: DaffRouterDataService<DaffioRouteData>,
     private sidebarService: DaffioSidebarService,
   ) {}
 
-  ngOnInit(): void {
-    this.links$ = this.routerData.data$.pipe(
-      map((data) => data.daffioNavLinks),
-    );
-  }
+  readonly links$: Observable<Array<DaffioNavLink | Type<unknown>>> = this.routerData.data$.pipe(
+    map((data) => data.daffioNavLinks ?? []),
+  );
 
   openSidebar() {
     this.sidebarService.open(DAFFIO_NAV_SIDEBAR_ID);

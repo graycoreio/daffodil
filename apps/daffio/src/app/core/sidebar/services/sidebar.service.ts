@@ -23,7 +23,7 @@ import {
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DAFFIO_NAV_SIDEBAR_ID } from '../../nav/header/sidebar-id';
-import { DaffioRoute } from '../../router/route.type';
+import { DaffioRouteData } from '../../router/route.type';
 
 /**
  * A sidebar service that handles the mode logic and pulling the active registration from {@link DaffioRouteWithSidebars#data#daffioSidebars}.
@@ -79,7 +79,7 @@ export class DaffioSidebarService extends DaffSidebarService {
 
   constructor(
     @Inject(SERVER_SAFE_BREAKPOINT_OBSERVER) private breakpointObserver: BreakpointObserver,
-    private routerData: DaffRouterDataService<DaffioRoute['data']>,
+    private routerData: DaffRouterDataService<DaffioRouteData>,
   ) {
     super(DAFFIO_NAV_SIDEBAR_ID);
   }

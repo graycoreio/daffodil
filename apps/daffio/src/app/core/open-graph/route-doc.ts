@@ -9,7 +9,7 @@ import { DaffBaseDoc } from '@daffodil/docs-compiler/contract';
 export const daffioGetRouteDoc = (root: ActivatedRouteSnapshot): DaffBaseDoc | undefined => {
   let doc: DaffBaseDoc | undefined;
 
-  for (let route = root; route; route = route.firstChild) {
+  for (let route: ActivatedRouteSnapshot | null = root; route; route = route.firstChild) {
     doc = route.data?.['doc'] || doc;
   }
 

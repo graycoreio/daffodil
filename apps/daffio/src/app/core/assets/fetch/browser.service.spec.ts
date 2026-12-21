@@ -21,7 +21,8 @@ describe('DaffioAssetFetchBrowserService', () => {
   let stateKey: string;
 
   beforeEach(() => {
-    transferSpy = jasmine.createSpyObj('TransferState', ['hasKey', 'get']);
+    transferSpy = jasmine.createSpyObj('TransferState', ['get']);
+    transferSpy.get.and.returnValue(null);
 
     TestBed.configureTestingModule({
       imports: [],
@@ -70,7 +71,6 @@ describe('DaffioAssetFetchBrowserService', () => {
         transferValue = [{
           test: 'test',
         }];
-        transferSpy.hasKey.withArgs(makeStateKey(stateKey)).and.returnValue(true);
         transferSpy.get.withArgs(makeStateKey(stateKey), null).and.returnValue(transferValue);
       });
 
@@ -84,10 +84,6 @@ describe('DaffioAssetFetchBrowserService', () => {
     });
 
     describe('when the request is not in transfer state', () => {
-      beforeEach(() => {
-        transferSpy.hasKey.withArgs(makeStateKey(stateKey)).and.returnValue(false);
-      });
-
       it('should make a get request', (done) => {
         service.fetch('path', stateKey).subscribe((docsList) => {
           expect(docsList).toEqual([]);

@@ -8,7 +8,9 @@ import {
   daffDocsSource,
   daffDocsTree,
   defineDocsConfig,
+  type DaffDocsOf,
 } from '@daffodil/docs-compiler';
+import type { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import driverSupport from './docs/driver-support';
 import daffioOgImageCard from './docs/og-card';
@@ -44,7 +46,7 @@ const componentsPath = DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT;
  * The compiler writes the nav indexes, the search index and the list of routes
  * for all of the trees.
  */
-export default defineDocsConfig({
+const config = defineDocsConfig({
   outDir: 'dist/docs-assets',
   /**
    * The Open Graph images of the pages, rendered by `daff-docs-compiler build` after the docs.
@@ -147,3 +149,18 @@ export default defineDocsConfig({
     daffDocsOutput('/sassdoc/color-palettes.json', daffDocsColorPalettes({ source: 'libs/design/scss' })),
   ],
 });
+
+export default config;
+
+/**
+ * A doc that daff.io renders as a page.
+ * These are the docs that the docs config writes that have a `type`.
+ */
+export type DaffioDocsDoc = Extract<DaffDocsOf<typeof config>, { type: DaffDocType }>;
+
+/**
+ * The doc that daff.io renders for each doc type.
+ */
+export type DaffioDocsDocByType = {
+  [K in DaffDocType]: Extract<DaffioDocsDoc, { type: K }>;
+};

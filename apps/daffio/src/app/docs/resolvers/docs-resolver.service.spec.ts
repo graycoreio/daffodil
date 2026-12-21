@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import {
+  ActivatedRouteSnapshot,
   RouterStateSnapshot,
   Router,
 } from '@angular/router';
@@ -53,13 +54,13 @@ describe('DocsResolver', () => {
 
   it('should complete with a doc', () => {
     const expected = cold('(a|)', { a: doc });
-    expect(resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
+    expect(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
   });
 
   it('should request the doc at the URL path, without the query and fragment', () => {
     spyOn(docsService, 'get').and.returnValue(of(doc));
 
-    resolver.resolve(null, <RouterStateSnapshot>{ url: '/docs/guides/getting-started?tab=api#install' }).subscribe();
+    resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: '/docs/guides/getting-started?tab=api#install' }).subscribe();
 
     expect(docsService.get).toHaveBeenCalledWith('/docs/guides/getting-started');
   });
@@ -72,11 +73,11 @@ describe('DocsResolver', () => {
 
     it('should resolve with an empty observable', () => {
       const expected = cold('(|)');
-      expect(resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
+      expect(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
     });
 
     it('should redirect to the 404 page', () => {
-      resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' }).subscribe();
+      resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' }).subscribe();
       expect(router.navigate).toHaveBeenCalledWith(['/404'], { skipLocationChange: true });
     });
   });

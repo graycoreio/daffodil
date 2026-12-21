@@ -48,23 +48,10 @@ class TestFragmentComponent implements DaffioDocsApiFragment<DaffioDocsApiFragme
   doc = input.required<DaffioDocsApiFragmentDoc>();
 }
 
-@Component({
-  template: `<daffio-docs-design-component-content
-		[doc]="docValue"
-	></daffio-docs-design-component-content>`,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    DaffioDocsDesignComponentContentComponent,
-  ],
-})
-class WrapperComponent {
-  docValue: DaffPackageGuideDoc;
-}
-
 describe('DaffioDocsDesignComponentContentComponent', () => {
-  let wrapper: WrapperComponent;
+  let doc: DaffPackageGuideDoc;
   let component: DaffioDocsDesignComponentContentComponent;
-  let fixture: ComponentFixture<WrapperComponent>;
+  let fixture: ComponentFixture<DaffioDocsDesignComponentContentComponent>;
   let tabsComponent: DaffTabsComponent;
   let articleComponent: DaffioDocViewerComponent;
 
@@ -73,7 +60,7 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
       imports: [
         RouterTestingModule,
         NoopAnimationsModule,
-        WrapperComponent,
+        DaffioDocsDesignComponentContentComponent,
       ],
       providers: [
         DaffioActiveHeaderService,
@@ -92,9 +79,8 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(WrapperComponent);
-    wrapper = fixture.componentInstance;
-    wrapper.docValue = {
+    fixture = TestBed.createComponent(DaffioDocsDesignComponentContentComponent);
+    doc = {
       id: 'id',
       title: 'title',
       path: 'path',
@@ -116,9 +102,10 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
       breadcrumbs: [],
       type: DaffDocType.COMPONENT,
     };
+    fixture.componentRef.setInput('doc', doc);
     fixture.detectChanges();
 
-    component = fixture.debugElement.query(By.directive(DaffioDocsDesignComponentContentComponent)).componentInstance;
+    component = fixture.componentInstance;
     tabsComponent = fixture.debugElement.query(By.directive(DaffTabsComponent)).componentInstance;
     articleComponent = fixture.debugElement.query(By.directive(DaffioDocViewerComponent)).componentInstance;
   });
@@ -128,7 +115,7 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
   });
 
   it('should render the title in an h1', () => {
-    expect(fixture.debugElement.query(By.css('h1')).nativeElement.innerText).toEqual(wrapper.docValue.title);
+    expect(fixture.debugElement.query(By.css('h1')).nativeElement.innerText).toEqual(doc.title);
   });
 
   it('should render the long description', () => {
@@ -146,7 +133,7 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
     });
 
     it('should pass the toc to the article', () => {
-      expect(articleComponent.toc).toEqual(wrapper.docValue.tableOfContents);
+      expect(articleComponent.toc).toEqual(doc.tableOfContents);
     });
   });
 
@@ -162,7 +149,7 @@ describe('DaffioDocsDesignComponentContentComponent', () => {
 
     it('should pass the doc to the fragment', () => {
       const fragment: TestFragmentComponent = fixture.debugElement.query(By.directive(TestFragmentComponent)).componentInstance;
-      expect(fragment.doc()).toEqual(wrapper.docValue.api['component'][0]);
+      expect(fragment.doc()).toEqual(doc.api['component'][0]);
     });
   });
 });

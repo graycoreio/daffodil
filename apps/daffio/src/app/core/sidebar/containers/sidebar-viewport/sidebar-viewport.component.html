@@ -1,30 +1,30 @@
-@let component = component$ | async;
+@let component = registration();
 
 <daff-sidebar-viewport (backdropClicked)="close()">
 	<daff-sidebar
 		class="daffio-sidebar"
-		[mode]="mode$ | async"
+		[mode]="mode()"
 		[side]="component?.side || 'left'"
 		[open]="showSidebar()"
 		(escapePressed)="close()"
 	>
-		@if (showSidebarHeader$ | async) {
+		@if (showSidebarHeader()) {
 			<ng-container
-				[ngComponentOutlet]="$safeNavigationMigration(component?.header)"
-				[ngComponentOutletInjector]="injector"
+				[ngComponentOutlet]="component?.header ?? null"
+				[ngComponentOutletInjector]="injector()"
 				ngProjectAs="daff-sidebar-header"
 			></ng-container>
 		}
 		@if (component?.body) {
 			<ng-container
 				[ngComponentOutlet]="component.body"
-				[ngComponentOutletInjector]="injector"
+				[ngComponentOutletInjector]="injector()"
 			></ng-container>
 		}
-		@if (showSidebarFooter$ | async) {
+		@if (showSidebarFooter()) {
 			<ng-container
-				[ngComponentOutlet]="$safeNavigationMigration(component?.footer)"
-				[ngComponentOutletInjector]="injector"
+				[ngComponentOutlet]="component?.footer ?? null"
+				[ngComponentOutletInjector]="injector()"
 				ngProjectAs="daff-sidebar-footer"
 			></ng-container>
 		}

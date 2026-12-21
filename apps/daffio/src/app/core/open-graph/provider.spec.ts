@@ -62,11 +62,11 @@ describe('provideDaffioOpenGraph', () => {
     });
 
     it('should set the image of the doc', () => {
-      expect(meta.getTag('property="og:image"').content).toEqual('https://www.daff.io/assets/og/docs/packages/product/drivers.webp');
+      expect(meta.getTag('property="og:image"')?.content).toEqual('https://www.daff.io/assets/og/docs/packages/product/drivers.webp');
     });
 
     it('should set the title of the doc', () => {
-      expect(meta.getTag('property="og:title"').content).toEqual('Drivers | @daffodil/product');
+      expect(meta.getTag('property="og:title"')?.content).toEqual('Drivers | @daffodil/product');
     });
 
     describe('and then to a page without a doc', () => {
@@ -75,7 +75,7 @@ describe('provideDaffioOpenGraph', () => {
       });
 
       it('should set the default image', () => {
-        expect(meta.getTag('property="og:image"').content).toEqual('https://www.daff.io/assets/og/default.webp');
+        expect(meta.getTag('property="og:image"')?.content).toEqual('https://www.daff.io/assets/og/default.webp');
       });
 
       it('should remove the title of the doc', () => {

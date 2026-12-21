@@ -51,7 +51,7 @@ describe('DaffioSidebarViewportContainer', () => {
     activeRegistration = new BehaviorSubject({
       id: 'id',
     });
-    mode = new BehaviorSubject(DaffSidebarModeEnum.Over);
+    mode = new BehaviorSubject<DaffSidebarModeEnum>(DaffSidebarModeEnum.Over);
     sidebarServiceSpy = jasmine.createSpyObj(
       'DaffioSidebarService',
       ['close'],

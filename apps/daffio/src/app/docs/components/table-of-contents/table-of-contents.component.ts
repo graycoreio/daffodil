@@ -3,6 +3,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   Input,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LetDirective } from '@ngrx/component';
@@ -28,7 +29,7 @@ export class DaffioDocsTableOfContentsComponent {
   /**
    * The doc to render
    */
-  @Input() tableOfContents: DaffDocTableOfContents;
+  readonly tableOfContents = input.required<DaffDocTableOfContents>();
   @Input() inSidebar = false;
 
   constructor(

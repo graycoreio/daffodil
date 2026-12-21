@@ -21,7 +21,7 @@ import {
 } from '@daffodil/design/sidebar';
 import { DaffRouterDataService } from '@daffodil/router';
 
-import { DaffioRoute } from '../../router/route.type';
+import { DaffioRouteData } from '../../router/route.type';
 import { DaffioSidebarService } from '../services/sidebar.service';
 
 @Injectable()
@@ -29,7 +29,7 @@ export class DaffioSidebarRoutingModeEffects {
   constructor(
     private actions$: Actions,
     private sidebarService: DaffioSidebarService,
-    private routerData: DaffRouterDataService<DaffioRoute['data']>,
+    private routerData: DaffRouterDataService<DaffioRouteData>,
   ) { }
 
   openOrCloseSidebar$ = createEffect(() =>

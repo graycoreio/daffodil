@@ -73,7 +73,7 @@ export class DaffioDocsDesignComponentContentComponent implements DaffioDocsDyna
     ]),
   );
   readonly tabs = viewChild.required(DaffTabsComponent);
-  readonly doc = input<DaffPackageGuideDoc>();
+  readonly doc = input.required<DaffPackageGuideDoc>();
   readonly toc = computed<DaffDocTableOfContents>(() => {
     switch (this._tab()) {
       case this.API_TAB_ID:

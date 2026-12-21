@@ -3,7 +3,6 @@ import {
   Component,
   inject,
   ChangeDetectionStrategy,
-  OnInit,
 } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -24,15 +23,11 @@ import { DaffioColorPaletteService } from './service/palettes.service';
 		<daff-docs-color-palettes [palettes]="(colorPalettes$ | async) || []"></daff-docs-color-palettes>
 	`,
 })
-export class DaffioColorPalettesComponent implements OnInit {
+export class DaffioColorPalettesComponent {
   private service = inject(DaffioColorPaletteService);
 
   /**
    * The color palettes of the design system.
    */
-  colorPalettes$: Observable<Array<DaffDocsColorPalette>>;
-
-  ngOnInit(): void {
-    this.colorPalettes$ = this.service.get();
-  }
+  readonly colorPalettes$: Observable<Array<DaffDocsColorPalette>> = this.service.get();
 }

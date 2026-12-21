@@ -5,10 +5,8 @@ import {
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import {
-  DaffDoc,
-  DaffDocType,
-} from '@daffodil/docs-compiler/contract';
+import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
+import { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsDynamicContentComponentService } from './dynamic-content-component.service';
 import { provideDaffioDocsDynamicContentComponents } from './dynamic-content-components.token';
@@ -20,10 +18,10 @@ import { DaffioDocsDefaultContentComponent } from '../components/default-content
   template: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class TestComponentContentComponent implements DaffioDocsDynamicContent<DaffDoc> {
+class TestComponentContentComponent implements DaffioDocsDynamicContent<DaffPackageGuideDoc> {
   static readonly type = DaffDocType.COMPONENT;
 
-  doc = input<DaffDoc>();
+  doc = input.required<DaffPackageGuideDoc>();
 }
 
 describe('DaffioDocsDynamicContentComponentService', () => {
@@ -49,7 +47,9 @@ describe('DaffioDocsDynamicContentComponentService', () => {
       path: '/docs/design/components/button',
       sourcePath: '/libs/design/button/README.md',
       contents: '',
+      longDescription: '',
       tableOfContents: [],
+      api: {},
     })).toBe(TestComponentContentComponent);
   });
 
@@ -66,15 +66,17 @@ describe('DaffioDocsDynamicContentComponentService', () => {
     })).toBe(DaffioDocsDefaultContentComponent);
   });
 
-  it('should pick the default content component for a doc without a type', () => {
-    expect(service.getComponent(<DaffDoc>{
-      id: '/docs/design/api/badge/DaffBadgeComponent',
-      title: 'DaffBadgeComponent',
+  it('should throw for an API package doc without a component', () => {
+    expect(() => service.getComponent({
+      id: '/docs/api/cart',
+      type: DaffDocType.API_PACKAGE,
+      title: '@daffodil/cart',
       breadcrumbs: [],
-      path: '/docs/design/api/badge/DaffBadgeComponent',
-      sourcePath: '/libs/design/badge/src/badge.component.ts',
-      contents: '',
-      tableOfContents: [],
-    })).toBe(DaffioDocsDefaultContentComponent);
+      path: '/docs/api/cart',
+      sourcePath: '/libs/cart/src/index.ts',
+      docType: 'package',
+      description: '',
+      children: [],
+    })).toThrowError('No dynamic content component renders docs of type "api-package".');
   });
 });

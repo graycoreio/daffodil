@@ -18,7 +18,7 @@ describe('DaffioDocsApiInterfaceBlockComponent', () => {
     fixture = TestBed.createComponent(DaffioDocsApiInterfaceBlockComponent);
     component = fixture.componentInstance;
     // TODO: actually test when we have doc factories
-    component.prop = <any>{};
+    fixture.componentRef.setInput('prop', {});
     fixture.detectChanges();
   });
 

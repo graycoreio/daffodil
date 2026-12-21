@@ -6,7 +6,7 @@
 		"composite": true
 	},
 	"include": ["**/*.spec.ts", "**/*.d.ts", "**/*.ts"],
-	"exclude": ["docs/**", "docs.config.ts"],
+	"exclude": ["docs/**/*.spec.ts", "docs/node_modules"],
 	"angularCompilerOptions": {
 		"extendedDiagnostics": {
 			"checks": {

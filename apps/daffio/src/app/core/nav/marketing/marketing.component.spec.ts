@@ -14,7 +14,7 @@ import { BehaviorSubject } from 'rxjs';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioMarketingNavContainer } from './marketing.component';
-import { DaffioRoute } from '../../router/route.type';
+import { DaffioRouteData } from '../../router/route.type';
 import { DaffioSidebarService } from '../../sidebar/services/sidebar.service';
 import { DAFFIO_NAV_SIDEBAR_ID } from '../header/sidebar-id';
 import { DaffioNavLink } from '../link/type';
@@ -32,7 +32,7 @@ describe('DaffioMarketingNavContainer', () => {
   let component: WrapperComponent;
   let fixture: ComponentFixture<WrapperComponent>;
   let marketingNavContainer: DaffioMarketingNavContainer;
-  let dataSpy: BehaviorSubject<DaffioRoute['data']>;
+  let dataSpy: BehaviorSubject<DaffioRouteData>;
   let sidebarServiceSpy: jasmine.SpyObj<DaffioSidebarService>;
   let links: Array<DaffioNavLink>;
 
@@ -81,7 +81,7 @@ describe('DaffioMarketingNavContainer', () => {
 
   it('should render the links', () => {
     fixture.debugElement.queryAll(By.css('a[daffioHeaderItem]')).forEach((de, i) => {
-      expect(de.attributes['href'].slice(1)).toEqual(links[i].url);
+      expect(de.attributes['href']?.slice(1)).toEqual(links[i].url);
       expect(de.nativeElement.innerText).toEqual(links[i].title);
     });
   });

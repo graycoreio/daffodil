@@ -2,7 +2,6 @@ import { AsyncPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
@@ -27,20 +26,16 @@ import { DaffioApiListComponent } from '../../components/api-list/api-list.compo
     AsyncPipe,
   ],
 })
-export class DaffioApiListPageComponent implements OnInit {
+export class DaffioApiListPageComponent {
   /**
    * A list of references for API documents.
    */
-  apiList$: Observable<DaffDocsApiNavList>;
+  readonly apiList$: Observable<DaffDocsApiNavList> = this.route.data.pipe(
+    filter(Boolean),
+    map((data) => data['index']),
+  );
 
   constructor(
     private route: ActivatedRoute,
   ) { }
-
-  ngOnInit() {
-    this.apiList$ = this.route.data.pipe(
-      filter(Boolean),
-      map((data) => data['index']),
-    );
-  }
 }

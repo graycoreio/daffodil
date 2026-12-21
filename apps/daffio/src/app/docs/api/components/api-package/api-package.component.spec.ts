@@ -1,8 +1,4 @@
-import {
-  Component,
-  DebugElement,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { DebugElement } from '@angular/core';
 import {
   ComponentFixture,
   TestBed,
@@ -22,29 +18,16 @@ import { DaffioApiPackageComponent } from './api-package.component';
 import { DaffioActiveHeaderService } from '../../../../core/dynamic-fragment/service';
 import { DaffioApiListSectionComponent } from '../api-list-section/api-list-section.component';
 
-@Component({
-  template: `
-    <daffio-api-package [doc]="apiListValue"></daffio-api-package>
-  `,
-  changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    DaffioApiPackageComponent,
-  ],
-})
-class WrapperComponent {
-  apiListValue: DaffApiPackageDoc;
-}
-
 describe('DaffioApiPackageComponent', () => {
-  let wrapper: WrapperComponent;
-  let fixture: ComponentFixture<WrapperComponent>;
+  let doc: DaffApiPackageDoc;
+  let fixture: ComponentFixture<DaffioApiPackageComponent>;
   let component: DaffioApiPackageComponent;
   let packageLinks: Array<DebugElement>;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        WrapperComponent,
+        DaffioApiPackageComponent,
         RouterTestingModule,
       ],
       providers: [
@@ -55,9 +38,8 @@ describe('DaffioApiPackageComponent', () => {
   }));
 
   beforeEach(() => {
-    fixture = TestBed.createComponent(WrapperComponent);
-    wrapper = fixture.componentInstance;
-    wrapper.apiListValue = {
+    fixture = TestBed.createComponent(DaffioApiPackageComponent);
+    doc = {
       id: 'Root',
       type: DaffDocType.API_PACKAGE,
       path: 'path',
@@ -98,9 +80,10 @@ describe('DaffioApiPackageComponent', () => {
         },
       ],
     };
+    fixture.componentRef.setInput('doc', doc);
     fixture.detectChanges();
 
-    component = fixture.debugElement.query(By.css('daffio-api-package')).componentInstance;
+    component = fixture.componentInstance;
     packageLinks = fixture.debugElement.queryAll(By.css('a.daffio-api-package__package-name'));
   });
 
@@ -109,20 +92,20 @@ describe('DaffioApiPackageComponent', () => {
   });
 
   it('should be able to take doc as input', () => {
-    expect(component.doc()).toEqual(wrapper.apiListValue);
+    expect(component.doc()).toEqual(doc);
   });
 
   describe('for every subpackage in children', () => {
     let subpackages: Array<DaffDocsGenericNavList<DaffApiNavPackageDoc>>;
 
     beforeEach(() => {
-      subpackages = wrapper.apiListValue.children.filter((d): d is DaffDocsGenericNavList<DaffApiNavPackageDoc> => d.docType === 'package');
+      subpackages = doc.children.filter((d): d is DaffDocsGenericNavList<DaffApiNavPackageDoc> => d.docType === 'package');
     });
 
     it('should render a link with the title', () => {
       packageLinks.forEach((de, i) => {
         expect(de.nativeElement.innerText).toEqual(subpackages[i].title);
-        expect(de.attributes['href'].slice(1)).toEqual(subpackages[i].path);
+        expect(de.attributes['href']?.slice(1)).toEqual(subpackages[i].path);
       });
     });
 

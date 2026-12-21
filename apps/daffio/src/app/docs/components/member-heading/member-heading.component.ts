@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   HostBinding,
-  Input,
   ViewEncapsulation,
+  input,
 } from '@angular/core';
 
 export type DaffioDocsApiMemberHeading = 'method' | 'property' | 'function';
@@ -22,16 +22,16 @@ export enum DaffioDocsApiMemberHeadingEnum {
   encapsulation: ViewEncapsulation.None,
 })
 export class DaffioDocsMemberHeadingComponent {
-  @Input() type: DaffioDocsApiMemberHeading;
+  readonly type = input.required<DaffioDocsApiMemberHeading>();
 
   @HostBinding('class.daffio-docs-member-heading') hostClass = true;
 
   /* eslint-disable quote-props */
   @HostBinding('class') get class() {
     return {
-      'method': this.type === DaffioDocsApiMemberHeadingEnum.Method,
-      'property': this.type === DaffioDocsApiMemberHeadingEnum.Property,
-      'function': this.type === DaffioDocsApiMemberHeadingEnum.Function,
+      'method': this.type() === DaffioDocsApiMemberHeadingEnum.Method,
+      'property': this.type() === DaffioDocsApiMemberHeadingEnum.Property,
+      'function': this.type() === DaffioDocsApiMemberHeadingEnum.Function,
     };
   }
 }

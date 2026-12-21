@@ -5,7 +5,6 @@ import {
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit,
   Type,
 } from '@angular/core';
 import {
@@ -15,10 +14,9 @@ import {
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
-import { DaffDoc } from '@daffodil/docs-compiler/contract';
-
+import type { DaffioDocsDoc } from '../../../../../docs.config';
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
-import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.type';
+import { DaffioDocsDocComponent } from '../../dynamic-content/dynamic-content-components.token';
 
 @Component({
   selector: 'daffio-docs-page',
@@ -33,19 +31,14 @@ import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.
     DaffioDocsDynamicContentComponentService,
   ],
 })
-export class DaffioDocsPageComponent implements OnInit {
-  doc$: Observable<DaffDoc>;
-  component$: Observable<Type<DaffioDocsDynamicContent>>;
-
+export class DaffioDocsPageComponent {
   constructor(
     private route: ActivatedRoute,
     private componentService: DaffioDocsDynamicContentComponentService,
   ) {}
 
-  ngOnInit() {
-    this.doc$ = this.route.data.pipe(map((data: { doc: DaffDoc }) => data.doc));
-    this.component$ = this.doc$.pipe(
-      map((doc) => this.componentService.getComponent(doc)),
-    );
-  }
+  readonly doc$: Observable<DaffioDocsDoc> = this.route.data.pipe(map((data): DaffioDocsDoc => data['doc']));
+  readonly component$: Observable<Type<DaffioDocsDocComponent>> = this.doc$.pipe(
+    map((doc) => this.componentService.getComponent(doc)),
+  );
 }

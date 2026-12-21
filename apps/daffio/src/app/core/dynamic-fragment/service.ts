@@ -21,7 +21,7 @@ export class DaffioActiveHeaderService implements OnDestroy {
   private _fragment = new BehaviorSubject<string | null>(null);
   private _scrollListener = () => {
     if (!this._ticking) {
-      this.document.defaultView.requestAnimationFrame(() => {
+      this.document.defaultView?.requestAnimationFrame(() => {
         const headers = [...this.document.querySelectorAll(HEADER_WITH_ID_SELECTOR)];
         const onScreenHeaderIndex = headers.findIndex(el => {
           const rect = el.getBoundingClientRect();

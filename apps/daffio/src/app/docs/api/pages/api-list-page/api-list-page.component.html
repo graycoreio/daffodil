@@ -1,4 +1,6 @@
 <daff-container size="md">
 	<h1 class="daffio-api-list-page__title">API Reference</h1>
-	<daffio-api-list [apiList]="apiList$ | async"></daffio-api-list>
+	@if (apiList$ | async; as apiList) {
+		<daffio-api-list [apiList]="apiList"></daffio-api-list>
+	}
 </daff-container>

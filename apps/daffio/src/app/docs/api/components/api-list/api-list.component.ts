@@ -25,5 +25,5 @@ import { DaffioApiListSectionComponent } from '../api-list-section/api-list-sect
 export class DaffioApiListComponent {
   @HostBinding('class.daffio-api-list') class = true;
 
-  apiList = input<DaffDocsApiNavList>();
+  apiList = input.required<DaffDocsApiNavList>();
 }
