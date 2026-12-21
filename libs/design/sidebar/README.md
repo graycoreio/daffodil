@@ -2,9 +2,9 @@
 A sidebar is a component used to display additional information alongside a page.
 
 ## Overview
-Sidebars provide a flexible way to display additional content alongside the main page content. While commonly used for navigation, they can accommodate any type of content. Sidebars support multiple display modes, positions, and include optional header and footer components with minimal styling.
+Sidebars are often used for navigation, but they can hold any type of content. You can set a sidebar's display mode and side, and add an optional header and footer.
 
-A sidebar always renders inside a `<daff-viewport>`, which manages positioning, content shifting, and backdrop interactions. See the [Viewport](/libs/design/viewport/README.md) documentation for layout details.
+Place every sidebar inside a `<daff-viewport>`. The viewport positions the sidebar, shifts the page content, and handles the backdrop. Refer to the [viewport documentation](/libs/design/viewport/README.md) for layout details.
 
 <example name="basic-sidebar"></example>
 
@@ -31,10 +31,10 @@ import { DAFF_SIDEBAR_COMPONENTS } from '@daffodil/design/sidebar';
 export class CustomComponent {}
 ```
 
-A sidebar must be rendered inside a `<daff-viewport>`. See the [Viewport](/libs/design/viewport/README.md) documentation to set it up, including `provideDaffViewport()` and the `DaffViewportService` used to open and close sidebars.
+> [!IMPORTANT]
+> Place every sidebar inside a `<daff-viewport>`. Refer to the [viewport documentation](/libs/design/viewport/README.md) to set it up and to open and close sidebars with the `DaffViewportService`.
 
-> **Deprecation notice:**
-> 
+> [!WARNING]
 > `DaffSidebarModule` is deprecated. Use the standalone component imports instead.
 >
 > `DaffSidebarViewportComponent` (`<daff-sidebar-viewport>`) is deprecated. Use `<daff-viewport>` from `@daffodil/design/viewport` instead.
@@ -64,7 +64,7 @@ A sidebar is composed of a container with an optional header and footer:
 ## Features
 
 ### Open and close
-Open and close a sidebar programmatically through the viewport's `DaffViewportService`, passing the `side` you want to control. See the [Viewport](/libs/design/viewport/README.md) documentation for details.
+Open and close a sidebar through the viewport's `DaffViewportService`, passing the `side` you want to control. See the [Viewport](/libs/design/viewport/README.md) documentation for details.
 
 `over` and `under` sidebars also close automatically when:
 - The backdrop is clicked
@@ -118,11 +118,12 @@ body {
 }
 ```
 
+> [!NOTE]
 > With `navPlacement="beside"`, the nav sits alongside the sidebar instead, so the sidebar starts at the top of the viewport and this offset has no effect.
 
 ## Accessibility
 
-### Built-in
+### Built-in behaviors
 - Automatic focus trapping for `over` and `under` modes (disabled for `side` and `side-fixed` modes)
 - Focus moves to the first tabbable element when sidebar opens
 - Focus returns to the previously focused element when sidebar closes

@@ -5,7 +5,8 @@ The viewport structures a page using a predefined template based on common layou
 ## Overview
 The viewport hosts one or more [sidebars](/libs/design/sidebar/README.md), positions a navigation area, and manages content shifting and backdrop interactions as sidebars open and close.
 
-> A viewport represents the entire page, so an app should render it only once. The `DaffViewportService` manages a single viewport's state, so viewports that share a service conflict with each other. If you do need more than one, see [scoped viewports](#scoped-viewports).
+> [!NOTE]
+> A viewport represents the entire page, so an app should render it only once. The `DaffViewportService` manages a single viewport's state, so viewports that share a service conflict with each other. If you do need more than one, see the [multiple viewports](#multiple-viewports) section.
 
 ## Usage
 Import `DAFF_VIEWPORT_COMPONENTS` into your component:
@@ -53,7 +54,7 @@ A viewport wraps a navigation area, the page content, an optional footer, and an
 ## Features
 
 ### Visibility
-Open and close sidebars programmatically with the `DaffViewportService`, passing the `side` you want to control:
+Open and close sidebars with the `DaffViewportService`, passing the `side` you want to control:
 
 ```ts
 import { DaffViewportService } from '@daffodil/design/viewport';
@@ -76,8 +77,8 @@ export class CustomComponent {
 }
 ```
 
-### Scoped viewports
-The `DaffViewportService` is provided in root, so every viewport shares one state by default. If a page renders more than one viewport, add `provideDaffViewport()` to the `providers` of each component that renders a `<daff-viewport>`. That component and its viewport then get their own state:
+### Multiple viewports
+By default, every viewport in your app shares the same state. If a page has more than one viewport, give each one its own state. Add `provideDaffViewport()` to the `providers` of each component that renders a `<daff-viewport>`:
 
 ```ts
 import {
@@ -99,9 +100,14 @@ export class CustomComponent {}
 ```
 
 ### Stateless
-By default, the viewport manages its sidebars for you. It opens and closes them from the `DaffViewportService`, and closes them when the backdrop is clicked, the `ESC` key is pressed, or a sidebar header's dismiss button is clicked.
+By default, the viewport opens and closes its sidebars for you. If you keep sidebar state somewhere else, such as a store, set `stateless` to `true` and manage it yourself. A stateless viewport ignores the `DaffViewportService`.
 
-If you keep sidebar state somewhere else, such as a store, set `stateless` to `true`. A stateless viewport ignores the `DaffViewportService`. Bind `open` on each sidebar and close it from the `backdropClicked`, `escapePressed`, and `closeSidebar` events:
+To manage sidebar state yourself:
+
+1. Bind `open` on each `<daff-sidebar>` to your own state.
+2. Close the sidebar when `backdropClicked`, `escapePressed`, or `closeSidebar` events is emitted:
+
+The following example keeps the sidebar state in a signal:
 
 ```html
 <daff-viewport [stateless]="true" (backdropClicked)="close()">
@@ -144,12 +150,12 @@ export class CustomComponent {
 ```
 
 ### Navigation placement
-Use the `navPlacement` property to control where a `[daff-viewport-nav]` element sits in relation to a `side-fixed` sidebar:
+Use the `navPlacement` property to control where a `[daff-viewport-nav]` element appears in relation to a `side-fixed` sidebar:
 
 | Placement | Description |
 | --------- | ----------- |
 | `above` (default) | The nav spans the full width, above the sidebar. |
-| `beside` | The nav sits beside the sidebar. |
+| `beside` | The nav appears beside the sidebar. |
 
 ```html
 <daff-viewport navPlacement="beside">

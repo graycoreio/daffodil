@@ -6,7 +6,7 @@ import {
 } from '@angular/core';
 
 /**
- * The backdrop is an overlay that sits behind an open sidebar and above the
+ * The backdrop is an overlay that appears behind an open sidebar and above the
  * viewport content. Clicking it emits `backdropClicked`, which is typically
  * used to close the sidebar.
  */
