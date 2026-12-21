@@ -19,21 +19,13 @@ Create an Angular project with SSR, and add Daffodil to it. The rest of this gui
 ```bash
 npx @angular/cli@22 new daffodil-digitalocean --ssr --style=scss --routing=true
 cd daffodil-digitalocean
-npx ng add @daffodil/commerce
+npx ng add @daffodil/commerce --is-new-project --driver=demo
 ```
-
-Answer the `ng add` prompts. See [getting started](/docs/guides/getting-started.md) for more about these steps.
-
-| Prompt | Answer |
-| --- | --- |
-| **Is this a new Angular project?** | Yes |
-| **Which driver do you want to use?** | **Demo (Swapping between drivers)** |
 
 ### Check the app locally
 
 1. Start the app with `npm start`.
 2. Open `http://localhost:4200`, and confirm that the home page and sample products appear.
-3. Stop the server with `Ctrl+C`.
 
 The demo's driver switcher starts on **In-Memory Driver**, which needs no commerce backend. Leave it on that driver for this guide.
 
@@ -111,15 +103,26 @@ Then test the build:
    ```
 
 3. Open `http://localhost:8080`, and use **View Page Source** to confirm that the page's visible text is in the HTML.
-4. Stop the server with `Ctrl+C`.
 
 ## Create the App Platform app
 
-Commit the app, including `package-lock.json`, and push it to your Git provider. Don't commit `node_modules` or `dist`.
+Commit the app, and push it to your Git provider.
 
 ### Add the web service
 
-In DigitalOcean, choose **Create**, then **App Platform**. Connect the repository, select the branch to deploy, and configure the component with these settings. See [creating apps](https://docs.digitalocean.com/products/app-platform/how-to/create-apps/).
+1. In DigitalOcean, choose **Create**, then **App Platform**.
+
+   ![The Create menu in DigitalOcean, with App Platform under Core Cloud](/docs/guides/deployment/hosting/digitalocean/create-menu.webp)
+
+2. Under **Choose source**, select the **Git repository** tab, then select your Git provider.
+
+   ![The Choose source step of Create an app, with the Git repository tab and the Git provider options](/docs/guides/deployment/hosting/digitalocean/choose-source.webp)
+
+3. If DigitalOcean doesn't have access to your Git provider account, connect the account. Your Git provider asks you to authorize DigitalOcean. Give it access to the repository you pushed.
+4. Select the repository and the branch to deploy, then choose **Next**.
+5. Under **Configure app**, give the component the settings in the following table.
+
+See [creating apps](https://docs.digitalocean.com/products/app-platform/how-to/create-apps/).
 
 | Setting | Value |
 | --- | --- |
@@ -128,7 +131,15 @@ In DigitalOcean, choose **Create**, then **App Platform**. Connect the repositor
 | Build command | `npm run build` |
 | Run command | `npm run start:ssr` |
 | Public HTTP port | `8080` |
-| HTTP route | `/` |
+| HTTP request routes | `/` |
+
+The following example shows the component with these settings:
+
+![The settings of a web service in App Platform, with the build command, run command, and public HTTP port](/docs/guides/deployment/hosting/digitalocean/resource-settings.webp)
+
+To change a setting, choose **Edit** in its section. The following example shows the **Network** section, which has the public HTTP port and the HTTP request routes:
+
+![The Network section of a web service in App Platform, with the public HTTP port set to 8080 and one route](/docs/guides/deployment/hosting/digitalocean/network-settings.webp)
 
 > [!WARNING]
 > Use a web service, not a static site. A static site can't run the SSR server. Also, don't use `ng serve` as the run command, and don't build in the run command. See [build and run commands](https://docs.digitalocean.com/products/app-platform/how-to/build-run-commands/).
@@ -149,11 +160,15 @@ See [App Platform environment variables](https://docs.digitalocean.com/products/
 
 Set the component's HTTP health check path to `/healthz`. If the creation flow doesn't show the setting, change it in the component's settings after you create the app. See [health checks](https://docs.digitalocean.com/products/app-platform/how-to/manage-health-checks/).
 
+![The readiness check of a component in App Platform, with the HTTP type and the path set to /healthz](/docs/guides/deployment/hosting/digitalocean/health-check.webp)
+
 ### Create the app
 
 1. Select a region and size, then create the app.
 2. In the build logs, check that the build finishes.
 3. In the runtime logs, check that the server is listening on port `8080`.
+
+   ![The Runtime Logs tab of an app in App Platform, where the server says it is listening on port 8080](/docs/guides/deployment/hosting/digitalocean/runtime-logs.webp)
 
 If the build succeeds but the health check fails, check the run command, `PORT`, and the public HTTP port.
 
@@ -161,8 +176,12 @@ If the build succeeds but the health check fails, check the run command, `PORT`,
 
 Open the `https://<app-name>.ondigitalocean.app` URL from the app's overview:
 
+![The overview of an app in App Platform, with its Healthy status and its ondigitalocean.app URL](/docs/guides/deployment/hosting/digitalocean/app-overview.webp)
+
 1. Request `/healthz`, and confirm that it returns `ok`.
 2. Open the home page, and confirm that products and images load.
+
+   ![The home page of the Daffodil demo on App Platform, with its sample products](/docs/guides/deployment/hosting/digitalocean/home-page.webp)
 
 ### Use your own domain
 
@@ -170,14 +189,12 @@ Open the `https://<app-name>.ondigitalocean.app` URL from the app's overview:
 2. Add it to `NG_ALLOWED_HOSTS`, for example `${APP_DOMAIN},www.example.com`.
 3. Redirect the `ondigitalocean.app` domain to your own, so search engines don't index both. Add a redirect rule that matches `${STARTER_DOMAIN}` to the app spec. The domain settings page shows an example.
 
+![The domain settings of an app in App Platform, with its domains and its HTTP redirect rules](/docs/guides/deployment/hosting/digitalocean/domains.webp)
+
 > [!NOTE]
 > `${APP_DOMAIN}` always holds the primary domain. If you make your own domain primary, `${APP_DOMAIN}` changes to it, and the `ondigitalocean.app` URL returns `400 Bad Request`.
 
 ## Adapt the setup to your storefront
-
-### An app in a subdirectory
-
-If your app is in a subdirectory, such as `frontend/my-project`, set the source directory to that path, so the build uses that app's `package.json` and lockfile. Files outside the source directory aren't available to the build. See [deploying from monorepos](https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-monorepo/).
 
 ### Connect a commerce backend
 
@@ -192,26 +209,29 @@ See [CORS](/docs/guides/deployment/cors.md) to choose between them. With a proxy
 
 A home page that renders doesn't prove that the commerce backend works. In a test environment:
 
-1. Open a product page on the deployed app.
-2. In the browser's network tab, confirm that the driver's requests succeed.
-3. Sign in, and add an item to the cart.
+1. Open the home page of the deployed app.
+2. Open the browser's developer tools, select the **Network** tab, and filter by **Fetch/XHR**.
+3. Select a product. Navigating from the home page makes the browser send the driver's requests, so they appear in the list.
+4. Select a request to your commerce backend, such as `graphql`. Confirm that its status is `200`, and that its response has `data` and no `errors`. A GraphQL API returns `200` even when a query fails.
 
-### Use environment variables in the browser
-
-Environment variables you set in App Platform reach the build and the Node.js server, not code that runs in the browser. To use a value in the browser, write it into the app during the build. Keep private credentials out of the browser bundle.
+If a request fails with a CORS error, see [CORS](/docs/guides/deployment/cors.md).
 
 ### Caching
 
 See [caching](/docs/guides/deployment/caching.md) before you put a CDN in front of the app.
 
-### Absolute URLs
+### Trust proxy headers
 
-App Platform handles HTTPS before requests reach your server, and adds `X-Forwarded-Proto` and `X-Forwarded-Host` headers. Angular ignores these headers unless you trust them, so canonical links and Open Graph tags can use the wrong URL.
+App Platform handles HTTPS before requests reach your server, and adds `X-Forwarded-Proto` and `X-Forwarded-Host` headers. Angular [ignores these headers unless you trust them](https://angular.dev/best-practices/security#configuring-trusted-proxy-headers), so canonical links and Open Graph tags can use the wrong URL.
 
 If the runtime logs warn that Angular received one of these headers but `trustProxyHeaders` doesn't allow it:
 
 1. Add a run-time environment variable `NG_TRUST_PROXY_HEADERS` with the header names, for example `x-forwarded-proto`.
 2. Check canonical links and Open Graph tags on the deployed app.
+
+### Other topics
+
+- [Deploy an app from a subdirectory of a repository](https://docs.digitalocean.com/products/app-platform/how-to/deploy-from-monorepo/)
 
 ## Get help
 
