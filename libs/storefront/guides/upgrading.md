@@ -1,5 +1,5 @@
 ---
-description: Upgrade guidance for @daffodil/storefront, the Angular storefront component library, once it is promoted to a stable package.
+description: Upgrade guidance for @daffodil/storefront, the Angular storefront component library.
 ---
 
 # Upgrade Guide
