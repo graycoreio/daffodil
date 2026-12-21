@@ -10,14 +10,19 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import { DaffLogoComponent } from './logo.component';
+import {
+  DaffLogoComponent,
+  DaffLogoType,
+} from './logo.component';
 
 @Component({
-  template: `<daff-branding-logo></daff-branding-logo>`,
+  template: `<daff-branding-logo [type]="type"></daff-branding-logo>`,
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-class WrapperComponent {}
+class WrapperComponent {
+  type: DaffLogoType = 'full';
+}
 
 describe('@daffodil/branding | DaffLogoComponent', () => {
   let wrapper: WrapperComponent;
@@ -51,5 +56,16 @@ describe('@daffodil/branding | DaffLogoComponent', () => {
     expect(de.classes).toEqual(jasmine.objectContaining({
       'daff-branding-logo': true,
     }));
+  });
+
+  it('should reference the full logo in the sprite', () => {
+    expect(de.nativeElement.querySelector('use').getAttribute('href')).toEqual('/assets/daff-branding/daff-logo.svg#full');
+  });
+
+  it('should reference the icon in the sprite when the type is icon', () => {
+    wrapper.type = 'icon';
+    fixture.detectChanges();
+
+    expect(de.nativeElement.querySelector('use').getAttribute('href')).toEqual('/assets/daff-branding/daff-logo.svg#icon');
   });
 });
