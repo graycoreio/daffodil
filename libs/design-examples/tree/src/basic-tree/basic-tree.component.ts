@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 import {
   DaffTreeData,
@@ -15,7 +14,6 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DAFF_TREE_COMPONENTS,
-    RouterLink,
   ],
 })
 export class BasicTreeExampleComponent {
