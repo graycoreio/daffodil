@@ -8,12 +8,33 @@ See [driver compatibility](/docs/guides/platforms/driver-compatibility.md) for t
 
 ## Prerequisites
 
-- A [working local Daffodil store](/docs/guides/getting-started.md). When `ng add @daffodil/commerce` asks which driver to use, choose **Shopify**.
+- The [prerequisites of Getting started](/docs/guides/getting-started.md#prerequisites).
 - A Shopify store where you can install sales channels.
 
 ## Connect to your store
 
-By default, `ng add` points the Shopify driver at a public demo store. The following steps point it at your own store.
+### Create a Daffodil store
+
+Create an Angular project, and add Daffodil to it with the Shopify driver:
+
+```bash
+npx @angular/cli@22 new my-project --ssr --style=scss --routing=true
+cd my-project
+npx ng add @daffodil/commerce --is-new-project --driver=shopify
+```
+
+`ng add` adds the Shopify driver to `src/app/app.config.ts`, and points it at a public demo store:
+
+```ts
+import { provideShopifyDriver } from '@daffodil/driver/shopify';
+
+provideShopifyDriver({
+  accessToken: '4ca94720e739fa7c4eff519e5b1e64a4',
+  domain: 'https://daffodil-demo-alpha.myshopify.com',
+});
+```
+
+The following steps point it at your own store.
 
 ### Create an access token
 
@@ -39,8 +60,8 @@ The driver sends an access token with every request, from the browser and from t
 
    ![The Credentials section of a storefront, with its public access token](/docs/guides/platforms/shopify/public-access-token.webp)
 
-> [!WARNING]
-> Never use an Admin API token, or a private Storefront API token, in the driver configuration. Anything in the browser bundle is public.
+   > [!WARNING]
+   > Never use an Admin API token, or a private Storefront API token, in the driver configuration. Anything in the browser bundle is public.
 
 ### Publish your products
 
@@ -52,13 +73,15 @@ The following example shows the **Manage publishing** dialog of a product, which
 
 ### Create the navigation menu
 
-The Shopify navigation driver builds the storefront's navigation from the Shopify menu whose handle is `collections`. In your Shopify admin, open **Content**, then **Menus**:
+The Shopify navigation driver builds the storefront's navigation from the Shopify menu whose handle is `collections`.
 
-![The Menus page of a Shopify admin, with a Collections menu in the list](/docs/guides/platforms/shopify/menus.webp)
+1. In your Shopify admin, open **Content**, then **Menus**.
 
-1. Create a menu with the handle `collections`.
-2. Add the collections that the storefront's navigation shows.
-3. Nest menu items to create submenus. The driver reads three levels by default.
+   ![The Menus page of a Shopify admin, with a Collections menu in the list](/docs/guides/platforms/shopify/menus.webp)
+
+2. Create a menu with the handle `collections`.
+3. Add the collections that the storefront's navigation shows.
+4. Nest menu items to create submenus. The driver reads three levels by default.
 
 The following example shows a menu with the handle `collections` and one nested menu item:
 
