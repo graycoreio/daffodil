@@ -54,4 +54,42 @@ describe('@daffodil/builders | generateSitemap', () => {
     expect(dynamicSitemap).toEqual(dynamicSitemapGolden);
     expect(staticSitemap).toEqual(staticSitemapGolden);
   });
+
+  it('does not write a robots.txt by default', async () => {
+    const options = {
+      domain: 'https://domain.test',
+      output: 'tmp/builders/test-output-no-robots',
+      sitemaps: {
+        'dynamic-sitemap': {
+          routes: 'tools/builders/src/generate-sitemap/test-data/dynamic.txt',
+        },
+      },
+    };
+    await fs.rm(join(WORKSPACE_ROOT, options.output), { recursive: true, force: true });
+    const run = await architect.scheduleBuilder('@daffodil/builders:generateSitemap', options);
+    await run.result;
+    await run.stop();
+
+    await expectAsync(fs.access(join(WORKSPACE_ROOT, options.output, 'robots.txt'))).toBeRejected();
+  });
+
+  it('writes a robots.txt that points at the sitemap index when asked to', async () => {
+    const options = {
+      domain: 'https://domain.test',
+      output: 'tmp/builders/test-output-robots',
+      robots: true,
+      sitemaps: {
+        'dynamic-sitemap': {
+          routes: 'tools/builders/src/generate-sitemap/test-data/dynamic.txt',
+        },
+      },
+    };
+    const run = await architect.scheduleBuilder('@daffodil/builders:generateSitemap', options);
+    await run.result;
+    await run.stop();
+
+    const robots = await fs.readFile(join(WORKSPACE_ROOT, options.output, 'robots.txt'), 'utf8');
+    const robotsGolden = await fs.readFile(join(__dirname, 'test-data', 'goldens', 'robots.txt'), 'utf8');
+    expect(robots).toEqual(robotsGolden);
+  });
 });
