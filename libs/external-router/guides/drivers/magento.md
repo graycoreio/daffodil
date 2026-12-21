@@ -1,5 +1,5 @@
 ---
-description: Resolve Magento URLs to routes in your Angular storefront with the @daffodil/external-router Magento drivers, and pick the one for your Magento version.
+description: Resolve Magento URLs to routes in your Angular storefront with the @daffodil/external-router Magento drivers.
 ---
 
 # Magento
