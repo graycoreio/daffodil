@@ -14,7 +14,23 @@
   "packages": {
     ".": {
       "release-type": "node",
-      "versioning": "prerelease"
+      "versioning": "prerelease",
+      "exclude-paths": [
+        ".github",
+        "apps/daffio",
+        "apps/demo",
+        "libs/branding",
+        "libs/design-examples",
+        "libs/docs",
+        "libs/docs-compiler",
+        "libs/storefront-examples",
+        "tools/dgeni",
+        "tools/eslint/daff-docs",
+        "tools/eslint/daff-packages",
+        "tools/eslint/daff-tsconfig",
+        "tools/marketing",
+        "tools/terraform"
+      ]
     }
   }
 }
