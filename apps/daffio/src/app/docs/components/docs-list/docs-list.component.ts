@@ -4,7 +4,6 @@ import {
   Component,
   inject,
   Input,
-  OnInit,
 } from '@angular/core';
 import {
   Router,
@@ -53,7 +52,7 @@ const visitForUrl = (url: string) => (guide: DaffDocsNavList): DaffTreeData<unkn
     RouterLinkActive,
   ],
 })
-export class DaffioDocsListComponent implements OnInit {
+export class DaffioDocsListComponent {
   private router = inject(Router);
   private _list$ = new BehaviorSubject<DaffDocsNavList | null>(null);
 
@@ -72,13 +71,9 @@ export class DaffioDocsListComponent implements OnInit {
    */
   @Input() renderMode: DaffTreeRenderMode = 'in-dom';
 
-  tree$!: Observable<DaffTreeData<unknown>>;
-
-  ngOnInit(): void {
-    this.tree$ = this._list$.pipe(
-      filter((list): list is DaffDocsNavList => !!list),
-      distinctUntilChanged(),
-      map((list) => daffTransformTree(list, visitForUrl(this.router.url.split(/[?#]/)[0]), 'children')),
-    );
-  }
+  readonly tree$: Observable<DaffTreeData<unknown>> = this._list$.pipe(
+    filter((list) => list !== null),
+    distinctUntilChanged(),
+    map((list) => daffTransformTree(list, visitForUrl(this.router.url.split(/[?#]/)[0]), 'children')),
+  );
 }

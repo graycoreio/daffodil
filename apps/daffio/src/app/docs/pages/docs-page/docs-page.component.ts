@@ -5,7 +5,6 @@ import {
 import {
   ChangeDetectionStrategy,
   Component,
-  OnInit,
   Type,
 } from '@angular/core';
 import {
@@ -32,19 +31,14 @@ import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/
     DaffioDocsDynamicContentComponentService,
   ],
 })
-export class DaffioDocsPageComponent implements OnInit {
-  doc$!: Observable<DaffDoc>;
-  component$!: Observable<Type<unknown>>;
-
+export class DaffioDocsPageComponent {
   constructor(
     private route: ActivatedRoute,
     private componentService: DaffioDocsDynamicContentComponentService,
   ) {}
 
-  ngOnInit() {
-    this.doc$ = this.route.data.pipe(map((data) => <DaffDoc>data['doc']));
-    this.component$ = this.doc$.pipe(
-      map((doc) => this.componentService.getComponent(doc)),
-    );
-  }
+  readonly doc$: Observable<DaffDoc> = this.route.data.pipe(map((data) => <DaffDoc>data['doc']));
+  readonly component$: Observable<Type<unknown>> = this.doc$.pipe(
+    map((doc) => this.componentService.getComponent(doc)),
+  );
 }
