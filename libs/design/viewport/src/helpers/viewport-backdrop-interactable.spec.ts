@@ -11,8 +11,8 @@ import { daffViewportBackdropInteractable } from './viewport-backdrop-interactab
 describe('@daffodil/design/viewport | daffViewportBackdropInteractable', () => {
   const createSidebar = (mode: DaffSidebarMode, side: DaffSidebarSide, open: boolean): DaffSidebarComponent =>
     <DaffSidebarComponent><unknown>{
-      mode,
-      side,
+      mode: signal(mode),
+      side: signal(side),
       open: signal(open),
     };
 

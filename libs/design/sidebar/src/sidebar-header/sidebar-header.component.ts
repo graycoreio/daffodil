@@ -56,6 +56,6 @@ export class DaffSidebarHeaderComponent {
    * @docs-private
    */
   onCloseSidebar(event: Event) {
-    this.closeSidebar.emit(this.sidebar.side);
+    this.closeSidebar.emit(this.sidebar.side());
   }
 }

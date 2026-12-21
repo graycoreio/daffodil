@@ -9,5 +9,5 @@ import {
 export const daffViewportBackdropInteractable = (sidebars: readonly DaffSidebarComponent[]): boolean =>
   sidebars
     // read every sidebar's open signal unconditionally so they are all tracked as dependencies
-    .map((sidebar) => sidebar.open() && (sidebar.mode === DaffSidebarModeEnum.Over || sidebar.mode === DaffSidebarModeEnum.Under))
+    .map((sidebar) => sidebar.open() && (sidebar.mode() === DaffSidebarModeEnum.Over || sidebar.mode() === DaffSidebarModeEnum.Under))
     .some(Boolean);

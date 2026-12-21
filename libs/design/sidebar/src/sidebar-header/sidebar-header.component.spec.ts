@@ -42,7 +42,7 @@ describe('@daffodil/design/sidebar | DaffSidebarHeaderComponent', () => {
         WrapperComponent,
       ],
       providers: [
-        { provide: DaffSidebarComponent, useValue: { side: sidebarSide }},
+        { provide: DaffSidebarComponent, useValue: { side: () => sidebarSide }},
       ],
     })
       .compileComponents();

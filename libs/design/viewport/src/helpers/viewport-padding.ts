@@ -10,5 +10,5 @@ import {
 export const daffViewportContentPadding = (sidebars: readonly DaffSidebarComponent[], side: DaffSidebarSide): boolean =>
   sidebars
     // read every sidebar's open signal unconditionally so they are all tracked as dependencies
-    .map((sidebar) => sidebar.open() && sidebar.mode === DaffSidebarModeEnum.SideFixed && sidebar.side === side)
+    .map((sidebar) => sidebar.open() && sidebar.mode() === DaffSidebarModeEnum.SideFixed && sidebar.side() === side)
     .some(Boolean);

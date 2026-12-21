@@ -11,8 +11,8 @@ import { daffViewportContentShift } from './viewport-content-shift';
 describe('@daffodil/design/viewport | daffViewportContentShift', () => {
   const createSidebar = (mode: DaffSidebarMode, side: DaffSidebarSide, open: boolean): DaffSidebarComponent =>
     <DaffSidebarComponent><unknown>{
-      mode,
-      side,
+      mode: signal(mode),
+      side: signal(side),
       open: signal(open),
       width: 240,
     };

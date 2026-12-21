@@ -10,13 +10,13 @@ export const isViewportContentShifted = (mode: DaffSidebarMode, open: boolean): 
  */
 export const sidebarViewportContentShift = (sidebars: QueryList<DaffSidebarComponent>): number =>
   sidebars.reduce((acc: number, sidebar) => {
-    if(!isViewportContentShifted(sidebar.mode, sidebar.open())) {
+    if(!isViewportContentShifted(sidebar.mode(), sidebar.open())) {
       return acc;
     }
 
-    if(sidebar.side === 'left'){
+    if(sidebar.side() === 'left'){
       return sidebar.width;
-    } else if (sidebar.side === 'right' && acc === 0) {
+    } else if (sidebar.side() === 'right' && acc === 0) {
       return -1 * sidebar.width;
     } else {
       // This component is "stateless", its possible to have two open "under" sidebars.

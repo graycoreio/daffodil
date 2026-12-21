@@ -96,7 +96,7 @@ describe('DaffioSidebarViewportContainer', () => {
   });
 
   it('should pass the mode to the sidebar', () => {
-    expect(daffSidebar.mode).toEqual(DaffSidebarModeEnum.Over);
+    expect(daffSidebar.mode()).toEqual(DaffSidebarModeEnum.Over);
   });
 
   describe('when there is a active registered component for the sidebar header', () => {

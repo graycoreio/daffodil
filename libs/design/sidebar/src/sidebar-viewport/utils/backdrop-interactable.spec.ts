@@ -53,12 +53,14 @@ describe('@daffodil/design | sidebar-viewport | backdrop-interactable', () => {
   });
 
   it('should not be interactable if there are only "side" sidebars', () => {
-    const leftSidebar = TestBed.createComponent(DaffSidebarComponent).componentInstance;
-    leftSidebar.mode = 'side';
-    leftSidebar.side = 'left';
-    const rightSidebar = TestBed.createComponent(DaffSidebarComponent).componentInstance;
-    rightSidebar.mode = 'side';
-    rightSidebar.side = 'right';
+    const leftFixture = TestBed.createComponent(DaffSidebarComponent);
+    leftFixture.componentRef.setInput('mode', 'side');
+    leftFixture.componentRef.setInput('side', 'left');
+    const leftSidebar = leftFixture.componentInstance;
+    const rightFixture = TestBed.createComponent(DaffSidebarComponent);
+    rightFixture.componentRef.setInput('mode', 'side');
+    rightFixture.componentRef.setInput('side', 'right');
+    const rightSidebar = rightFixture.componentInstance;
 
     const list = new QueryList<DaffSidebarComponent>();
     list.reset([
