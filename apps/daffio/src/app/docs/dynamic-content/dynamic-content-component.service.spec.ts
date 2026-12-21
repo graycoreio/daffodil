@@ -5,10 +5,8 @@ import {
 } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
-import {
-  DaffDoc,
-  DaffDocType,
-} from '@daffodil/docs-compiler/contract';
+import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
+import { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsDynamicContentComponentService } from './dynamic-content-component.service';
 import { provideDaffioDocsDynamicContentComponents } from './dynamic-content-components.token';
@@ -20,10 +18,10 @@ import { DaffioDocsDefaultContentComponent } from '../components/default-content
   template: '',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-class TestComponentContentComponent implements DaffioDocsDynamicContent<DaffDoc> {
+class TestComponentContentComponent implements DaffioDocsDynamicContent<DaffPackageGuideDoc> {
   static readonly type = DaffDocType.COMPONENT;
 
-  doc = input.required<DaffDoc>();
+  doc = input.required<DaffPackageGuideDoc>();
 }
 
 describe('DaffioDocsDynamicContentComponentService', () => {

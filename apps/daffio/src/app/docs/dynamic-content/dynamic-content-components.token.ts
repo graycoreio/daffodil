@@ -1,15 +1,34 @@
 import { Type } from '@angular/core';
 
 import { createMultiInjectionToken } from '@daffodil/core';
-import { DaffDocType } from '@daffodil/docs-compiler/contract';
+import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
+import {
+  DaffApiDoc,
+  DaffApiPackageDoc,
+  DaffArticleDoc,
+  DaffDocType,
+} from '@daffodil/docs-compiler/contract';
+
+import { DaffioDocsDynamicContent } from './dynamic-content.type';
+
+/**
+ * The doc that daff.io renders for each doc type.
+ */
+export interface DaffioDocsDocByType {
+  [DaffDocType.ARTICLE]: DaffArticleDoc;
+  [DaffDocType.COMPONENT]: DaffPackageGuideDoc;
+  [DaffDocType.API]: DaffApiDoc;
+  [DaffDocType.API_PACKAGE]: DaffApiPackageDoc;
+}
 
 /**
  * An injection of a dynamic content component.
  * It is a component class with the `type` of the docs it renders as a static field.
- * Each component implements `DaffioDocsDynamicContent` for the docs it renders,
- * so the injection does not narrow the component's type.
+ * Its `doc` input must take the doc of that type.
  */
-export type DaffioDocsDynamicContentComponentInjection = {readonly type: DaffDocType} & Type<unknown>;
+export type DaffioDocsDynamicContentComponentInjection = {
+  [K in DaffDocType]: {readonly type: K} & Type<DaffioDocsDynamicContent<DaffioDocsDocByType[K]>>
+}[DaffDocType];
 
 export const {
   token: DAFFIO_DOCS_DYNAMIC_CONTENT_COMPONENTS,

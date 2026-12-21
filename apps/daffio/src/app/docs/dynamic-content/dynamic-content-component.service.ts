@@ -18,7 +18,7 @@ import { DaffioDocsDefaultContentComponent } from '../components/default-content
 
 /**
  * Picks the component that renders a doc by the doc's `type`.
- * A doc whose type has no component, or that has no type, is rendered by the default content component.
+ * A doc whose type has no component is rendered by the default content component.
  */
 @Injectable()
 export class DaffioDocsDynamicContentComponentService<T extends DaffDoc = DaffDoc> {
