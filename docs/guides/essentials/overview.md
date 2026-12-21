@@ -1,3 +1,7 @@
+---
+description: Learn the driver and state layers of Daffodil, the two ways your Angular ecommerce app can talk to Magento, Shopify, and other platforms.
+---
+
 # Overview
 
 Daffodil provides multiple architectural layers for different use cases.

@@ -1,3 +1,7 @@
+---
+description: Build a folder of markdown pages, with front matter and navigation order, with the markdown builder of the Daffodil docs compiler.
+---
+
 # Markdown builder
 
 `@daffodil/docs-compiler/markdown` builds a folder of markdown pages, such as `docs/guides`.

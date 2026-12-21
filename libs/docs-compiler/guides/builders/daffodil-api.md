@@ -1,3 +1,7 @@
+---
+description: Build API docs for packages that follow Daffodil's conventions with the Daffodil API builder of the docs compiler.
+---
+
 # Daffodil API builder
 
 `@daffodil/docs-compiler/daffodil-api` builds API docs like the [Angular API builder](/libs/docs-compiler/guides/builders/angular-api.md), with roles for packages that follow Daffodil's conventions.

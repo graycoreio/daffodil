@@ -1,3 +1,7 @@
+---
+description: Learn how @daffodil/category applies category page filters optimistically in NgRx state, and how its filter actions stay idempotent.
+---
+
 # Filter Architecture
 
 ## Features

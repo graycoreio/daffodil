@@ -1,3 +1,7 @@
+---
+description: Use the cart facade, routing guards, and platform-agnostic payment IDs of @daffodil/cart in an Angular storefront.
+---
+
 # Usage
 
 ## Interacting with platforms

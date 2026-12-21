@@ -1,3 +1,7 @@
+---
+description: Set up @daffodil/external-router to resolve URLs from your ecommerce platform to routes in your Angular app at runtime.
+---
+
 # Usage
 
 This guide walks you through setting up `@daffodil/external-router` to enable dynamic route resolution from external systems in your Angular application.

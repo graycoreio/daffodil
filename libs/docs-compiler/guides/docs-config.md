@@ -1,3 +1,7 @@
+---
+description: Every option of a Daffodil docs compiler config, from site options and trees to source functions and typing the docs in your site.
+---
+
 # Docs config
 
 A docs config lists the trees of your docs, and the options of the whole site.

@@ -1,3 +1,7 @@
+---
+description: How Daffodil Design builds accessible Angular components that follow the Web Content Accessibility Guidelines (WCAG) 2.1.
+---
+
 # Accessibility
 Accessible design is imperative to letting people of all abilities navigate and understand our product. We are committed to complying with the [Web Content Accessibility Guidelines (WCAG) 2.1](https://www.w3.org/TR/WCAG/) and follow the [Four Principles of Accessibility](https://www.w3.org/TR/UNDERSTANDING-WCAG20/intro.html#introduction-fourprincs-head) to ensure that `@daffodil/design` is accessible to everyone — including those with sensory, cognitive, or motor impairments.
 

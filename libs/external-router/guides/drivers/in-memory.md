@@ -1,3 +1,7 @@
+---
+description: Resolve routes in your Angular app with a custom resolver function using the in-memory driver of @daffodil/external-router.
+---
+
 # In-memory
 
 This guide provides instructions on how to use the in-memory driver with `@daffodil/external-router`.

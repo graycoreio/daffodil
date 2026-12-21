@@ -1,3 +1,7 @@
+---
+description: Deploy an Angular storefront to Vercel without losing server-side rendering, using GitHub Actions and Vercel's allowed host names.
+---
+
 # Vercel
 
 This guide covers what a Daffodil storefront with server-side rendering (SSR) needs to run on [Vercel](https://vercel.com/).

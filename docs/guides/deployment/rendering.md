@@ -1,3 +1,7 @@
+---
+description: Set up server-side rendering and prerendering for an Angular storefront, with the render modes and allowed hosts every SSR deployment needs.
+---
+
 # Server rendering
 
 Server-side rendering (SSR) and prerendering create a page's HTML before it reaches the browser, so visitors and search engines see content without waiting for JavaScript. This guide covers the setup that every SSR deployment of a Daffodil storefront needs, whichever host you use.

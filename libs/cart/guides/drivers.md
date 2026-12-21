@@ -1,3 +1,7 @@
+---
+description: Set up a @daffodil/cart driver to manage the cart of your Angular storefront with Magento, or with the in-memory driver for development.
+---
+
 # Drivers
 `@daffodil/cart` can interface with supported platforms through drivers. Choose the driver that corresponds to the platform of choice and follow the linked guide to set it up.
 

@@ -1,3 +1,7 @@
+---
+description: Deploy a Daffodil storefront like any Angular app. Choose how pages render, check the pre-deployment checklist, and pick a hosting guide.
+---
+
 # Overview
 
 A Daffodil storefront is an Angular application, so you can deploy it like any other Angular app. This guide explains the decisions that are specific to a storefront, and provides guides for deploying to several hosting platforms.

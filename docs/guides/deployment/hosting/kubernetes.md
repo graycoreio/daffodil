@@ -1,3 +1,7 @@
+---
+description: Run an Angular storefront with server-side rendering on Kubernetes, next to a Magento or Mage-OS backend behind one domain.
+---
+
 # Kubernetes
 
 This guide runs a Daffodil storefront with server-side rendering (SSR) on [Kubernetes](https://kubernetes.io/). It uses the container image from the [Docker guide](/docs/guides/deployment/hosting/docker.md).

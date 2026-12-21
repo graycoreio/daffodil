@@ -1,3 +1,7 @@
+---
+description: Build API docs for an Angular library of services, directives, and pipes with the Angular API builder of the Daffodil docs compiler.
+---
+
 # Angular API builder
 
 `@daffodil/docs-compiler/angular-api` builds API docs like the [TypeScript API builder](/libs/docs-compiler/guides/builders/typescript-api.md), with roles for Angular. Use it for libraries of services, directives, and other capabilities. For a library with a page per component, use the [Angular components builder](/libs/docs-compiler/guides/builders/angular-components.md).

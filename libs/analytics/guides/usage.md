@@ -1,3 +1,7 @@
+---
+description: Write a tracking service for @daffodil/analytics and set it up in your Angular app to send analytics events from NgRx actions.
+---
+
 # Usage
 
 ## Define a tracking service

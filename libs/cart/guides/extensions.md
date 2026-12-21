@@ -1,3 +1,7 @@
+---
+description: Customize @daffodil/cart with custom drivers, generic models, and extra Magento GraphQL fragments.
+---
+
 # Extensions
 `@daffodil/cart` provides a number of extension mechanisms so that it can be customized to fit specific needs.
 

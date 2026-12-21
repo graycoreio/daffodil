@@ -1,3 +1,7 @@
+---
+description: Test the routes that @daffodil/external-router resolves in your Angular routing configuration with its testing driver.
+---
+
 # Testing
 
 This guide walks you through setting up and using `provideDaffExternalRouterTestingDriver` to test the behavior of `daffExternalMatcherTypeGuard` in your Angular routing configuration.

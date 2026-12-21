@@ -1,3 +1,7 @@
+---
+description: Build the menus and breadcrumbs of your Angular storefront from Magento categories with the @daffodil/navigation Magento driver.
+---
+
 # Magento
 The `@daffodil/navigation` Magento driver connects your storefront's menus to your Magento store.
 

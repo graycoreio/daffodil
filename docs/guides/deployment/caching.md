@@ -1,3 +1,7 @@
+---
+description: Cache the static files, server-rendered HTML, and platform API responses of an Angular storefront, and put Varnish in front of it.
+---
+
 # Caching
 
 This guide covers caching for a deployed Daffodil storefront, and then shows how to put [Varnish](https://varnish-cache.org/) in front of it.

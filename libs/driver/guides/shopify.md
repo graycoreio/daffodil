@@ -1,3 +1,7 @@
+---
+description: Configure the GraphQL client that connects an Angular storefront to the Shopify Storefront API, and cache its queries.
+---
+
 # Shopify
 
 `@daffodil/driver/shopify` sets up the GraphQL client that the Daffodil Shopify drivers use to query Shopify's [Storefront API](https://shopify.dev/docs/api/storefront). To connect a storefront to Shopify, see the [Shopify platform guide](/docs/guides/platforms/shopify.md).

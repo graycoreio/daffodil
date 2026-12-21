@@ -1,3 +1,7 @@
+---
+description: Deploy an Angular storefront with server-side rendering to DigitalOcean App Platform as a Node.js web service, without a Droplet or Dockerfile.
+---
+
 # DigitalOcean
 
 This guide takes you from a new Angular project to a Daffodil storefront running as a Node.js web service on [DigitalOcean App Platform](https://docs.digitalocean.com/products/app-platform/), with server-side rendering (SSR). It uses the in-memory driver, so you don't need a commerce backend to complete it.

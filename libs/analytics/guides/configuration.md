@@ -1,3 +1,7 @@
+---
+description: Configure which NgRx actions @daffodil/analytics tracks in your Angular app, so that it never logs sensitive events.
+---
+
 # Configuration
 You can configure the way that `@daffodil/analytics` works by providing configurations to the `DaffAnalyticsModule`. 
 

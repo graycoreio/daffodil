@@ -1,3 +1,7 @@
+---
+description: The color palettes, palette generator, contrast, and color tokens of Daffodil Design, an Angular component library.
+---
+
 # Color
 Color helps to distinguish and create consistent experiences across products. It highlights key areas, conveys status, urgency, and guides attention.
 

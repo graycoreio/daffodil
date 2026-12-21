@@ -1,3 +1,7 @@
+---
+description: Connect an Angular storefront to your Magento Open Source store through its GraphQL API, then deploy the two together behind one domain.
+---
+
 # Magento
 
 This tutorial connects a local Daffodil storefront to your [Magento Open Source](https://magento-opensource.com/) store, then deploys the two together behind one domain. If you run Mage-OS, follow the [Mage-OS guide](/docs/guides/platforms/mage-os.md) instead. It has the same steps, with the differences for Mage-OS.

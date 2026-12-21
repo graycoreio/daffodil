@@ -1,3 +1,7 @@
+---
+description: Unit test Angular components that submit contact forms with the mock facade of @daffodil/contact, without setting up an NgRx store.
+---
+
 # Testing
 `@daffodil/contact` provides a testing package accessible at `@daffodil/contact/state/testing`. It provides a mock facade to facilitate unit testing of components that use the contact state.
 

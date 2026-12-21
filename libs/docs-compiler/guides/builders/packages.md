@@ -1,3 +1,7 @@
+---
+description: Build the READMEs and guides of many packages at once with the packages builder of the Daffodil docs compiler.
+---
+
 # Packages builder
 
 `@daffodil/docs-compiler/packages` builds the docs of packages. It works like the [markdown builder](/libs/docs-compiler/guides/builders/markdown.md), for many package folders at once.

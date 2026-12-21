@@ -1,3 +1,7 @@
+---
+description: Install Daffodil in a new or existing Angular app and build a storefront before you connect it to an ecommerce platform.
+---
+
 # Getting started
 
 This guide covers installing a small sample of Daffodil's components into a new or existing Angular application. Daffodil enables you to build storefronts without immediately connecting to a platform. Start developing without committing to a specific ecommerce backend.

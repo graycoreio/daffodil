@@ -1,3 +1,7 @@
+---
+description: Build the navigation menus of your Angular storefront from Shopify collections with the @daffodil/navigation Shopify driver.
+---
+
 # Shopify
 The `@daffodil/navigation` Shopify driver connects your storefront's navigation menus to your Shopify store via the [Shopify Storefront API](https://shopify.dev/docs/api/storefront).
 

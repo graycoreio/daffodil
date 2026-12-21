@@ -1,3 +1,7 @@
+---
+description: Compile your docs and serve them with your Angular app using the Angular CLI and Nx builders of @daffodil/docs.
+---
+
 # Angular builders
 
 The package has Angular builders that run [`@daffodil/docs-compiler`](/libs/docs-compiler/README.md) from a [docs config](/libs/docs-compiler/guides/docs-config.md). They work with the Angular CLI and with Nx.

@@ -1,3 +1,7 @@
+---
+description: Connect an Angular storefront to your Mage-OS store with Daffodil's Magento drivers, then deploy the two together behind one domain.
+---
+
 # Mage-OS
 
 This tutorial connects a local Daffodil storefront to your [Mage-OS](https://mage-os.org/) store, then deploys the two together behind one domain. It has the same steps as the [Magento guide](/docs/guides/platforms/magento.md), with the differences for Mage-OS. You don't need to read both.

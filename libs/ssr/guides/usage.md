@@ -1,3 +1,7 @@
+---
+description: Set the status code and headers of server-rendered responses, and preload assets, in an Angular app with @daffodil/ssr.
+---
+
 # Usage
 
 ## Setting the Response Status Code

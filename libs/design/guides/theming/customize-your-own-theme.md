@@ -1,3 +1,7 @@
+---
+description: Create custom color palettes and themes for Daffodil Design to match the Angular components to your brand.
+---
+
 # Customize your own theme
 Daffodil allows you to define custom themes to match your brand’s visual style. This involves creating custom color palettes, configuring them, and applying them to your application.
 

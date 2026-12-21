@@ -1,3 +1,7 @@
+---
+description: Set up the @daffodil/product in-memory driver to load fake products into your Angular storefront without an ecommerce backend.
+---
+
 # Drivers
 
 ## In-memory web API
