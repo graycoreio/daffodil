@@ -13,14 +13,34 @@ import { slugify } from './slugify';
 import { DaffDocsApiType } from '../../../contract';
 
 /**
- * Adds the direct subpackages of each package to its exports, and makes each package the parent of its exports.
+ * Returns the id of the nearest package above a package, if any.
+ * A package can sit below a folder that is not a package, such as `driver/magento/2.4.7` below `driver`.
+ */
+const nearestPackage = (id: string, ids: ReadonlySet<string>): string | undefined => {
+  const segments = id.split('/').slice(0, -1);
+  while (segments.length > 0) {
+    const ancestor = segments.join('/');
+    if (ids.has(ancestor)) {
+      return ancestor;
+    }
+    segments.pop();
+  }
+  return undefined;
+};
+
+/**
+ * Adds the subpackages of each package to its exports, and makes each package the parent of its exports.
+ * A subpackage belongs to the nearest package above it.
  */
 export const addSubpackageExports = (docs: ReadonlyArray<ApiDoc>): void => {
   const packages = docs.filter((doc) => doc.docType === DaffDocsApiType.PACKAGE);
+  const ids = new Set<string>(packages.map((doc) => doc.id));
   const subpackages = new Map<string, Array<ApiDoc>>();
   packages.forEach((doc) => {
-    const parent = doc.id.split('/').slice(0, -1).join('/');
-    subpackages.set(parent, [...subpackages.get(parent) ?? [], doc]);
+    const parent = nearestPackage(doc.id, ids);
+    if (parent !== undefined) {
+      subpackages.set(parent, [...subpackages.get(parent) ?? [], doc]);
+    }
   });
   packages.forEach((doc) => {
     doc.exports.push(...subpackages.get(doc.id) ?? []);
