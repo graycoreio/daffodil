@@ -349,9 +349,6 @@
         "output": "dist/apps/daffio/browser/",
         "robots": true,
         "sitemaps": {
-          "dynamic-sitemap": {
-            "routes": "dist/docs-assets/docs/renderableRoutes.txt"
-          },
           "static-sitemap": {
             "prerenderedRoutes": "dist/apps/daffio/prerendered-routes.json"
           }
