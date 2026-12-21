@@ -65,4 +65,18 @@ describe('DaffioDocsDynamicContentComponentService', () => {
       tableOfContents: [],
     })).toBe(DaffioDocsDefaultContentComponent);
   });
+
+  it('should throw for an API package doc without a component', () => {
+    expect(() => service.getComponent({
+      id: '/docs/api/cart',
+      type: DaffDocType.API_PACKAGE,
+      title: '@daffodil/cart',
+      breadcrumbs: [],
+      path: '/docs/api/cart',
+      sourcePath: '/libs/cart/src/index.ts',
+      docType: 'package',
+      description: '',
+      children: [],
+    })).toThrowError('No dynamic content component renders docs of type "api-package".');
+  });
 });

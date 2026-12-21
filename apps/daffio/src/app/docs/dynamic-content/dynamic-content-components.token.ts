@@ -1,4 +1,7 @@
-import { Type } from '@angular/core';
+import {
+  Signal,
+  Type,
+} from '@angular/core';
 
 import { createMultiInjectionToken } from '@daffodil/core';
 import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
@@ -25,6 +28,14 @@ export interface DaffioDocsDocByType {
  * A doc that daff.io renders as a page.
  */
 export type DaffioDocsDoc = DaffioDocsDocByType[DaffDocType];
+
+/**
+ * A component that renders a doc as a page.
+ * Its `doc` is read only, so that a component of any one doc type is one of these.
+ */
+export interface DaffioDocsDocComponent {
+  readonly doc: Signal<DaffioDocsDoc>;
+}
 
 /**
  * An injection of a dynamic content component.
