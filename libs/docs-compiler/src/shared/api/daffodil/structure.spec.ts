@@ -29,6 +29,20 @@ describe('addSubpackageExports', () => {
     expect(facade.parent).toBe(cartState);
     expect(cartStateTesting.parent).toBe(cartState);
   });
+
+  it('should add a subpackage to the nearest package above it when its folder is not a package', () => {
+    const driver: ApiDoc = { id: 'driver', docType: 'package', name: 'driver', exports: []};
+    const driverTesting: ApiDoc = { id: 'driver/testing', docType: 'package', name: 'driver/testing', exports: []};
+    const magento: ApiDoc = { id: 'driver/magento/2.4.7', docType: 'package', name: 'driver/magento/2.4.7', exports: []};
+    const magentoTesting: ApiDoc = { id: 'driver/magento/2.4.7/testing', docType: 'package', name: 'driver/magento/2.4.7/testing', exports: []};
+
+    addSubpackageExports([driver, driverTesting, magento, magentoTesting]);
+
+    expect(driver.exports).toEqual([driverTesting, magento]);
+    expect(magento.exports).toEqual([magentoTesting]);
+    expect(magento.parent).toBe(driver);
+    expect(magentoTesting.parent).toBe(magento);
+  });
 });
 
 describe('addPackage', () => {
