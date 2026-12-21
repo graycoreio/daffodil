@@ -1,5 +1,5 @@
 ---
-description: Configure the GraphQL client that connects an Angular storefront to Magento or Mage-OS, with Varnish caching and query limits.
+description: Configure the driver that connects an Angular storefront to Magento or Mage-OS, with Varnish caching and query limits.
 ---
 
 
