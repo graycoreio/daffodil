@@ -1,5 +1,5 @@
 ---
-description: Configure the GraphQL client that connects an Angular storefront to the Shopify Storefront API, and cache its queries.
+description: Configure the driver that connects an Angular storefront to the Shopify Storefront API, and cache its queries.
 ---
 
 # Shopify
