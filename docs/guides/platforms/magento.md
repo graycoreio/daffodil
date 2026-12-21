@@ -14,14 +14,15 @@ Daffodil supports the [Magento Open Source versions under standard support by Ad
 
 See [driver compatibility](/docs/guides/platforms/driver-compatibility.md) for the packages that have Magento drivers.
 
-`ng add` sets up the product, navigation, and external router drivers.
+`ng add` sets up the product, navigation, and external router drivers. To use another package with Magento, such as `@daffodil/cart`:
 
-To use another package with Magento, such as `@daffodil/cart`, install it and add its Magento driver provider, such as `provideDaffCartMagentoDriver()` from `@daffodil/cart/driver/magento/2.4.7`, next to the others in `app.config.ts`.
+1. Install the package.
+2. Add its Magento driver provider next to the others in `app.config.ts`. For example, add `provideDaffCartMagentoDriver()` from `@daffodil/cart/driver/magento/2.4.7`.
 
 ## Prerequisites
 
 - A [working local Daffodil store](/docs/guides/getting-started.md). This tutorial assumes a standalone Angular app with server-side rendering (SSR), which is what Getting started creates.
-- The Magento driver, chosen when `ng add @daffodil/commerce` asks which driver to use. To skip the prompt in a new project, run `npx ng add @daffodil/commerce --driver=magento`. `ng add` then adds `provideMagentoDriver({ uri: "https://demo.mage-os.org/graphql" })` to `src/app/app.config.ts`.
+- The Magento driver, chosen when `ng add @daffodil/commerce` asks which driver to use. To skip the prompt in a new project, run `npx ng add @daffodil/commerce --driver=magento`.
 - A Magento store with shell access, to run `composer` and `bin/magento`. If you don't have one, [run Magento locally](#run-magento-locally).
 - [Magento Marketplace access keys](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/authentication-keys), if you install Magento or its sample data yourself. Composer uses them to download packages from `repo.magento.com`.
 
@@ -31,21 +32,22 @@ By default, `ng add` points the Magento driver at a public demo store. The follo
 
 ### Run Magento locally
 
-> [!WARNING]
+> [!NOTE]
 > If you already have a Magento store to connect to, skip this step.
 
-For local development, run Magento in the [Magento 2 devcontainer](https://github.com/graycoreio/magento2-devcontainer). It runs Magento and its services, such as the database, search, and cache, in containers that are set up like production. Follow its [getting started guide](https://devcontainer.mappia.io/getting-started.html) to create a new Magento project or add the devcontainer to an existing one. Run the `composer` and `bin/magento` commands in this tutorial inside the devcontainer.
+For local development, run Magento in the [Magento 2 devcontainer](https://github.com/graycoreio/magento2-devcontainer). It runs Magento and its services, such as the database, search, and cache, in containers that are set up like production.
+
+1. Follow the devcontainer's [getting started guide](https://devcontainer.mappia.io/getting-started.html) to create a new Magento project, or add the devcontainer to an existing one.
+2. Run the `composer` and `bin/magento` commands in this tutorial inside the devcontainer.
 
 The devcontainer serves Magento at `http://localhost:8000/`, so its GraphQL endpoint is `http://localhost:8000/graphql`. If VS Code forwards a different port, use the address from its **Ports** tab.
 
 ### Add sample data
 
-> [!WARNING]
+> [!TIP]
 > If your store already has a catalog, skip this step.
 
-A new Magento store has no products or categories, so your storefront has nothing to show.
-
-Install Magento's sample data. `sampledata:deploy` downloads packages from your project's Composer repository. If that's `repo.magento.com`, it needs your Marketplace access keys:
+A new Magento store has no products or categories, so your storefront has nothing to show. Install Magento's sample data. If your project's Composer repository is `repo.magento.com`, `sampledata:deploy` needs your Marketplace access keys:
 
 ```bash
 bin/magento sampledata:deploy
@@ -54,7 +56,10 @@ bin/magento indexer:reindex
 bin/magento cache:flush
 ```
 
-GraphQL doesn't return the new products and categories until Magento rebuilds its indexes, so don't skip `indexer:reindex`. These commands assume developer or default mode. In production mode, also run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` after `setup:upgrade`.
+Don't skip `indexer:reindex`. GraphQL doesn't return the new products and categories until Magento rebuilds its indexes.
+
+> [!NOTE]
+> These commands assume developer or default mode. In production mode, also run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` after `setup:upgrade`.
 
 ### Check the endpoint
 
@@ -68,7 +73,9 @@ Magento responds with JSON such as `{"data":{"storeConfig":{"store_code":"defaul
 
 ### Point the driver at your store
 
-In `src/app/app.config.ts`, find the `provideMagentoDriver` call that `ng add` added. Change only that call, and keep every other provider. Set `uri` to your store's GraphQL endpoint. If you run the devcontainer, use `http://localhost:8000/graphql`. Also import `HttpHeaders`:
+In `src/app/app.config.ts`, find the `provideMagentoDriver` call that `ng add` added. Change only that call, and keep every other provider.
+
+The following example points the driver at the devcontainer, and pins the `default` store view. Set `uri` to your store's GraphQL endpoint, and import `HttpHeaders`:
 
 ```ts
 import { HttpHeaders } from '@angular/common/http';
@@ -87,52 +94,53 @@ Set the `Store` header to the code of the store view the storefront shows. To li
 bin/magento store:list
 ```
 
-`provideMagentoDriver` creates the GraphQL client that every Magento driver uses. It accepts apollo-angular's `HttpLink` options, such as `uri` and `headers`, plus `possibleTypes` and `typePolicies`. See `DaffMagentoDriverConfig`. See the [`@daffodil/driver` Magento guide](/libs/driver/guides/magento.md) for what the driver sets up.
+For every option `provideMagentoDriver` accepts, see `DaffMagentoDriverConfig` and the [`@daffodil/driver` Magento guide](/libs/driver/guides/magento.md).
 
 ### Configure CORS
 
-During development, your storefront runs on `http://localhost:4200` and Magento runs on a different origin, such as `http://localhost:8000`. A different port counts as a different origin, so the browser only accepts Magento's responses if Magento sends cross-origin resource sharing (CORS) headers. Magento doesn't send them by default.
+During development, your storefront runs on `http://localhost:4200`, and Magento runs on a different origin, such as `http://localhost:8000`. The browser only accepts Magento's responses if Magento sends cross-origin resource sharing (CORS) headers, and Magento doesn't send them by default.
 
-Without CORS, when you load your storefront for the first time, the page you load will still render, because the server fetches it with SSR. However, requests from the browser then fail, for example when you open another page.
+Without CORS, the first page you load still renders, because the server fetches its data. Requests from the browser then fail, for example when you open another page.
 
 1. Install the [`graycoreio/magento2-cors`](https://github.com/graycoreio/magento2-cors) module. Its Composer package is [`graycore/magento2-cors`](https://packagist.org/packages/graycore/magento2-cors):
 
-  ```bash
-  composer require graycore/magento2-cors
-  bin/magento module:enable Graycore_Cors
-  bin/magento setup:upgrade
-  ```
+   ```bash
+   composer require graycore/magento2-cors
+   bin/magento module:enable Graycore_Cors
+   bin/magento setup:upgrade
+   ```
 
 2. Allow your local storefront's origin, the headers the driver sends, and the `X-Magento-Cache-Id` header the driver reads:
 
-  ```bash
-  bin/magento config:set web/graphql/cors_allowed_origins http://localhost:4200
-  bin/magento config:set web/graphql/cors_allowed_methods "GET, POST, OPTIONS"
-  bin/magento config:set web/graphql/cors_allowed_headers "Content-Type, Authorization, Store, X-Magento-Cache-Id"
-  bin/magento config:set web/graphql/cors_expose_headers X-Magento-Cache-Id
-  bin/magento config:set web/graphql/cors_max_age 86400
-  bin/magento cache:flush
-  ```
+   ```bash
+   bin/magento config:set web/graphql/cors_allowed_origins http://localhost:4200
+   bin/magento config:set web/graphql/cors_allowed_methods "GET, POST, OPTIONS"
+   bin/magento config:set web/graphql/cors_allowed_headers "Content-Type, Authorization, Store, X-Magento-Cache-Id"
+   bin/magento config:set web/graphql/cors_expose_headers X-Magento-Cache-Id
+   bin/magento config:set web/graphql/cors_max_age 86400
+   bin/magento cache:flush
+   ```
 
-See the module's [configuration guide](https://github.com/graycoreio/magento2-cors/blob/master/docs/stories/configuring-the-headers.md) for each setting, and [CORS](/docs/guides/deployment/cors.md) for how CORS works and what it costs. To avoid CORS during development instead, use Angular's development proxy. See [local development](/docs/guides/deployment/cors.md#local-development).
+See the module's [configuration guide](https://github.com/graycoreio/magento2-cors/blob/master/docs/stories/configuring-the-headers.md) for each setting, and [CORS](/docs/guides/deployment/cors.md) for how CORS works and what it costs.
+
+> [!TIP]
+> To avoid CORS during development, use Angular's development proxy instead. See [local development](/docs/guides/deployment/cors.md#local-development).
 
 ### Run your storefront
 
-Start your storefront:
+1. Start your storefront:
 
-```bash
-npm start
-```
+   ```bash
+   npm start
+   ```
 
-Open `http://localhost:4200`:
-
-- The home page lists your store's products.
-- The navigation shows your store's categories.
-- Selecting a product opens its product page.
+2. Open `http://localhost:4200`, and check that:
+   - The home page lists your store's products.
+   - The navigation shows your store's categories.
+   - Selecting a product opens its product page.
+3. Open a product page. In your browser's developer tools, the **Network** tab shows `GET` requests to your store's `/graphql` endpoint. The first page you load shows none, because the server already fetched its data.
 
 The starter app has no category page, so selecting a category shows the not-found page. That's expected.
-
-Open a product page. In your browser's developer tools, the **Network** tab shows `GET` requests to your store's `/graphql` endpoint. The first page you load shows none, because the server already fetched its data.
 
 If the page stays empty:
 
@@ -142,13 +150,12 @@ If the page stays empty:
 | Requests to `/graphql` fail with a network error or `404`  | The `uri` in `app.config.ts`. Run the `curl` command from [check the endpoint](#check-the-endpoint). |
 | Requests succeed, but return no products or categories     | The `Store` header, and that you ran `indexer:reindex` after you added products.                  |
 
-See the [CORS troubleshooting table](/docs/guides/deployment/cors.md#troubleshooting) for more cases.
-
 ### Set your Magento version
 
-This step is optional for a first connection. The drivers that `ng add` imports already work with current Magento versions.
+> [!NOTE]
+> This step is optional for a first connection. The drivers that `ng add` imports already work with current Magento versions.
 
-Magento's GraphQL API changes between versions, so Daffodil ships a driver for each range of Magento versions. `ng add` imports specific driver versions, such as `@daffodil/product/driver/magento/2.4.7` and `@daffodil/external-router/driver/magento/2.4.3`. With `auto` imports, Daffodil selects the drivers for your Magento version at build time instead, so you can upgrade Magento without changing your imports. See [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers).
+Daffodil ships a driver for each range of Magento versions. `ng add` imports specific driver versions, such as `@daffodil/product/driver/magento/2.4.7`. With `auto` imports, Daffodil selects the drivers for your Magento version at build time instead, so you can upgrade Magento without changing your imports. See [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers).
 
 To find your Magento version, run:
 
@@ -164,49 +171,49 @@ In `angular.json`, each target is under `projects.<your-project>.architect`, whe
 
 1. Change the `build` target's `builder` to `@daffodil/commerce:application`, and add `drivers` to its existing `options`. Keep every other option, such as `browser`, `server`, and `ssr`:
 
-  ```json
-  {
-    "build": {
-      "builder": "@daffodil/commerce:application",
-      "options": {
-        "drivers": {
-          "magento": "2.4.7-p11"
-        },
-        "browser": "src/main.ts",
-        ...
-      },
-      ...
-    }
-  }
-  ```
+   ```json
+   {
+     "build": {
+       "builder": "@daffodil/commerce:application",
+       "options": {
+         "drivers": {
+           "magento": "2.4.7-p11"
+         },
+         "browser": "src/main.ts",
+         ...
+       },
+       ...
+     }
+   }
+   ```
 
 2. Change the `serve` target's `builder` to `@daffodil/commerce:dev-server`, so that `npm start` uses the same drivers. Keep its `configurations`:
 
-  ```json
-  {
-    "serve": {
-      "builder": "@daffodil/commerce:dev-server",
-      ...
-    }
-  }
-  ```
+   ```json
+   {
+     "serve": {
+       "builder": "@daffodil/commerce:dev-server",
+       ...
+     }
+   }
+   ```
 
 3. If your project has a `test` target, change its `builder` to `@daffodil/commerce:unit-test`. Otherwise, your tests can't resolve `auto` imports. This builder only supports Vitest. If your project uses Karma, see [Karma](/docs/guides/developer-tools/workspace-configuration.md#karma).
 4. Add a `sync-drivers` target next to the others:
 
-  ```json
-  {
-    "sync-drivers": {
-      "builder": "@daffodil/commerce:sync"
-    }
-  }
-  ```
+   ```json
+   {
+     "sync-drivers": {
+       "builder": "@daffodil/commerce:sync"
+     }
+   }
+   ```
 
-  Run it, so that your editor and `tsc` resolve `auto` imports. Replace `my-project` with your project's name:
+   Run it, so that your editor and `tsc` resolve `auto` imports. Replace `my-project` with your project's name:
 
-  ```bash
-  npx ng run my-project:sync-drivers
-  ```
+   ```bash
+   npx ng run my-project:sync-drivers
+   ```
 
 5. In `src/app/app.config.ts`, change every import that ends in a Magento version to its `auto` subpackage. For example, change `@daffodil/product/driver/magento/2.4.7` to `@daffodil/product/driver/magento/auto`, and `@daffodil/external-router/driver/magento/2.4.3` to `@daffodil/external-router/driver/magento/auto`.
 
@@ -218,11 +225,12 @@ A Daffodil storefront only communicates with Magento over GraphQL. Before you de
 
 ### Point the driver at production
 
-During `npm start`, the driver calls your local store. A deployed storefront calls Magento at a production URL instead, and the server and the browser may need different URLs. The server needs an absolute URL, while the browser can use a relative path.
+During `npm start`, the driver calls your local store. A deployed storefront calls Magento at a production URL instead. The server needs an absolute URL, while the browser can use a relative path.
 
-The snippets in this section import from `@daffodil/driver/magento/auto`. `auto` imports only work after you [set your Magento version](#set-your-magento-version). If you skipped that step, import from `@daffodil/driver/magento/2.4.7` instead.
+> [!NOTE]
+> The examples in this section import from `@daffodil/driver/magento/auto`, which only works after you [set your Magento version](#set-your-magento-version). If you skipped that step, import from `@daffodil/driver/magento/2.4.7` instead.
 
-Create `src/app/magento-driver.config.ts` with an injection token that picks the URL:
+The following example picks the local URL during development, and a different production URL on the server and in the browser. Save it as `src/app/magento-driver.config.ts`:
 
 ```ts
 import { isPlatformServer } from '@angular/common';
@@ -263,11 +271,16 @@ Set the production URLs for the setup you choose in the following sections:
 | [Its own domain](#serve-magento-from-its-own-domain) | `https://magento.example.com/graphql` | `https://magento.example.com/graphql` |
 | [Kubernetes](#deploy-to-kubernetes) | `/graphql` | `http://magento-varnish/graphql` |
 
-By default, `ng build` prerenders pages on the build machine, so the build calls `SERVER_MAGENTO_URI`, and prerendered pages show Magento's data from build time. Make sure the build can reach that URL, or render the pages that call Magento on the server. See the [rendering guide](/docs/guides/deployment/rendering.md). The storefront's server also needs your domain in its allowed hosts. See [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
+> [!IMPORTANT]
+> By default, `ng build` prerenders pages on the build machine, so the build calls `SERVER_MAGENTO_URI`. Make sure the build can reach that URL, or render the pages that call Magento on the server. See the [server rendering guide](/docs/guides/deployment/rendering.md). The storefront's server also needs your domain in its [allowed hosts](/docs/guides/deployment/rendering.md#allowed-hosts).
 
-Angular only reuses the server's `GET` responses in the browser when both called the same URL. When the URLs differ, the browser repeats every query after the page loads. The `withDaffDriverMagentoTransferState` feature sends the server's results to the browser with the page instead.
+When the server and the browser call different URLs, the browser repeats every query after the page loads. The `withDaffDriverMagentoTransferState` feature sends the server's results to the browser with the page instead.
 
-In `src/app/app.config.ts`, import the token, pass it to `provideMagentoDriver` instead of the object, and add the feature. Replace your existing `provideMagentoDriver` import:
+In `src/app/app.config.ts`:
+
+1. Replace your existing `provideMagentoDriver` import with the following.
+2. Pass the `MAGENTO_DRIVER_CONFIG` token to `provideMagentoDriver` instead of the object.
+3. Add the `withDaffDriverMagentoTransferState` feature.
 
 ```ts
 import {
@@ -314,7 +327,11 @@ If you use Varnish, send `/graphql` through it, not directly to PHP, so that Var
 
 Daffodil's drivers only call `/graphql`. If you add code that calls other Magento paths, such as REST endpoints under `/rest`, route those paths to Magento as well.
 
-Magento builds the URLs in its responses, such as product image URLs, from its `web/secure/base_url` and `web/unsecure/base_url` settings. Set both to your public domain on each store view that the storefront uses, so that the browser doesn't call an internal host name. Set them at the store view scope, so that the admin keeps its own URL. Replace `default` with your store view's code:
+#### Set Magento's base URLs
+
+Magento builds the URLs in its responses, such as product image URLs, from its `web/secure/base_url` and `web/unsecure/base_url` settings. Set both to your public domain on each store view that the storefront uses, so that the browser doesn't call an internal host name. Set them at the store view scope, so that the admin keeps its own URL.
+
+The following example sets them for the `default` store view. Replace `default` with your store view's code, and `www.example.com` with your domain:
 
 ```bash
 bin/magento config:set --scope=stores --scope-code=default web/secure/base_url https://www.example.com/
@@ -323,7 +340,8 @@ bin/magento config:set --scope=stores --scope-code=default web/unsecure/base_url
 
 If you've set `web/secure/base_media_url`, `web/unsecure/base_media_url`, `web/secure/base_static_url`, or `web/unsecure/base_static_url`, point them at your public domain too. By default they follow the base URLs.
 
-Magento also uses these base URLs in the links it sends by email, such as password reset links. Those links then open on the storefront, so the storefront needs routes for them.
+> [!NOTE]
+> Magento also uses these base URLs in the links it sends by email, such as password reset links. Those links then open on the storefront, so the storefront needs routes for them.
 
 ### Serve Magento from its own domain
 
@@ -334,7 +352,9 @@ bin/magento config:set web/graphql/cors_allowed_origins https://www.example.com
 bin/magento cache:flush
 ```
 
-List every origin that calls this Magento store, including preview deployments. Keep `http://localhost:4200` only on the store you develop against. The browser sends a preflight request before most GraphQL requests, so this model is slower than serving both from one domain.
+List every origin that calls this Magento store, including preview deployments. Keep `http://localhost:4200` only on the store you develop against.
+
+This setup is slower than serving both from one domain, because the browser sends a preflight request before most GraphQL requests.
 
 ### Deploy to Kubernetes
 
@@ -367,21 +387,23 @@ flowchart TB
   class varnish cache
 ```
 
-- The browser calls `/graphql` on the storefront's own domain, so it doesn't send preflight requests, and you don't configure CORS in Magento.
-- The gateway sends `/graphql` to Varnish, not to PHP, so Varnish answers cacheable queries without calling Magento.
-- When the storefront renders a page on the server, it calls Varnish's service inside the cluster, at `http://magento-varnish/graphql`. The request doesn't leave the cluster, and skips public DNS, TLS, and the gateway. Varnish caches these responses too. Magento's Varnish configuration includes the host name in its cache key, so it caches server-side requests separately from browser requests.
+- **No CORS.** The browser calls `/graphql` on the storefront's own domain, so it doesn't send preflight requests, and you don't configure CORS in Magento.
+- **Cached queries.** The gateway sends `/graphql` to Varnish, not to PHP, so Varnish answers cacheable queries without calling Magento.
+- **Fast server rendering.** The storefront's server calls Varnish inside the cluster, at `http://magento-varnish/graphql`. The request skips public DNS, TLS, and the gateway, and Varnish caches these responses too.
 
 To set up this deployment:
 
-- Run Magento in the cluster, with Varnish as its full-page cache. Mappia is a Helm chart that runs Magento, Varnish, and Magento's other services in Kubernetes:
+1. Run Magento in the cluster, with Varnish as its full-page cache. Mappia is a Helm chart that runs Magento, Varnish, and Magento's other services in Kubernetes:
 
-  <example name="mappia" simple></example>
+   <example name="mappia" simple></example>
 
-- Before you build the storefront, in `src/app/magento-driver.config.ts`, from [point the driver at production](#point-the-driver-at-production), set `SERVER_MAGENTO_URI` to the Varnish service's in-cluster URL, such as `http://magento-varnish/graphql`.
-- Deploy the storefront to the same cluster. See [Kubernetes](/docs/guides/deployment/hosting/kubernetes.md).
-- Route your domain's `/graphql`, `/media`, and `/static` paths to Magento's Varnish service, and everything else to the storefront.
+2. Before you build the storefront, set `SERVER_MAGENTO_URI` in `src/app/magento-driver.config.ts` to the Varnish service's in-cluster URL, such as `http://magento-varnish/graphql`. See [point the driver at production](#point-the-driver-at-production).
+3. Deploy the storefront to the same cluster. See [Kubernetes](/docs/guides/deployment/hosting/kubernetes.md).
+4. Route your domain's `/graphql`, `/media`, and `/static` paths to Magento's Varnish service, and everything else to the storefront.
 
-The in-cluster URL only works inside the cluster. By default, Angular prerenders every route during `ng build`, on a machine that can't reach the cluster's services. Render the pages that call Magento on the server instead. In `src/app/app.routes.server.ts`:
+#### Render pages on the server
+
+The in-cluster URL only works inside the cluster. By default, Angular prerenders every route during `ng build`, on a machine that can't reach the cluster's services. The following example renders every page on the server instead. Replace `src/app/app.routes.server.ts` with it:
 
 ```ts
 import {
@@ -400,7 +422,7 @@ See the [server rendering guide](/docs/guides/deployment/rendering.md) to preren
 
 ### Upgrade Magento
 
-Replace `2.4.7-p11` with the version you're upgrading to:
+The following example upgrades to `2.4.7-p11`. Replace it with the version you're upgrading to:
 
 ```bash
 composer require magento/product-community-edition=2.4.7-p11 --no-update
@@ -409,15 +431,18 @@ bin/magento setup:upgrade
 bin/magento cache:flush
 ```
 
-In production mode, also run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` after `setup:upgrade`.
+> [!NOTE]
+> In production mode, also run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` after `setup:upgrade`.
 
 ### Update the driver version
 
 The following steps assume `auto` imports. See [set your Magento version](#set-your-magento-version). With imports pinned to a version, such as `@daffodil/product/driver/magento/2.4.7`, Daffodil keeps using that driver until you change the imports.
 
-Check the new version with `bin/magento --version`. In `angular.json`, set `drivers.magento` in the `build` target's `options` to the new version.
+1. Check the new version with `bin/magento --version`.
+2. In `angular.json`, set `drivers.magento` in the `build` target's `options` to the new version.
 
-If you skip this step, the build keeps selecting the drivers for your old Magento version. They keep sending the queries that version supports. If the new version changed or removed a field that one of those queries uses, the query fails with a GraphQL error, and the page that needs it can't load its data.
+> [!WARNING]
+> If you skip this step, the build keeps using the drivers for your old Magento version. If the new version changed or removed a field that those drivers query, pages that need it can't load their data.
 
 ### Sync the drivers
 
@@ -437,9 +462,9 @@ npm run build
 
 ## Further reading
 
-- [Magento Caching](/libs/driver/guides/magento.md#caching): how the Magento driver works with Magento's full-page cache.
+- [Magento caching](/libs/driver/guides/magento.md#caching): how the Magento driver works with Magento's full-page cache.
 - [GraphQL query limits](/libs/driver/guides/magento.md#graphql-query-limits): the query size that Magento accepts.
-- [Storefront Caching](/docs/guides/deployment/caching.md): how to cache your storefront's pages.
+- [Storefront caching](/docs/guides/deployment/caching.md): how to cache your storefront's pages.
 
 ## Get help
 
