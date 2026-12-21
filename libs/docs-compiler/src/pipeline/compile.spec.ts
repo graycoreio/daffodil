@@ -10,6 +10,7 @@ import {
 } from 'vitest';
 
 import { daffDocsCreateCompiler } from './compile';
+import { daffDocsImageBases } from '../plugins/image-bases';
 
 describe('daffDocsCreateCompiler', () => {
   let root: string;
@@ -576,5 +577,55 @@ describe('daffDocsCreateCompiler', () => {
     }).build();
 
     expect(fs.readFileSync(path.join(root, 'dist/guides/drivers.json'), 'utf8')).toEqual('{\n  "title": "Drivers"\n}');
+  });
+
+  describe('images', () => {
+    beforeEach(() => {
+      fs.mkdirSync(path.join(root, 'src/assets/docs'), { recursive: true });
+      // a lossless WebP that is 708 pixels wide and 562 pixels high
+      fs.writeFileSync(path.join(root, 'src/assets/docs/menu.webp'), Buffer.from('524946461a000000574542505650384c0d0000002fc3428c000000000000', 'hex'));
+    });
+
+    it('should write the URL and the size of an image in a folder of the image bases', async () => {
+      fs.writeFileSync(path.join(root, 'docs/guides/deploy.md'), '# Deploy\n\n![The Create menu](/src/assets/docs/menu.webp)\n');
+
+      const result = await daffDocsCreateCompiler({
+        root,
+        outDir: 'dist',
+        collections: [{ name: 'guides', base: 'docs/guides', include: ['**/*.md']}],
+        plugins: [daffDocsImageBases([{ folder: 'src/assets/docs', url: '/assets/docs' }])],
+      }).build();
+
+      expect(result.graph.records[0].contents)
+        .toContain('<img src="/assets/docs/menu.webp" alt="The Create menu" width="708" height="562" class="daff-article-image" loading="lazy" decoding="async">');
+    });
+
+    it('should fail for an image that is missing from its folder', async () => {
+      fs.writeFileSync(path.join(root, 'docs/guides/deploy.md'), '# Deploy\n\n![The Create menu](/src/assets/docs/gone.webp)\n');
+
+      await expect(daffDocsCreateCompiler({
+        root,
+        outDir: 'dist',
+        collections: [{ name: 'guides', base: 'docs/guides', include: ['**/*.md']}],
+        plugins: [daffDocsImageBases([{ folder: 'src/assets/docs', url: '/assets/docs' }])],
+      }).build()).rejects.toThrowError('/docs/guides/deploy.md: /src/assets/docs/gone.webp');
+    });
+
+    it('should render a doc again when its image changes', async () => {
+      fs.writeFileSync(path.join(root, 'docs/guides/deploy.md'), '# Deploy\n\n![The Create menu](/src/assets/docs/menu.webp)\n');
+      const compiler = daffDocsCreateCompiler({
+        root,
+        outDir: 'dist',
+        collections: [{ name: 'guides', base: 'docs/guides', include: ['**/*.md']}],
+        plugins: [daffDocsImageBases([{ folder: 'src/assets/docs', url: '/assets/docs' }])],
+      });
+      await compiler.build();
+
+      // a lossless WebP that is 300 pixels wide and 144 pixels high
+      fs.writeFileSync(path.join(root, 'src/assets/docs/menu.webp'), Buffer.from('524946461b000000574542505650384c0e0000002f2bc12300000000000000', 'hex'));
+      const result = await compiler.build();
+
+      expect(result.graph.records[0].contents).toContain('width="300" height="144"');
+    });
   });
 });

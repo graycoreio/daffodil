@@ -192,4 +192,76 @@ describe('daffDocsCreateMarkdownRenderer', () => {
 
     expect(render('> [!NOTE]\n> Useful information.')).toContain('daff-article-alert--note');
   });
+
+  describe('images', () => {
+    it('should write the URL and the size of an image that resolves', () => {
+      const render = daffDocsCreateMarkdownRenderer({
+        symbol: () => undefined,
+        link: () => undefined,
+        deadLink: () => {},
+        image: (href) => href === '/src/assets/docs/menu.webp' ? { src: '/assets/docs/menu.webp', width: 223, height: 377 } : undefined,
+      });
+
+      expect(render('![The Create menu](/src/assets/docs/menu.webp)'))
+        .toContain('<img src="/assets/docs/menu.webp" alt="The Create menu" width="223" height="377" class="daff-article-image" loading="lazy" decoding="async">');
+    });
+
+    it('should not write the size of an image that resolves without one', () => {
+      const render = daffDocsCreateMarkdownRenderer({
+        symbol: () => undefined,
+        link: () => undefined,
+        deadLink: () => {},
+        image: () => ({ src: '/assets/docs/logo.svg' }),
+      });
+
+      expect(render('![The logo](/src/assets/docs/logo.svg)'))
+        .toContain('<img src="/assets/docs/logo.svg" alt="The logo" class="daff-article-image" loading="lazy" decoding="async">');
+    });
+
+    it('should keep the source of an image that nothing resolves', () => {
+      const dead: Array<string> = [];
+      const render = daffDocsCreateMarkdownRenderer({
+        symbol: () => undefined,
+        link: () => undefined,
+        deadLink: (href) => dead.push(href),
+        image: () => undefined,
+      });
+
+      expect(render('![The logo](/assets/logo.svg "Daffodil")'))
+        .toContain('<img src="/assets/logo.svg" alt="The logo" title="Daffodil" class="daff-article-image" loading="lazy" decoding="async">');
+      expect(dead).toEqual([]);
+    });
+
+    it('should report an image that is missing as a dead link and keep its source', () => {
+      const dead: Array<string> = [];
+      const render = daffDocsCreateMarkdownRenderer({
+        symbol: () => undefined,
+        link: () => undefined,
+        deadLink: (href) => dead.push(href),
+        image: () => null,
+      });
+
+      expect(render('![The Create menu](/src/assets/docs/gone.webp)')).toContain('src="/src/assets/docs/gone.webp"');
+      expect(dead).toEqual(['/src/assets/docs/gone.webp']);
+    });
+
+    it('should not resolve an image of another site', () => {
+      const render = daffDocsCreateMarkdownRenderer({
+        symbol: () => undefined,
+        link: () => undefined,
+        deadLink: () => {},
+        image: () => ({ src: '/assets/docs/menu.webp', width: 223, height: 377 }),
+      });
+
+      expect(render('![A badge](https://example.com/badge.svg)'))
+        .toContain('<img src="https://example.com/badge.svg" alt="A badge" class="daff-article-image" loading="lazy" decoding="async">');
+    });
+
+    it('should write an image without a resolver for images', () => {
+      const render = daffDocsCreateMarkdownRenderer({ symbol: () => undefined, link: () => undefined, deadLink: () => {} });
+
+      expect(render('![The logo](/assets/logo.svg)'))
+        .toContain('<img src="/assets/logo.svg" alt="The logo" class="daff-article-image" loading="lazy" decoding="async">');
+    });
+  });
 });

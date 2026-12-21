@@ -253,10 +253,11 @@ The records that `transform` returns are cached with their source file. If the f
 
 ## Resolvers
 
-A resolver has up to three functions:
+A resolver has up to four functions:
 
 - `symbol(name)` returns the path of the page that documents a symbol.
 - `link(href, from, source)` returns the path that a link target resolves to. `source` is the file that has the link: the source file of `from`, or the TypeScript file of an API doc.
+- `image(href, from, source)` returns the `src` of an image in markdown, and its `width` and `height` if they are known. Return `null` for an image that is missing, which is a dead link, and `undefined` for an image that the resolver doesn't answer for.
 - `key()` returns a value that changes when the resolver's answers change.
 
 Rendered markdown is only reused between builds if every resolver has a `key`. If a resolver has no `key`, every doc is rendered in every build.

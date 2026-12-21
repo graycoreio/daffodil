@@ -30,6 +30,7 @@ Only `outDir` and `trees` are required:
 | [`root`](#root)             | The folder that other paths are relative to         | The folder of the workspace |
 | [`deadLinks`](#deadlinks)   | What to do with a link that leads nowhere           | `warn`                      |
 | [`linkBases`](#linkbases)   | Where links in files from another site lead         | None                        |
+| [`imageBases`](#imagebases) | The folders of images that the site serves          | None                        |
 | [`routesFile`](#routesfile) | The file that lists the URL path of every page      | `docs/renderableRoutes.txt` |
 | [`openGraph`](#opengraph)   | The images of pages that are shared on social sites | No images                   |
 
@@ -109,6 +110,26 @@ export default defineDocsConfig({
 ```
 
 With this config, a link to `/docs/api/storefront` in the JSDoc of that file links to `https://shopify.dev/docs/api/storefront`. The file of an API doc is the TypeScript file that declares it.
+
+### `imageBases`
+
+The folders of the WebP images that your docs show, and the URL that your site serves each folder at. Each base has a `folder`, relative to `root`, and a `url`:
+
+```ts
+export default defineDocsConfig({
+  outDir: 'dist/docs',
+  imageBases: [{ folder: 'src/assets/docs', url: '/assets/docs' }],
+  trees: [],
+});
+```
+
+With this config, write an image in markdown as the path of its file, relative to `root` and with a leading slash:
+
+```markdown
+![The Create menu](/src/assets/docs/deploy/menu.webp)
+```
+
+The image is served from `/assets/docs/deploy/menu.webp`. The compiler doesn't copy the images, so your site must serve the folder at that URL. Only WebP images are supported: the build fails for a path into a folder to any other kind of file. For how images are written, refer to [Images](/libs/docs-compiler/README.md#images).
 
 ### `routesFile`
 

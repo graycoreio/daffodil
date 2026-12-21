@@ -13,6 +13,7 @@ import type {
   DaffDocsConfig,
   DaffDocsPlugin,
 } from '../model/public_api';
+import { daffDocsImageBases } from '../plugins/image-bases';
 import { daffDocsIndexPaths } from '../plugins/index-paths';
 import { daffDocsLinkBases } from '../plugins/link-bases';
 import {
@@ -171,6 +172,7 @@ export const daffDocsResolveConfigWithBuilders = async (
         ...config.trees.flatMap((tree) => tree.pages ?? []).map((page) => page.path),
       ]),
       ...config.linkBases?.length ? [daffDocsLinkBases(config.linkBases)] : [],
+      ...config.imageBases?.length ? [daffDocsImageBases(config.imageBases)] : [],
     ],
   };
   return { config: resolved, builders };

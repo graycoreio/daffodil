@@ -233,6 +233,22 @@ describe('daffDocsResolveConfig', () => {
     expect(linkBases?.resolve?.link?.('/docs/apps', from, '/libs/shopify/src/types.ts')).toEqual('https://shopify.dev/docs/apps');
   });
 
+  it('should resolve the images in the folders of the image bases to their URLs', async () => {
+    fs.mkdirSync(path.join(root, 'apps/site/src/assets/docs'), { recursive: true });
+    // a lossless WebP that is 708 pixels wide and 562 pixels high
+    fs.writeFileSync(path.join(root, 'apps/site/src/assets/docs/menu.webp'), Buffer.from('524946461a000000574542505650384c0d0000002fc3428c000000000000', 'hex'));
+    const config = await daffDocsResolveConfig(
+      { outDir: 'dist', trees: [], imageBases: [{ folder: 'apps/site/src/assets/docs', url: '/assets/docs' }]},
+      path.join(root, 'apps/site/docs.config.ts'),
+    );
+    const imageBases = config.plugins?.find((plugin) => plugin.name === 'image-bases');
+    const from = { collection: 'guides', type: 'article', id: 'deploy', title: 'Deploy', path: '/guides/deploy' };
+    imageBases?.setup?.({ config, root, outDir: path.join(root, 'dist'), warn: () => {} });
+
+    expect(imageBases?.resolve?.image?.('/apps/site/src/assets/docs/menu.webp', from, '/docs/deploy.md'))
+      .toEqual({ src: '/assets/docs/menu.webp', width: 708, height: 562 });
+  });
+
   it('should fail for a source whose builder has no setup function', async () => {
     await expect(daffDocsResolveConfig({
       outDir: 'dist',

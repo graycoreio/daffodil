@@ -2,6 +2,7 @@ import type { DaffDocsOf } from './docs-of';
 import type { DaffDocsSource } from './source';
 import type { DaffDocsDeadLinkPolicy } from '../model/public_api';
 import type { DaffDocsOpenGraphOptions } from '../og/type';
+import type { DaffDocsImageBase } from '../plugins/image-bases';
 import type { DaffDocsLinkBase } from '../plugins/link-bases';
 
 /**
@@ -102,6 +103,17 @@ export interface DaffDocsSiteConfig<
    * ```
    */
   linkBases?: Array<DaffDocsLinkBase>;
+  /**
+   * The folders of WebP images that the site serves, and the URL of each.
+   * An image in markdown that is written as the path of a file in a `folder`, relative to `root` and with a leading slash,
+   * is served from the folder's `url` and is written with its width and height. The build fails for a file that is not a WebP.
+   *
+   * @example Images that the site serves at `/assets/docs`
+   * ```ts
+   * imageBases: [{ folder: 'src/assets/docs', url: '/assets/docs' }],
+   * ```
+   */
+  imageBases?: Array<DaffDocsImageBase>;
   /**
    * Renders an Open Graph image for the pages after the build. Left out, no images are rendered.
    */

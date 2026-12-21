@@ -78,6 +78,21 @@ A `{@link}` in JSDoc to a symbol that no source has is also a dead link. It isn'
 
 Two records with the same alias fail the build. So do two files with the same output path.
 
+## Images
+
+An image in markdown is written as an `<img>` with the `daff-article-image` class, `loading="lazy"`, and `decoding="async"`. Style the class in your site.
+
+To show an image of your own, save it as a WebP, put it in a folder of [`imageBases`](/libs/docs-compiler/guides/docs-config.md#imagebases), and write the path of its file from the root, with a leading slash:
+
+```markdown
+![The Create menu](/src/assets/docs/deploy/menu.webp)
+```
+
+The link stage replaces the path with the URL that the folder is served at, and adds the `width` and `height` of the image, so the page doesn't shift when the image loads. GitHub shows the same image when it renders the markdown file.
+
+> [!WARNING]
+> Only WebP images are supported. A path into a folder of `imageBases` to any other kind of file fails the build, and a path that has no such file is a dead link. An image outside of those folders, such as one with a full URL, stays as it is written and gets no size.
+
 ## Output
 
 The emit stage will only write a file if its content differs from what is on disk. Tools that watch the output, like a dev server, will only see the files that changed.

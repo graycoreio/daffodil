@@ -68,6 +68,12 @@ const config = defineDocsConfig({
   linkBases: [
     { files: 'libs/driver/shopify/src/codegen/generated-shopify-types.ts', url: 'https://shopify.dev' },
   ],
+  /**
+   * The images of the guides are next to the guides. The build of the app copies them to its assets.
+   */
+  imageBases: [
+    { folder: 'docs/guides', url: '/assets/docs-images/guides' },
+  ],
   trees: [
     /**
      * A folder of markdown pages, ordered by its `index.json` files.
