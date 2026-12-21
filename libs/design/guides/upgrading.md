@@ -1,5 +1,5 @@
 ---
-description: Upgrade guidance for @daffodil/design, the Angular component library, once it is promoted to a stable package.
+description: Upgrade guidance for @daffodil/design, the Angular component library.
 ---
 
 # Upgrade Guide
