@@ -1,6 +1,7 @@
+@let property = prop();
 <daffio-docs-member-heading type="property">
-	<div daffioDocsMemberHeadingName>{{ prop.name }}</div>
-	<code daffioInterceptNavigation [innerHTML]="prop.type | safe"></code>
+	<div daffioDocsMemberHeadingName>{{ property.name }}</div>
+	<code daffioInterceptNavigation [innerHTML]="property.type | safe"></code>
 </daffio-docs-member-heading>
 
 <table>
@@ -8,8 +9,8 @@
 		<tr>
 			<th>Default</th>
 			<td>
-				@if('default' in prop) {
-					<code>{{prop.default}}</code>
+				@if('default' in property) {
+					<code>{{property.default}}</code>
 				} @else {
 					–
 				}
@@ -17,7 +18,7 @@
 		</tr>
 		<tr>
 			<th>Description</th>
-			<td daffioInterceptNavigation [innerHTML]="prop.description | safe"></td>
+			<td daffioInterceptNavigation [innerHTML]="property.description | safe"></td>
 		</tr>
 	</tbody>
 </table>

@@ -1,5 +1,5 @@
 <ng-container *ngrxLet="activeHeaderService.fragment$; let fragment">
-	@for (entry of tableOfContents; track entry.slug) {
+	@for (entry of tableOfContents(); track entry.slug) {
 		<a
 			class="daffio-docs-table-of-contents-link level-{{entry.lvl}}"
 			routerLink="./"

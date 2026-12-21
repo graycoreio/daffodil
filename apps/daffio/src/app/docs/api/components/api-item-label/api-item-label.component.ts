@@ -2,7 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   HostBinding,
-  Input,
+  input,
 } from '@angular/core';
 
 import { DaffDocsApiRole } from '@daffodil/docs-compiler/contract';
@@ -19,13 +19,13 @@ export type DaffioDocsApiItemLabelType = `${DaffDocsApiRole}` | 'package' | 'dep
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DaffioDocsApiItemLabelComponent {
-  @Input() type!: DaffioDocsApiItemLabelType;
+  readonly type = input.required<DaffioDocsApiItemLabelType>();
 
   @HostBinding('class.daffio-docs-api-item-label') hostClass = true;
 
   @HostBinding('class') get class() {
     return {
-      [this.type]: true,
+      [this.type()]: true,
     };
   }
 }

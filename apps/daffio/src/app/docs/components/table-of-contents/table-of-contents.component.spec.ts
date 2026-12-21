@@ -37,7 +37,7 @@ describe('DaffioDocsTableOfContentsComponent', () => {
     stubDaffioDoc = docFactory.create();
     fixture = TestBed.createComponent(DaffioDocsTableOfContentsComponent);
     component = fixture.componentInstance;
-    component.tableOfContents = stubDaffioDoc.tableOfContents;
+    fixture.componentRef.setInput('tableOfContents', stubDaffioDoc.tableOfContents);
     fixture.detectChanges();
   });
 

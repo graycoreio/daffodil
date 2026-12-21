@@ -3,6 +3,7 @@ import {
   Component,
   HostBinding,
   Input,
+  input,
 } from '@angular/core';
 
 import {
@@ -26,11 +27,11 @@ import { DAFFIO_DOCS_MEMBER_HEADING_COMPONENTS } from '../../../components/membe
   ],
 })
 export class DaffioDocsApiInterfaceBlockComponent {
-  @Input() prop!: DaffDocsApiTypeProperty | DaffDocsApiClassProperty;
+  readonly prop = input.required<DaffDocsApiTypeProperty | DaffDocsApiClassProperty>();
   @Input() child = false;
 
   @HostBinding('id')
   get id(): string {
-    return this.prop.anchor;
+    return this.prop().anchor;
   }
 }

@@ -1,7 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  Input,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
@@ -25,5 +25,5 @@ export interface DaffioPackage {
 })
 export class DaffioDocsPackageCardsComponent {
 
-  @Input() packagesList!: DaffioPackage[];
+  readonly packagesList = input.required<DaffioPackage[]>();
 }
