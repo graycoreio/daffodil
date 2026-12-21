@@ -40,6 +40,11 @@
 			"type": "string",
 			"description": "An optional base URL under which the sitemaps will be served. Defaults to '/'."
 		},
+		"robots": {
+			"type": "boolean",
+			"default": false,
+			"description": "Whether to also write a robots.txt to the output folder that allows every crawler and points them at the sitemap index. Crawlers only read robots.txt at the root of a domain, so only turn this on when the output folder is served there."
+		},
 		"output": {
 			"type": "string",
 			"description": "The folder on disk in which to store the generated sitemaps."

@@ -25,6 +25,7 @@ interface Options extends JsonObject {
   output: string;
   domain: string;
   baseUrl: string;
+  robots: boolean;
 }
 
 const success = () => ({ success: true });
@@ -50,6 +51,12 @@ const createSitemap = (paths: Array<string>, base: string) => paths.reduce(
       .up(),
   create({ version: '1.0' }).ele('urlset', { xmlns: 'http://www.sitemaps.org/schemas/sitemap/0.9' }),
 ).end({ prettyPrint: true });
+
+const createRobots = (base: string) => `User-agent: *
+Allow: /
+
+Sitemap: ${base}/sitemap.xml
+`;
 
 export default createBuilder(async (
   options: Options,
@@ -97,6 +104,12 @@ export default createBuilder(async (
   const output = join(context.workspaceRoot, options.output, 'sitemap.xml');
   await writeFile(output, createSitemapIndex(Object.keys(options.sitemaps), base));
   context.reportStatus(`Wrote sitemap index to disk at ${output}`);
+
+  if (options.robots) {
+    const robotsOutput = join(context.workspaceRoot, options.output, 'robots.txt');
+    await writeFile(robotsOutput, createRobots(base));
+    context.reportStatus(`Wrote robots.txt to disk at ${robotsOutput}`);
+  }
 
   return success();
 });

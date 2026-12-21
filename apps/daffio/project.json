@@ -347,6 +347,7 @@
       "options": {
         "domain": "https://next.daff.io",
         "output": "dist/apps/daffio/browser/",
+        "robots": true,
         "sitemaps": {
           "dynamic-sitemap": {
             "routes": "dist/docs-assets/docs/renderableRoutes.txt"
