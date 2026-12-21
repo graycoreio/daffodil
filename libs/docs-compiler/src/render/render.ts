@@ -26,6 +26,22 @@ hljs.registerLanguage('gql', graphql);
 const EXTERNAL_LINK_REGEX = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i;
 
 /**
+ * The class of every image that the renderer writes, which the site styles.
+ */
+export const DAFF_DOCS_IMAGE_CLASS = 'daff-article-image';
+
+/**
+ * An image as the renderer writes it.
+ */
+export interface DaffDocsMarkdownImage {
+  src: string;
+  width?: number;
+  height?: number;
+}
+
+const escapeAttribute = (value: string): string => value.replaceAll('"', '&quot;');
+
+/**
  * How the renderer turns names and link targets into URLs.
  */
 export interface DaffDocsMarkdownResolvers {
@@ -39,9 +55,14 @@ export interface DaffDocsMarkdownResolvers {
    */
   link: (href: string) => string | undefined;
   /**
-   * Called for a link that `link` doesn't resolve.
+   * Called for a link that `link` doesn't resolve, and for an image that `image` says is missing.
    */
   deadLink: (href: string) => void;
+  /**
+   * Returns the image that the source of an image resolves to.
+   * Return `null` for an image that is missing, and `undefined` to keep the source as it is written.
+   */
+  image?: (href: string) => DaffDocsMarkdownImage | null | undefined;
 }
 
 /**
@@ -68,6 +89,7 @@ export const daffDocsLinkSymbols = (text: string, resolve: DaffDocsMarkdownResol
  * - Links to other docs are resolved to URL paths, and keep their anchors.
  * - Headings get ids that match the slugs in the table of contents.
  * - GitHub alerts are rendered as styled notes.
+ * - Images get the {@link DAFF_DOCS_IMAGE_CLASS} class and are loaded lazily. An image that resolves gets its URL and its size.
  */
 export const daffDocsCreateMarkdownRenderer = (resolvers: DaffDocsMarkdownResolvers): DaffDocsMarkdownRenderer => {
   // the headings of the doc being rendered, so that repeated headings get unique slugs
@@ -96,6 +118,17 @@ export const daffDocsCreateMarkdownRenderer = (resolvers: DaffDocsMarkdownResolv
     return `${resolved}${anchor}`;
   };
 
+  const resolveImage = (href: string): DaffDocsMarkdownImage => {
+    if (EXTERNAL_LINK_REGEX.test(href)) {
+      return { src: href };
+    }
+    const resolved = resolvers.image?.(href);
+    if (resolved === null) {
+      resolvers.deadLink(href);
+    }
+    return resolved ?? { src: href };
+  };
+
   const marked = new Marked(
     markedHighlight({
       highlight: (code, lang) => {
@@ -120,6 +153,19 @@ export const daffDocsCreateMarkdownRenderer = (resolvers: DaffDocsMarkdownResolv
           return `<h${level} id="${toc.slugify(raw, count > 0 ? { num: count } : undefined)}">${text}</h${level}>`;
         },
         codespan: (text: string) => `<code>${daffDocsLinkSymbols(text, resolvers.symbol)}</code>`,
+        image: (href: string, title: string | null, text: string) => {
+          const image = resolveImage(href);
+          const attributes = [
+            `src="${escapeAttribute(image.src)}"`,
+            `alt="${escapeAttribute(text)}"`,
+            ...title ? [`title="${escapeAttribute(title)}"`] : [],
+            ...image.width !== undefined && image.height !== undefined ? [`width="${image.width}"`, `height="${image.height}"`] : [],
+            `class="${DAFF_DOCS_IMAGE_CLASS}"`,
+            'loading="lazy"',
+            'decoding="async"',
+          ];
+          return `<img ${attributes.join(' ')}>`;
+        },
       },
     },
   );

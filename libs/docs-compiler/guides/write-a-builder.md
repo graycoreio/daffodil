@@ -323,13 +323,14 @@ If no file changed since the last build, the compiler skips the build. To do tha
 
 `cacheable: true` is your promise that the compiler knows those too. To keep it, read files with the compiler's functions instead of `node:fs`. They read the file, and also tell the compiler that the docs depend on it:
 
-| Instead of                                     | Use                                                                            |
-| ---------------------------------------------- | ------------------------------------------------------------------------------ |
-| `readFileSync(file, 'utf8')`                   | `daffDocsReadInput(file)`, which returns `undefined` if the file doesn't exist |
-| `existsSync(file)`                             | `daffDocsInputExists(file)`                                                    |
-| `readdirSync(folder, { withFileTypes: true })` | `daffDocsReadInputFolder(folder)`                                              |
-| Reading a `package.json`                       | `daffDocsReadPackageJson(folder)`                                              |
-| Finding package folders with a glob            | `daffDocsPackageFolders(source, root)`                                         |
+| Instead of                                     | Use                                                                                 |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `readFileSync(file, 'utf8')`                   | `daffDocsReadInput(file)`, which returns `undefined` if the file doesn't exist      |
+| `readFileSync(file)`                           | `daffDocsReadInputBytes(file)`, which returns `undefined` if the file doesn't exist |
+| `existsSync(file)`                             | `daffDocsInputExists(file)`                                                         |
+| `readdirSync(folder, { withFileTypes: true })` | `daffDocsReadInputFolder(folder)`                                                   |
+| Reading a `package.json`                       | `daffDocsReadPackageJson(folder)`                                                   |
+| Finding package folders with a glob            | `daffDocsPackageFolders(source, root)`                                              |
 
 For example, this builder copies a list of authors to the docs:
 

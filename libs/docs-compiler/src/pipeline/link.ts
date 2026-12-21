@@ -4,6 +4,7 @@ import { daffDocsGetAssetPath } from '../contract/asset-path';
 import type {
   DaffDocsContext,
   DaffDocsGraph,
+  DaffDocsImage,
   DaffDocsPlugin,
   DaffDocsRecord,
 } from '../model/public_api';
@@ -97,6 +98,12 @@ export const daffDocsLink = (
     link: (href) => current ? resolveLink(href, current) : aliases.get(href)?.path,
     deadLink: (href) => {
       addDeadLink(current?.sourcePath ?? current?.id, href);
+    },
+    image: (href) => {
+      const from = current;
+      return from
+        ? resolvers.reduce<DaffDocsImage | null | undefined>((acc, resolve) => acc !== undefined ? acc : resolve.image?.(href, from, from.sourcePath), undefined)
+        : undefined;
     },
   });
   const renderFor = (markdown: string, from: DaffDocsRecord): string => {

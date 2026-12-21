@@ -42,6 +42,8 @@ The docs that daff.io renders are built by `@daffodil/docs-compiler` from the co
 
 A link that doesn't resolve to a doc is listed as a warning by `docs`. The root-relative links in the generated Shopify types, `libs/driver/shopify/src/codegen/generated-shopify-types.ts`, are copied from Shopify's schema, so the config's `linkBases` points them at `https://shopify.dev`.
 
+The images of a guide are next to the guide in `docs/guides`. The `assets` of the `build-app` target copy them to `/assets/docs-images/guides`, and the config's `imageBases` says so. A guide shows an image by the path of its file, such as `/docs/guides/deployment/hosting/digitalocean/create-menu.webp`.
+
 ```bash
 # compile the docs and render the Open Graph images to dist/docs-assets
 npx nx run @daffodil/daffio:docs

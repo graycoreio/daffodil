@@ -117,6 +117,21 @@ See the [configuration guide](/libs/analytics/guides/configuration.md#configurin
 - Don't hardcode `daff.io` URLs or `/docs/...` routes for internal pages.
 - External links are fine as full URLs.
 
+### Images
+
+Put the images of a guide in `docs/guides` next to the guide, in a folder with the guide's name, and show one by the **repo-root-relative path** of its file:
+
+```markdown
+![The Create menu in DigitalOcean, with App Platform under Core Cloud](/docs/guides/deployment/hosting/digitalocean/create-menu.webp)
+```
+
+- The docs compiler rewrites the path to the URL that daff.io serves the image at, and adds its width and height. The build lists a path with no file as a dead link.
+- Images must be WebP. The build fails for any other format.
+- Crop a screenshot to what the step is about, and keep account names and other private details out of it.
+- Write alt text that says what the image shows. Don't start it with "Screenshot of".
+- Don't use raw `<img>` tags or `/assets/...` site paths.
+- Only guides in `docs/guides` can show images this way. A package guide or README needs its folder added to `imageBases` in `apps/daffio/docs.config.ts` and to the `assets` of daffio's `build-app` target first.
+
 ### Symbol auto-linking
 
 Any word inside inline code or a `ts`/`typescript` code block that matches an exported Daffodil symbol is automatically linked to its API page. Design and storefront symbols link to the API tab of their component page. A symbol whose package has no component page isn't linked. Write the exact symbol name in backticks, `DaffCartFacade`, and don't add a manual link to the API page. `{@link}` does **not** work in markdown files, only in JSDoc.

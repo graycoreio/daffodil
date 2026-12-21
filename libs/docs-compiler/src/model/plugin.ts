@@ -19,6 +19,21 @@ export interface DaffDocsExtractor {
 }
 
 /**
+ * An image of a doc, as it is written to the page.
+ */
+export interface DaffDocsImage {
+  /**
+   * The URL that the site serves the image at.
+   */
+  src: string;
+  /**
+   * The size of the image in pixels, if it is known. A page with the size of its images does not shift when they load.
+   */
+  width?: number;
+  height?: number;
+}
+
+/**
  * Resolves names and links that no record in the graph answers for.
  */
 export interface DaffDocsResolver {
@@ -33,6 +48,14 @@ export interface DaffDocsResolver {
    * or the TypeScript file of an API doc. `undefined` for a record without one.
    */
   link?: (href: string, from: DaffDocsRecord, source?: string) => string | undefined;
+  /**
+   * Returns the image that the source of an image in markdown resolves to.
+   * Return `null` for an image that the resolver answers for but that is missing, which is reported as a dead link,
+   * and `undefined` if the resolver does not answer for the image.
+   *
+   * @param source the file that has the image, as for `link`.
+   */
+  image?: (href: string, from: DaffDocsRecord, source?: string) => DaffDocsImage | null | undefined;
   /**
    * A value that changes when the resolver's answers change.
    * Rendered markdown is only cached between builds when every resolver has a key.

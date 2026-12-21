@@ -174,6 +174,25 @@ export const daffDocsReadInput = (file: string): string | undefined => {
 };
 
 /**
+ * Reads the bytes of a file that the output depends on, such as an image. Returns `undefined` if it does not exist.
+ * Its inputs are known to the compiler like those of {@link daffDocsReadInput}.
+ */
+export const daffDocsReadInputBytes = (file: string): Buffer | undefined => {
+  let content: Buffer;
+  try {
+    content = fs.readFileSync(file);
+  } catch (error) {
+    if (isMissing(error)) {
+      daffDocsLogFile(file, null);
+      return undefined;
+    }
+    throw error;
+  }
+  daffDocsLogFile(file, daffDocsHash(content));
+  return content;
+};
+
+/**
  * Returns whether a file or folder that the output depends on exists.
  */
 export const daffDocsInputExists = (file: string): boolean => {

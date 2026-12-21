@@ -23,6 +23,7 @@
         "^notIndex",
         "sharedGlobals",
         "docs",
+        "{workspaceRoot}/docs/guides/**/*.webp",
         "{workspaceRoot}/libs/**/package.json",
         "{workspaceRoot}/tools/*/package.json",
         {
@@ -62,6 +63,7 @@
         },
         "sharedGlobals",
         "docs",
+        "{workspaceRoot}/docs/guides/**/*.webp",
         "{workspaceRoot}/libs/**/package.json",
         "{workspaceRoot}/tools/*/package.json",
         "{workspaceRoot}/libs/branding/src/assets/daff-flower.svg"
@@ -159,6 +161,11 @@
             "glob": "**/*",
             "input": "libs/design-examples/assets/",
             "output": "/assets/design-examples/"
+          },
+          {
+            "glob": "**/*.webp",
+            "input": "docs/guides/",
+            "output": "/assets/docs-images/guides/"
           }
         ],
         "styles": [
