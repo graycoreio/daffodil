@@ -30,6 +30,9 @@ export const daffioDocsApiRoutes = <Routes> [
         path: '',
         component: DaffioApiListPageComponent,
         title: 'API reference',
+        data: {
+          description: 'The API reference of every Daffodil package, with the classes, services, components, and functions for building an Angular ecommerce storefront.',
+        },
       },
       {
         path: '**',

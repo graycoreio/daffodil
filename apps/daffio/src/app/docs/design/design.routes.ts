@@ -42,6 +42,9 @@ export const daffioDocsDesignRoutes = <Routes>[
         pathMatch: 'full',
         component: DaffioDocsDesignOverviewPageComponent,
         title: '@daffodil/design',
+        data: {
+          description: 'Daffodil Design is an open-source Angular component library and design system for building accessible ecommerce storefronts, with theming.',
+        },
       },
       {
         path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
@@ -54,6 +57,7 @@ export const daffioDocsDesignRoutes = <Routes>[
             data: {
               folder: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
               title: 'Components',
+              description: 'Browse the Angular components of Daffodil Design, such as buttons, forms, navbars, and modals, with live examples and API docs.',
               subtitle: 'Components are reusable UI elements in a design system that helps to create consistent, intuitive experiences across products.',
             },
           },
@@ -80,6 +84,7 @@ export const daffioDocsDesignRoutes = <Routes>[
             data: {
               folder: DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
               title: 'Behaviors',
+              description: 'Behaviors of Daffodil Design, such as colorable, sizable, and disableable, give your Angular components consistent inputs and types.',
               subtitle: 'Behaviors are reusable, composable traits for building UI components that enforce consistent inputs, types, and patterns across both Daffodil and custom components.',
             },
           },
