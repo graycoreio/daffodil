@@ -22,8 +22,9 @@ import {
 import {
   DaffSidebarComponent,
   daffSidebarIsFloatingMode,
-  DaffSidebarViewportComponent,
+  DaffSidebarHeaderComponent,
 } from '@daffodil/design/sidebar';
+import { DAFF_VIEWPORT_COMPONENTS } from '@daffodil/design/viewport';
 
 import { DaffioSidebarService } from '../../services/sidebar.service';
 
@@ -33,34 +34,39 @@ import { DaffioSidebarService } from '../../services/sidebar.service';
   styleUrls: ['./sidebar-viewport.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DaffSidebarViewportComponent,
+    DAFF_VIEWPORT_COMPONENTS,
+    DaffSidebarHeaderComponent,
     DaffSidebarComponent,
     NgComponentOutlet,
   ],
 })
 export class DaffioSidebarViewportContainer {
-  constructor(
-    private sidebarService: DaffioSidebarService,
-    @Inject(SERVER_SAFE_BREAKPOINT_OBSERVER) private breakpointObserver: BreakpointObserver,
-    private childrenOutletContext: ChildrenOutletContexts,
-    private _injector: Injector,
-  ) { }
+  /**
+   * The currently active sidebar.
+   */
+  readonly component = this.sidebarService.activeRegistration;
 
-  readonly showSidebar = this.sidebarService.isOpen;
-  readonly mode = toSignal(this.sidebarService.mode$, { requireSync: true });
-  readonly registration = toSignal(this.sidebarService.activeRegistration$);
+  /**
+   * The current sidebar mode.
+   */
+  readonly mode = this.sidebarService.mode;
 
-  private readonly isBigTablet = toSignal(
-    this.breakpointObserver.observe(DaffBreakpoints.BIG_TABLET).pipe(map((result) => result.matches)),
+  /**
+   * Whether or not we're on a larger screen size.
+   */
+  readonly isBigTablet = toSignal(
+    this.breakpointObserver.observe(DaffBreakpoints.BIG_TABLET).pipe(
+      map((result) => result?.matches),
+    ),
     { initialValue: true },
   );
 
   /**
-   * The injector for the registration's components. It is rebuilt whenever the registration changes,
-   * so that they can inject the route of the primary outlet.
+   * @docs-private
    */
   readonly injector = computed(() => {
-    this.registration();
+    // recompute the injector whenever the active registration changes
+    this.component();
     const outlet = this.childrenOutletContext.getContext(PRIMARY_OUTLET);
     return outlet?.injector
       ? Injector.create({
@@ -72,21 +78,30 @@ export class DaffioSidebarViewportContainer {
       : this._injector;
   });
 
+  /**
+   * Whether or not to show the sidebar header content.
+   */
   readonly showSidebarHeader = computed(() => {
-    const registration = this.registration();
-    return registration?.header
-      ? registration.headerStrategy?.(this.isBigTablet(), this.mode()) ?? daffSidebarIsFloatingMode(this.mode())
-      : false;
+    const component = this.component();
+    const mode = this.mode();
+    const isBigTablet = this.isBigTablet();
+    return component?.headerStrategy ? component.headerStrategy(isBigTablet, mode) : daffSidebarIsFloatingMode(mode);
   });
 
+  /**
+   * Whether or not to show the sidebar footer content.
+   */
   readonly showSidebarFooter = computed(() => {
-    const registration = this.registration();
-    return registration?.footer
-      ? registration.footerStrategy?.(this.isBigTablet(), this.mode()) ?? daffSidebarIsFloatingMode(this.mode())
-      : false;
+    const component = this.component();
+    const mode = this.mode();
+    const isBigTablet = this.isBigTablet();
+    return component?.footer && (component.footerStrategy ? component.footerStrategy(isBigTablet, mode) : daffSidebarIsFloatingMode(mode));
   });
 
-  close() {
-    this.sidebarService.close();
-  }
+  constructor(
+    private sidebarService: DaffioSidebarService,
+    @Inject(SERVER_SAFE_BREAKPOINT_OBSERVER) private breakpointObserver: BreakpointObserver,
+    private childrenOutletContext: ChildrenOutletContexts,
+    private _injector: Injector,
+  ) { }
 }
