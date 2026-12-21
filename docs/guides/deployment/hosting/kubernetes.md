@@ -1,5 +1,5 @@
 ---
-description: Run an Angular storefront with server-side rendering on Kubernetes, next to a Magento or Mage-OS backend behind one domain.
+description: Run an Angular storefront with server-side rendering on Kubernetes. Deploy it, route its domain and commerce API, and cache its pages.
 ---
 
 # Kubernetes
