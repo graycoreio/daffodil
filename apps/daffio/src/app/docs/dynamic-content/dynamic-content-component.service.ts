@@ -9,10 +9,10 @@ import { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import {
   DAFFIO_DOCS_DYNAMIC_CONTENT_COMPONENTS,
-  DaffioDocsDoc,
   DaffioDocsDocComponent,
   DaffioDocsDynamicContentComponentInjection,
 } from './dynamic-content-components.token';
+import type { DaffioDocsDoc } from '../../../../docs.config';
 import { DaffioDocsDefaultContentComponent } from '../components/default-content/default-content.component';
 
 /**

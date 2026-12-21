@@ -4,30 +4,13 @@ import {
 } from '@angular/core';
 
 import { createMultiInjectionToken } from '@daffodil/core';
-import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
-import {
-  DaffApiDoc,
-  DaffApiPackageDoc,
-  DaffArticleDoc,
-  DaffDocType,
-} from '@daffodil/docs-compiler/contract';
+import { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsDynamicContent } from './dynamic-content.type';
-
-/**
- * The doc that daff.io renders for each doc type.
- */
-export interface DaffioDocsDocByType {
-  [DaffDocType.ARTICLE]: DaffArticleDoc;
-  [DaffDocType.COMPONENT]: DaffPackageGuideDoc;
-  [DaffDocType.API]: DaffApiDoc;
-  [DaffDocType.API_PACKAGE]: DaffApiPackageDoc;
-}
-
-/**
- * A doc that daff.io renders as a page.
- */
-export type DaffioDocsDoc = DaffioDocsDocByType[DaffDocType];
+import type {
+  DaffioDocsDoc,
+  DaffioDocsDocByType,
+} from '../../../../docs.config';
 
 /**
  * A component that renders a doc as a page.

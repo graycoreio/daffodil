@@ -14,11 +14,9 @@ import {
 import { Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 
+import type { DaffioDocsDoc } from '../../../../../docs.config';
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
-import {
-  DaffioDocsDoc,
-  DaffioDocsDocComponent,
-} from '../../dynamic-content/dynamic-content-components.token';
+import { DaffioDocsDocComponent } from '../../dynamic-content/dynamic-content-components.token';
 
 @Component({
   selector: 'daffio-docs-page',

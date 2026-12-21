@@ -5,6 +5,6 @@
 		"types": [],
 		"composite": true
 	},
-	"exclude": ["**/*.spec.ts", "docs/**", "docs.config.ts"],
+	"exclude": ["**/*.spec.ts", "docs/node_modules"],
 	"include": ["**/*.ts"]
 }
