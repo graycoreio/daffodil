@@ -19,9 +19,25 @@ By default, `ng add` points the Shopify driver at a public demo store. The follo
 
 The driver sends an access token with every request, from the browser and from the server. Use a public Storefront API access token, which Shopify designed for code that runs in the browser.
 
-1. Install the [Headless channel](https://apps.shopify.com/headless) in your Shopify admin, and create a storefront in it. You can also use a custom app.
-2. Give the storefront only the Storefront API access scopes your storefront needs, such as reading products and collections.
-3. Copy the storefront's public access token.
+1. Install the [Headless channel](https://apps.shopify.com/headless) in your Shopify admin. You can also use a custom app. After you install the channel, your admin's settings list it under **Sales channels**.
+
+   ![The Sales channels settings of a Shopify admin, with the Headless channel installed](/docs/guides/platforms/shopify/sales-channels.webp)
+
+2. Open the Headless channel, and choose **Storefront** to create a storefront.
+
+   ![The storefronts of the Headless channel, with the Storefront button that creates one](/docs/guides/platforms/shopify/storefronts.webp)
+
+3. Open the storefront. Under **Manage API access**, choose **Manage** for the **Storefront API**.
+
+   ![The Manage API access section of a storefront, with a Manage button for the Storefront API](/docs/guides/platforms/shopify/manage-api-access.webp)
+
+4. Under **Storefront API permissions**, select only the permissions your storefront needs, such as reading products and collections. All the storefronts of the Headless channel share these permissions.
+
+   ![The Storefront API permissions of the Headless channel, with the number of permissions selected in each group](/docs/guides/platforms/shopify/api-permissions.webp)
+
+5. Under **Credentials**, copy the **Public access token**.
+
+   ![The Credentials section of a storefront, with its public access token](/docs/guides/platforms/shopify/public-access-token.webp)
 
 > [!WARNING]
 > Never use an Admin API token, or a private Storefront API token, in the driver configuration. Anything in the browser bundle is public.
@@ -30,13 +46,23 @@ The driver sends an access token with every request, from the browser and from t
 
 The Storefront API only returns products and collections that are published to the sales channel that the token belongs to. In your Shopify admin, make the products and collections that the storefront shows available on the Headless channel.
 
+The following example shows the **Manage publishing** dialog of a product, which lists each storefront of the Headless channel:
+
+![The Manage publishing dialog of a product, with the product published to one storefront of the Headless channel](/docs/guides/platforms/shopify/manage-publishing.webp)
+
 ### Create the navigation menu
 
-The Shopify navigation driver builds the storefront's navigation from the Shopify menu whose handle is `collections`. In your Shopify admin's menu settings:
+The Shopify navigation driver builds the storefront's navigation from the Shopify menu whose handle is `collections`. In your Shopify admin, open **Content**, then **Menus**:
+
+![The Menus page of a Shopify admin, with a Collections menu in the list](/docs/guides/platforms/shopify/menus.webp)
 
 1. Create a menu with the handle `collections`.
 2. Add the collections that the storefront's navigation shows.
 3. Nest menu items to create submenus. The driver reads three levels by default.
+
+The following example shows a menu with the handle `collections` and one nested menu item:
+
+![A Collections menu in a Shopify admin, with the handle collections and a menu item nested under another](/docs/guides/platforms/shopify/collections-menu.webp)
 
 ### Point the driver at your store
 
@@ -69,9 +95,6 @@ export const appConfig: ApplicationConfig = {
 | `accessToken` | The public access token from [create an access token](#create-an-access-token). |
 
 Both options also accept a function that returns the value, for example to read it from your own configuration.
-
-> [!NOTE]
-> Shopify drivers aren't versioned, so you don't set a Shopify version in `angular.json`.
 
 ### Run your storefront
 
