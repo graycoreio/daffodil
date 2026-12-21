@@ -14,21 +14,35 @@ Daffodil supports the [Magento Open Source versions under standard support by Ad
 
 See [driver compatibility](/docs/guides/platforms/driver-compatibility.md) for the packages that have Magento drivers.
 
-`ng add` sets up the product, navigation, and external router drivers. To use another package with Magento, such as `@daffodil/cart`:
-
-1. Install the package.
-2. Add its Magento driver provider next to the others in `app.config.ts`. For example, add `provideDaffCartMagentoDriver()` from `@daffodil/cart/driver/magento/2.4.7`.
-
 ## Prerequisites
 
-- A [working local Daffodil store](/docs/guides/getting-started.md). This tutorial assumes a standalone Angular app with server-side rendering (SSR), which is what Getting started creates.
-- The Magento driver, chosen when `ng add @daffodil/commerce` asks which driver to use. To skip the prompt in a new project, run `npx ng add @daffodil/commerce --driver=magento`.
+- The [prerequisites of Getting started](/docs/guides/getting-started.md#prerequisites).
 - A Magento store with shell access, to run `composer` and `bin/magento`. If you don't have one, [run Magento locally](#run-magento-locally).
 - [Magento Marketplace access keys](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/prerequisites/authentication-keys), if you install Magento or its sample data yourself. Composer uses them to download packages from `repo.magento.com`.
 
 ## Connect to your store
 
-By default, `ng add` points the Magento driver at a public demo store. The following steps point it at your own store.
+### Create a Daffodil store
+
+Create an Angular project, and add Daffodil to it with the Magento driver:
+
+```bash
+npx @angular/cli@22 new my-project --ssr --style=scss --routing=true
+cd my-project
+npx ng add @daffodil/commerce --is-new-project --driver=magento
+```
+
+`ng add` adds the Magento driver to `src/app/app.config.ts`, and points it at a public demo store:
+
+```ts
+import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
+
+provideMagentoDriver({
+  uri: 'https://demo.mage-os.org/graphql',
+});
+```
+
+The following steps point it at your own store.
 
 ### Run Magento locally
 
