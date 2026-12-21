@@ -21,6 +21,9 @@ export const daffioDocsPackagesRoutes = <Routes> [
         pathMatch: 'full',
         component: DaffioPackagesOverviewPageComponent,
         title: 'Packages',
+        data: {
+          description: 'Browse the Daffodil packages for building an Angular ecommerce storefront, such as cart, product, and category, with drivers for Magento and Shopify.',
+        },
       },
       <DaffioRoute>{
         path: '**',

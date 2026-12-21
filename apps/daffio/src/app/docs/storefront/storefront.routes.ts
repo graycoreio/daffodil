@@ -39,6 +39,9 @@ export const daffioDocsStorefrontRoutes = <Routes>[
         pathMatch: 'full',
         component: DaffioDocsStorefrontOverviewPageComponent,
         title: '@daffodil/storefront',
+        data: {
+          description: 'Daffodil Storefront is a library of Angular ecommerce components, built on Daffodil Design, for fast and accessible storefronts.',
+        },
       },
       {
         path: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
@@ -51,6 +54,7 @@ export const daffioDocsStorefrontRoutes = <Routes>[
             data: {
               folder: DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT,
               title: 'Components',
+              description: 'Browse the Angular ecommerce components of Daffodil Storefront, such as the carousel and quantity field, with live examples and API docs.',
               subtitle: 'Components are reusable UI elements in a design system that helps to create consistent, intuitive experiences across products.',
             },
           },
