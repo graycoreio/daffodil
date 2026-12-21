@@ -2,7 +2,7 @@
  * The DaffState enumerates the vast majority of state modifications that can exist
  * in UI applications.
  */
-export const enum DaffState {
+export enum DaffState {
   /**
    * The 'Stable' state represents when no action is being taken upon an object.
    */
