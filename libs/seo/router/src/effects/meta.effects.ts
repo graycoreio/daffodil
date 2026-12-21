@@ -25,13 +25,13 @@ import { DaffSeoUpdateEventPair } from '../model/update-event-pair.interface';
 @Injectable()
 export class DaffSeoNativeMetaEffects extends DaffSeoPageHookRouterEffects<
   DaffRestoreableMetaService,
-  DaffSeoUpdateEventPair<Event, DaffSeoMetaDefinition>,
+  DaffSeoUpdateEventPair<Event, DaffSeoMetaDefinition | undefined>,
   MetaDefinition
 > {
 
   constructor(
     router: Router,
-    @Inject(DAFF_SEO_META_ROUTER_UPDATES) updates: DaffSeoUpdateEventPair<Event, DaffSeoMetaDefinition>[],
+    @Inject(DAFF_SEO_META_ROUTER_UPDATES) updates: DaffSeoUpdateEventPair<Event, DaffSeoMetaDefinition | undefined>[],
     service: DaffRestoreableMetaService,
     activatedRoute: ActivatedRoute,
   ) {
