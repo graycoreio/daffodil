@@ -1,13 +1,18 @@
 {
   "builders": {
     "generateFragmentTypes": {
-      "implementation": "./generate-fragment-types",
-      "schema": "./generate-fragment-types/schema.json",
+      "implementation": "./src/generate-fragment-types/index",
+      "schema": "./src/generate-fragment-types/schema.json",
       "description": "Generates GraphQL fragment type data."
     },
+    "generateTypes": {
+      "implementation": "./src/generate-types/index",
+      "schema": "./src/generate-types/schema.json",
+      "description": "Generates the TypeScript types of a GraphQL schema."
+    },
 		"generateSitemap": {
-      "implementation": "./generate-sitemap",
-      "schema": "./generate-sitemap/schema.json",
+      "implementation": "./src/generate-sitemap/index",
+      "schema": "./src/generate-sitemap/schema.json",
       "description": "Generates an XML sitemap from a list of routes."
     }
   }

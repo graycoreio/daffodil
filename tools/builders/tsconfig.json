@@ -2,7 +2,7 @@
   "extends": "../tsconfig.tools.json",
   "compilerOptions": {
     "outDir": "../../dist/builders",
-    "rootDir": "./src"
+    "rootDir": "."
   },
   "exclude": [
     "./src/test.ts",

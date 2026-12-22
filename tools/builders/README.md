@@ -42,3 +42,31 @@ Run the builder, optionally passing in the configuration token (`test` in this c
 ```
 ng run <project>:generateGraphQLFragmentTypes -c test
 ```
+
+### Generate types
+
+In your `angular.json`, add an architect section for generating the TypeScript types of a GraphQL schema. Pass the URL of your GraphQL API, or the path of a schema file, in as the `schema` option. The types are written to the file specified by the `path` option, and `typesPrefix` is added in front of the name of each type.
+
+The file only has types. An enum of the schema is a union of strings.
+
+If either `schema` or `path` are falsey, the builder will do nothing and exit successfully.
+
+```json
+"architect": {
+  "generateTypes": {
+    "builder": "@daffodil/builders:generateTypes",
+    "options": {
+      "schema": "https://example.com/graphql",
+      "path": "src/app/magento-types.ts",
+      "typesPrefix": "Magento"
+    }
+  },
+  ...
+}
+```
+
+Run the builder:
+
+```bash
+ng run <project>:generateTypes
+```

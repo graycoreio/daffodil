@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "string",
+      "description": "The GraphQL schema: the URL of a GraphQL API, or the path of a schema file from the workspace root."
+    },
+    "path": {
+      "type": "string",
+      "description": "The path of the file that gets the types, from the workspace root."
+    },
+    "typesPrefix": {
+      "type": "string",
+      "description": "The prefix of the name of each type.",
+      "default": ""
+    }
+  }
+}

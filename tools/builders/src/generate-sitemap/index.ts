@@ -1,9 +1,9 @@
 import {
-  BuilderContext,
-  BuilderOutput,
+  type BuilderContext,
+  type BuilderOutput,
   createBuilder,
 } from '@angular-devkit/architect';
-import { JsonObject } from '@angular-devkit/core';
+import type { JsonObject } from '@angular-devkit/core';
 import {
   readFile,
   writeFile,
@@ -80,7 +80,7 @@ export default createBuilder(async (
     const sitemap = options.sitemaps[name];
     if ('prerenderedRoutes' in sitemap) {
       try {
-        const routes = Object.keys(JSON.parse(await readFile(join(context.workspaceRoot, <string>sitemap.prerenderedRoutes), 'utf-8')).routes);
+        const routes = Object.keys(JSON.parse(await readFile(join(context.workspaceRoot, sitemap.prerenderedRoutes as string), 'utf-8')).routes);
         const outputPath = join(context.workspaceRoot, options.output, `${name}.xml`);
         context.reportStatus(`Found ${routes.length} routes for ${name} sitemap`);
         await writeFile(outputPath, createSitemap(routes, base));
