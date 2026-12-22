@@ -1,11 +1,10 @@
-/* eslint-disable quote-props */
 import {
+  booleanAttribute,
   Component,
   ChangeDetectionStrategy,
   ViewEncapsulation,
-  Input,
-  Output,
-  EventEmitter,
+  input,
+  output,
 } from '@angular/core';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import { faTimes } from '@fortawesome/free-solid-svg-icons';
@@ -29,8 +28,8 @@ import { DaffSidebarComponent } from '../sidebar/sidebar.component';
   encapsulation: ViewEncapsulation.None,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    'class': 'daff-sidebar-header',
-    '[class.dismissible]': 'dismissible',
+    class: 'daff-sidebar-header',
+    '[class.dismissible]': 'dismissible()',
   },
   imports: [
     FaIconComponent,
@@ -40,15 +39,15 @@ export class DaffSidebarHeaderComponent {
   /**
    * @docs-private
    */
-  faTimes = faTimes;
+  readonly faTimes = faTimes;
 
   /** Whether or not a sidebar header should display the close icon. */
-  @Input() dismissible = false;
+  dismissible = input(false, { transform: booleanAttribute });
 
   /**
    * Output event triggered when the close icon is clicked.
    */
-  @Output() closeSidebar: EventEmitter<DaffSidebarSide> = new EventEmitter();
+  closeSidebar = output<DaffSidebarSide>();
 
   constructor(private sidebar: DaffSidebarComponent) {}
 

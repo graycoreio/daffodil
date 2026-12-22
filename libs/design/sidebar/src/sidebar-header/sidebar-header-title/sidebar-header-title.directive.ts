@@ -1,7 +1,4 @@
-import {
-  Directive,
-  HostBinding,
-} from '@angular/core';
+import { Directive } from '@angular/core';
 
 /**
  * Sidebar header title is a child directive of `DaffSidebarHeaderComponent`
@@ -13,10 +10,8 @@ import {
  */
 @Directive({
   selector: '[daffSidebarHeaderTitle]',
+  host: {
+    class: 'daff-sidebar-header__title',
+  },
 })
-export class DaffSidebarHeaderTitleDirective {
-  /**
-   * @docs-private
-   */
-  @HostBinding('class.daff-sidebar-header__title') class = true;
-}
+export class DaffSidebarHeaderTitleDirective {}
