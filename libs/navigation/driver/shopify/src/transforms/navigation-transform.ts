@@ -1,9 +1,9 @@
 import { getShopifyRoutePath } from '@daffodil/driver/shopify';
+import { DaffNavigationTree } from '@daffodil/navigation';
 import {
   ShopifyMenu,
   ShopifyMenuItem,
-} from '@daffodil/driver/shopify/types';
-import { DaffNavigationTree } from '@daffodil/navigation';
+} from '@daffodil/platform-types-shopify';
 
 /**
  * Transforms a Shopify menu item to a DaffNavigationTree recursively.

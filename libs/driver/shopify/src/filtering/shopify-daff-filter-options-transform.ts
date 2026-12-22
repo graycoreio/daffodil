@@ -2,7 +2,7 @@ import { DaffFilterEqualOption } from '@daffodil/core';
 import {
   ShopifyFilter,
   ShopifyProductFilter,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/platform-types-shopify';
 
 import { daffShopifyIsFilterApplied } from './shopify-daff-filter-applied-check';
 

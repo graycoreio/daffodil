@@ -51,7 +51,6 @@ jobs:
         with:
           mode: annotate
           ignore: |
-            libs/driver/shopify/types/src/codegen/generated-shopify-types.ts
             libs/platform-types-*/**
 
       - name: Commit and push

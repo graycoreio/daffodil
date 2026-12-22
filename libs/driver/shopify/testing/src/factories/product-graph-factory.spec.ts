@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyProductGraph } from '@daffodil/driver/shopify/types';
+import { ShopifyProductGraph } from '@daffodil/driver/shopify';
 
 import { ShopifyProductGraphFactory } from './product-graph.factory';
 

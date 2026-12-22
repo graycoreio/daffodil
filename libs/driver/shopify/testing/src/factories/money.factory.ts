@@ -5,11 +5,11 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   ShopifyMoneyV2,
   ShopifyCurrencyCode,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/platform-types-shopify';
 
 class MockShopifyMoney implements ShopifyMoneyV2 {
   amount = parseFloat(faker.commerce.price());
-  currencyCode = faker.helpers.objectValue(ShopifyCurrencyCode);
+  currencyCode = faker.helpers.arrayElement<ShopifyCurrencyCode>(['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY']);
 }
 
 @Injectable({

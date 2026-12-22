@@ -5,9 +5,8 @@ import {
 } from '@daffodil/core';
 import {
   ShopifyFilter,
-  ShopifyFilterType,
   ShopifyProductFilter,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/platform-types-shopify';
 
 import { daffShopifyProductFiltersTransformer } from './shopify-daff-product-filters-transform';
 
@@ -23,7 +22,7 @@ describe('@daffodil/category/driver/shopify | daffShopifyProductFiltersTransform
       const resultFilters: ShopifyFilter[] = [{
         id: 'filter.v.price',
         label: 'Price',
-        type: ShopifyFilterType.PriceRange,
+        type: 'PRICE_RANGE',
         values: [{
           id: 'price-filter',
           label: '$10 - $100',
@@ -50,7 +49,7 @@ describe('@daffodil/category/driver/shopify | daffShopifyProductFiltersTransform
       const resultFilters: ShopifyFilter[] = [{
         id: 'filter.v.tag',
         label: 'Tags',
-        type: ShopifyFilterType.List,
+        type: 'LIST',
         values: [{
           id: 'tag-summer',
           label: 'Summer',
@@ -76,7 +75,7 @@ describe('@daffodil/category/driver/shopify | daffShopifyProductFiltersTransform
         {
           id: 'filter.v.price',
           label: 'Price',
-          type: ShopifyFilterType.PriceRange,
+          type: 'PRICE_RANGE',
           values: [{
             id: 'price-filter',
             label: '$10 - $100',
@@ -87,7 +86,7 @@ describe('@daffodil/category/driver/shopify | daffShopifyProductFiltersTransform
         {
           id: 'filter.v.tag',
           label: 'Tags',
-          type: ShopifyFilterType.List,
+          type: 'LIST',
           values: [{
             id: 'tag-summer',
             label: 'Summer',

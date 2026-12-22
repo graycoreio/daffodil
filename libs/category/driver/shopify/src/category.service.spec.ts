@@ -21,15 +21,14 @@ import {
   DaffFilterEqual,
   DaffFilterType,
 } from '@daffodil/core';
-import { shopifyUrlTransformer } from '@daffodil/driver/shopify';
+import {
+  shopifyUrlTransformer ,
+  ShopifyCategory,
+} from '@daffodil/driver/shopify';
 import {
   DaffCategoryDriverShopifyCategoryFactory,
   ShopifyProductNodeFactory as ShopifyProductFactory,
 } from '@daffodil/driver/shopify/testing';
-import {
-  ShopifyCategory,
-  ShopifyFilterType,
-} from '@daffodil/driver/shopify/types';
 import { DaffProductFactory } from '@daffodil/product/testing';
 
 import { DaffShopifyCategoryService } from './category.service';
@@ -198,7 +197,7 @@ describe('@daffodil/category/driver/shopify | DaffShopifyCategoryService', () =>
         id: 'filter.v.option.color',
         label: 'Color',
         presentation: null,
-        type: ShopifyFilterType.List,
+        type: 'LIST',
         values: [
           { __typename: 'FilterValue', count: 5, id: 'red-1', label: 'Red', input: '{"variantOption":{"name":"Color","value":"Red"}}' },
           { __typename: 'FilterValue', count: 3, id: 'blue-1', label: 'Blue', input: '{"variantOption":{"name":"Color","value":"Blue"}}' },
@@ -252,7 +251,7 @@ describe('@daffodil/category/driver/shopify | DaffShopifyCategoryService', () =>
         id: 'filter.v.option.color',
         label: 'Color',
         presentation: null,
-        type: ShopifyFilterType.List,
+        type: 'LIST',
         values: [
           { __typename: 'FilterValue', count: 5, id: 'red-1', label: 'Red', input: '{"variantOption":{"name":"Color","value":"Red"}}' },
           { __typename: 'FilterValue', count: 3, id: 'blue-1', label: 'Blue', input: '{"variantOption":{"name":"Color","value":"Blue"}}' },

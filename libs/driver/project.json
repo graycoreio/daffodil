@@ -42,8 +42,7 @@
           "libs/driver/package.json",
           "libs/driver/**/*.ts",
           "libs/driver/**/*.html"
-        ],
-        "eslintConfig": "libs/driver/eslint.config.mts"
+        ]
       }
     },
     "generateFragmentTypes": {
@@ -63,13 +62,6 @@
       "executor": "nx:run-commands",
       "options": {
         "command": "cd ../../dist/driver && npm publish --access=public",
-        "cwd": "libs/driver"
-      }
-    },
-    "shopify:codegen:generate": {
-      "executor": "nx:run-commands",
-      "options": {
-        "command": "graphql-codegen -c shopify-codegen.config.ts",
         "cwd": "libs/driver"
       }
     }

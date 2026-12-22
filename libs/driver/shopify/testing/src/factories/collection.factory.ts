@@ -6,8 +6,8 @@ import {
   shopifyHandleTransformer,
   shopifyIdTransformer,
   shopifyImageTransformer,
+  ShopifyCategory,
 } from '@daffodil/driver/shopify';
-import { ShopifyCategory } from '@daffodil/driver/shopify/types';
 
 import { ShopifyImageNodeFactory } from './image-node.factory';
 import { ShopifyProductNodeFactory } from './product-node.factory';

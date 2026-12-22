@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyPageInfo } from '@daffodil/driver/shopify/types';
+import { ShopifyPageInfo } from '@daffodil/platform-types-shopify';
 
 import { ShopifyPageInfoFactory } from './page-info.factory';
 

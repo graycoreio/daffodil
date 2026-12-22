@@ -108,7 +108,7 @@ Some sources have root-relative links that point at another site, like the descr
 ```ts
 export default defineDocsConfig({
   outDir: 'dist/docs',
-  linkBases: [{ files: 'libs/driver/shopify/types/src/codegen/generated-shopify-types.ts', url: 'https://shopify.dev' }],
+  linkBases: [{ files: 'libs/platform-types-shopify/src/generated-shopify-types.ts', url: 'https://shopify.dev' }],
   trees: [],
 });
 ```

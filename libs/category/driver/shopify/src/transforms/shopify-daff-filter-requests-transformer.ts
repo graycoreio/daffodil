@@ -2,7 +2,7 @@ import {
   DaffFilterRequest,
   DaffFilterType,
 } from '@daffodil/core';
-import { ShopifyProductFilter } from '@daffodil/driver/shopify/types';
+import { ShopifyProductFilter } from '@daffodil/platform-types-shopify';
 
 /**
  * Transforms a {@link DaffFilterRequest} array into a `ShopifyProductFilter` object.
