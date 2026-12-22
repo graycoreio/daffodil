@@ -19,4 +19,5 @@ jobs:
         with:
           mode: check
           ignore: |
+            libs/driver/magento/*/types/src/codegen/generated-magento-types.ts
             libs/driver/shopify/types/src/codegen/generated-shopify-types.ts

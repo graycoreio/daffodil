@@ -66,6 +66,13 @@
         "cwd": "libs/driver"
       }
     },
+    "magento:codegen:generate": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "graphql-codegen -c magento-codegen.config.ts",
+        "cwd": "libs/driver"
+      }
+    },
     "shopify:codegen:generate": {
       "executor": "nx:run-commands",
       "options": {
