@@ -2,9 +2,9 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { ShopifyImageNode } from '@daffodil/driver/shopify';
+import { ShopifyImage } from '@daffodil/platform-types-shopify';
 
-class MockShopifyImageNode implements ShopifyImageNode {
+class MockShopifyImageNode implements ShopifyImage {
   id = '';
   url = faker.image.url();
   altText = faker.lorem.words(5);
@@ -16,7 +16,7 @@ class MockShopifyImageNode implements ShopifyImageNode {
 @Injectable({
   providedIn: 'root',
 })
-export class ShopifyImageNodeFactory extends DaffModelFactory<ShopifyImageNode, typeof MockShopifyImageNode> {
+export class ShopifyImageNodeFactory extends DaffModelFactory<ShopifyImage, typeof MockShopifyImageNode> {
   constructor(){
     super(MockShopifyImageNode);
   }

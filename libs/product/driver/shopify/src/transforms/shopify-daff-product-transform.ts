@@ -1,7 +1,5 @@
-import {
-  SHOPIFY_ROUTE_PREFIXES ,
-  ShopifyProductNode,
-} from '@daffodil/driver/shopify';
+import { SHOPIFY_ROUTE_PREFIXES } from '@daffodil/driver/shopify';
+import { ShopifyProduct } from '@daffodil/platform-types-shopify';
 import {
   DaffProduct,
   DaffProductTypeEnum,
@@ -13,7 +11,7 @@ import {
  *
  * @param node
  */
-export const daffShopifyProductTransformer = (node: ShopifyProductNode): DaffProduct => ({
+export const daffShopifyProductTransformer = (node: ShopifyProduct): DaffProduct => ({
   name: node.title,
   images: node.images.nodes.map(imageNode => ({
     id: imageNode.id,

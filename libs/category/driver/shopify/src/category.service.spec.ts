@@ -21,14 +21,12 @@ import {
   DaffFilterEqual,
   DaffFilterType,
 } from '@daffodil/core';
-import {
-  shopifyUrlTransformer ,
-  ShopifyCategory,
-} from '@daffodil/driver/shopify';
+import { shopifyUrlTransformer } from '@daffodil/driver/shopify';
 import {
   DaffCategoryDriverShopifyCategoryFactory,
   ShopifyProductNodeFactory as ShopifyProductFactory,
 } from '@daffodil/driver/shopify/testing';
+import { ShopifyCollection } from '@daffodil/platform-types-shopify';
 import { DaffProductFactory } from '@daffodil/product/testing';
 
 import { DaffShopifyCategoryService } from './category.service';
@@ -48,7 +46,7 @@ describe('@daffodil/category/driver/shopify | DaffShopifyCategoryService', () =>
   let mockCategoryIdRequest: DaffCategoryIdRequest;
   let mockCategoryUrlRequest: DaffCategoryUrlRequest;
   let mockCategory: DaffCategory;
-  let mockShopifyCategory: ShopifyCategory;
+  let mockShopifyCategory: ShopifyCollection;
 
   beforeEach(() => {
     TestBed.configureTestingModule({

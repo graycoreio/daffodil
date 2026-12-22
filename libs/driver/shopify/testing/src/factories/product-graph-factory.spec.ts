@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyProductGraph } from '@daffodil/driver/shopify';
+import { ShopifyProductConnection } from '@daffodil/platform-types-shopify';
 
 import { ShopifyProductGraphFactory } from './product-graph.factory';
 
@@ -22,7 +22,7 @@ describe('@daffodil/product/driver/shopify/testing | ShopifyProductGraphFactory'
 
   describe('create', () => {
 
-    let result: ShopifyProductGraph;
+    let result: ShopifyProductConnection;
 
     beforeEach(() => {
       result = factory.create();

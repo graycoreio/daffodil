@@ -1,7 +1,9 @@
 import { DaffGetCategoryResponse } from '@daffodil/category';
 import { DaffSortDirectionEnum } from '@daffodil/core';
-import { ShopifyCategory } from '@daffodil/driver/shopify';
-import { ShopifyProductCollectionSortKeys } from '@daffodil/platform-types-shopify';
+import {
+  ShopifyCollection ,
+  ShopifyProductCollectionSortKeys,
+} from '@daffodil/platform-types-shopify';
 import { daffShopifyProductTransformer } from '@daffodil/product/driver/shopify';
 
 import { daffShopifyProductFiltersTransformer } from './shopify-daff-product-filters-transform';
@@ -22,12 +24,12 @@ const SORT_OPTIONS: Record<string, ShopifyProductCollectionSortKeys> = {
 };
 
 /**
- * Transforms a `ShopifyCategory` into a {@link DaffGetCategoryResponse} object.
+ * Transforms a `ShopifyCollection` into a {@link DaffGetCategoryResponse} object.
  *
  * @param collection
  * @param variables - variables used in getCategory/getCategoryByUrl request query
  */
-export const daffShopifyCategoryTransformer = (collection: ShopifyCategory, variables: ShopifyCollectionProductVariables): DaffGetCategoryResponse => ({
+export const daffShopifyCategoryTransformer = (collection: ShopifyCollection, variables: ShopifyCollectionProductVariables): DaffGetCategoryResponse => ({
   products: collection.products.nodes.map(daffShopifyProductTransformer),
   category:  {
     name: collection.title,

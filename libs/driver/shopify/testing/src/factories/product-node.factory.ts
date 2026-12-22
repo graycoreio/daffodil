@@ -6,13 +6,13 @@ import {
   shopifyHandleTransformer,
   shopifyIdTransformer,
   shopifyImageTransformer,
-  ShopifyProductNode,
 } from '@daffodil/driver/shopify';
+import { ShopifyProduct } from '@daffodil/platform-types-shopify';
 
 import { ShopifyImageNodeFactory } from './image-node.factory';
 import { ShopifyProductVariantsPriceRangeFactory } from './product-variants-price-range.factory';
 
-class MockShopifyProductNode implements ShopifyProductNode {
+class MockShopifyProductNode implements ShopifyProduct {
   availableForSale = faker.datatype.boolean();
   collections = null;
   compareAtPriceRange = this.shopifyProductVariantsPriceRangeFactory.create();
@@ -56,7 +56,7 @@ class MockShopifyProductNode implements ShopifyProductNode {
 @Injectable({
   providedIn: 'root',
 })
-export class ShopifyProductNodeFactory extends DaffModelFactory<ShopifyProductNode, typeof MockShopifyProductNode> {
+export class ShopifyProductNodeFactory extends DaffModelFactory<ShopifyProduct, typeof MockShopifyProductNode> {
   constructor(
     shopifyProductVariantsPriceRangeFactory: ShopifyProductVariantsPriceRangeFactory,
     shopifyImageNodeFactory: ShopifyImageNodeFactory,

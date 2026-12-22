@@ -1,7 +1,7 @@
-import { ShopifyCategory } from '@daffodil/driver/shopify';
+import { ShopifyCollection } from '@daffodil/platform-types-shopify';
 
 export interface ShopifyCategoryResponse {
-  collection: ShopifyCategory;
+  collection: ShopifyCollection;
 }
 
-export interface ShopifyCategoryResponse extends ShopifyCategory {};
+export interface ShopifyCategoryResponse extends ShopifyCollection {};

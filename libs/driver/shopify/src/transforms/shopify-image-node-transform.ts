@@ -1,18 +1,18 @@
 
 import { faker } from '@faker-js/faker/locale/en_US';
 
+import { ShopifyImage } from '@daffodil/platform-types-shopify';
+
 import { shopifyIdTransformer } from './shopify-id-transform';
-import { ShopifyImageNode } from '../models/public_api';
 
 
 /**
- * Transforms an abstract `ShopifyImageNode` into a concrete type (e.g. ShopifyProductImageNode) by modifying the Shopify id
+ * Transforms an abstract `ShopifyImage` into a concrete type (e.g. ProductImage) by modifying the Shopify id
  *
- * @param node - default ShopifyImageNode created by factory (id initially left empty)
+ * @param node - default `ShopifyImage` created by factory (id initially left empty)
  * @param type - name of Shopify image object (e.g. CollectionImage, ProductImage)
  */
-export const shopifyImageTransformer = (node: ShopifyImageNode, type: string): ShopifyImageNode => ({
+export const shopifyImageTransformer = (node: ShopifyImage, type: string): ShopifyImage => ({
+  ...node,
   id: shopifyIdTransformer(`${faker.number.int({ min: 10000000000 })}`, type),
-  altText: node.altText,
-  url: node.url,
 });

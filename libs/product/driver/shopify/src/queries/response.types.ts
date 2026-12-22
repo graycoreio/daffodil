@@ -1,12 +1,12 @@
 import {
-  ShopifyProductNode,
-  ShopifyProductGraph,
-} from '@daffodil/driver/shopify';
+  ShopifyProduct,
+  ShopifyProductConnection,
+} from '@daffodil/platform-types-shopify';
 
 export interface ShopifyProductAllResponse {
-  products?: ShopifyProductGraph;
+  products?: ShopifyProductConnection;
 }
 
 export interface ShopifyProductSingleResponse {
-  product: ShopifyProductNode;
+  product: ShopifyProduct;
 };

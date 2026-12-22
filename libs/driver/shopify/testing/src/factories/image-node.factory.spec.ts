@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyImageNode } from '@daffodil/driver/shopify';
+import { ShopifyImage } from '@daffodil/platform-types-shopify';
 
 import { ShopifyImageNodeFactory } from './image-node.factory';
 
@@ -22,7 +22,7 @@ describe('@daffodil/product/driver/shopify/testing | ShopifyImageNodeFactory', (
 
   describe('create', () => {
 
-    let result: ShopifyImageNode;
+    let result: ShopifyImage;
 
     beforeEach(() => {
       result = factory.create();
