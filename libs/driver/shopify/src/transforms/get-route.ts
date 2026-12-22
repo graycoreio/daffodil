@@ -1,4 +1,3 @@
-import { ShopifyMenuItemType } from '@daffodil/driver/shopify/types';
 
 /**
  * Generates a route path based on the Shopify resource type and handle.
@@ -14,11 +13,11 @@ export const getShopifyRoutePath = (type: string, handle: string) => {
   }
 
   switch(type){
-    case ShopifyMenuItemType.Collection:
+    case 'COLLECTION':
       return `/collections/${handle}`;
-    case ShopifyMenuItemType.Product:
+    case 'PRODUCT':
       return `/products/${handle}`;
-    case ShopifyMenuItemType.Page:
+    case 'PAGE':
       return `/pages/${handle}`;
     default:
       return `/${type.toLowerCase()}s/${handle}`;

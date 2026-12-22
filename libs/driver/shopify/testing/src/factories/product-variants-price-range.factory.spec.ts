@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyProductPriceRange } from '@daffodil/driver/shopify/types';
+import { ShopifyProductPriceRange } from '@daffodil/platform-types-shopify';
 
 import { ShopifyProductVariantsPriceRangeFactory } from './product-variants-price-range.factory';
 

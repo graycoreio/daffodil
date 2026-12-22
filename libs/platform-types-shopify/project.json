@@ -1,0 +1,57 @@
+{
+  "name": "@daffodil/platform-types-shopify",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/platform-types-shopify",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular/build:ng-packagr",
+      "options": {
+        "tsConfig": "libs/platform-types-shopify/tsconfig.lib.json",
+        "project": "libs/platform-types-shopify/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "project": "libs/platform-types-shopify/ng-package.prod.json",
+          "tsConfig": "libs/platform-types-shopify/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/platform-types-shopify"
+      ]
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/platform-types-shopify/package.json",
+          "libs/platform-types-shopify/**/*.ts"
+        ],
+        "eslintConfig": "libs/platform-types-shopify/eslint.config.mts"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/platform-types-shopify:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/platform-types-shopify && npm publish --access=public",
+        "cwd": "libs/platform-types-shopify"
+      }
+    },
+    "generateTypes": {
+      "executor": "@daffodil/builders:generateTypes",
+      "options": {
+        "schema": "libs/platform-types-shopify/storefront-schema.json",
+        "path": "libs/platform-types-shopify/src/generated-shopify-types.ts",
+        "typesPrefix": "Shopify"
+      }
+    }
+  }
+}

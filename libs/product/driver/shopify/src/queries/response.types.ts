@@ -1,7 +1,7 @@
 import {
   ShopifyProductNode,
   ShopifyProductGraph,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/driver/shopify';
 
 export interface ShopifyProductAllResponse {
   products?: ShopifyProductGraph;

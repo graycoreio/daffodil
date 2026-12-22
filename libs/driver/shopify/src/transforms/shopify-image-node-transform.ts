@@ -1,9 +1,9 @@
 
 import { faker } from '@faker-js/faker/locale/en_US';
 
-import { ShopifyImageNode } from '@daffodil/driver/shopify/types';
-
 import { shopifyIdTransformer } from './shopify-id-transform';
+import { ShopifyImageNode } from '../models/public_api';
+
 
 /**
  * Transforms an abstract `ShopifyImageNode` into a concrete type (e.g. ShopifyProductImageNode) by modifying the Shopify id

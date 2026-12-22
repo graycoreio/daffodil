@@ -11,7 +11,7 @@ import {
 import {
   ShopifyFilter,
   ShopifyProductFilter,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/platform-types-shopify';
 
 /**
  * Transforms an array of Shopify `ShopifyProductFilter` objects into a {@link DaffFilters} object.

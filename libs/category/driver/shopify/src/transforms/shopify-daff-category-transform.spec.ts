@@ -1,14 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DaffSortDirectionEnum } from '@daffodil/core';
+import { ShopifyCategory } from '@daffodil/driver/shopify';
 import {
   DaffCategoryDriverShopifyCategoryFactory,
   ShopifyProductNodeFactory,
 } from '@daffodil/driver/shopify/testing';
-import {
-  ShopifyCategory,
-  ShopifyProductCollectionSortKeys,
-} from '@daffodil/driver/shopify/types';
 
 import { daffShopifyCategoryTransformer } from './shopify-daff-category-transform';
 import { ShopifyCollectionProductVariables } from '../queries/public_api';
@@ -32,7 +29,7 @@ describe('@daffodil/category/driver/shopify | daffShopifyCategoryTransformer', (
     });
 
     mockVariables = {
-      sortKey: ShopifyProductCollectionSortKeys.CollectionDefault,
+      sortKey: 'COLLECTION_DEFAULT',
       reverse: false,
       filters: [],
       first: 20,
@@ -95,8 +92,8 @@ describe('@daffodil/category/driver/shopify | daffShopifyCategoryTransformer', (
     const result = daffShopifyCategoryTransformer(mockShopifyCategory, mockVariables);
 
     expect(result.categoryPageMetadata.appliedSortOption).toEqual({
-      label: ShopifyProductCollectionSortKeys.CollectionDefault,
-      value: ShopifyProductCollectionSortKeys.CollectionDefault,
+      label: 'COLLECTION_DEFAULT',
+      value: 'COLLECTION_DEFAULT',
     });
   });
 
@@ -119,7 +116,7 @@ describe('@daffodil/category/driver/shopify | daffShopifyCategoryTransformer', (
   it('should set default sort options', () => {
     const result = daffShopifyCategoryTransformer(mockShopifyCategory, mockVariables);
 
-    expect(result.categoryPageMetadata.sortOptions.default).toBe(ShopifyProductCollectionSortKeys.CollectionDefault);
+    expect(result.categoryPageMetadata.sortOptions.default).toBe('COLLECTION_DEFAULT');
     expect(result.categoryPageMetadata.sortOptions.options.length).toBeGreaterThan(0);
   });
 

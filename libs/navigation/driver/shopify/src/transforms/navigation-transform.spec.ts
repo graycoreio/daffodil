@@ -1,8 +1,7 @@
 import {
   ShopifyMenu,
   ShopifyMenuItem,
-  ShopifyMenuItemType,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/platform-types-shopify';
 
 import {
   transformShopifyMenuToNavTree,
@@ -71,7 +70,7 @@ describe('Shopify Navigation Transforms', () => {
             url: '/collections/category-1',
             items: [],
             tags: [],
-            type: ShopifyMenuItemType.Collection,
+            type: 'COLLECTION',
             resource: <any>{
               __typename: 'Collection',
               id: 'asdasdasdasd',
@@ -93,7 +92,7 @@ describe('Shopify Navigation Transforms', () => {
                 url: '/collections/subcategory-1',
                 items: [],
                 tags: [],
-                type: ShopifyMenuItemType.Collection,
+                type: 'COLLECTION',
                 resource: <any>{
                   __typename: 'Collection',
                   id: 'asdasdasdasd',
@@ -104,7 +103,7 @@ describe('Shopify Navigation Transforms', () => {
               },
             ],
             tags: [],
-            type: ShopifyMenuItemType.Collection,
+            type: 'COLLECTION',
             resource: <any>{
               __typename: 'Collection',
               id: 'asdasdasdasd',
@@ -160,7 +159,7 @@ describe('Shopify Navigation Transforms', () => {
         url: '/collections/category-1',
         items: [],
         tags: [],
-        type: ShopifyMenuItemType.Collection,
+        type: 'COLLECTION',
         resource: <any>{
           __typename: 'Collection',
           id: 'collection-id',
@@ -201,7 +200,7 @@ describe('Shopify Navigation Transforms', () => {
                 url: '/collections/sub-subcategory-1',
                 items: [],
                 tags: [],
-                type: ShopifyMenuItemType.Collection,
+                type: 'COLLECTION',
                 resource: <any>{
                   __typename: 'Collection',
                   id: 'collection-id-3',
@@ -212,7 +211,7 @@ describe('Shopify Navigation Transforms', () => {
               },
             ],
             tags: [],
-            type: ShopifyMenuItemType.Collection,
+            type: 'COLLECTION',
             resource: <any>{
               __typename: 'Collection',
               id: 'collection-id-2',
@@ -223,7 +222,7 @@ describe('Shopify Navigation Transforms', () => {
           },
         ],
         tags: [],
-        type: ShopifyMenuItemType.Collection,
+        type: 'COLLECTION',
         resource: <any>{
           __typename: 'Collection',
           id: 'collection-id-1',
@@ -268,7 +267,7 @@ describe('Shopify Navigation Transforms', () => {
         url: null,
         items: [],
         tags: [],
-        type: ShopifyMenuItemType.Product,
+        type: 'PRODUCT',
         resource: <any>{
           __typename: 'Product',
           id: 'product-id',
@@ -297,7 +296,7 @@ describe('Shopify Navigation Transforms', () => {
         url: 'https://my-store.myshopify.com/pages/about-us',
         items: [],
         tags: [],
-        type: ShopifyMenuItemType.Page,
+        type: 'PAGE',
         resource: <any>{
           __typename: 'Page',
           id: 'page-id',
@@ -324,7 +323,7 @@ describe('Shopify Navigation Transforms', () => {
         title: 'Blog Post',
         items: [],
         tags: [],
-        type: ShopifyMenuItemType.Article,
+        type: 'ARTICLE',
         resource: <any>{
           __typename: 'Article',
           id: 'article-id',

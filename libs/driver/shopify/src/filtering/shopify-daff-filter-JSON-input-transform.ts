@@ -1,4 +1,4 @@
-import { ShopifyFilter } from '@daffodil/driver/shopify/types';
+import { ShopifyFilter } from '@daffodil/platform-types-shopify';
 
 /**
  * Transforms a shopifyFilterJSONInput string `ShopifyFilter` into a JSON object that can later be parsed for useful filtering information.

@@ -1,0 +1,15 @@
+{
+  "name": "@daffodil/platform-types-shopify",
+  "version": "0.0.0-PLACEHOLDER",
+  "description": "TypeScript types of the GraphQL schema of Shopify's Storefront API. Part of the Daffodil ecommerce framework.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/graycoreio/daffodil"
+  },
+  "author": "Graycore LLC",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/graycoreio/daffodil/issues"
+  },
+  "homepage": "https://github.com/graycoreio/daffodil"
+}

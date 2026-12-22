@@ -1,13 +1,25 @@
 import { DaffGetCategoryResponse } from '@daffodil/category';
 import { DaffSortDirectionEnum } from '@daffodil/core';
-import {
-  ShopifyCategory,
-  ShopifyProductCollectionSortKeys,
-} from '@daffodil/driver/shopify/types';
+import { ShopifyCategory } from '@daffodil/driver/shopify';
+import { ShopifyProductCollectionSortKeys } from '@daffodil/platform-types-shopify';
 import { daffShopifyProductTransformer } from '@daffodil/product/driver/shopify';
 
 import { daffShopifyProductFiltersTransformer } from './shopify-daff-product-filters-transform';
 import { ShopifyCollectionProductVariables } from '../queries/public_api';
+
+/**
+ * The sort keys of the products of a collection, by their label.
+ */
+const SORT_OPTIONS: Record<string, ShopifyProductCollectionSortKeys> = {
+  BestSelling: 'BEST_SELLING',
+  CollectionDefault: 'COLLECTION_DEFAULT',
+  Created: 'CREATED',
+  Id: 'ID',
+  Manual: 'MANUAL',
+  Price: 'PRICE',
+  Relevance: 'RELEVANCE',
+  Title: 'TITLE',
+};
 
 /**
  * Transforms a `ShopifyCategory` into a {@link DaffGetCategoryResponse} object.
@@ -50,8 +62,8 @@ export const daffShopifyCategoryTransformer = (collection: ShopifyCategory, vari
     pageSize: variables.first,
     count: undefined,
     sortOptions: {
-      default: ShopifyProductCollectionSortKeys.CollectionDefault,
-      options: Object.entries(ShopifyProductCollectionSortKeys).map(([label, value]) => ({ label, value })),
+      default: 'COLLECTION_DEFAULT',
+      options: Object.entries(SORT_OPTIONS).map(([label, value]) => ({ label, value })),
     },
     appliedSortOption: {
       label: variables.sortKey,

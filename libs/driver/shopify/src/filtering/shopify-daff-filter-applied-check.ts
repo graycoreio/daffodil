@@ -1,7 +1,7 @@
 import {
   ShopifyFilter,
   ShopifyProductFilter,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/platform-types-shopify';
 
 /**
  * Returns whether a ShopifyFilter['values'][number]['input'] `ShopifyFilter` JSON string is applied in a given Shopify Collection query request.

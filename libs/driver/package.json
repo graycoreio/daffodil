@@ -16,11 +16,18 @@
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER"
   },
   "peerDependencies": {
+    "@daffodil/platform-types-shopify": "0.0.0-PLACEHOLDER",
     "@angular/common": "0.0.0-PLACEHOLDER",
     "@angular/core": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@daffodil/platform-types-shopify": {
+      "optional": true
+    }
+  },
   "devDependencies": {
+    "@daffodil/platform-types-shopify": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER"
   },
   "exports": {

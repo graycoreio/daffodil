@@ -1,5 +1,7 @@
-import { SHOPIFY_ROUTE_PREFIXES } from '@daffodil/driver/shopify';
-import { ShopifyProductNode } from '@daffodil/driver/shopify/types';
+import {
+  SHOPIFY_ROUTE_PREFIXES ,
+  ShopifyProductNode,
+} from '@daffodil/driver/shopify';
 import {
   DaffProduct,
   DaffProductTypeEnum,

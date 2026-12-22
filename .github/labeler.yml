@@ -144,6 +144,10 @@
   - changed-files:
       - any-glob-to-any-file: libs/platform-types-magento/**
 
+'package: platform-types-shopify':
+  - changed-files:
+      - any-glob-to-any-file: libs/platform-types-shopify/**
+
 'package: product':
   - changed-files:
       - any-glob-to-any-file: libs/product/**

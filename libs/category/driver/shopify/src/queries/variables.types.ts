@@ -1,7 +1,7 @@
 import {
   ShopifyProductCollectionSortKeys,
   ShopifyProductFilter,
-} from '@daffodil/driver/shopify/types';
+} from '@daffodil/platform-types-shopify';
 
 export interface ShopifyCollectionProductVariables {
   reverse: boolean;

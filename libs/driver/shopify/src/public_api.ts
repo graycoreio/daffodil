@@ -1,3 +1,4 @@
+export * from './models/public_api';
 export * from './graphql/public_api';
 export * from './transforms/public_api';
 export * from './filtering/public_api';
