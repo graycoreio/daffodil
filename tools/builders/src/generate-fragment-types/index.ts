@@ -1,9 +1,9 @@
 import {
-  BuilderContext,
-  BuilderOutput,
+  type BuilderContext,
+  type BuilderOutput,
   createBuilder,
 } from '@angular-devkit/architect';
-import { JsonObject } from '@angular-devkit/core';
+import type { JsonObject } from '@angular-devkit/core';
 import { generate } from '@graphql-codegen/cli';
 import { join } from 'node:path';
 

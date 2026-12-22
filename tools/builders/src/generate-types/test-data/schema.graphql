@@ -1,0 +1,13 @@
+type Query {
+  money: Money
+}
+
+type Money {
+  value: Float
+  currency: CurrencyEnum
+}
+
+enum CurrencyEnum {
+  USD
+  EUR
+}
