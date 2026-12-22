@@ -37,6 +37,10 @@
 				border: thin solid daff-color($neutral, 20);
 			}
 
+			.daff-article-image {
+				border: thin solid $table-border-light;
+			}
+
 			pre {
 				background: rgba(daff-color($neutral, 20), 0.3);
 				border: thin solid daff-color($neutral, 20);
@@ -154,6 +158,10 @@
 
 			.daff-article-mermaid {
 				border: thin solid rgba(daff-color($neutral, 20), 0.15);
+			}
+
+			.daff-article-image {
+				border: thin solid $table-border-dark;
 			}
 
 			pre {
