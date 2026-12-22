@@ -1,0 +1,10 @@
+name: Generate Magento Types
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "This workflow is a stub."
