@@ -8,7 +8,10 @@ export * from './plugins/public_api';
 export * from './render/public_api';
 export * from './watch/public_api';
 export { DAFF_DOCS_MANIFEST_FILE } from './fs/write';
-export { daffDocsApiBuilder } from './shared/api/builder';
+export {
+  daffDocsApiBuilder,
+  type DaffDocsApiOptions,
+} from './shared/api/builder';
 export * from './shared/api/roles/public_api';
 export {
   daffDocsPackageFolders,

@@ -31,6 +31,10 @@ export interface ApiPipelineConfig {
    */
   include: Array<string>;
   /**
+   * The globs of the entry points that are left out, relative to `basePath`.
+   */
+  exclude?: Array<string>;
+  /**
    * The URL path of the API docs, such as `/docs/api`. The output files have the same path in the output folder.
    */
   apiPath: string;

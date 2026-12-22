@@ -43,8 +43,9 @@ Other symbols have the [roles of TypeScript](/libs/docs-compiler/guides/builders
 
 ## Options
 
-| Option                                                       | Type                   | Default  | Description                                                                     |
-| ------------------------------------------------------------ | ---------------------- | -------- | ------------------------------------------------------------------------------- |
-| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]` | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder. |
+| Option                                                       | Type                   | Default  | Description                                                                                                                                                            |
+| ------------------------------------------------------------ | ---------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`source`](/libs/docs-compiler/guides/docs-config.md#source) | `string` or `string[]` | Required | Globs of the package folders, such as `libs/*`. They must all be in one folder.                                                                                        |
+| `exclude`                                                    | `string[]`             | None     | Globs of the folders of entry points that get no API docs, relative to `root`, such as `libs/driver/shopify/types`. They must be in the folder of the package folders. |
 
 The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-config.md#path) and [`title`](/libs/docs-compiler/guides/docs-config.md#title).

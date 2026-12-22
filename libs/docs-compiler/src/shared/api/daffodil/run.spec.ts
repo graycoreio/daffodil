@@ -16,6 +16,7 @@ import type {
 } from './config';
 import {
   type ApiDocsResult,
+  listEntryPoints,
   runApiPipelines,
 } from './run';
 import { ANGULAR_COMPONENTS_ENTRY_POINTS } from '../../../builders/angular-components/builder';
@@ -246,5 +247,48 @@ describe('runApiPipelines', () => {
     expect(Array.from(added.links.canonical)).toEqual([['DaffButton', '/docs/design/components/button?tab=api-tab#daffbutton']]);
     expect(output(added)).toEqual(output(addedClean));
     expect(output(removed)).toEqual(output(first));
+  });
+});
+
+describe('listEntryPoints', () => {
+  let root: string;
+
+  beforeEach(() => {
+    root = fs.mkdtempSync(path.join(os.tmpdir(), 'daff-docs-entry-points-'));
+    fs.mkdirSync(path.join(root, 'driver/shopify/src'), { recursive: true });
+    fs.mkdirSync(path.join(root, 'driver/shopify/types/src'), { recursive: true });
+    fs.writeFileSync(path.join(root, 'driver/shopify/src/index.ts'), '');
+    fs.writeFileSync(path.join(root, 'driver/shopify/types/src/index.ts'), '');
+  });
+
+  afterEach(() => {
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+
+  const config = (exclude?: Array<string>): ApiPipelineConfig => ({
+    name: 'packages',
+    basePath: root,
+    libsPath: root,
+    scope: '@daffodil',
+    include: ['driver/**/src/index.ts'],
+    exclude,
+    apiPath: '/docs/api',
+    removeDuplicates: false,
+    packageName: (id) => `@daffodil/${id}`,
+    breadcrumbs: () => [],
+    pages: true,
+  });
+
+  it('lists every entry point that include matches', () => {
+    expect(listEntryPoints(config())).toEqual([
+      'driver/shopify/src/index.ts',
+      'driver/shopify/types/src/index.ts',
+    ]);
+  });
+
+  it('leaves out the entry points that exclude matches', () => {
+    expect(listEntryPoints(config(['**/types/src/index.ts']))).toEqual([
+      'driver/shopify/src/index.ts',
+    ]);
   });
 });
