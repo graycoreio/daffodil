@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.json",
+  "references": [
+    {
+      "path": "./tsconfig.lib.json"
+    }
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@daffodil/*": [
+        "../../dist/*"
+      ],
+      "@daffodil/platform-types-magento": [
+        "./src"
+      ]
+    }
+  }
+}

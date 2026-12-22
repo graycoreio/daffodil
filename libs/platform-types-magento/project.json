@@ -1,0 +1,49 @@
+{
+  "name": "@daffodil/platform-types-magento",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/platform-types-magento",
+  "projectType": "library",
+  "prefix": "@daffodil",
+  "targets": {
+    "build": {
+      "executor": "@angular/build:ng-packagr",
+      "options": {
+        "tsConfig": "libs/platform-types-magento/tsconfig.lib.json",
+        "project": "libs/platform-types-magento/ng-package.json"
+      },
+      "configurations": {
+        "production": {
+          "project": "libs/platform-types-magento/ng-package.prod.json",
+          "tsConfig": "libs/platform-types-magento/tsconfig.lib.prod.json"
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": [
+        "{workspaceRoot}/dist/platform-types-magento"
+      ]
+    },
+    "lint": {
+      "executor": "@angular-eslint/builder:lint",
+      "options": {
+        "lintFilePatterns": [
+          "libs/platform-types-magento/package.json",
+          "libs/platform-types-magento/**/*.ts"
+        ],
+        "eslintConfig": "libs/platform-types-magento/eslint.config.mts"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nx run @daffodil/platform-types-magento:lint --fix"
+      }
+    },
+    "publish": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "cd ../../dist/platform-types-magento && npm publish --access=public",
+        "cwd": "libs/platform-types-magento"
+      }
+    }
+  }
+}

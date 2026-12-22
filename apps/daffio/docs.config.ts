@@ -97,8 +97,8 @@ const config = defineDocsConfig({
       sources: [
         // the API docs only cover libs, a package in tools/* would get API pages
         daffDocsDaffodilApi({
-          source: ['libs/*', '!libs/design', '!libs/storefront'],
           // the types of the platforms' APIs get no pages
+          source: ['libs/*', '!libs/design', '!libs/storefront', '!libs/platform-types-*'],
           exclude: ['libs/driver/*/types'],
         }),
       ],

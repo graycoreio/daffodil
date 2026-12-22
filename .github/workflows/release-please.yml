@@ -52,6 +52,7 @@ jobs:
           mode: annotate
           ignore: |
             libs/driver/shopify/types/src/codegen/generated-shopify-types.ts
+            libs/platform-types-*/**
 
       - name: Commit and push
         if: steps.release-please.outputs.prs_created == 'true'
