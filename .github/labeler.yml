@@ -140,6 +140,10 @@
   - changed-files:
       - any-glob-to-any-file: libs/paypal/**
 
+'package: platform-types-magento':
+  - changed-files:
+      - any-glob-to-any-file: libs/platform-types-magento/**
+
 'package: product':
   - changed-files:
       - any-glob-to-any-file: libs/product/**
