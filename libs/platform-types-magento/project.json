@@ -44,6 +44,12 @@
         "command": "cd ../../dist/platform-types-magento && npm publish --access=public",
         "cwd": "libs/platform-types-magento"
       }
+    },
+    "generateTypes": {
+      "executor": "@daffodil/builders:generateTypes",
+      "options": {
+        "typesPrefix": "Magento"
+      }
     }
   }
 }
