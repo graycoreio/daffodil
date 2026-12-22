@@ -1,6 +1,5 @@
 import { DaffSortDirectionEnum } from '@daffodil/core';
-
-import { MagentoSortEnum } from '../../models/public_api';
+import { MagentoSortEnum } from '@daffodil/driver/magento/2.4.7/types';
 
 const map = <const>{
   [DaffSortDirectionEnum.Ascending]: MagentoSortEnum.ASC,

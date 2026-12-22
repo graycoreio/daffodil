@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   MagentoDiscount,
   MagentoMoney,
-} from '@daffodil/driver/magento/2.4.7';
+} from '@daffodil/driver/magento/2.4.7/types';
 
 import { MagentoMoneyFactory } from './money.factory';
 

@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento/2.4.7';
+import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento/2.4.7/types';
 
 import { MagentoSearchResultPageInfoFactory } from './page-info.factory';
 

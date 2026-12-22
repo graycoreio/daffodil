@@ -15,10 +15,8 @@ import {
 
 import { DaffAuthStorageService } from '@daffodil/auth';
 import { DaffCollectionRequest } from '@daffodil/core';
-import {
-  MagentoSortEnum,
-  magentoSortDirectionRequestTransform,
-} from '@daffodil/driver/magento/2.4.7';
+import { magentoSortDirectionRequestTransform } from '@daffodil/driver/magento/2.4.7';
+import { MagentoSortEnum } from '@daffodil/driver/magento/2.4.7/types';
 import {
   DaffOrder,
   DaffOrderCollection,

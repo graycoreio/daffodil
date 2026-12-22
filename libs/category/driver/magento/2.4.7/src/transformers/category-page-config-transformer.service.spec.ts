@@ -13,7 +13,7 @@ import {
   DaffCategoryPageMetadataFactory,
 } from '@daffodil/category/testing';
 import { DaffFilterType } from '@daffodil/core';
-import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento/2.4.7';
+import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento/2.4.7/types';
 import {
   MagentoAggregation,
   MagentoProduct,

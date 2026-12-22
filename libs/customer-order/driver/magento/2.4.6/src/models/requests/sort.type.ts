@@ -1,4 +1,4 @@
-import { MagentoSortEnum } from '@daffodil/driver/magento/2.4.7';
+import { MagentoSortEnum } from '@daffodil/driver/magento/2.4.7/types';
 
 import { MagentoCustomerOrderSortableField } from './sortable-field.enum';
 

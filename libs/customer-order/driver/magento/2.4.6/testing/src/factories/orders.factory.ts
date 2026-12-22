@@ -6,8 +6,8 @@ import {
   MagentoCustomerOrders,
   MagentoCustomerOrder,
 } from '@daffodil/customer-order/driver/magento/2.4.6';
-import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento/2.4.7';
 import { MagentoSearchResultPageInfoFactory } from '@daffodil/driver/magento/2.4.7/testing';
+import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento/2.4.7/types';
 
 import { MagentoCustomerOrderFactory } from './order.factory';
 

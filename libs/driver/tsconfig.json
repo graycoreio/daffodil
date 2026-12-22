@@ -28,6 +28,9 @@
       "@daffodil/driver/magento/2.4.7/testing": [
         "./magento/2.4.7/testing/src"
       ],
+      "@daffodil/driver/magento/2.4.7/types": [
+        "./magento/2.4.7/types/src"
+      ],
       "@daffodil/driver/in-memory": [
         "./in-memory/src"
       ],

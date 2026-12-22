@@ -1,6 +1,5 @@
 import { DaffCollectionMetadata } from '@daffodil/core';
-
-import { MagentoSearchResultPageInfo } from '../../models/public_api';
+import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento/2.4.7/types';
 
 export function magentoPageInfoTransform(pageInfo: MagentoSearchResultPageInfo): Pick<DaffCollectionMetadata, 'pageSize' | 'currentPage' | 'totalPages'> {
   return {

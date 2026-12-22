@@ -1,7 +1,7 @@
 import {
   MagentoMoney,
   MagentoDiscount,
-} from '@daffodil/driver/magento/2.4.7';
+} from '@daffodil/driver/magento/2.4.7/types';
 import { MagentoProductStockStatusEnum } from '@daffodil/product/driver/magento/2.4.7';
 
 export enum MagentoCartItemTypeEnum {
