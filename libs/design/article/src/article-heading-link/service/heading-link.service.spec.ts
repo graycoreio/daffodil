@@ -3,7 +3,10 @@ import {
   inject,
   ViewContainerRef,
 } from '@angular/core';
-import { TestBed } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  TestBed,
+} from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
 import { DaffArticleHeadingLinkService } from './heading-link.service';
@@ -17,12 +20,16 @@ class WrapperComponent {
 
 describe('DaffArticleHeadingLinkService', () => {
   let service: DaffArticleHeadingLinkService;
-  let mockViewContainerRef: jasmine.SpyObj<ViewContainerRef>;
+  let fixture: ComponentFixture<WrapperComponent>;
+  let viewContainerRef: ViewContainerRef;
   let hostElement: HTMLElement;
 
-  beforeEach(() => {
-    mockViewContainerRef = jasmine.createSpyObj('ViewContainerRef', ['createComponent']);
+  const addLinks = () => {
+    service.addLinksToHeadings(hostElement, viewContainerRef);
+    TestBed.tick();
+  };
 
+  beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [
         DaffArticleHeadingLinkService,
@@ -31,6 +38,8 @@ describe('DaffArticleHeadingLinkService', () => {
     });
 
     service = TestBed.inject(DaffArticleHeadingLinkService);
+    fixture = TestBed.createComponent(WrapperComponent);
+    viewContainerRef = fixture.componentInstance.viewContainerRef;
 
     hostElement = document.createElement('div');
     hostElement.innerHTML = `
@@ -40,112 +49,70 @@ describe('DaffArticleHeadingLinkService', () => {
     `;
   });
 
+  afterEach(() => {
+    service.cleanup();
+  });
+
   it('should create', () => {
     expect(service).toBeTruthy();
   });
 
   describe('addLinksToHeadings', () => {
-    it('should find all h2, h3, and h4 elements', () => {
-      const createComponentSpy = mockViewContainerRef.createComponent.and.returnValue(<any>{
-        setInput: jasmine.createSpy('setInput'),
-        location: {
-          nativeElement: document.createElement('daff-article-heading-link'),
-        },
+    it('should add a link and a copy button to all h2, h3, and h4 elements', () => {
+      addLinks();
+
+      hostElement.querySelectorAll('h2, h3, h4').forEach((heading) => {
+        expect(heading.querySelector(':scope > a.daff-article-heading-link__anchor')).not.toBeNull();
+        expect(heading.querySelector(':scope > button.daff-article-heading-link__button')).not.toBeNull();
       });
-
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
-
-      expect(createComponentSpy).toHaveBeenCalledTimes(3);
     });
 
-    it('should generate fragment from heading text and set inputs', () => {
-      const setInputSpy = jasmine.createSpy('setInput');
-      mockViewContainerRef.createComponent.and.returnValue(<any>{
-        setInput: setInputSpy,
-        location: {
-          nativeElement: document.createElement('daff-article-heading-link'),
-        },
-      });
-
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
-
-      expect(setInputSpy).toHaveBeenCalledWith('fragment', 'first-heading');
-      expect(setInputSpy).toHaveBeenCalledWith('label', 'First Heading');
-    });
-
-    it('should set id on heading if it does not have one', () => {
-      mockViewContainerRef.createComponent.and.returnValue(<any>{
-        setInput: jasmine.createSpy('setInput'),
-        location: {
-          nativeElement: document.createElement('daff-article-heading-link'),
-        },
-      });
-
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
+    it('should generate a fragment from the heading text and link to it', () => {
+      addLinks();
 
       const h2 = hostElement.querySelector('h2');
       expect(h2.id).toBe('first-heading');
+      expect(h2.querySelector('a').getAttribute('href')).toMatch(/#first-heading$/);
+      expect(h2.querySelector('a').textContent.trim()).toEqual('First Heading');
     });
 
     it('should use existing id if heading already has one', () => {
       hostElement.innerHTML = '<h2 id="custom-id">Heading</h2>';
-      const setInputSpy = jasmine.createSpy('setInput');
-      mockViewContainerRef.createComponent.and.returnValue(<any>{
-        setInput: setInputSpy,
-        location: {
-          nativeElement: document.createElement('daff-article-heading-link'),
-        },
-      });
 
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
+      addLinks();
 
-      expect(setInputSpy).toHaveBeenCalledWith('fragment', 'custom-id');
+      const h2 = hostElement.querySelector('h2');
+      expect(h2.id).toBe('custom-id');
+      expect(h2.querySelector('a').getAttribute('href')).toMatch(/#custom-id$/);
     });
 
-    it('should wrap heading content with link component', () => {
-      mockViewContainerRef.createComponent.and.callFake(() => {
-        const linkElement = document.createElement('daff-article-heading-link');
-        const setInputSpy = jasmine.createSpy('setInput');
-        return <any>{
-          setInput: setInputSpy,
-          location: {
-            nativeElement: linkElement,
-          },
-        };
-      });
+    it('should keep the heading\'s classes and not mark it as an app root', () => {
+      hostElement.innerHTML = '<h2 class="custom">Heading</h2>';
 
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
+      addLinks();
 
-      const headings = hostElement.querySelectorAll('h2, h3, h4');
-      expect(headings.length).toBe(3);
-
-      headings.forEach((heading, index) => {
-        expect(heading.children.length).toBe(1);
-        expect(heading.firstElementChild.tagName.toLowerCase()).toBe('daff-article-heading-link');
-      });
+      const h2 = hostElement.querySelector('h2');
+      expect(h2.classList).toContain('custom');
+      expect(h2.hasAttribute('ng-version')).toBeFalse();
     });
 
     it('should keep the elements inside the heading', () => {
-      const fixture = TestBed.createComponent(WrapperComponent);
       hostElement.innerHTML = '<h2><svg></svg>Use <code>daff-article</code></h2>';
       const icon = hostElement.querySelector('svg');
 
-      service.addLinksToHeadings(hostElement, fixture.componentInstance.viewContainerRef);
-      fixture.detectChanges();
+      addLinks();
 
-      const anchor = hostElement.querySelector('h2 daff-article-heading-link a');
+      const anchor = hostElement.querySelector('h2 > a');
       expect(anchor.contains(icon)).toBeTrue();
       expect(anchor.querySelector('code').textContent).toEqual('daff-article');
       expect(anchor.textContent.trim()).toEqual('Use daff-article');
     });
 
     it('should keep an anchor inside the heading and only add the copy button', () => {
-      const fixture = TestBed.createComponent(WrapperComponent);
       hostElement.innerHTML = '<h2><a href="/other">Other page</a></h2>';
       const anchor = hostElement.querySelector('a');
 
-      service.addLinksToHeadings(hostElement, fixture.componentInstance.viewContainerRef);
-      fixture.detectChanges();
+      addLinks();
 
       const anchors = hostElement.querySelectorAll('h2 a');
       expect(anchors.length).toBe(1);
@@ -154,21 +121,44 @@ describe('DaffArticleHeadingLinkService', () => {
       expect(hostElement.querySelector('h2 button')).not.toBeNull();
     });
 
+    it('should keep article link styles off an anchor inside the heading', () => {
+      hostElement.innerHTML = '<h2><a href="/other">Other page</a></h2>';
+
+      addLinks();
+
+      expect(hostElement.querySelector('h2 a').classList).toContain('daff-ae');
+    });
+
     it('should skip headings that already have a heading link component', () => {
-      const existingLink = document.createElement('daff-article-heading-link');
+      addLinks();
+      addLinks();
+
+      expect(hostElement.querySelectorAll('h2 a').length).toBe(1);
+      expect(hostElement.querySelectorAll('h2 button').length).toBe(1);
+    });
+
+    it('should skip headings that another service already added a heading link to', () => {
+      // Nested articles each have their own service
+      const otherService = TestBed.runInInjectionContext(() => new DaffArticleHeadingLinkService());
+
+      addLinks();
+      otherService.addLinksToHeadings(hostElement, viewContainerRef);
+      TestBed.tick();
+
       const h2 = hostElement.querySelector('h2');
-      h2.appendChild(existingLink);
+      expect(h2.querySelectorAll('a').length).toBe(1);
+      expect(h2.querySelectorAll('button').length).toBe(1);
+      expect(h2.querySelector('a').textContent.trim()).toEqual('First Heading');
+      otherService.cleanup();
+    });
 
-      mockViewContainerRef.createComponent.and.returnValue(<any>{
-        setInput: jasmine.createSpy('setInput'),
-        location: {
-          nativeElement: document.createElement('daff-article-heading-link'),
-        },
-      });
+    it('should skip headings with a nolink attribute', () => {
+      hostElement.innerHTML = '<h2 nolink>Heading</h2>';
 
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
+      addLinks();
 
-      expect(mockViewContainerRef.createComponent).toHaveBeenCalledTimes(2);
+      expect(hostElement.querySelector('h2 a')).toBeNull();
+      expect(hostElement.querySelector('h2 button')).toBeNull();
     });
 
     it('should skip headings inside article-encapsulated elements', () => {
@@ -183,34 +173,23 @@ describe('DaffArticleHeadingLinkService', () => {
         <h2>Should also get link</h2>
       `;
 
-      mockViewContainerRef.createComponent.and.returnValue(<any>{
-        setInput: jasmine.createSpy('setInput'),
-        location: {
-          nativeElement: document.createElement('daff-article-heading-link'),
-        },
-      });
+      addLinks();
 
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
-      expect(mockViewContainerRef.createComponent).toHaveBeenCalledTimes(2);
+      expect(hostElement.querySelectorAll('h2 button').length).toBe(2);
+      expect(hostElement.querySelector('h3 button')).toBeNull();
+      expect(hostElement.querySelector('h4 button')).toBeNull();
     });
   });
 
   describe('cleanup', () => {
     it('should destroy all link references and clear the links array', () => {
-      const mockLinkRef = {
-        setInput: jasmine.createSpy('setInput'),
-        location: {
-          nativeElement: document.createElement('daff-article-heading-link'),
-        },
-        destroy: jasmine.createSpy('destroy'),
-      };
+      addLinks();
+      const destroySpies = service['links'].map(({ linkRef }) => spyOn(linkRef, 'destroy').and.callThrough());
 
-      mockViewContainerRef.createComponent.and.returnValue(<any>mockLinkRef);
-
-      service.addLinksToHeadings(hostElement, mockViewContainerRef);
       service.cleanup();
 
-      expect(mockLinkRef.destroy).toHaveBeenCalledTimes(3);
+      expect(destroySpies.length).toBe(3);
+      destroySpies.forEach((spy) => expect(spy).toHaveBeenCalledTimes(1));
       expect(service['links'].length).toBe(0);
     });
   });

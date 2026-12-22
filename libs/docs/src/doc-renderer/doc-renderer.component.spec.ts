@@ -44,13 +44,12 @@ describe('@daffodil/docs | DaffDocsDocRendererComponent', () => {
   });
 
   describe('when contents is set', () => {
-    it('should render the HTML content inside the article', () => {
+    it('should render the HTML content', () => {
       const testContent = '<p>Test content</p>';
       fixture.componentRef.setInput('contents', testContent);
       fixture.detectChanges();
 
-      const article = fixture.debugElement.query(By.css('daff-article'));
-      expect(article.nativeElement.innerHTML).toContain('Test content');
+      expect(fixture.nativeElement.innerHTML).toContain('Test content');
     });
   });
 
