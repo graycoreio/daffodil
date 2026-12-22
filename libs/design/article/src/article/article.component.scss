@@ -61,7 +61,7 @@
 	@include stopsArticleCascade(h2) {
 		font-size: 1.5rem;
 		line-height: 2rem;
-		margin-top: 3.5rem;
+		margin-top: 2.5rem;
 
 		@include layout.breakpoint(tablet) {
 			font-size: 1.75rem;
@@ -106,7 +106,7 @@
 	}
 
 	@include stopsArticleCascade(ul, ol) {
-		margin: 0 0 1rem;
+		margin: 1rem 0;
 		padding-left: 1.5rem;
 	}
 
@@ -130,8 +130,9 @@
 
 	@include stopsArticleCascade(ol) {
 		> li {
-			&::marker {
-				font-weight: 600;
+			> ul {
+				list-style-type: disc;
+				padding-left: 1rem;
 			}
 		}
 	}
@@ -144,10 +145,6 @@
 		border-radius: 0.5rem;
 		margin: 1.5rem 0;
 		position: relative;
-
-		&:last-child {
-			margin-bottom: 0;
-		}
 
 		code {
 			display: block;
@@ -176,7 +173,7 @@
 	}
 
 	blockquote {
-		border-radius: 0.5rem;
+		border-radius: 0.25rem;
 		margin: 1.5rem 0;
 		padding: 1rem;
 
@@ -249,7 +246,7 @@
 	}
 
 	.daff-article-alert {
-		border-radius: 0.5rem;
+		border-radius: 0.25rem;
 		margin: 1.5rem 0;
 		padding: 1rem;
 
