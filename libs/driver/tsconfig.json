@@ -36,6 +36,9 @@
       ],
       "@daffodil/driver/shopify/testing": [
         "./shopify/testing/src"
+      ],
+      "@daffodil/driver/shopify/types": [
+        "./shopify/types/src"
       ]
     },
     "resolveJsonModule": true
