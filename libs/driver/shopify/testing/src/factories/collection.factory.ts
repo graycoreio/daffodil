@@ -3,11 +3,11 @@ import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
 import {
-  ShopifyCategory,
   shopifyHandleTransformer,
   shopifyIdTransformer,
   shopifyImageTransformer,
 } from '@daffodil/driver/shopify';
+import { ShopifyCategory } from '@daffodil/driver/shopify/types';
 
 import { ShopifyImageNodeFactory } from './image-node.factory';
 import { ShopifyProductNodeFactory } from './product-node.factory';

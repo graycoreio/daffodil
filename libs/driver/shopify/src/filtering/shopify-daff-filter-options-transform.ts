@@ -1,13 +1,13 @@
 import { DaffFilterEqualOption } from '@daffodil/core';
-
-import { daffShopifyIsFilterApplied } from './shopify-daff-filter-applied-check';
 import {
   ShopifyFilter,
   ShopifyProductFilter,
-} from '../codegen/generated-shopify-types';
+} from '@daffodil/driver/shopify/types';
+
+import { daffShopifyIsFilterApplied } from './shopify-daff-filter-applied-check';
 
 /**
- * Transforms a ShopifyFilter['values'] {@link ShopifyFilter} object into daffodil-readable filter options
+ * Transforms a ShopifyFilter['values'] `ShopifyFilter` object into daffodil-readable filter options
  */
 export const daffShopifyFilterOptionsTransformer = (shopifyFilterValues: ShopifyFilter['values'], appliedFilters: ShopifyProductFilter[]): Record<DaffFilterEqualOption['value'], DaffFilterEqualOption> => {
   const filterOptions: Record<DaffFilterEqualOption['value'], DaffFilterEqualOption> = {};

@@ -1,10 +1,10 @@
 import {
   ShopifyFilter,
   ShopifyProductFilter,
-} from '../codegen/generated-shopify-types';
+} from '@daffodil/driver/shopify/types';
 
 /**
- * Returns whether a ShopifyFilter['values'][number]['input'] {@link ShopifyFilter} JSON string is applied in a given Shopify Collection query request.
+ * Returns whether a ShopifyFilter['values'][number]['input'] `ShopifyFilter` JSON string is applied in a given Shopify Collection query request.
  */
 export const daffShopifyIsFilterApplied = (shopifyFilterJSONInput: ShopifyFilter['values'][number]['input'], shopifyProductFilters: ShopifyProductFilter[]): boolean => {
   const visited: Record<string, boolean> = {};

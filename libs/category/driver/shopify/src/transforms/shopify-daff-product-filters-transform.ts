@@ -7,12 +7,14 @@ import {
 import {
   daffShopifyFilterJSONInputResultTransformer,
   daffShopifyFilterOptionsTransformer,
+} from '@daffodil/driver/shopify';
+import {
   ShopifyFilter,
   ShopifyProductFilter,
-} from '@daffodil/driver/shopify';
+} from '@daffodil/driver/shopify/types';
 
 /**
- * Transforms an array of Shopify {@link ShopifyProductFilter} objects into a {@link DaffFilters} object.
+ * Transforms an array of Shopify `ShopifyProductFilter` objects into a {@link DaffFilters} object.
  */
 export const daffShopifyProductFiltersTransformer = (shopifyQueryFilters: ShopifyProductFilter[], shopifyResultFilters: ShopifyFilter[]): DaffFilters => {
   const daffFilters: DaffFilters = {};

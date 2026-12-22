@@ -1,4 +1,4 @@
-import { ShopifyMenuItemType } from '../codegen/generated-shopify-types';
+import { ShopifyMenuItemType } from '@daffodil/driver/shopify/types';
 
 /**
  * Generates a route path based on the Shopify resource type and handle.

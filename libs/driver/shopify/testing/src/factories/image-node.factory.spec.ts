@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyImageNode } from '@daffodil/driver/shopify';
+import { ShopifyImageNode } from '@daffodil/driver/shopify/types';
 
 import { ShopifyImageNodeFactory } from './image-node.factory';
 

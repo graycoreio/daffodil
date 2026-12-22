@@ -1,8 +1,8 @@
+import { getShopifyRoutePath } from '@daffodil/driver/shopify';
 import {
-  getShopifyRoutePath,
   ShopifyMenu,
   ShopifyMenuItem,
-} from '@daffodil/driver/shopify';
+} from '@daffodil/driver/shopify/types';
 import { DaffNavigationTree } from '@daffodil/navigation';
 
 /**

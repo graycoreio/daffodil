@@ -2,13 +2,13 @@ import { TestBed } from '@angular/core/testing';
 
 import { DaffSortDirectionEnum } from '@daffodil/core';
 import {
-  ShopifyCategory,
-  ShopifyProductCollectionSortKeys,
-} from '@daffodil/driver/shopify';
-import {
   DaffCategoryDriverShopifyCategoryFactory,
   ShopifyProductNodeFactory,
 } from '@daffodil/driver/shopify/testing';
+import {
+  ShopifyCategory,
+  ShopifyProductCollectionSortKeys,
+} from '@daffodil/driver/shopify/types';
 
 import { daffShopifyCategoryTransformer } from './shopify-daff-category-transform';
 import { ShopifyCollectionProductVariables } from '../queries/public_api';

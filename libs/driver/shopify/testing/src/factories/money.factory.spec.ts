@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyMoneyV2 } from '@daffodil/driver/shopify';
+import { ShopifyMoneyV2 } from '@daffodil/driver/shopify/types';
 
 import { ShopifyMoneyFactory } from './money.factory';
 

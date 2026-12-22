@@ -19,4 +19,4 @@ jobs:
         with:
           mode: check
           ignore: |
-            libs/driver/shopify/src/codegen/generated-shopify-types.ts
+            libs/driver/shopify/types/src/codegen/generated-shopify-types.ts

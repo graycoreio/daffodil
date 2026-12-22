@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyCategory } from '@daffodil/driver/shopify';
+import { ShopifyCategory } from '@daffodil/driver/shopify/types';
 
 import { DaffCategoryDriverShopifyCategoryFactory } from './collection.factory';
 

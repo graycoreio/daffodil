@@ -66,7 +66,7 @@ const config = defineDocsConfig({
    * The Shopify types are generated from Shopify's schema, whose descriptions link to shopify.dev from its root.
    */
   linkBases: [
-    { files: 'libs/driver/shopify/src/codegen/generated-shopify-types.ts', url: 'https://shopify.dev' },
+    { files: 'libs/driver/shopify/types/src/codegen/generated-shopify-types.ts', url: 'https://shopify.dev' },
   ],
   /**
    * The images of the guides are next to the guides. The build of the app copies them to its assets.

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { ShopifyProductPriceRange } from '@daffodil/driver/shopify';
+import { ShopifyProductPriceRange } from '@daffodil/driver/shopify/types';
 
 import { ShopifyMoneyFactory } from './money.factory';
 

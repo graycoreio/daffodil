@@ -5,7 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import {
   ShopifyMoneyV2,
   ShopifyCurrencyCode,
-} from '@daffodil/driver/shopify';
+} from '@daffodil/driver/shopify/types';
 
 class MockShopifyMoney implements ShopifyMoneyV2 {
   amount = parseFloat(faker.commerce.price());

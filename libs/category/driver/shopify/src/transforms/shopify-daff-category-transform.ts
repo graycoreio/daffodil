@@ -3,14 +3,14 @@ import { DaffSortDirectionEnum } from '@daffodil/core';
 import {
   ShopifyCategory,
   ShopifyProductCollectionSortKeys,
-} from '@daffodil/driver/shopify';
+} from '@daffodil/driver/shopify/types';
 import { daffShopifyProductTransformer } from '@daffodil/product/driver/shopify';
 
 import { daffShopifyProductFiltersTransformer } from './shopify-daff-product-filters-transform';
 import { ShopifyCollectionProductVariables } from '../queries/public_api';
 
 /**
- * Transforms a {@link ShopifyCategory} into a {@link DaffGetCategoryResponse} object.
+ * Transforms a `ShopifyCategory` into a {@link DaffGetCategoryResponse} object.
  *
  * @param collection
  * @param variables - variables used in getCategory/getCategoryByUrl request query

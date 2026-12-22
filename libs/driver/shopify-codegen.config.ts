@@ -7,7 +7,7 @@ const config: CodegenConfig = {
   //   '../../../../../libs/*/driver/shopify/src/*/gql/**/*.ts',
   // ],
   generates: {
-    [join(__dirname, 'shopify', 'src', 'codegen', 'generated-shopify-types.ts')]: {
+    [join(__dirname, 'shopify', 'types', 'src', 'codegen', 'generated-shopify-types.ts')]: {
       plugins: [
         'typescript',
         // 'typescript-operations',

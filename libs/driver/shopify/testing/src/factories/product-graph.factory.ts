@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { ShopifyProductGraph } from '@daffodil/driver/shopify';
+import { ShopifyProductGraph } from '@daffodil/driver/shopify/types';
 
 import { ShopifyPageInfoFactory } from './page-info.factory';
 import { ShopifyProductNodeFactory } from './product-node.factory';

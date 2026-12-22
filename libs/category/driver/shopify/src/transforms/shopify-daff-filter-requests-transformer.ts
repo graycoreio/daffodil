@@ -2,10 +2,10 @@ import {
   DaffFilterRequest,
   DaffFilterType,
 } from '@daffodil/core';
-import { ShopifyProductFilter } from '@daffodil/driver/shopify';
+import { ShopifyProductFilter } from '@daffodil/driver/shopify/types';
 
 /**
- * Transforms a {@link DaffFilterRequest} array into a {@link ShopifyProductFilter} object.
+ * Transforms a {@link DaffFilterRequest} array into a `ShopifyProductFilter` object.
  *
  * @param daffFilters - array of daffodil filter requests
  * @returns A corresponding array of shopify-readable filters

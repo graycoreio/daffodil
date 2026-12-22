@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { ShopifyImageNode } from '@daffodil/driver/shopify';
+import { ShopifyImageNode } from '@daffodil/driver/shopify/types';
 
 class MockShopifyImageNode implements ShopifyImageNode {
   id = '';

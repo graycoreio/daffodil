@@ -21,15 +21,15 @@ import {
   DaffFilterEqual,
   DaffFilterType,
 } from '@daffodil/core';
-import {
-  ShopifyCategory,
-  ShopifyFilterType,
-  shopifyUrlTransformer,
-} from '@daffodil/driver/shopify';
+import { shopifyUrlTransformer } from '@daffodil/driver/shopify';
 import {
   DaffCategoryDriverShopifyCategoryFactory,
   ShopifyProductNodeFactory as ShopifyProductFactory,
 } from '@daffodil/driver/shopify/testing';
+import {
+  ShopifyCategory,
+  ShopifyFilterType,
+} from '@daffodil/driver/shopify/types';
 import { DaffProductFactory } from '@daffodil/product/testing';
 
 import { DaffShopifyCategoryService } from './category.service';

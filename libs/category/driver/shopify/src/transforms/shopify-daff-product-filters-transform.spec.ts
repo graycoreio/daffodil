@@ -7,7 +7,7 @@ import {
   ShopifyFilter,
   ShopifyFilterType,
   ShopifyProductFilter,
-} from '@daffodil/driver/shopify';
+} from '@daffodil/driver/shopify/types';
 
 import { daffShopifyProductFiltersTransformer } from './shopify-daff-product-filters-transform';
 

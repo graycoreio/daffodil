@@ -2,7 +2,7 @@ import {
   ShopifyMenu,
   ShopifyMenuItem,
   ShopifyMenuItemType,
-} from '@daffodil/driver/shopify';
+} from '@daffodil/driver/shopify/types';
 
 import {
   transformShopifyMenuToNavTree,

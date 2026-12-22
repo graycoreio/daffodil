@@ -1,4 +1,4 @@
-import { ShopifyCategory } from '@daffodil/driver/shopify';
+import { ShopifyCategory } from '@daffodil/driver/shopify/types';
 
 export interface ShopifyCategoryResponse {
   collection: ShopifyCategory;
