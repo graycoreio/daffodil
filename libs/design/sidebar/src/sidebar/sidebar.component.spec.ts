@@ -208,11 +208,11 @@ describe('DaffSidebarComponent | Usage', () => {
   });
 
   it('should be able to bind to the input `mode`', () => {
-    expect(component.mode).toEqual('side');
+    expect(component.mode()).toEqual('side');
   });
 
   it('should be able to bind to the input `side`', () => {
-    expect(component.side).toEqual('left');
+    expect(component.side()).toEqual('left');
   });
 
   it('should be able to bind to the input `open`', () => {

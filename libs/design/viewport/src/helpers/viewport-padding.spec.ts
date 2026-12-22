@@ -11,8 +11,8 @@ import { daffViewportContentPadding } from './viewport-padding';
 describe('@daffodil/design/viewport | daffViewportContentPadding', () => {
   const createSidebar = (mode: DaffSidebarMode, side: DaffSidebarSide, open: boolean): DaffSidebarComponent =>
     <DaffSidebarComponent><unknown>{
-      mode,
-      side,
+      mode: signal(mode),
+      side: signal(side),
       open: signal(open),
     };
 

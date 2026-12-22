@@ -12,15 +12,15 @@ import {
 export const daffViewportContentShift = (sidebars: readonly DaffSidebarComponent[]): number =>
   sidebars
     // read every sidebar's open signal unconditionally so they are all tracked as dependencies
-    .map((sidebar) => ({ sidebar, shifted: sidebar.open() && sidebar.mode === DaffSidebarModeEnum.Under }))
+    .map((sidebar) => ({ sidebar, shifted: sidebar.open() && sidebar.mode() === DaffSidebarModeEnum.Under }))
     .reduce((acc: number, { sidebar, shifted }) => {
       if(!shifted) {
         return acc;
       }
 
-      if(sidebar.side === 'left'){
+      if(sidebar.side() === 'left'){
         return sidebar.width;
-      } else if (sidebar.side === 'right' && acc === 0) {
+      } else if (sidebar.side() === 'right' && acc === 0) {
         return -1 * sidebar.width;
       } else {
         // It's possible to have two open `under` sidebars.

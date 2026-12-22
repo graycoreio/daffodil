@@ -133,8 +133,8 @@ export class DaffViewportComponent {
         return;
       }
       const state = this.viewportService.state();
-      const leftSidebar = this.sidebars().find((e) => e.side === 'left');
-      const rightSidebar = this.sidebars().find((e) => e.side === 'right');
+      const leftSidebar = this.sidebars().find((e) => e.side() === 'left');
+      const rightSidebar = this.sidebars().find((e) => e.side() === 'right');
       if(leftSidebar && state.sidebar.left) {
         leftSidebar.open.set(state.sidebar.left.open);
       }
@@ -149,7 +149,7 @@ export class DaffViewportComponent {
       }
       const subscriptions = this.sidebars().map((sidebar) =>
         sidebar.escapePressed.subscribe(() => {
-          this.viewportService.close(sidebar.side);
+          this.viewportService.close(sidebar.side());
         }),
       );
       onCleanup(() => subscriptions.forEach((subscription) => subscription.unsubscribe()));

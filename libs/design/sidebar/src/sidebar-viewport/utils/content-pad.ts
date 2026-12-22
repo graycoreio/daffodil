@@ -9,11 +9,11 @@ import { DaffSidebarComponent } from '../../sidebar/sidebar.component';
  */
 export const isSidebarViewportContentPadded = (sidebars: QueryList<DaffSidebarComponent>, side: DaffSidebarSide): boolean =>
   sidebars.reduce((acc: boolean, sidebar) => {
-    if(!(sidebar.mode === DaffSidebarModeEnum.SideFixed && sidebar.open())) {
+    if(!(sidebar.mode() === DaffSidebarModeEnum.SideFixed && sidebar.open())) {
       return acc || false;
     }
 
-    if(sidebar.side === side){
+    if(sidebar.side() === side){
       return true;
     } else {
       // This component is "stateless", its possible to have two open "under" sidebars.

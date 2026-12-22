@@ -11,7 +11,7 @@ import { getDaffViewportSidebarAnimationState } from './get-viewport-sidebar-ani
 describe('@daffodil/design/viewport | getDaffViewportSidebarAnimationState', () => {
   const createSidebar = (mode: DaffSidebarMode, open: boolean): DaffSidebarComponent =>
     <DaffSidebarComponent><unknown>{
-      mode,
+      mode: signal(mode),
       open: signal(open),
     };
 

@@ -8,14 +8,13 @@ import {
   Component,
   NgZone,
   ElementRef,
-  Output,
-  EventEmitter,
   HostBinding,
   ChangeDetectionStrategy,
-  Input,
   HostListener,
   Inject,
   DOCUMENT,
+  input,
+  output,
 } from '@angular/core';
 import { fromEvent } from 'rxjs';
 import { filter } from 'rxjs/operators';
@@ -58,12 +57,12 @@ import { DaffSidebarSide } from '../helper/sidebar-side';
   }],
   host: {
     class: 'daff-sidebar',
-    '[class.side]': 'mode === "side"',
-    '[class.over]': 'mode === "over"',
-    '[class.under]': 'mode === "under"',
-    '[class.side-fixed]': 'mode === "side-fixed"',
-    '[class.left]': 'side === "left"',
-    '[class.right]': 'side === "right"',
+    '[class.side]': 'mode() === "side"',
+    '[class.over]': 'mode() === "over"',
+    '[class.under]': 'mode() === "under"',
+    '[class.side-fixed]': 'mode() === "side-fixed"',
+    '[class.left]': 'side() === "left"',
+    '[class.right]': 'side() === "right"',
   },
   animations: [
     daffSidebarAnimations.transformSidebar,
@@ -77,25 +76,25 @@ export class DaffSidebarComponent implements DaffOpenable {
    */
   @HostBinding('@transformSidebar') get transformSidebar() {
     return {
-      value: getAnimationState(this.openDirective.open(), this.mode),
-      params: { width: getSidebarAnimationWidth(this.side, this.width) },
+      value: getAnimationState(this.openDirective.open(), this.mode()),
+      params: { width: getSidebarAnimationWidth(this.side(), this.width) },
     };
   }
 
   /**
    * Event fired when `ESC` key is pressed when the sidebar has focus.
    */
-  @Output() escapePressed: EventEmitter<void> = new EventEmitter<void>();
+  readonly escapePressed = output<void>();
 
   /**
    * What side of the viewport to show the sidebar on.
    */
-  @Input() side: DaffSidebarSide = 'left';
+  readonly side = input<DaffSidebarSide>('left');
 
   /**
    * The mode of the sidebar.
    */
-  @Input() mode: DaffSidebarMode = 'side';
+  readonly mode = input<DaffSidebarMode>('side');
 
   /**
    * @docs-private
