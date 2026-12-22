@@ -99,7 +99,7 @@ const config = defineDocsConfig({
         daffDocsDaffodilApi({
           source: ['libs/*', '!libs/design', '!libs/storefront'],
           // the types of the platforms' APIs get no pages
-          exclude: ['libs/driver/*/types'],
+          exclude: ['libs/driver/*/types', 'libs/driver/magento/*/types'],
         }),
       ],
     }),
