@@ -16,6 +16,7 @@
   },
   "homepage": "https://github.com/graycoreio/daffodil",
   "peerDependencies": {
+    "@daffodil/platform-types-shopify": "0.0.0-PLACEHOLDER",
     "@angular/common": "0.0.0-PLACEHOLDER",
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
@@ -25,6 +26,11 @@
     "rxjs": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER"
   },
+  "peerDependenciesMeta": {
+    "@daffodil/platform-types-shopify": {
+      "optional": true
+    }
+  },
   "optionalDependencies": {
     "@apollo/client": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
@@ -33,6 +39,7 @@
     "@faker-js/faker": "0.0.0-PLACEHOLDER"
   },
   "devDependencies": {
+    "@daffodil/platform-types-shopify": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@daffodil/driver": "0.0.0-PLACEHOLDER",
     "@daffodil/jasmine": "0.0.0-PLACEHOLDER"

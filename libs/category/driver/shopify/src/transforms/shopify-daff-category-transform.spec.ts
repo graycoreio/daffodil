@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DaffSortDirectionEnum } from '@daffodil/core';
-import { ShopifyCategory } from '@daffodil/driver/shopify';
 import {
   DaffCategoryDriverShopifyCategoryFactory,
   ShopifyProductNodeFactory,
 } from '@daffodil/driver/shopify/testing';
+import { ShopifyCollection } from '@daffodil/platform-types-shopify';
 
 import { daffShopifyCategoryTransformer } from './shopify-daff-category-transform';
 import { ShopifyCollectionProductVariables } from '../queries/public_api';
 
 describe('@daffodil/category/driver/shopify | daffShopifyCategoryTransformer', () => {
-  let mockShopifyCategory: ShopifyCategory;
+  let mockShopifyCategory: ShopifyCollection;
   let mockVariables: ShopifyCollectionProductVariables;
   let shopifyCategoryFactory: DaffCategoryDriverShopifyCategoryFactory;
   let shopifyProductFactory: ShopifyProductNodeFactory;

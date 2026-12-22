@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ShopifyCategory } from '@daffodil/driver/shopify';
+import { ShopifyCollection } from '@daffodil/platform-types-shopify';
 
 import { DaffCategoryDriverShopifyCategoryFactory } from './collection.factory';
 
@@ -22,7 +22,7 @@ describe('@daffodil/category/driver/magento/testing | DaffCategoryDriverMagentoC
 
   describe('create', () => {
 
-    let result: ShopifyCategory;
+    let result: ShopifyCollection;
 
     beforeEach(() => {
       result = factory.create();

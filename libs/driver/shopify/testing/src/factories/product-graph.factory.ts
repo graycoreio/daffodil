@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
 
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { ShopifyProductGraph } from '@daffodil/driver/shopify';
+import { ShopifyProductConnection } from '@daffodil/platform-types-shopify';
 
 import { ShopifyPageInfoFactory } from './page-info.factory';
 import { ShopifyProductNodeFactory } from './product-node.factory';
 
-class MockShopifyProductGraph implements ShopifyProductGraph {
+class MockShopifyProductGraph implements ShopifyProductConnection {
   nodes = this.shopifyProductNodeFactory.createMany();
   edges = [];
   filters = [];
@@ -21,7 +21,7 @@ class MockShopifyProductGraph implements ShopifyProductGraph {
 @Injectable({
   providedIn: 'root',
 })
-export class ShopifyProductGraphFactory extends DaffModelFactory<ShopifyProductGraph, typeof MockShopifyProductGraph> {
+export class ShopifyProductGraphFactory extends DaffModelFactory<ShopifyProductConnection, typeof MockShopifyProductGraph> {
   constructor(
     shopifyProductNodeFactory: ShopifyProductNodeFactory,
     shopifyPageInfoFactory: ShopifyPageInfoFactory,
