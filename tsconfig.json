@@ -19,6 +19,10 @@
         "./libs/docs",
         "./dist/docs"
       ],
+      "@daffodil/builders": [
+        "./tools/builders",
+        "./dist/builders"
+      ],
       "@daffodil/*": [
         "./dist/*"
       ]
