@@ -40,7 +40,7 @@ Daff.io is the web application that explains the features of `@daffodil` and hou
 
 The docs that daff.io renders are built by `@daffodil/docs-compiler` from the config in `docs.config.ts`. `docs/` holds what only daff.io needs: `driver-support`, the builder of the driver support matrix, `og-card.ts`, the card of the Open Graph images, and `paths.ts`, the URL layout of daff.io's docs, such as `DAFFIO_DOCS_PATH`, which the app imports too.
 
-A link that doesn't resolve to a doc is listed as a warning by `docs`. The root-relative links in the generated Shopify types, `libs/driver/shopify/types/src/codegen/generated-shopify-types.ts`, are copied from Shopify's schema, so the config's `linkBases` points them at `https://shopify.dev`.
+A link that doesn't resolve to a doc is listed as a warning by `docs`. The entry points in the `exclude` of the API source, such as `@daffodil/driver/shopify/types`, get no API pages.
 
 The images of a guide are next to the guide in `docs/guides`. The `assets` of the `build-app` target copy them to `/assets/docs-images/guides`, and the config's `imageBases` says so. A guide shows an image by the path of its file, such as `/docs/guides/deployment/hosting/digitalocean/create-menu.webp`.
 

@@ -63,12 +63,6 @@ const config = defineDocsConfig({
     card: daffioOgImageCard,
   },
   /**
-   * The Shopify types are generated from Shopify's schema, whose descriptions link to shopify.dev from its root.
-   */
-  linkBases: [
-    { files: 'libs/driver/shopify/types/src/codegen/generated-shopify-types.ts', url: 'https://shopify.dev' },
-  ],
-  /**
    * The images of the guides are next to the guides. The build of the app copies them to its assets.
    */
   imageBases: [
@@ -102,7 +96,11 @@ const config = defineDocsConfig({
       title: 'API',
       sources: [
         // the API docs only cover libs, a package in tools/* would get API pages
-        daffDocsDaffodilApi({ source: ['libs/*', '!libs/design', '!libs/storefront']}),
+        daffDocsDaffodilApi({
+          source: ['libs/*', '!libs/design', '!libs/storefront'],
+          // the types of the platforms' APIs get no pages
+          exclude: ['libs/driver/*/types'],
+        }),
       ],
     }),
     /**
