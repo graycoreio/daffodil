@@ -3,8 +3,192 @@ name: Generate Magento Types
 on:
   workflow_dispatch: {}
 
+env:
+  NPM_VERSION: 11
+  PACKAGE: libs/platform-types-magento
+  MAGENTO_SCHEMA: http://127.0.0.1:8082/graphql
+
 jobs:
-  generate:
+  # Each version of Magento that Adobe supports gets the types of its latest patch.
+  # A version that Adobe no longer supports gets none, and its entry point is removed.
+  compute_matrix:
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      unsupported: ${{ steps.matrix.outputs.unsupported }}
     steps:
-      - run: echo "This workflow is a stub."
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: ${{ env.PACKAGE }}
+
+      - uses: graycoreio/github-actions-magento2/supported-version@v9.5.0
+        id: supported-version
+        with:
+          kind: currently-supported
+          include_services: true
+
+      - name: Pick the latest patch of each version
+        id: matrix
+        env:
+          SUPPORTED: ${{ steps.supported-version.outputs.matrix }}
+        run: |
+          MATRIX=$(jq -c '{
+            include: [
+              .include
+              | group_by(.version | sub("-p[0-9]+$"; ""))[]
+              | max_by(.release)
+              | . + { types: (.version | sub("-p[0-9]+$"; "")) }
+            ]
+          }' <<< "$SUPPORTED")
+          EXISTING=$(find "$PACKAGE" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' -printf '%f\n' | jq -R . | jq -sc .)
+          UNSUPPORTED=$(jq -r --argjson existing "$EXISTING" '$existing - [.include[].types] | join(" ")' <<< "$MATRIX")
+          echo "matrix=${MATRIX}" >> "$GITHUB_OUTPUT"
+          echo "unsupported=${UNSUPPORTED}" >> "$GITHUB_OUTPUT"
+          jq '.include[] | { types, magento }' <<< "$MATRIX"
+          echo "Unsupported: ${UNSUPPORTED:-none}"
+
+  generate:
+    needs: compute_matrix
+    runs-on: ${{ matrix.os }}
+    services: ${{ matrix.services }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.compute_matrix.outputs.matrix) }}
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: graycoreio/github-actions-magento2/setup-magento@v9.5.0
+        id: setup-magento
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v${{ matrix.composer }}
+          mode: extension
+          magento_version: ${{ matrix.magento }}
+          composer_auth: ${{ secrets.COMPOSER_AUTH }}
+
+      - run: composer install
+        working-directory: ${{ steps.setup-magento.outputs.path }}
+        env:
+          COMPOSER_AUTH: ${{ secrets.COMPOSER_AUTH }}
+
+      - uses: graycoreio/github-actions-magento2/setup-install@v9.5.0
+        with:
+          services: ${{ toJSON(matrix.services) }}
+          path: ${{ steps.setup-magento.outputs.path }}
+
+      # The schema is only complete over HTTP: Magento adds fields from the database when it answers a query.
+      - name: Serve Magento's GraphQL API
+        working-directory: ${{ steps.setup-magento.outputs.path }}
+        run: |
+          php -S 127.0.0.1:8082 -t pub phpserver/router.php > "$RUNNER_TEMP/magento-server.log" 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -sf -H 'Content-Type: application/json' -d '{"query":"{ __typename }"}' "$MAGENTO_SCHEMA" > /dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::error::Magento's GraphQL API did not answer at ${MAGENTO_SCHEMA}."
+          cat "$RUNNER_TEMP/magento-server.log"
+          exit 1
+
+      - uses: graycoreio/github-actions/setup-node@main
+        with:
+          node-version: '24.19.x'
+          npm-version: ${{ env.NPM_VERSION }}
+          use-stamp-cache: true
+
+      # A version that has no entry point yet gets one.
+      - name: Generate the types
+        env:
+          MAGENTO_VERSION: ${{ matrix.types }}
+        run: |
+          ENTRY_POINT="${PACKAGE}/${MAGENTO_VERSION}"
+          mkdir -p "${ENTRY_POINT}/src"
+          if [ ! -f "${ENTRY_POINT}/ng-package.json" ]; then
+            printf '%s\n' '{' '  "$schema": "../../../node_modules/ng-packagr/ng-entrypoint.schema.json",' '  "lib": {' '    "entryFile": "src/index.ts"' '  }' '}' > "${ENTRY_POINT}/ng-package.json"
+          fi
+          if [ ! -f "${ENTRY_POINT}/src/index.ts" ]; then
+            echo "export * from './generated-magento-types';" > "${ENTRY_POINT}/src/index.ts"
+          fi
+          npx nx run @daffodil/platform-types-magento:generateTypes --schema="$MAGENTO_SCHEMA" --path="${ENTRY_POINT}/src/generated-magento-types.ts"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: platform-types-magento-${{ matrix.types }}
+          path: ${{ env.PACKAGE }}/${{ matrix.types }}
+
+      - name: Open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TYPES_VERSION: ${{ matrix.types }}
+          MAGENTO_VERSION: ${{ matrix.magento }}
+          BASE: ${{ github.ref_name }}
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          git add "${PACKAGE}/${TYPES_VERSION}"
+          if git diff --cached --quiet; then
+            echo "The types of Magento ${TYPES_VERSION} are up to date."
+            exit 0
+          fi
+          BRANCH="feat/platform-types-magento-${TYPES_VERSION}"
+          TITLE="feat(platform-types-magento): generate the Magento ${TYPES_VERSION} types"
+          BODY="Generated from the GraphQL schema of \`${MAGENTO_VERSION}\`."
+          git checkout -b "$BRANCH"
+          git commit -m "$TITLE" -m "$BODY"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "$BRANCH"
+          EXISTING=$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING" ]; then
+            gh pr create \
+              --base "$BASE" \
+              --head "$BRANCH" \
+              --title "$TITLE" \
+              --body "$BODY"
+          else
+            echo "PR #$EXISTING already exists for $BRANCH"
+          fi
+
+  remove_unsupported:
+    needs: compute_matrix
+    if: needs.compute_matrix.outputs.unsupported != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Open a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UNSUPPORTED: ${{ needs.compute_matrix.outputs.unsupported }}
+          BASE: ${{ github.ref_name }}
+        run: |
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          for TYPES_VERSION in $UNSUPPORTED; do
+            git rm -r -q "${PACKAGE}/${TYPES_VERSION}"
+          done
+          BRANCH="feat/platform-types-magento-remove-unsupported"
+          TITLE="feat(platform-types-magento)!: remove the types of unsupported Magento versions"
+          BODY="Adobe no longer supports Magento ${UNSUPPORTED// /, }."
+          git checkout -b "$BRANCH"
+          git commit -m "$TITLE" -m "$BODY" -m "BREAKING CHANGE: \`@daffodil/platform-types-magento\` no longer has the entry points of Magento ${UNSUPPORTED// /, }."
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" "$BRANCH"
+          EXISTING=$(gh pr list --head "$BRANCH" --json number --jq '.[0].number // empty')
+          if [ -z "$EXISTING" ]; then
+            gh pr create \
+              --base "$BASE" \
+              --head "$BRANCH" \
+              --title "$TITLE" \
+              --body "$BODY"
+          else
+            echo "PR #$EXISTING already exists for $BRANCH"
+          fi
