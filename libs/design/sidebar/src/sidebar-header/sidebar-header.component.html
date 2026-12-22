@@ -1,4 +1,4 @@
-@if (dismissible) {
+@if (dismissible()) {
   <button class="daff-sidebar-header__close-icon" aria-label="Close Sidebar" (click)="onCloseSidebar($event)">
     <fa-icon [icon]="faTimes" [fixedWidth]="true" size="lg"></fa-icon>
   </button>

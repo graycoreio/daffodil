@@ -1,4 +1,3 @@
-/* eslint-disable quote-props */
 import {
   Component,
   ChangeDetectionStrategy,
@@ -15,10 +14,10 @@ import {
 @Component({
   selector: 'daff-sidebar-footer',
   template: '<ng-content></ng-content>',
-  styleUrls: ['./sidebar-footer.component.scss'],
+  styleUrl: './sidebar-footer.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
-    'class': 'daff-sidebar-footer',
+    class: 'daff-sidebar-footer',
   },
 })
 export class DaffSidebarFooterComponent {
