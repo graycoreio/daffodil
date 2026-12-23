@@ -9,7 +9,6 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { DaffSidebarViewportComponent } from './../sidebar-viewport.component';
 import { DaffSidebarComponent } from '../../sidebar/sidebar.component';
@@ -36,7 +35,6 @@ describe('@daffodil/design/sidebar | DaffSidebarViewportComponent | On Destroy',
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         A11yModule,
         WrapperOneComponent,
       ],

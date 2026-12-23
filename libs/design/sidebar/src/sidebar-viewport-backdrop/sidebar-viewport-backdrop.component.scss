@@ -1,4 +1,5 @@
 @use '../../../scss/interactions';
+@use '../helper/animation';
 @use '../helper/variables';
 
 $bg-color: rgba(0, 0, 0, 0.3);
@@ -9,15 +10,26 @@ $highlight-color: rgba(0, 0, 0, 0);
 	background: $bg-color;
 	-webkit-tap-highlight-color: $highlight-color;
 	position: absolute;
-	pointer-events: auto;
 	height: 100%;
 	width: 100%;
-	visibility: hidden;
 	z-index: variables.$daff-sidebar-backdrop-z-index;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	// the backdrop stays visible until it has finished fading out
+	transition:
+		opacity animation.$backdrop-duration animation.$animate-out-transition,
+		visibility 0ms animation.$backdrop-duration,
+		transform animation.$duration animation.$animate-in-transition;
 
 	&.interactable { /* stylelint-disable-line selector-class-pattern */
+		opacity: 1;
 		visibility: visible;
 		pointer-events: all;
+		transition:
+			opacity animation.$backdrop-duration animation.$animate-in-transition,
+			visibility 0ms,
+			transform animation.$duration animation.$animate-out-transition;
 		@include interactions.clickable;
 	}
 
