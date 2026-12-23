@@ -37,7 +37,7 @@ jobs:
       url: ${{ steps.vercel-deploy.outputs.url }}
     if: github.ref == 'refs/heads/develop'
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact }}
 
@@ -64,7 +64,7 @@ jobs:
       name: production
       url: ${{ steps.vercel-deploy.outputs.url }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact }}
 
