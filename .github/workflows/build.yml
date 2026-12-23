@@ -78,7 +78,7 @@ jobs:
           npm-version: ${{ env.NPM_VERSION }}
           use-stamp-cache: true
 
-      - run: npx nx run-many -t build --parallel=1
+      - run: npx nx run-many -t build --parallel=$(nproc)
 
       - run: cd dist/apps/daffio && zip -r ../daffio.zip .
 
@@ -147,7 +147,7 @@ jobs:
           npm-version: ${{ env.NPM_VERSION }}
           use-stamp-cache: true
 
-      - run: npx nx run-many -t test -p ${{ matrix.package }} --parallel=1
+      - run: npx nx run-many -t test -p ${{ matrix.package }} --parallel=$(nproc)
         name: Test ${{ matrix.package }}
 
   test-commerce-schematic:
