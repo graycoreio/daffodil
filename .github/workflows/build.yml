@@ -105,7 +105,7 @@ jobs:
           node-version: '24.19.x'
           npm-version: ${{ env.NPM_VERSION }}
           use-stamp-cache: true
-      - uses: nrwl/nx-set-shas@v3
+      - uses: nrwl/nx-set-shas@v5
         name: Derive appropriate SHAs for base and head for `nx affected` commands
         with:
           main-branch-name: 'develop'
