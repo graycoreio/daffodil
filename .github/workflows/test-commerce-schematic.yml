@@ -38,7 +38,7 @@ jobs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       has-entries: ${{ steps.matrix.outputs.has-entries }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 100
           ref: ${{ inputs.ref && inputs.ref || github.sha }}
@@ -92,7 +92,7 @@ jobs:
         include: ${{ fromJson(needs.compute-matrix.outputs.matrix) }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 1
           ref: ${{ inputs.ref && inputs.ref || github.sha }}
