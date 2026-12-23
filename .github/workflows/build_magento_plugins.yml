@@ -28,7 +28,7 @@ jobs:
 
   check-cms-ai-builder:
     needs: compute_matrix
-    uses: graycoreio/github-actions-magento2/.github/workflows/check-extension.yaml@v9.0.0
+    uses: graycoreio/github-actions-magento2/.github/workflows/check-extension.yaml@v9.5.0
     with:
       matrix: ${{ needs.compute_matrix.outputs.matrix }}
       fail-fast: false
