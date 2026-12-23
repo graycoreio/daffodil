@@ -7,13 +7,9 @@ import {
   inject,
   input,
   inputBinding,
-  untracked,
-  viewChild,
   ViewContainerRef,
 } from '@angular/core';
 import { Router } from '@angular/router';
-
-import { DaffArticleComponent } from '@daffodil/design/article';
 
 import { DaffDocsExampleViewerComponent } from '../example-viewer/example-viewer.component';
 import { DaffDocsExampleViewerSource } from '../example-viewer/source.type';
@@ -26,12 +22,8 @@ import { DaffDocsExampleViewerSource } from '../example-viewer/source.type';
  */
 @Component({
   selector: `daff-docs-doc-renderer`,
-  imports: [DaffArticleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-			<daff-article #content>
-      </daff-article>
-	`,
+  template: '',
 })
 export class DaffDocsDocRendererComponent {
   /**
@@ -50,19 +42,11 @@ export class DaffDocsDocRendererComponent {
   private environmentInjector = inject(EnvironmentInjector);
   private router = inject(Router);
 
-  private readonly content = viewChild('content', { read: ElementRef });
-
   constructor() {
     effect(() => {
       const contents = this.contents();
       const exampleSources = this.exampleSources() ?? {};
-      // if we track `this.content` then this will infinitely recurse
-      untracked(() => {
-        const content = this.content();
-        if (content) {
-          content.nativeElement.innerHTML = contents;
-        }
-      });
+      this.elementRef.nativeElement.innerHTML = contents ?? '';
       this.renderExamples(exampleSources);
       this.handleRelativeLinks();
     });

@@ -24,17 +24,18 @@ import {
   faCheck,
 } from '@fortawesome/free-solid-svg-icons';
 
-import { DaffArticleEncapsulatedDirective } from '@daffodil/design';
 import { DAFF_ICON_BUTTON_COMPONENTS } from '@daffodil/design/button';
 
+/**
+ * Renders a heading's content as a link to the heading, followed by a button that copies that link.
+ * The heading itself is the host element.
+ */
 @Component({
-  selector: 'daff-article-heading-link',
+  // eslint-disable-next-line @angular-eslint/component-selector
+  selector: 'h2[daffArticleHeadingLink], h3[daffArticleHeadingLink], h4[daffArticleHeadingLink]',
   templateUrl: './heading-link.component.html',
   styleUrl: './heading-link.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  hostDirectives: [
-    { directive: DaffArticleEncapsulatedDirective },
-  ],
   imports: [
     NgTemplateOutlet,
     RouterLink,
