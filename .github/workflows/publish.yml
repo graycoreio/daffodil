@@ -9,7 +9,6 @@ on:
   workflow_dispatch:
 
 env:
-  NG_BUILD_ENV: production
   NPM_VERSION: 11
   NX_REMOTE_CACHE: 'off' # published packages are always built from scratch
 
