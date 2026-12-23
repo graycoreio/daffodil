@@ -9,8 +9,8 @@
       "executor": "nx:run-commands",
       "options": {
         "commands": [
-          "nx run @daffodil/daffio:build-app:${NG_BUILD_ENV:-production}",
-          "nx run @daffodil/daffio:generateSitemap:${NG_BUILD_ENV:-production}"
+          "nx run @daffodil/daffio:build-app:${NG_BUILD_ENV:-production} --excludeTaskDependencies",
+          "nx run @daffodil/daffio:generateSitemap:${NG_BUILD_ENV:-production} --excludeTaskDependencies"
         ],
         "parallel": false
       },
