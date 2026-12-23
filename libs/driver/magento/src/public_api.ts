@@ -4,7 +4,7 @@ export {
   DaffMagentoDriverVersion,
   DaffMagentoPossibleTypes,
   makeMagentoDriverProvider,
-} from './provider';
+} from './make-provider';
 
 export * from './features/public_api';
 export * from './errors/public_api';

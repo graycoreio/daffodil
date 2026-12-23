@@ -3,7 +3,7 @@ import { InjectionToken } from '@angular/core';
 import {
   DaffMagentoDriverConfig,
   makeMagentoDriverProvider,
-} from './provider';
+} from './make-provider';
 
 describe('@daffodil/driver/magento | makeMagentoDriverProvider', () => {
   describe('when options is an InjectionToken', () => {
