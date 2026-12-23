@@ -130,6 +130,35 @@ export const appConfig: ApplicationConfig = {
 
 Magento purges its full-page cache when catalog data changes. It doesn't purge pages that your storefront or its CDN caches. See [keep cached pages fresh](/docs/guides/deployment/caching.md#keep-cached-pages-fresh).
 
+## Possible types
+
+`provideMagentoDriver` gives Apollo the possible types of its Magento version: the object types that each interface and union of the schema can resolve to. Apollo uses them to match fragments.
+
+If your store adds a type that implements an interface or belongs to a union, such as a new product type, the driver doesn't know it. Apollo then drops the fields of the fragment from objects of that type when it reads them from its cache. To fix this, give the driver the possible types of your store:
+
+1. Generate the possible types of your store's GraphQL schema. See [fragment introspection](/libs/driver/guides/fragment-introspection.md).
+
+2. In `src/app/app.config.ts`, pass them to `provideMagentoDriver` as the `possibleTypes` of `DaffMagentoDriverConfig`:
+
+   ```ts
+   import { ApplicationConfig } from '@angular/core';
+
+   import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.8';
+
+   import { possibleTypes } from './possible-types.json';
+
+   export const appConfig: ApplicationConfig = {
+     providers: [
+       provideMagentoDriver({
+         uri: 'https://www.example.com/graphql',
+         possibleTypes,
+       }),
+     ],
+   };
+   ```
+
+The possible types that you pass replace the ones of the driver, so generate them from the store that your storefront connects to. Generate them again when you install a module or upgrade your store.
+
 ## GraphQL query limits
 
 Magento rejects GraphQL queries that exceed a complexity of 300 or a depth of 20. The queries that Daffodil's drivers send by default stay within these limits, so you don't need to change Magento's configuration. If you extend the drivers' queries with your own fields, keep them within the same limits.

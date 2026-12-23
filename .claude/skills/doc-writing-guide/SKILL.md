@@ -108,7 +108,7 @@ Entries are file names without `.md` or subdirectory names. **When a directory h
 Link to other docs by their **repo-root-relative file path**. The docs compiler rewrites these to site URLs, so links stay valid when routes change.
 
 ```markdown
-Refer to the [fragment introspection guide](/tools/builders/guides/fragment-introspection.md).
+Refer to the [fragment introspection guide](/libs/driver/guides/fragment-introspection.md).
 See the [configuration guide](/libs/analytics/guides/configuration.md#configuring-analyzeableactions).
 ```
 

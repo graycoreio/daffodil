@@ -8,6 +8,11 @@ The `@daffodil/driver` package provides core driver interfaces, models, and util
 - **Shopify** - GraphQL integration with Shopify Storefront API
 - **In-Memory** - Mock driver with fake data for testing and development
 
+## Builders
+
+- [Fragment introspection](/libs/driver/guides/fragment-introspection.md): generate the possible types of any GraphQL schema for Apollo Client.
+- [Schema types](/libs/driver/guides/schema-types.md): generate the TypeScript types of any GraphQL schema.
+
 ## What's included
 
 This package contains:

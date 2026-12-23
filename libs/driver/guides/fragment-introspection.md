@@ -1,103 +1,83 @@
-# Fragment Type Configuration
+---
+description: Generate the possible types of any GraphQL schema for Apollo Client with the generateFragmentTypes builder of @daffodil/driver.
+---
 
-In order for Apollo to properly match fragment types, the GraphQL schema must be fetched, processed, added to the codebase, and loaded into the `ApolloClient` cache.
+# Fragment introspection
 
-<!-- TODO: add link to apollo docs -->
+A GraphQL query can use a fragment on an interface or a union of the schema. To match such a fragment to an object, Apollo Client needs the possible types of the schema: the object types that each interface and union can resolve to. Without them, Apollo drops the fields of the fragment when it reads the object from its cache.
 
-## Fetching and processing
+The `generateFragmentTypes` builder of `@daffodil/driver` fetches a GraphQL schema and writes its possible types to a file. It works with any GraphQL schema.
 
-To help streamline the process, `@daffodil/driver` has the `generateFragmentTypes` builder. This builder fetches the schema from the specified URL and writes the processed data to the specified file. It runs [GraphQL Code Generator](https://the-guild.dev/graphql/codegen), so install `@graphql-codegen/cli` and `@graphql-codegen/fragment-matcher` as dev dependencies first.
+## Generate the possible types
 
-If either `url` or `path` is empty, the builder does nothing and exits successfully. Use this to turn the builder off for environments where the schema is not available.
+1. In `angular.json`, add a `generateFragmentTypes` target to the `architect` section of your project. Replace the `url` with the URL of your GraphQL endpoint. The `path` is from the root of your workspace:
 
-We recommend adding a command to your `angular.json` to generate fragment types. The following example demonstrates this for a [mage2docker backend](https://github.com/graycoreio/mage2docker).
+   ```json
+   "generateFragmentTypes": {
+     "builder": "@daffodil/driver:generateFragmentTypes",
+     "options": {
+       "url": "https://example.com/graphql",
+       "path": "src/app/possible-types.json"
+     }
+   }
+   ```
 
-```json
-{
-  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
-  "version": 1,
-  "newProjectRoot": "",
-  "projects": {
-    "app": {
-      ...
-      "architect": {
-        "generateFragmentTypes": {
-          "builder": "@daffodil/driver:generateFragmentTypes",
-          "options": {
-            "url": "",
-            "path": ""
-          },
-          "configurations": {
-            "magento-local": {
-              "url": "https://magento2.test/graphql",
-              "path": "src/app/fragmentTypes.json"
-            }
-          }
-        },
-        ...
-      }
-    }
-  },
-  ...
-}
-```
+2. Run the target. Replace `my-project` with your project's name:
 
-`fragmentTypes.json` can then be generated with the single command:
+   ```bash
+   npx ng run my-project:generateFragmentTypes
+   ```
 
-```bash
-NODE_TLS_REJECT_UNAUTHORIZED=0 ng run app:generateFragmentTypes -c magento-local
-```
+Commit the generated file. Run the target again when the schema changes.
 
 > [!WARNING]
-> Using `NODE_TLS_REJECT_UNAUTHORIZED=0` is _unsafe_. It is recommended _only_ for local services using self-signed certificates, such as mage2docker.
+> If a local endpoint uses a self-signed certificate, the builder can't fetch the schema. You can run the target with `NODE_TLS_REJECT_UNAUTHORIZED=0` in front of the command. This is unsafe, so only use it for an endpoint that runs on your own machine.
 
-## Adding to the codebase
+## Use the possible types
 
-The generated JSON document containing fragment types can and should be committed to source control.
-
-An alternative is to generate the schema during a build and release phase, during CI for example. This is up to the developer.
-
-## Loading into Apollo cache
-
-Once the fragment types JSON document has been generated and added to the codebase, it needs to be loaded into cache.
-
-The following example shows a possible Apollo configuration that creates an introspection fragment matcher and loads it into the in-memory cache.
+The generated file has one `possibleTypes` object, in the format of the `possibleTypes` option of Apollo's `InMemoryCache`:
 
 ```ts
-import { provideApollo, Apollo } from 'apollo-angular';
-import { IntrospectionFragmentMatcher, InMemoryCache } from 'apollo-cache-inmemory';
-import { HttpLinkModule, HttpLink } from 'apollo-angular-link-http';
+import { InMemoryCache } from '@apollo/client';
 
-import introspectionQueryResultData from './fragmentTypes.json';
+import { possibleTypes } from './possible-types.json';
 
-const fragmentMatcher = new IntrospectionFragmentMatcher({
-  introspectionQueryResultData
-});
+export const cache = new InMemoryCache({ possibleTypes });
+```
 
-const cache = new InMemoryCache({ fragmentMatcher });
+If the import fails with the TypeScript error `TS2732`, set `resolveJsonModule` to `true` in the `compilerOptions` of your `tsconfig.json`.
 
-@NgModule({
-  ...,
-  imports: [
-    ...,
-    HttpLinkModule
-  ],
-	providers: [
-		provideApollo(myApolloOptionsFactory)
-	]
-})
-class AppModule {
-  constructor(apollo: Apollo, httpLink: HttpLink) {
-    apollo.create({
-      link: ApolloLink.from([
-        httpLink.create({
-          uri: 'https://magento2.test/graphql',
-          withCredentials: false,
-        }),
-      ]),
-      cache,
-    });
+If you use Daffodil's Magento driver, the driver creates the cache for you. See [possible types](/libs/driver/guides/magento.md#possible-types) in the Magento guide.
+
+## Turn the builder off for an environment
+
+If either `url` or `path` is empty, the builder does nothing and exits successfully. Use this for environments that can't reach the endpoint, such as continuous integration (CI). Leave the options empty, and set them in a configuration:
+
+```json
+"generateFragmentTypes": {
+  "builder": "@daffodil/driver:generateFragmentTypes",
+  "options": {
+    "url": "",
+    "path": ""
+  },
+  "configurations": {
+    "local": {
+      "url": "https://example.com/graphql",
+      "path": "src/app/possible-types.json"
+    }
   }
 }
 ```
 
+Then pass the configuration when you run the target:
+
+```bash
+npx ng run my-project:generateFragmentTypes:local
+```
+
+## Options
+
+| Option | Description                                                                 |
+| ------ | --------------------------------------------------------------------------- |
+| `url`  | The URL of the GraphQL endpoint.                                            |
+| `path` | The path of the file that gets the possible types, from the workspace root. |
