@@ -1,7 +1,7 @@
 @use '../../../../scss/interactions';
 
 :host {
-	display: inline-block;
+	display: block;
 	text-wrap: pretty;
 
 	@media (hover: hover) {
