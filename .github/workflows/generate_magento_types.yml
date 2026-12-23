@@ -6,6 +6,8 @@ on:
 env:
   NPM_VERSION: 11
   PACKAGE: libs/platform-types-magento
+  DRIVER: libs/driver/magento
+  POSSIBLE_TYPES: dist/magento-possible-types/introspection.json
   MAGENTO_SCHEMA: http://127.0.0.1:8082/graphql
 
 jobs:
@@ -119,6 +121,17 @@ jobs:
           name: platform-types-magento-${{ matrix.types }}
           path: ${{ env.PACKAGE }}/${{ matrix.types }}
 
+      - name: Generate the possible types
+        run: |
+          mkdir -p "$(dirname "$POSSIBLE_TYPES")"
+          npx nx run @daffodil/driver:generateFragmentTypes --url="$MAGENTO_SCHEMA" --path="$POSSIBLE_TYPES"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: driver-magento-possible-types-${{ matrix.types }}
+          path: ${{ env.POSSIBLE_TYPES }}
+          if-no-files-found: error
+
   # One PR has the types of every supported version and removes the entry points of the unsupported ones.
   open_pr:
     needs: [compute_matrix, generate]
@@ -135,6 +148,44 @@ jobs:
         with:
           pattern: platform-types-magento-*
           path: ${{ runner.temp }}/types
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: driver-magento-possible-types-*
+          path: ${{ runner.temp }}/possible-types
+
+      # The driver has an entry point for each version of Magento that changed the possible types.
+      # A version of Magento uses the closest entry point that is not newer than it.
+      - name: Update the possible types of the driver
+        run: |
+          normalize() {
+            jq -S '.possibleTypes |= map_values(sort)' "$1"
+          }
+          ENTRY_POINTS=$(find "$DRIVER" -mindepth 1 -maxdepth 1 -type d -name '[0-9]*' -printf '%f\n' | sort -V)
+          FAILED=0
+          for ARTIFACT in "$RUNNER_TEMP"/possible-types/*; do
+            MAGENTO_VERSION="${ARTIFACT##*/driver-magento-possible-types-}"
+            if [ -d "${DRIVER}/${MAGENTO_VERSION}" ]; then
+              normalize "${ARTIFACT}/introspection.json" > "${DRIVER}/${MAGENTO_VERSION}/src/introspection.json"
+            fi
+          done
+          for ARTIFACT in "$RUNNER_TEMP"/possible-types/*; do
+            MAGENTO_VERSION="${ARTIFACT##*/driver-magento-possible-types-}"
+            ENTRY_POINT=""
+            for CANDIDATE in $ENTRY_POINTS; do
+              if printf '%s\n' "$CANDIDATE" "$MAGENTO_VERSION" | sort -V -C; then
+                ENTRY_POINT="$CANDIDATE"
+              fi
+            done
+            if [ -z "$ENTRY_POINT" ]; then
+              echo "::error::Magento ${MAGENTO_VERSION} is older than every entry point of ${DRIVER}."
+              FAILED=1
+            elif ! diff <(normalize "${ARTIFACT}/introspection.json") "${DRIVER}/${ENTRY_POINT}/src/introspection.json"; then
+              echo "::error::The possible types of Magento ${MAGENTO_VERSION} differ from ${DRIVER}/${ENTRY_POINT}. Add ${DRIVER}/${MAGENTO_VERSION}."
+              FAILED=1
+            fi
+          done
+          exit "$FAILED"
 
       - name: Open a PR
         env:
@@ -153,7 +204,7 @@ jobs:
             rm -rf "${PACKAGE:?}/${TYPES_VERSION}"
             cp -r "$ARTIFACT" "${PACKAGE}/${TYPES_VERSION}"
           done
-          git add -A "$PACKAGE"
+          git add -A "$PACKAGE" "$DRIVER"
           if git diff --cached --quiet; then
             echo "The types are up to date."
             exit 0
