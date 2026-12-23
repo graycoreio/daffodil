@@ -1,6 +1,6 @@
 import { gql } from 'apollo-angular';
 
-import { magentoMoneyFragment } from '@daffodil/driver/magento/2.4.7';
+import { magentoMoneyFragment } from '@daffodil/driver/magento';
 
 export const pricesFragment = gql`
   fragment prices on CartPrices {

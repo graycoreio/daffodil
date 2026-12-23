@@ -41,7 +41,7 @@ import {
   DaffCartFactory,
   DaffCartItemFactory,
 } from '@daffodil/cart/testing';
-import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento';
 
 import { DaffMagentoCartService } from './cart.service';
 

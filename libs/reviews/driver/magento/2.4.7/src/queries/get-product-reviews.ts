@@ -1,6 +1,6 @@
 import { gql } from 'apollo-angular';
 
-import { magentoSearchResultPageInfoFragment } from '@daffodil/driver/magento/2.4.7';
+import { magentoSearchResultPageInfoFragment } from '@daffodil/driver/magento';
 
 import { magentoProductReviewFragment } from './fragments/public_api';
 

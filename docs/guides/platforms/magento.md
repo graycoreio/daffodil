@@ -39,7 +39,7 @@ npx ng add @daffodil/commerce --is-new-project --driver=magento
 `ng add` adds the Magento driver to `src/app/app.config.ts`, and points it at a public demo store:
 
 ```ts
-import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
+import { provideMagentoDriver } from '@daffodil/driver/magento';
 
 provideMagentoDriver({
   uri: 'https://demo.mage-os.org/graphql',
@@ -245,9 +245,6 @@ A Daffodil storefront only communicates with Magento over GraphQL. Before you de
 
 During `npm start`, the driver calls your local store. A deployed storefront calls Magento at a production URL instead. The server needs an absolute URL, while the browser can use a relative path.
 
-> [!NOTE]
-> The examples in this section import from `@daffodil/driver/magento/auto`, which only works after you [set your Magento version](#set-your-magento-version). If you skipped that step, import from `@daffodil/driver/magento/2.4.7` instead.
-
 The following example picks the local URL during development, and a different production URL on the server and in the browser. Save it as `src/app/magento-driver.config.ts`:
 
 ```ts
@@ -260,7 +257,7 @@ import {
   PLATFORM_ID,
 } from '@angular/core';
 
-import { DaffMagentoDriverConfig } from '@daffodil/driver/magento/auto';
+import { DaffMagentoDriverConfig } from '@daffodil/driver/magento';
 
 // The endpoint from "Point the driver at your store".
 const LOCAL_MAGENTO_URI = 'http://localhost:8000/graphql';
@@ -309,7 +306,7 @@ import {
 import {
   provideMagentoDriver,
   withDaffDriverMagentoTransferState,
-} from '@daffodil/driver/magento/auto';
+} from '@daffodil/driver/magento';
 
 import { MAGENTO_DRIVER_CONFIG } from './magento-driver.config';
 

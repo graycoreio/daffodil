@@ -5,11 +5,11 @@ description: Configure the driver that connects an Angular storefront to Magento
 
 # Magento/MageOS
 
-The `@daffodil/driver/magento/2.4.7` package configures the integration between your storefront and Magento 2/MageOS ecommerce platforms.
+The `@daffodil/driver/magento` package configures the integration between your storefront and Magento 2/MageOS ecommerce platforms.
 
 ## Features
 
-`@daffodil/driver/magento/2.4.7` provides fundamental configurations that other Daffodil packages use to interact with Magento-like platforms. Under the hood, this package configures the Apollo GraphQL client to query the Magento GraphQL API.
+`@daffodil/driver/magento` provides fundamental configurations that other Daffodil packages use to interact with Magento-like platforms. Under the hood, this package configures the Apollo GraphQL client to query the Magento GraphQL API.
 
 
 - GraphQl Caching via conversion of relevant requests to Varnish cacheable GET requests. See [caching](#caching).
@@ -31,9 +31,6 @@ If the browser calls Magento on a different origin than the storefront, Magento 
 In production, serve Magento's `/graphql` endpoint from the storefront's own origin instead, so the browser doesn't need CORS. See [serve Magento and the storefront from one domain](/docs/guides/platforms/magento.md#serve-magento-and-the-storefront-from-one-domain).
 
 ## Caching
-
-> [!NOTE]
-> The examples in this section import from `@daffodil/driver/magento/auto`, which only works when your build sets a Magento version. See [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers). Otherwise, import from a specific version, such as `@daffodil/driver/magento/2.4.7`.
 
 The Magento driver works with three caches:
 
@@ -61,7 +58,7 @@ import { ApplicationConfig } from '@angular/core';
 import {
   provideMagentoDriver,
   withOperationCache,
-} from '@daffodil/driver/magento/auto';
+} from '@daffodil/driver/magento';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -116,7 +113,7 @@ import {
 import {
   provideMagentoDriver,
   withDaffDriverMagentoTransferState,
-} from '@daffodil/driver/magento/auto';
+} from '@daffodil/driver/magento';
 
 export const appConfig: ApplicationConfig = {
   providers: [
