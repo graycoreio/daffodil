@@ -12,7 +12,6 @@ import {
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
 
-import { DaffStatus } from '@daffodil/design';
 import { DaffTagComponent } from '@daffodil/design/tag';
 
 import { DaffTagSize } from '../tag-sizable.directive';
@@ -22,7 +21,6 @@ import { DaffTagSize } from '../tag-sizable.directive';
     <daff-tag
       [dismissible]="dismissible()"
       [disabled]="disabled()"
-      [status]="status()"
       [size]="size()"
       (closeTag)="onCloseTag()">
         Tag
@@ -36,7 +34,6 @@ import { DaffTagSize } from '../tag-sizable.directive';
 class WrapperComponent {
   dismissible = signal(false);
   disabled = signal(false);
-  status = signal<DaffStatus>(undefined);
   size = signal<DaffTagSize>(undefined);
   closeTagCalled = false;
 
@@ -128,44 +125,6 @@ describe('@daffodil/design/tag | DaffTagComponent | Usage', () => {
 
       expect(component.disabled).toBe(false);
       expect(de.nativeElement.getAttribute('aria-disabled')).toBe(null);
-    });
-  });
-
-  describe('status property', () => {
-    it('should add a class of ".daff-info" to the host element if status is set to info', () => {
-      wrapper.status.set('info');
-      fixture.detectChanges();
-
-      expect(de.classes).toEqual(jasmine.objectContaining({
-        'daff-info': true,
-      }));
-    });
-
-    it('should add a class of ".daff-warn" to the host element if status is set to warn', () => {
-      wrapper.status.set('warn');
-      fixture.detectChanges();
-
-      expect(de.classes).toEqual(jasmine.objectContaining({
-        'daff-warn': true,
-      }));
-    });
-
-    it('should add a class of ".daff-critical" to the host element if status is set to critical', () => {
-      wrapper.status.set('critical');
-      fixture.detectChanges();
-
-      expect(de.classes).toEqual(jasmine.objectContaining({
-        'daff-critical': true,
-      }));
-    });
-
-    it('should add a class of ".daff-success" to the host element if status is set to success', () => {
-      wrapper.status.set('success');
-      fixture.detectChanges();
-
-      expect(de.classes).toEqual(jasmine.objectContaining({
-        'daff-success': true,
-      }));
     });
   });
 

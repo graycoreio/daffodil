@@ -1,7 +1,6 @@
 export {
   DaffSizable,
   DaffSizeAllType,
-  DaffSizableEnum,
   DaffSizeXSmallType,
   DaffSizeSmallType,
   DaffSizeMediumType,

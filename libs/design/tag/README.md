@@ -60,14 +60,6 @@ Use the `color` property to change the color of a tag. Supported colors: `primar
 
 <example name="colorable-tag"></example>
 
-### Statuses
-Use the `status` property to convey semantic meaning. Supported statuses: `warn`, `critical`, `info`, `success`.
-
-> [!WARNING]
-> The `status` property is deprecated. Tags are intended for selections, categories, and applied filters, so use the `color` property instead.
-
-<example name="statusable-tag"></example>
-
 ## Accessibility
 
 ### Built-in behavior
