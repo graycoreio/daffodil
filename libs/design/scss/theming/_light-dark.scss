@@ -53,27 +53,3 @@
 		@content;
 	}
 }
-
-/// @deprecated Use `daff-light-mode` instead. Will be removed in version 0.96.0.
-///
-/// @group Theming
-///
-/// @alias daff-light-mode
-///
-@mixin light($mode) {
-	@include daff-light-mode($mode) {
-		@content;
-	}
-}
-
-/// @deprecated Use `daff-dark-mode` instead. Will be removed in version 0.96.0.
-///
-/// @group Theming
-///
-/// @alias daff-dark-mode
-///
-@mixin dark($mode) {
-	@include daff-dark-mode($mode) {
-		@content;
-	}
-}
