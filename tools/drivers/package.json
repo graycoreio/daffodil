@@ -1,0 +1,7 @@
+{
+  "name": "@daffodil/tools-drivers",
+  "private": true,
+  "version": "0.0.0",
+  "executors": "./executors.json",
+  "type": "module"
+}

@@ -86,6 +86,7 @@
 		}
 	},
 	"plugins": [
+		"./tools/drivers/plugin.ts",
 		{
 			"plugin": "@graycore/nx-remote-cache",
 			"options": {

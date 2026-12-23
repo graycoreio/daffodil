@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "type": "object",
+  "properties": {
+    "platform": {
+      "type": "string",
+      "description": "The platform of the drivers.",
+      "default": "magento"
+    },
+    "packages": {
+      "type": "string",
+      "description": "The path of the directory that has the packages, from the workspace root.",
+      "default": "libs"
+    }
+  }
+}
