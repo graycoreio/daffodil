@@ -39,13 +39,7 @@
         "{workspaceRoot}/dist/docs-assets/sassdoc"
       ],
       "dependsOn": [
-        "^build",
-        {
-          "projects": [
-            "@daffodil/builders"
-          ],
-          "target": "build"
-        }
+        "^build"
       ]
     },
     "docs": {
@@ -350,7 +344,7 @@
       ]
     },
     "generateSitemap": {
-      "executor": "./dist/builders:generateSitemap",
+      "executor": "@daffodil/builders:generateSitemap",
       "options": {
         "domain": "https://next.daff.io",
         "output": "dist/apps/daffio/browser/",
@@ -366,15 +360,7 @@
           "domain": "https://www.daff.io"
         },
         "next": {}
-      },
-      "dependsOn": [
-        {
-          "projects": [
-            "@daffodil/builders"
-          ],
-          "target": "build"
-        }
-      ]
+      }
     },
     "lint:fix": {
       "executor": "nx:run-commands",
