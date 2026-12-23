@@ -116,7 +116,7 @@ jobs:
           fi
           npx nx run @daffodil/platform-types-magento:generateTypes --schema="$MAGENTO_SCHEMA" --path="${ENTRY_POINT}/src/generated-magento-types.ts"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: platform-types-magento-${{ matrix.types }}
           path: ${{ env.PACKAGE }}/${{ matrix.types }}
@@ -126,7 +126,7 @@ jobs:
           mkdir -p "$(dirname "$POSSIBLE_TYPES")"
           npx nx run @daffodil/driver:generateFragmentTypes --url="$MAGENTO_SCHEMA" --path="$POSSIBLE_TYPES"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: driver-magento-possible-types-${{ matrix.types }}
           path: ${{ env.POSSIBLE_TYPES }}
