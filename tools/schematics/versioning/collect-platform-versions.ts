@@ -49,8 +49,10 @@ export function collectPlatformVersionsSync(searchGlobs: Array<string>): DaffPac
     const packageName = packageJson.name?.match(/@daffodil\/(?<package>.*)/)?.groups?.package;
     if (packageName && packageJson.exports) {
       Object.entries(packageJson.exports).forEach(([platformExport, overrides]) => {
-        // `./driver/<platform>/auto` for domain packages, `./<platform>/auto` for `@daffodil/driver` itself
-        const platform = platformExport.match(/^\.\/(?:driver\/)?(?<platform>\w+)\/auto(?:\/|$)/)?.groups?.platform;
+        // `./driver/<platform>/auto` for domain packages, `./<platform>/auto` for `@daffodil/driver` itself,
+        // `./auto` for the types of a platform, `@daffodil/platform-types-<platform>`
+        const platform = platformExport.match(/^\.\/(?:driver\/)?(?<platform>\w+)\/auto(?:\/|$)/)?.groups?.platform
+          ?? (/^\.\/auto(?:\/|$)/.test(platformExport) ? packageName.match(/^platform-types-(?<platform>\w+)$/)?.groups?.platform : undefined);
         if (daffVersioningIsSupportedPlatform(platform) && overrides) {
           Object.keys(overrides).forEach((condition) => {
             const version = condition.match(new RegExp(`${packageName}-${platform}-(?<version>[\\w-.]*)`))?.groups?.version;

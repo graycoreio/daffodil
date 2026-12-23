@@ -12,6 +12,9 @@
       ],
       "@daffodil/platform-types-magento": [
         "./src"
+      ],
+      "@daffodil/platform-types-magento/2.4.7": [
+        "./2.4.7/src"
       ]
     }
   }
