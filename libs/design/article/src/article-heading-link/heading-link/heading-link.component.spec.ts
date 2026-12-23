@@ -1,3 +1,5 @@
+import { Location } from '@angular/common';
+import { provideLocationMocks } from '@angular/common/testing';
 import {
   ComponentFixture,
   TestBed,
@@ -5,11 +7,6 @@ import {
   tick,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import {
-  ActivatedRoute,
-  Router,
-} from '@angular/router';
-import { EMPTY } from 'rxjs';
 
 import { DaffArticleHeadingLinkComponent } from './heading-link.component';
 
@@ -19,29 +16,18 @@ describe('@daffodil/design/article | DaffArticleHeadingLinkComponent', () => {
   let button: HTMLButtonElement;
   let anchor: HTMLAnchorElement;
   let writeTextSpy: jasmine.Spy;
-  let routerStub: Partial<Router>;
 
   beforeEach(async () => {
     writeTextSpy = jasmine.createSpy('writeText').and.resolveTo();
-    routerStub = {
-      url: '/docs/guide#fragment',
-      createUrlTree: jasmine.createSpy('createUrlTree').and.returnValue({}),
-      serializeUrl: jasmine.createSpy('serializeUrl').and.returnValue('/docs/guide#test-fragment'),
-      events: EMPTY,
-    };
 
     await TestBed.configureTestingModule({
       imports: [DaffArticleHeadingLinkComponent],
       providers: [
-        { provide: Router, useValue: routerStub },
-        {
-          provide: ActivatedRoute,
-          useValue: {
-            snapshot: { params: {}, queryParams: {}},
-          },
-        },
+        provideLocationMocks(),
       ],
     }).compileComponents();
+
+    TestBed.inject(Location).go('/docs/guide?tab=1');
 
     Object.defineProperty(navigator, 'clipboard', {
       value: { writeText: writeTextSpy },
@@ -76,15 +62,15 @@ describe('@daffodil/design/article | DaffArticleHeadingLinkComponent', () => {
     expect(icon).toBeTruthy();
   });
 
-  it('should set the anchor fragment', () => {
-    expect(anchor.getAttribute('href')).toBe('/docs/guide#test-fragment');
+  it('should link to the fragment on the current path and query string', () => {
+    expect(anchor.getAttribute('href')).toBe('/docs/guide?tab=1#test-fragment');
   });
 
   describe('when the button is clicked', () => {
     it('should copy the full URL with fragment to clipboard', async () => {
       await component.copyLink();
       expect(writeTextSpy).toHaveBeenCalledWith(
-        jasmine.stringMatching(/#test-fragment$/),
+        jasmine.stringMatching(/\/docs\/guide\?tab=1#test-fragment$/),
       );
     });
 
