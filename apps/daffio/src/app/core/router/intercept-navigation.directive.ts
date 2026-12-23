@@ -14,15 +14,19 @@ export class DaffioInterceptNavigationDirective {
 
   @HostListener('click', ['$event'])
   onClick(event: MouseEvent) {
-    const target = <HTMLElement>event.target;
+    // Something else, like the doc renderer, already handled this click
+    if (event.defaultPrevented) {
+      return;
+    }
 
-    if (target.tagName.toLowerCase() === 'a') {
-      const href = target.getAttribute('href');
-      if (href && href.startsWith('/') && !(event.ctrlKey || event.metaKey || event.button === 1)) {
-        // Normal left-click: handle with router
-        event.preventDefault();
-        this.router.navigateByUrl(href);
-      }
+    // The click may land on an element inside the anchor, like a `code`
+    const anchor = (<Element>event.target).closest('a');
+    const href = anchor?.getAttribute('href');
+
+    if (href && href.startsWith('/') && !(event.ctrlKey || event.metaKey || event.button === 1)) {
+      // Normal left-click: handle with router
+      event.preventDefault();
+      this.router.navigateByUrl(href);
     }
   }
 }
