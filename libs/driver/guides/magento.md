@@ -5,11 +5,13 @@ description: Configure the driver that connects an Angular storefront to Magento
 
 # Magento/MageOS
 
-The `@daffodil/driver/magento/2.4.7` package configures the integration between your storefront and Magento 2/MageOS ecommerce platforms.
+The `@daffodil/driver/magento` package configures the integration between your storefront and Magento 2/MageOS ecommerce platforms.
 
 ## Features
 
-`@daffodil/driver/magento/2.4.7` provides fundamental configurations that other Daffodil packages use to interact with Magento-like platforms. Under the hood, this package configures the Apollo GraphQL client to query the Magento GraphQL API.
+`@daffodil/driver/magento` provides fundamental configurations that other Daffodil packages use to interact with Magento-like platforms. Under the hood, this package configures the Apollo GraphQL client to query the Magento GraphQL API.
+
+`provideMagentoDriver` comes from the entry point of a Magento version, such as `@daffodil/driver/magento/2.4.8`. Each of these entry points sets up the driver with the types of that version's GraphQL schema. The rest of the driver, such as `withOperationCache`, comes from `@daffodil/driver/magento`.
 
 
 - GraphQl Caching via conversion of relevant requests to Varnish cacheable GET requests. See [caching](#caching).
@@ -33,7 +35,7 @@ In production, serve Magento's `/graphql` endpoint from the storefront's own ori
 ## Caching
 
 > [!NOTE]
-> The examples in this section import from `@daffodil/driver/magento/auto`, which only works when your build sets a Magento version. See [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers). Otherwise, import from a specific version, such as `@daffodil/driver/magento/2.4.7`.
+> The examples in this section import `provideMagentoDriver` from `@daffodil/driver/magento/auto`, which only works when your build sets a Magento version. See [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers). Otherwise, import it from a specific version, such as `@daffodil/driver/magento/2.4.8`.
 
 The Magento driver works with three caches:
 
@@ -58,10 +60,8 @@ To make one of your own queries cacheable, register its operation name with the 
 ```ts
 import { ApplicationConfig } from '@angular/core';
 
-import {
-  provideMagentoDriver,
-  withOperationCache,
-} from '@daffodil/driver/magento/auto';
+import { withOperationCache } from '@daffodil/driver/magento';
+import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -113,10 +113,8 @@ import {
   makeStateKey,
 } from '@angular/core';
 
-import {
-  provideMagentoDriver,
-  withDaffDriverMagentoTransferState,
-} from '@daffodil/driver/magento/auto';
+import { withDaffDriverMagentoTransferState } from '@daffodil/driver/magento';
+import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
   providers: [

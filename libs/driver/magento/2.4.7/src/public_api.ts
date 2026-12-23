@@ -1,12 +1,2 @@
-export { MAGENTO_POSSIBLE_TYPES } from './schema/schema';
-export {
-  DaffMagentoDriverConfig,
-  provideMagentoDriver,
-} from './provider';
-
-export * from './features/public_api';
-export * from './errors/public_api';
-export * from './models/public_api';
-export * from './graphql/public_api';
-export * from './transforms/public_api';
-export * from './fragments/public_api';
+export { MAGENTO_POSSIBLE_TYPES } from './possible-types';
+export { provideMagentoDriver } from './provider';

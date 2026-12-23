@@ -48,8 +48,7 @@
     "generateFragmentTypes": {
       "executor": "@daffodil/builders:generateFragmentTypes",
       "options": {
-        "url": "https://demo.mage-os.org/graphql",
-        "path": "libs/driver/magento/2.4.7/src/schema/introspection.json"
+        "path": "libs/driver/magento/2.4.8/src/introspection.json"
       }
     },
     "lint:fix": {

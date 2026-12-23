@@ -40,10 +40,8 @@ import {
   DaffCustomerPaymentAuthorizeNetFactory,
   DaffCustomerPaymentAuthorizeNetRequestFactory,
 } from '@daffodil/customer-payment-authorizenet/testing';
-import {
-  DaffDriverMagentoError,
-  MAGENTO_POSSIBLE_TYPES,
-} from '@daffodil/driver/magento/2.4.7';
+import { DaffDriverMagentoError } from '@daffodil/driver/magento';
+import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.8';
 
 import { DaffCustomerPaymentAuthorizeNetMagentoService } from './customer-payment.service';
 

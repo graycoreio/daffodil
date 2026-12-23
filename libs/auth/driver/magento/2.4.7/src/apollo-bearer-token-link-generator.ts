@@ -15,7 +15,7 @@ import {
 import {
   makeMagentoDriverFeature,
   MagentoDriverFeature,
-} from '@daffodil/driver/magento/2.4.7';
+} from '@daffodil/driver/magento';
 
 export function withAuth(): MagentoDriverFeature {
   return makeMagentoDriverFeature('MagentoAuthApolloBearerToken', [
