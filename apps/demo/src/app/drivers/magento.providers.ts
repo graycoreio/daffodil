@@ -7,10 +7,8 @@ import { DaffAuthMagentoDriverModule } from '@daffodil/auth/driver/magento/2.4.7
 import { DaffMagentoAuthorizeNetDriverModule } from '@daffodil/authorizenet/driver/magento/2.4.7';
 import { DaffCartMagentoDriverModule } from '@daffodil/cart/driver/magento/2.4.7';
 import { DaffCategoryMagentoDriverModule } from '@daffodil/category/driver/magento/2.4.7';
-import {
-  provideMagentoDriver,
-  withOperationCache,
-} from '@daffodil/driver/magento/2.4.7';
+import { withOperationCache } from '@daffodil/driver/magento';
+import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.8';
 import { provideDaffExternalRouterMagentoDriver } from '@daffodil/external-router/driver/magento/2.4.3';
 import { DaffGeographyMagentoDriverModule } from '@daffodil/geography/driver/magento/2.4.7';
 import { provideDaffNavigationMagentoDriver } from '@daffodil/navigation/driver/magento/2.4.7';

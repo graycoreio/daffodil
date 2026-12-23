@@ -81,6 +81,14 @@
       "DownloadableOrderItem",
       "OrderItem"
     ],
+    "PaymentConfigItem": [
+      "ApplePayConfig",
+      "FastlaneConfig",
+      "GooglePayConfig",
+      "HostedFieldsConfig",
+      "PaymentCommonConfig",
+      "SmartButtonsConfig"
+    ],
     "PhysicalProductInterface": [
       "BundleProduct",
       "ConfigurableProduct",

@@ -1,4 +1,4 @@
-import { MagentoFilterInput } from '@daffodil/driver/magento/2.4.7';
+import { MagentoFilterInput } from '@daffodil/driver/magento';
 
 export interface MagentoCustomerOrdersFilterInput {
   typename?: 'CustomerOrdersFilterInput ';

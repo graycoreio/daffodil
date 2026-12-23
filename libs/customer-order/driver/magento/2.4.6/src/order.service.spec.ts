@@ -25,10 +25,10 @@ import {
 } from '@daffodil/customer-order/driver/magento/2.4.6';
 import { MagentoCustomerOrdersFactory } from '@daffodil/customer-order/driver/magento/2.4.6/testing';
 import {
-  MagentoSortEnum ,
+  MagentoSortEnum,
   DaffDriverMagentoError,
-  MAGENTO_POSSIBLE_TYPES,
-} from '@daffodil/driver/magento/2.4.7';
+} from '@daffodil/driver/magento';
+import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
 
 import { DaffCustomerOrderMagentoService } from './order.service';
 

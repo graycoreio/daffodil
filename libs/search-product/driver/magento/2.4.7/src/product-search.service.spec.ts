@@ -10,11 +10,9 @@ import { GraphQLError } from 'graphql';
 import { catchError } from 'rxjs/operators';
 
 import { DaffCollectionMetadata } from '@daffodil/core';
-import {
-  MagentoSearchResultPageInfo,
-  MAGENTO_POSSIBLE_TYPES,
-} from '@daffodil/driver/magento/2.4.7';
-import { MagentoSearchResultPageInfoFactory } from '@daffodil/driver/magento/2.4.7/testing';
+import { MagentoSearchResultPageInfo } from '@daffodil/driver/magento';
+import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import { MagentoSearchResultPageInfoFactory } from '@daffodil/driver/magento/testing';
 import {
   MagentoAggregation,
   MagentoProduct,
