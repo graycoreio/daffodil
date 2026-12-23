@@ -9,6 +9,7 @@ export const createMagentoCategoryRoute = (partial: Partial<MagentoCategoryRoute
   ...{
     redirect_code: 0,
     relative_url: faker.string.sample(16),
+    uid: faker.string.sample(8),
     type: MagentoUrlRewriteEntityTypeEnum.CATEGORY,
     products: {
       items: [],

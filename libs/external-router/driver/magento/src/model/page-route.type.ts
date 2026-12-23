@@ -1,27 +1,21 @@
+import type { MagentoCmsPage } from '@daffodil/platform-types-magento/auto';
 
-export interface MagentoCmsPageRoute {
-  /**
-   * The relative path for the route.
-   */
-  relative_url: string;
-
+export interface MagentoCmsPageRoute extends Pick<
+  MagentoCmsPage,
+  | 'relative_url'
+  | 'redirect_code'
+  | 'content'
+  | 'content_heading'
+  | 'identifier'
+  | 'meta_description'
+  | 'meta_keywords'
+  | 'meta_title'
+  | 'page_layout'
+  | 'title'
+  | 'url_key'
+> {
   /**
    * The type of route, typically PRODUCT, CATEGORY or CMS_PAGE
    */
   type: 'CMS_PAGE';
-
-  /**
-   * The HTTP code for the page.
-   */
-  redirect_code: number;
-
-  content?: string;
-  content_heading?: string;
-  identifier?: string;
-  meta_description?: string;
-  meta_keywords?: string;
-  meta_title?: string;
-  page_layout?: string;
-  title?: string;
-  url_key?: string;
 }

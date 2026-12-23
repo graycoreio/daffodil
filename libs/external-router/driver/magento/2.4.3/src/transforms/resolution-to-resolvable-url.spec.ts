@@ -116,6 +116,7 @@ describe('@daffodil/external-router/driver/magento | transformResolutionToResolv
     {
       kind: 'category',
       routeData: createMagentoCategoryRoute({
+        uid: id,
         relative_url: '/category.html',
         canonical_url: '/category.html',
         name: 'Test Category',

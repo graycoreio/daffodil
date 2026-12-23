@@ -1,46 +1,21 @@
+import type { MagentoCategoryTree } from '@daffodil/platform-types-magento/auto';
+
 import { MagentoCategoryRouteProduct } from './category-route-product';
 
-export interface MagentoCategoryRoute {
-  /**
-   * The relative path for the route.
-   */
-  relative_url: string;
-
+export interface MagentoCategoryRoute extends Pick<
+  MagentoCategoryTree,
+  | 'relative_url'
+  | 'redirect_code'
+  | 'uid'
+  | 'canonical_url'
+  | 'meta_description'
+  | 'name'
+  | 'meta_title'
+> {
   /**
    * The type of route, typically PRODUCT, CATEGORY or CMS_PAGE
    */
   type: 'CATEGORY';
-
-  /**
-   * The HTTP code for the page.
-   */
-  redirect_code: number;
-
-  /**
-   * In v2.4.3 this became the standard field across types
-   */
-  uid?: string;
-
-  /**
-   * The canonical url of the route.
-   */
-  canonical_url?: string;
-
-  /**
-   * The meta description of the route
-   */
-  meta_description?: string;
-
-  /**
-   * The name of the route
-   */
-  name?: string;
-
-  /**
-   * The title of the route
-   */
-  meta_title?: string;
-
   /**
    * The list of items in the category.
    */
