@@ -71,6 +71,38 @@ describe('@daffodil/commerce/versioning | collectPlatformVersions', () => {
     });
   });
 
+  it('collects versions from the `./auto` export of the types of a platform', async () => {
+    writePackage('platform-types-magento', {
+      name: '@daffodil/platform-types-magento',
+      exports: {
+        './auto': {
+          'platform-types-magento-magento-2.4.7': './a.js',
+          'platform-types-magento-magento-2.4.8': './b.js',
+          default: './a.js',
+        },
+      },
+    });
+
+    expect(await collectPlatformVersions([`${root}/*`])).toEqual({
+      magento: {
+        'platform-types-magento': ['2.4.7', '2.4.8'],
+      },
+    });
+  });
+
+  it('ignores the `./auto` export of a package that is not the types of a platform', async () => {
+    writePackage('product', {
+      name: '@daffodil/product',
+      exports: {
+        './auto': {
+          'product-magento-2.4.7': './a.js',
+        },
+      },
+    });
+
+    expect(await collectPlatformVersions([`${root}/*`])).toEqual({});
+  });
+
   it('ignores exports that are not auto entrypoints of a supported platform', async () => {
     writePackage('driver', {
       name: '@daffodil/driver',
