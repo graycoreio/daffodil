@@ -157,67 +157,21 @@ If your store adds a type that implements an interface or belongs to a union, su
    };
    ```
 
-The possible types that you pass replace the ones of the driver, so generate them from the store that your storefront connects to. Generate them again when you install a module or upgrade your store.
+The possible types that you pass replace the ones of the driver, so generate them from the store that your storefront connects to.
+
+> [!WARNING]
+> The generated file only lists the types that your store had when you generated it. Generate it again each time you install a module or upgrade your store. If you don't, Apollo drops the fields of the new types.
 
 ## Stores with a custom GraphQL schema
 
-Modules and your own customizations can change your store's GraphQL schema. Daffodil's drivers are built against the schema of a Magento version without customizations, so tell the driver about the changes that affect it.
+Daffodil's drivers are built against the GraphQL schema of a Magento version without customizations. Modules and custom code change your store's schema, and the driver doesn't know about those changes.
 
-| Your store                                                     | What to do                                                   |
-| -------------------------------------------------------------- | ------------------------------------------------------------ |
-| Adds a type that implements an interface or belongs to a union | [Generate the possible types](#generate-the-possible-types). |
-| Adds fields or queries that your storefront reads              | [Generate the types](#generate-the-types).                   |
+`@daffodil/driver` has two builders that you can use to read your store's schema and generate what the driver is missing:
 
-Both steps use the builders of `@daffodil/builders`, which run [GraphQL Code Generator](https://the-guild.dev/graphql/codegen). Install the builders and the code generator with npm:
+- [`@daffodil/driver:generateFragmentTypes`](/libs/driver/guides/fragment-introspection.md)
+- [`@daffodil/driver:generateTypes`](/libs/driver/guides/schema-types.md)
 
-```bash
-npm install @daffodil/builders @graphql-codegen/cli @graphql-codegen/fragment-matcher @graphql-codegen/typescript --save-dev
-```
-
-Install them with yarn:
-
-```bash
-yarn add @daffodil/builders @graphql-codegen/cli @graphql-codegen/fragment-matcher @graphql-codegen/typescript --dev
-```
-
-### Generate the possible types
-
-`provideMagentoDriver` gives Apollo the possible types of its Magento version: the types that each interface and union of the schema can resolve to. Apollo uses them to match fragments. If your store adds a type that the driver doesn't know, such as a new product type, Apollo drops the fields of the fragment from objects of that type when it reads them from its cache.
-
-1. In `angular.json`, add a `generateFragmentTypes` target to the `architect` section of your project. Replace the `url` with your store's endpoint. The `path` is from the root of your workspace:
-
-   ```json
-   "generateFragmentTypes": {
-     "builder": "@daffodil/builders:generateFragmentTypes",
-     "options": {
-       "url": "http://localhost:8000/graphql",
-       "path": "src/app/magento-possible-types.json"
-     }
-   }
-   ```
-
-2. Run the target. Replace `my-project` with your project's name:
-
-   ```bash
-   npx ng run my-project:generateFragmentTypes
-   ```
-
-3. In `src/app/app.config.ts`, pass the possible types to the driver as the `possibleTypes` of `DaffMagentoDriverConfig`. They replace the ones of the driver, so generate them from the store that your storefront connects to:
-
-   ```ts
-   import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.8';
-
-   import { possibleTypes } from './magento-possible-types.json';
-
-   provideMagentoDriver({
-     uri: 'http://localhost:8000/graphql',
-     possibleTypes,
-   });
-   ```
-
-If the import fails with the TypeScript error `TS2732`, set `resolveJsonModule` to `true` in the `compilerOptions` of your `tsconfig.json`.
-
-Commit `src/app/magento-possible-types.json`, and run the target again when you install a module or upgrade your store. See [fragment introspection](/tools/builders/guides/fragment-introspection.md) for more options.
+Both run [GraphQL Code Generator](https://the-guild.dev/graphql/codegen).
 
 ### Generate the types
 
@@ -227,7 +181,7 @@ To type the fields and queries that your store adds, generate the TypeScript typ
 
    ```json
    "generateTypes": {
-     "builder": "@daffodil/builders:generateTypes",
+     "builder": "@daffodil/driver:generateTypes",
      "options": {
        "schema": "http://localhost:8000/graphql",
        "path": "src/app/magento-types.ts",
