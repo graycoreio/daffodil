@@ -152,7 +152,7 @@ jobs:
 
       - name: Restore cached base app
         id: cache-base-app
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: ${{ steps.test-dir.outputs.path }}
           key: commerce-base-app-${{ matrix.base }}-${{ matrix.angular_version }}${{ !matrix.routing && '-norouting' || '' }}
@@ -186,7 +186,7 @@ jobs:
 
       - name: Cache base app
         if: steps.cache-base-app.outputs.cache-hit != 'true' && github.event_name != 'pull_request' && github.event_name != 'pull_request_target'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: ${{ steps.test-dir.outputs.path }}
           key: commerce-base-app-${{ matrix.base }}-${{ matrix.angular_version }}${{ !matrix.routing && '-norouting' || '' }}
