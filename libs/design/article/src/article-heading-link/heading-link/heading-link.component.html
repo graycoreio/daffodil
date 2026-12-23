@@ -2,7 +2,7 @@
 @if (hasAnchor()) {
 	<ng-container [ngTemplateOutlet]="content"></ng-container>
 } @else {
-	<a class="daff-article-heading-link__anchor daff-ae" routerLink="." [fragment]="fragment()" queryParamsHandling="preserve">
+	<a class="daff-article-heading-link__anchor daff-ae" [href]="href">
 		<ng-container [ngTemplateOutlet]="content"></ng-container>
 	</a>
 }

@@ -26,6 +26,7 @@ import {
   DaffDocTableOfContents,
 } from '@daffodil/docs-compiler/contract';
 
+import { DaffioInterceptNavigationDirective } from '../../../core/router/intercept-navigation.directive';
 import { DaffioSidebarService } from '../../../core/sidebar/services/sidebar.service';
 import { DAFFIO_DOCS_LIST_SIDEBAR_ID } from '../../containers/docs-list/sidebar.provider';
 import { DaffioDocsScrollToTopComponent } from '../scroll-to-top/scroll-to-top.component';
@@ -47,6 +48,7 @@ const GITHUB_LINK = 'https://github.com/graycoreio/daffodil/blob/develop';
     DaffioDocsScrollToTopComponent,
     DaffioDocsTableOfContentsComponent,
     DAFF_MENU_COMPONENTS,
+    DaffioInterceptNavigationDirective,
   ],
   providers: [
     DaffMenuService,

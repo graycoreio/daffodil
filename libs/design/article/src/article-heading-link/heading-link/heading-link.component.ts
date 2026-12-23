@@ -1,6 +1,7 @@
 import {
   DOCUMENT,
   isPlatformBrowser,
+  Location,
   NgTemplateOutlet,
 } from '@angular/common';
 import {
@@ -14,10 +15,6 @@ import {
   signal,
   PLATFORM_ID,
 } from '@angular/core';
-import {
-  Router,
-  RouterLink,
-} from '@angular/router';
 import { FaIconComponent } from '@fortawesome/angular-fontawesome';
 import {
   faLink,
@@ -38,7 +35,6 @@ import { DAFF_ICON_BUTTON_COMPONENTS } from '@daffodil/design/button';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     NgTemplateOutlet,
-    RouterLink,
     FaIconComponent,
     DAFF_ICON_BUTTON_COMPONENTS,
   ],
@@ -60,7 +56,7 @@ export class DaffArticleHeadingLinkComponent implements OnDestroy {
   protected readonly faLink = faLink; // default link icon
   protected readonly faCheck = faCheck; // check icon for copied state
   private _ngZone = inject(NgZone);
-  private _router = inject(Router);
+  private _location = inject(Location);
   private _platformId = inject(PLATFORM_ID);
   private _document = inject(DOCUMENT);
 
@@ -76,9 +72,7 @@ export class DaffArticleHeadingLinkComponent implements OnDestroy {
     }
 
     try {
-      // Get the URL to fragment
-      const currentUrl = this._router.url.split('#')[0]; // Remove existing fragment if any
-      const fullUrl = `${this._document.defaultView?.location.origin || ''}${currentUrl}#${this.fragment()}`;
+      const fullUrl = `${this._document.defaultView?.location.origin || ''}${this.href}`;
 
       // Write full URL to clipboard
       await navigator.clipboard.writeText(fullUrl);
@@ -92,6 +86,14 @@ export class DaffArticleHeadingLinkComponent implements OnDestroy {
     } catch (err) {
       console.error('Failed to copy text: ', err);
     }
+  }
+
+  /**
+   * The current path and query string, followed by the fragment.
+   * The path is included so the link doesn't resolve against the base href.
+   */
+  get href() {
+    return `${this._location.prepareExternalUrl(this._location.path())}#${this.fragment()}`;
   }
 
   get ariaLabel() {
