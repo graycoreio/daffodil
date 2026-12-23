@@ -88,6 +88,30 @@ jobs:
           path: dist/apps/daffio.zip
           if-no-files-found: error
 
+  verify_drivers:
+    name: Verify Drivers
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      matrix:
+        node: [24.19.x]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          ref: ${{ inputs.ref && inputs.ref || github.sha }}
+          persist-credentials: false
+
+      - uses: graycoreio/github-actions/setup-node@main
+        with:
+          node-version: ${{ matrix.node }}
+          npm-version: ${{ env.NPM_VERSION }}
+          use-stamp-cache: true
+
+      - run: npx nx run @daffodil/tools-drivers:verify
+
   compute_packages:
     name: Compute Packages to Test
     outputs:
