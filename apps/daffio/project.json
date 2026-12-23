@@ -6,15 +6,47 @@
   "prefix": "daffio",
   "targets": {
     "build": {
-      "executor": "nx:noop",
-      "dependsOn": [
-        "generateSitemap"
-      ],
-      "configurations": {
-        "production": {},
-        "next": {}
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "nx run @daffodil/daffio:build-app:${NG_BUILD_ENV:-production} --excludeTaskDependencies",
+          "nx run @daffodil/daffio:generateSitemap:${NG_BUILD_ENV:-production} --excludeTaskDependencies"
+        ],
+        "parallel": false
       },
-      "defaultConfiguration": "production"
+      "inputs": [
+        "default",
+        "^default",
+        "notSpec",
+        "^notSpec",
+        "notIndex",
+        "^notIndex",
+        "sharedGlobals",
+        "docs",
+        "{workspaceRoot}/docs/guides/**/*.webp",
+        "{workspaceRoot}/libs/**/package.json",
+        "{workspaceRoot}/tools/*/package.json",
+        {
+          "env": "NG_BUILD_ENV"
+        }
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/apps/daffio",
+        "{workspaceRoot}/dist/docs-assets/docs",
+        "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
+        "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
+        "{workspaceRoot}/dist/docs-assets/og",
+        "{workspaceRoot}/dist/docs-assets/sassdoc"
+      ],
+      "dependsOn": [
+        "^build",
+        {
+          "projects": [
+            "@daffodil/builders"
+          ],
+          "target": "build"
+        }
+      ]
     },
     "docs": {
       "executor": "@daffodil/docs:compile",
@@ -93,30 +125,7 @@
     },
     "build-app": {
       "executor": "@daffodil/docs:application",
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "notSpec",
-        "^notSpec",
-        "notIndex",
-        "^notIndex",
-        "sharedGlobals",
-        "docs",
-        "{workspaceRoot}/docs/guides/**/*.webp",
-        "{workspaceRoot}/libs/**/package.json",
-        "{workspaceRoot}/tools/*/package.json"
-      ],
-      "outputs": [
-        "{workspaceRoot}/dist/apps/daffio",
-        "{workspaceRoot}/dist/docs-assets/docs",
-        "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
-        "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
-        "{workspaceRoot}/dist/docs-assets/og",
-        "{workspaceRoot}/dist/docs-assets/sassdoc"
-      ],
       "dependsOn": [
-        "^build",
         {
           "projects": [
             "@daffodil/docs"
@@ -359,15 +368,13 @@
         "next": {}
       },
       "dependsOn": [
-        "build-app",
         {
           "projects": [
             "@daffodil/builders"
           ],
           "target": "build"
         }
-      ],
-      "defaultConfiguration": "production"
+      ]
     },
     "lint:fix": {
       "executor": "nx:run-commands",

@@ -78,7 +78,7 @@ jobs:
           npm-version: ${{ env.NPM_VERSION }}
           use-stamp-cache: true
 
-      - run: npx nx run-many -t build --parallel=$(nproc) --configuration=$NG_BUILD_ENV
+      - run: npx nx run-many -t build --parallel=$(nproc)
 
       - run: cd dist/apps/daffio && zip -r ../daffio.zip .
 
