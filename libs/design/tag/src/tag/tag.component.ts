@@ -3,7 +3,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   contentChild,
-  Input,
   input,
   output,
   ViewEncapsulation,
@@ -17,8 +16,6 @@ import {
   DaffDisableable,
   DaffDisableableDirective,
   DaffPrefixDirective,
-  DaffStatus,
-  DaffStatusableDirective,
 } from '@daffodil/design';
 
 import { DaffTagSizableDirective } from './tag-sizable.directive';
@@ -48,10 +45,6 @@ import { DaffTagSizableDirective } from './tag-sizable.directive';
     {
       directive: DaffColorableDirective,
       inputs: ['color'],
-    },
-    {
-      directive: DaffStatusableDirective,
-      inputs: ['status'],
     },
     {
       directive: DaffDisableableDirective,
@@ -91,19 +84,6 @@ export class DaffTagComponent implements DaffDisableable {
   }
 
   /**
-   * @deprecated Deprecated in version 0.93.0. Deprecated in version 0.93.1. Will be removed in version 0.96.0.
-   *
-   * Sets the status on the tag.
-   */
-  @Input()
-  get status(): DaffStatus {
-    return this.statusable.status;
-  }
-  set status(value: DaffStatus) {
-    this.statusable.status = value;
-  }
-
-  /**
    * Whether the tag can be dismissed by the user.
    * Displays a close icon if `true`.
    */
@@ -129,7 +109,6 @@ export class DaffTagComponent implements DaffDisableable {
   constructor(
     private size: DaffTagSizableDirective,
     private disabledDirective: DaffDisableableDirective,
-    private statusable: DaffStatusableDirective,
   ) {
     /**
      * Sets the default size of a tag to medium.

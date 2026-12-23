@@ -23,9 +23,5 @@ export const provideDaffDesignTagExamplesContent = () => makeEnvironmentProvider
     id: 'sizable-tag',
     component: () => import('./sizable-tag/sizable-tag.component').then(c => c.SizableTagExampleComponent),
   },
-  {
-    id: 'statusable-tag',
-    component: () => import('./statusable-tag/statusable-tag.component').then(c => c.StatusableTagExampleComponent),
-  },
 ));
 
