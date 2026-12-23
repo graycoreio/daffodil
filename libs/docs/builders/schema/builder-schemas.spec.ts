@@ -2,6 +2,8 @@ import {
   json,
   schema,
 } from '@angular-devkit/core';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import {
   describe,
   expect,
@@ -60,5 +62,17 @@ describe('daffDocsBuilderSchemas', () => {
     });
 
     expect(result.success).toEqual(false);
+  });
+
+  it('should be the committed schema.json of application', () => {
+    const committed = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'application', 'schema.json'), 'utf8'));
+
+    expect(committed).toEqual(JSON.parse(JSON.stringify(schemas['application'])));
+  });
+
+  it('should be the committed schema.json of dev-server', () => {
+    const committed = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'dev-server', 'schema.json'), 'utf8'));
+
+    expect(committed).toEqual(JSON.parse(JSON.stringify(schemas['dev-server'])));
   });
 });
