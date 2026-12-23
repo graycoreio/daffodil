@@ -1,0 +1,35 @@
+{
+  "name": "@daffodil/tools-drivers",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/drivers",
+  "projectType": "library",
+  "targets": {
+    "verify": {
+      "executor": "./tools/drivers:verify",
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json",
+        "cwd": "tools/drivers"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint",
+        "cwd": "tools/drivers"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint --fix",
+        "cwd": "tools/drivers"
+      }
+    }
+  }
+}

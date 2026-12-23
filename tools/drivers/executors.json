@@ -1,0 +1,9 @@
+{
+  "executors": {
+    "verify": {
+      "implementation": "./verify/executor.ts",
+      "schema": "./verify/schema.json",
+      "description": "Verifies that each driver compiles with the types of every version of its platform that it serves."
+    }
+  }
+}
