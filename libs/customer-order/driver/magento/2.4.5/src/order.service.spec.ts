@@ -20,7 +20,7 @@ import {
 } from '@daffodil/customer-order/driver/magento/2.4.5';
 import { MagentoCustomerOrdersFactory } from '@daffodil/customer-order/driver/magento/2.4.5/testing';
 import { DaffDriverMagentoError } from '@daffodil/driver/magento';
-import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.8';
+import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
 
 import { DaffCustomerOrderMagentoService } from './order.service';
 

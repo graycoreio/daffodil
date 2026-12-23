@@ -16,7 +16,7 @@ import {
 } from '@daffodil/customer-store-credit/driver/magento/2.4.7';
 import { MagentoCustomerStoreCreditFactory } from '@daffodil/customer-store-credit/driver/magento/2.4.7/testing';
 import { DaffDriverMagentoError } from '@daffodil/driver/magento';
-import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.8';
+import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
 
 import { DaffCustomerStoreCreditMagentoService } from './customer-store-credit.service';
 

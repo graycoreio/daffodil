@@ -25,7 +25,7 @@ import {
 import { MagentoCustomerAddressFactory } from '@daffodil/customer/driver/magento/2.4.7/testing';
 import { DaffCustomerAddressFactory } from '@daffodil/customer/testing';
 import { DaffDriverMagentoError } from '@daffodil/driver/magento';
-import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.8';
+import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
 
 import { DaffCustomerMagentoAddressService } from './address.service';
 
