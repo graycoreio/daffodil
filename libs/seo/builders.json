@@ -1,0 +1,9 @@
+{
+  "builders": {
+    "generateSitemap": {
+      "implementation": "./builders/generate-sitemap/builder",
+      "schema": "./builders/generate-sitemap/schema.json",
+      "description": "Generates an XML sitemap from a list of routes."
+    }
+  }
+}

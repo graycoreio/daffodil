@@ -6,7 +6,23 @@
   "prefix": "@daffodil",
   "targets": {
     "build": {
+      "executor": "nx:noop",
+      "dependsOn": [
+        "build-lib",
+        "build-builders"
+      ]
+    },
+    "build-lib": {
       "executor": "@angular/build:ng-packagr",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
+      "dependsOn": [
+        "^build"
+      ],
       "options": {
         "tsConfig": "libs/seo/tsconfig.lib.json",
         "project": "libs/seo/ng-package.json"
@@ -22,8 +38,38 @@
         "{workspaceRoot}/dist/seo"
       ]
     },
+    "build-builders": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
+      "dependsOn": [
+        "build-lib"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/seo/builders",
+        "{workspaceRoot}/dist/seo/builders.json"
+      ],
+      "options": {
+        "commands": [
+          "tsc -p builders/tsconfig.json",
+          "shx cp builders.json ../../dist/seo/builders.json",
+          "shx cp builders-package.json ../../dist/seo/builders/package.json",
+          "shx cp builders/generate-sitemap/schema.json ../../dist/seo/builders/generate-sitemap/schema.json"
+        ],
+        "parallel": false,
+        "cwd": "libs/seo"
+      }
+    },
     "test": {
       "executor": "@angular/build:karma",
+      "dependsOn": [
+        "build",
+        "test-builders"
+      ],
       "options": {
         "polyfills": [
           "zone.js",
@@ -31,7 +77,34 @@
         ],
         "tsConfig": "libs/seo/tsconfig.spec.json",
         "watch": false,
-        "browsers": "ChromeHeadless"
+        "browsers": "ChromeHeadless",
+        "exclude": [
+          "builders/**"
+        ]
+      }
+    },
+    "test-builders": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/builders/**/*",
+        "sharedGlobals",
+        {
+          "externalDependencies": [
+            "@angular-devkit/architect",
+            "@angular-devkit/core",
+            "xmlbuilder2"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "options": {
+        "commands": [
+          "tsc -p tsconfig.spec.json",
+          "vitest run"
+        ],
+        "parallel": false,
+        "cwd": "libs/seo/builders"
       }
     },
     "lint": {

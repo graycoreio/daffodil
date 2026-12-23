@@ -341,7 +341,7 @@
       ]
     },
     "generateSitemap": {
-      "executor": "@daffodil/builders:generateSitemap",
+      "executor": "@daffodil/seo:generateSitemap",
       "options": {
         "domain": "https://next.daff.io",
         "output": "dist/apps/daffio/browser/",

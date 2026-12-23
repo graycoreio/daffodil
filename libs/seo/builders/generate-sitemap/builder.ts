@@ -29,9 +29,9 @@ interface Options extends JsonObject {
 }
 
 const success = () => ({ success: true });
-const failure = error => ({
+const failure = (error: unknown) => ({
   success: false,
-  error,
+  error: String(error),
 });
 
 const createSitemapIndex = (sitemaps: Array<string>, base: string) => sitemaps.reduce(
@@ -68,7 +68,7 @@ export default createBuilder(async (
   const base = `${options.domain}${options.baseUrl || ''}`;
   try {
     new URL(base);
-  } catch (error) {
+  } catch {
     return failure(`${base} is not a valid URL`);
   }
 
@@ -80,13 +80,13 @@ export default createBuilder(async (
     const sitemap = options.sitemaps[name];
     if ('prerenderedRoutes' in sitemap) {
       try {
-        const routes = Object.keys(JSON.parse(await readFile(join(context.workspaceRoot, sitemap.prerenderedRoutes as string), 'utf-8')).routes);
+        const routes = Object.keys(JSON.parse(await readFile(join(context.workspaceRoot, String(sitemap.prerenderedRoutes)), 'utf-8')).routes);
         const outputPath = join(context.workspaceRoot, options.output, `${name}.xml`);
         context.reportStatus(`Found ${routes.length} routes for ${name} sitemap`);
         await writeFile(outputPath, createSitemap(routes, base));
         context.reportStatus(`Wrote ${name} sitemap to disk at ${outputPath}`);
       } catch (error) {
-        return failure(error.toString());
+        return failure(error);
       }
     } else {
       try {
@@ -97,7 +97,7 @@ export default createBuilder(async (
         await writeFile(outputPath, createSitemap(routes, base));
         context.reportStatus(`Wrote ${name} sitemap to disk at ${outputPath}`);
       } catch (error) {
-        return failure(error.toString());
+        return failure(error);
       }
     }
   }

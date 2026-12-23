@@ -7,7 +7,7 @@
     "build:copy-schema": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "shx cp src/generate-fragment-types/schema.json ../../dist/builders/src/generate-fragment-types/schema.json && shx cp src/generate-types/schema.json ../../dist/builders/src/generate-types/schema.json && shx cp src/generate-sitemap/schema.json ../../dist/builders/src/generate-sitemap/schema.json",
+        "command": "shx cp src/generate-fragment-types/schema.json ../../dist/builders/src/generate-fragment-types/schema.json && shx cp src/generate-types/schema.json ../../dist/builders/src/generate-types/schema.json",
         "cwd": "tools/builders"
       }
     },
@@ -29,7 +29,7 @@
       "executor": "nx:run-commands",
       "options": {
         "commands": [
-          "shx cp src/generate-fragment-types/schema.json ../../dist/builders/src/generate-fragment-types/schema.json && shx cp src/generate-types/schema.json ../../dist/builders/src/generate-types/schema.json && shx cp src/generate-sitemap/schema.json ../../dist/builders/src/generate-sitemap/schema.json",
+          "shx cp src/generate-fragment-types/schema.json ../../dist/builders/src/generate-fragment-types/schema.json && shx cp src/generate-types/schema.json ../../dist/builders/src/generate-types/schema.json",
           "shx cp builders.json ../../dist/builders/builders.json",
           "shx cp package.json ../../dist/builders/package.json"
         ],
@@ -45,7 +45,7 @@
       "options": {
         "commands": [
           "tsc",
-          "shx cp src/generate-fragment-types/schema.json ../../dist/builders/src/generate-fragment-types/schema.json && shx cp src/generate-types/schema.json ../../dist/builders/src/generate-types/schema.json && shx cp src/generate-sitemap/schema.json ../../dist/builders/src/generate-sitemap/schema.json",
+          "shx cp src/generate-fragment-types/schema.json ../../dist/builders/src/generate-fragment-types/schema.json && shx cp src/generate-types/schema.json ../../dist/builders/src/generate-types/schema.json",
           "shx cp builders.json ../../dist/builders/builders.json",
           "shx cp package.json ../../dist/builders/package.json"
         ],

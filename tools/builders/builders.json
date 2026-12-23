@@ -9,11 +9,6 @@
       "implementation": "./src/generate-types/index",
       "schema": "./src/generate-types/schema.json",
       "description": "Generates the TypeScript types of a GraphQL schema."
-    },
-		"generateSitemap": {
-      "implementation": "./src/generate-sitemap/index",
-      "schema": "./src/generate-sitemap/schema.json",
-      "description": "Generates an XML sitemap from a list of routes."
     }
   }
 }

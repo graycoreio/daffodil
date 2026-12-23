@@ -23,6 +23,10 @@
         "./tools/builders",
         "./dist/builders"
       ],
+      "@daffodil/seo": [
+        "./libs/seo",
+        "./dist/seo"
+      ],
       "@daffodil/*": [
         "./dist/*"
       ]

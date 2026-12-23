@@ -23,5 +23,5 @@
 		"enableResourceInlining": true,
 		"allowSyntheticDefaultImports": true
 	},
-	"exclude": ["**/*.spec.ts"]
+	"exclude": ["**/*.spec.ts", "builders/**"]
 }

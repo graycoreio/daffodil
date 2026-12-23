@@ -12,13 +12,23 @@
     "url": "https://github.com/graycoreio/daffodil/issues"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
+  "builders": "./builders.json",
+  "dependencies": {
+    "xmlbuilder2": "0.0.0-PLACEHOLDER"
+  },
   "peerDependencies": {
     "@angular/common": "0.0.0-PLACEHOLDER",
     "@angular/core": "0.0.0-PLACEHOLDER",
     "@angular/router": "0.0.0-PLACEHOLDER",
     "@angular/platform-browser": "0.0.0-PLACEHOLDER",
     "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
+    "rxjs": "0.0.0-PLACEHOLDER",
+    "@angular-devkit/architect": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@angular-devkit/architect": {
+      "optional": true
+    }
   },
   "optionalDependencies": {
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
