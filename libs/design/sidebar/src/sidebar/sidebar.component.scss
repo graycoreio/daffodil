@@ -1,10 +1,8 @@
+@use '../helper/animation';
 @use '../helper/variables';
 @use '../../../scss/layout';
 
 $default-sidebar-width: 15rem;
-$animation-duration: 200ms;
-$animate-in-transition: cubic-bezier(0, 0, 0.2, 1);
-$animate-out-transition: cubic-bezier(0.4, 0, 1, 1);
 
 // stylelint-disable selector-class-pattern
 // stylelint-disable unit-no-unknown
@@ -65,7 +63,7 @@ $animate-out-transition: cubic-bezier(0.4, 0, 1, 1);
 	&.over,
 	&.under {
 		visibility: hidden;
-		transition: visibility 0ms $animation-duration;
+		transition: visibility 0ms animation.$duration;
 
 		&.open {
 			visibility: visible;
@@ -76,8 +74,8 @@ $animate-out-transition: cubic-bezier(0.4, 0, 1, 1);
 	&.over {
 		z-index: variables.$daff-sidebar-sidebar-over-z-index;
 		transition:
-			transform $animation-duration $animate-out-transition,
-			visibility 0ms $animation-duration;
+			transform animation.$duration animation.$animate-out-transition,
+			visibility 0ms animation.$duration;
 
 		&.left {
 			transform: translateX(-100%);
@@ -90,7 +88,7 @@ $animate-out-transition: cubic-bezier(0.4, 0, 1, 1);
 		&.open {
 			transform: none;
 			transition:
-				transform $animation-duration $animate-in-transition,
+				transform animation.$duration animation.$animate-in-transition,
 				visibility 0ms;
 		}
 	}

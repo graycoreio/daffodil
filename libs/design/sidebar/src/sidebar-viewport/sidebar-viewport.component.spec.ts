@@ -10,7 +10,6 @@ import {
   TestBed,
 } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { DaffNavPlacement } from './nav-placement';
 import { DaffSidebarViewportComponent } from './sidebar-viewport.component';
@@ -52,7 +51,6 @@ describe('@daffodil/design/sidebar | DaffSidebarViewportComponent | Usage', () =
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         WrapperComponent,
       ],
     })

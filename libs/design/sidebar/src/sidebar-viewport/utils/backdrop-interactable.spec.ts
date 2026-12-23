@@ -9,7 +9,6 @@ import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { sidebarViewportBackdropInteractable } from './backdrop-interactable';
 import { DaffSidebarMode } from '../../helper/sidebar-mode';
@@ -34,7 +33,6 @@ describe('@daffodil/design | sidebar-viewport | backdrop-interactable', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         WrapperComponent,
       ],
     }).compileComponents();
