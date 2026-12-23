@@ -500,6 +500,7 @@ npm run build
 
 - [Magento caching](/libs/driver/guides/magento.md#caching): how the Magento driver works with Mage-OS's full-page cache.
 - [GraphQL query limits](/libs/driver/guides/magento.md#graphql-query-limits): the query size that Mage-OS accepts.
+- [Stores with a custom GraphQL schema](/libs/driver/guides/magento.md#stores-with-a-custom-graphql-schema): how to generate the possible types and the types of a store with modules or customizations.
 - [Storefront caching](/docs/guides/deployment/caching.md): how to cache your storefront's pages.
 
 ## Get help

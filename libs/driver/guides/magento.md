@@ -97,7 +97,7 @@ The [Magento](/docs/guides/platforms/magento.md) and [Mage-OS](/docs/guides/plat
 
 ### Apollo's in-memory cache
 
-`provideMagentoDriver` creates an Apollo `InMemoryCache` with Magento's `possibleTypes` and the driver's `typePolicies`. The `possibleTypes` and `typePolicies` options of `DaffMagentoDriverConfig` replace these defaults instead of extending them. Passing your own `typePolicies` drops the driver's policies, such as the ones for the cart and the customer.
+`provideMagentoDriver` creates an Apollo `InMemoryCache` with Magento's `possibleTypes` and the driver's `typePolicies`. The `possibleTypes` and `typePolicies` options of `DaffMagentoDriverConfig` replace these defaults instead of extending them. See [stores with a custom GraphQL schema](#stores-with-a-custom-graphql-schema) for how to generate your store's `possibleTypes`. Passing your own `typePolicies` drops the driver's policies, such as the ones for the cart and the customer.
 
 Most queries use Apollo's default fetch policy, so Apollo answers a repeated query from memory. Drivers for data that changes as the customer acts, such as the cart, ask Magento every time.
 
@@ -157,7 +157,55 @@ If your store adds a type that implements an interface or belongs to a union, su
    };
    ```
 
-The possible types that you pass replace the ones of the driver, so generate them from the store that your storefront connects to. Generate them again when you install a module or upgrade your store.
+The possible types that you pass replace the ones of the driver, so generate them from the store that your storefront connects to.
+
+> [!WARNING]
+> The generated file only lists the types that your store had when you generated it. Generate it again each time you install a module or upgrade your store. If you don't, Apollo drops the fields of the new types.
+
+## Stores with a custom GraphQL schema
+
+Daffodil's drivers are built against the GraphQL schema of a Magento version without customizations. Modules and custom code change your store's schema, and the driver doesn't know about those changes.
+
+`@daffodil/driver` has two builders that you can use to read your store's schema and generate what the driver is missing:
+
+- [`@daffodil/driver:generateFragmentTypes`](/libs/driver/guides/fragment-introspection.md)
+- [`@daffodil/driver:generateTypes`](/libs/driver/guides/schema-types.md)
+
+Both run [GraphQL Code Generator](https://the-guild.dev/graphql/codegen).
+
+### Generate the types
+
+To type the fields and queries that your store adds, generate the TypeScript types of your store's schema.
+
+1. In `angular.json`, add a `generateTypes` target to the `architect` section of your project. The `path` is from the root of your workspace:
+
+   ```json
+   "generateTypes": {
+     "builder": "@daffodil/driver:generateTypes",
+     "options": {
+       "schema": "http://localhost:8000/graphql",
+       "path": "src/app/magento-types.ts",
+       "typesPrefix": "Magento"
+     }
+   }
+   ```
+
+2. Run the target:
+
+   ```bash
+   npx ng run my-project:generateTypes
+   ```
+
+3. Import the types in the code that reads your store's fields:
+
+   ```ts
+   import type { MagentoProductInterface } from './magento-types';
+
+   export type ProductWarranty = Pick<MagentoProductInterface, 'sku' | 'name'>;
+   ```
+
+> [!NOTE]
+> The generated file types your own code. Daffodil's drivers keep the types of the Magento version without customizations.
 
 ## GraphQL query limits
 
