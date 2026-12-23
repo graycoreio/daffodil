@@ -82,7 +82,7 @@ jobs:
 
       - run: cd dist/apps/daffio && zip -r ../daffio.zip .
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: daffio-${{ matrix.node }}
           path: dist/apps/daffio.zip
