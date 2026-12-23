@@ -1,8 +1,7 @@
 // Writes the schema.json of each docs builder that wraps an Angular builder.
 // The build-schemas target runs it from libs/docs: node builders/schema/write.ts builders
 // The schemas are written next to the builders, since Nx reads the builders of this workspace from libs/docs.
-// They are committed, since Nx reads the schema of every builder of a run before it runs a task.
-// Run the target and commit the result when @angular/build changes its schemas.
+// Git ignores them.
 
 import * as fs from 'node:fs';
 import * as path from 'node:path';
