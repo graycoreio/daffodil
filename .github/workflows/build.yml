@@ -91,7 +91,7 @@ jobs:
   compute_packages:
     name: Compute Packages to Test
     outputs:
-      packages: ${{ steps.compute.outputs.packages }}
+      shards: ${{ steps.compute.outputs.shards }}
     runs-on: ubuntu-latest
     needs: [ ]
     steps:
@@ -116,20 +116,31 @@ jobs:
           # Select the tests a change reaches through their inputs, not every project that owns or depends on a changed file.
           # TODO: remove once on Nx 24, where this is the default.
           NX_LEGACY_AFFECTED: false
+          # The most runners a single run tests on.
+          MAX_SHARDS: 4
+          # The number of projects a runner takes before another runner is added.
+          PROJECTS_PER_SHARD: 8
         run: |
           packages=$(npx nx show projects --affected --withTarget test --json)
-          echo "packages=$packages" >> ${GITHUB_OUTPUT}
+          shards=$(jq -c --argjson max "$MAX_SHARDS" --argjson size "$PROJECTS_PER_SHARD" '
+            ([(length / $size | ceil), $max] | min) as $n
+            | to_entries
+            | group_by(.key % $n)
+            | to_entries
+            | map({name: "\(.key + 1)/\($n)", projects: (.value | map(.value) | join(","))})
+          ' <<< "$packages")
+          echo "shards=$shards" >> ${GITHUB_OUTPUT}
   test:
-    name: Test
+    name: Test ${{ matrix.shard.name }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
-    if: ${{ needs.compute_packages.outputs.packages != '[]' && needs.compute_packages.outputs.packages != '' }}
+    if: ${{ needs.compute_packages.outputs.shards != '[]' && needs.compute_packages.outputs.shards != '' }}
     strategy:
       fail-fast: false
       matrix:
-        package: ${{ fromJSON(needs.compute_packages.outputs.packages) }}
+        shard: ${{ fromJSON(needs.compute_packages.outputs.shards) }}
         node: [24.19.x]
     needs:
       - compute_packages
@@ -147,8 +158,10 @@ jobs:
           npm-version: ${{ env.NPM_VERSION }}
           use-stamp-cache: true
 
-      - run: npx nx run-many -t test -p ${{ matrix.package }} --parallel=$(nproc)
-        name: Test ${{ matrix.package }}
+      - run: npx nx run-many -t test -p "$PROJECTS" --parallel=$(nproc)
+        name: Test shard ${{ matrix.shard.name }}
+        env:
+          PROJECTS: ${{ matrix.shard.projects }}
 
   test-commerce-schematic:
     name: Test Commerce Schematic
