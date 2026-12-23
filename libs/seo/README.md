@@ -1,5 +1,5 @@
 # @daffodil/seo
-`@daffodil/seo` provides services for managing SEO data on a page, such as canonical URLs, tab titles, and meta tags.
+`@daffodil/seo` provides services for managing SEO data on a page, such as canonical URLs, tab titles, and meta tags. It also has a builder that generates a sitemap.
 
 ## Overview
 In addition to the services, `@daffodil/seo/state` includes effects that automatically manage adding and removing SEO data as users navigate through the app.
@@ -39,3 +39,7 @@ export const appConfig: ApplicationConfig = {
 
 `DaffSeoStateModule` remains available for NgModule-based applications, but is
 deprecated in favor of `provideDaffSeoState`.
+
+## Features
+
+- [Sitemap](/libs/seo/guides/sitemap.md): generate XML sitemaps and a `robots.txt` from the routes of your app.
