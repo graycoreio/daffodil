@@ -5,7 +5,7 @@
   "projectType": "application",
   "targets": {
     "generateFragmentTypes": {
-      "executor": "@daffodil/builders:generateFragmentTypes",
+      "executor": "@daffodil/driver:generateFragmentTypes",
       "options": {
         "url": "",
         "path": ""

@@ -6,7 +6,23 @@
   "prefix": "daffodil",
   "targets": {
     "build": {
+      "executor": "nx:noop",
+      "dependsOn": [
+        "build-lib",
+        "build-builders"
+      ]
+    },
+    "build-lib": {
       "executor": "@angular/build:ng-packagr",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
+      "dependsOn": [
+        "^build"
+      ],
       "options": {
         "tsConfig": "libs/driver/tsconfig.lib.json",
         "project": "libs/driver/ng-package.json"
@@ -22,8 +38,39 @@
         "{workspaceRoot}/dist/driver"
       ]
     },
+    "build-builders": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
+      "dependsOn": [
+        "build-lib"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/driver/builders",
+        "{workspaceRoot}/dist/driver/builders.json"
+      ],
+      "options": {
+        "commands": [
+          "tsc -p builders/tsconfig.json",
+          "shx cp builders.json ../../dist/driver/builders.json",
+          "shx cp builders-package.json ../../dist/driver/builders/package.json",
+          "shx cp builders/generate-fragment-types/schema.json ../../dist/driver/builders/generate-fragment-types/schema.json",
+          "shx cp builders/generate-types/schema.json ../../dist/driver/builders/generate-types/schema.json"
+        ],
+        "parallel": false,
+        "cwd": "libs/driver"
+      }
+    },
     "test": {
       "executor": "@angular/build:karma",
+      "dependsOn": [
+        "build",
+        "test-builders"
+      ],
       "options": {
         "polyfills": [
           "zone.js",
@@ -32,7 +79,35 @@
         "codeCoverage": true,
         "tsConfig": "libs/driver/tsconfig.spec.json",
         "watch": false,
-        "browsers": "ChromeHeadless"
+        "browsers": "ChromeHeadless",
+        "exclude": [
+          "builders/**"
+        ]
+      }
+    },
+    "test-builders": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/builders/**/*",
+        "sharedGlobals",
+        {
+          "externalDependencies": [
+            "@angular-devkit/architect",
+            "@angular-devkit/core",
+            "@graphql-codegen/cli",
+            "@graphql-codegen/typescript"
+          ]
+        }
+      ],
+      "dependsOn": [],
+      "options": {
+        "commands": [
+          "tsc -p tsconfig.spec.json",
+          "vitest run"
+        ],
+        "parallel": false,
+        "cwd": "libs/driver/builders"
       }
     },
     "lint": {
@@ -46,7 +121,7 @@
       }
     },
     "generateFragmentTypes": {
-      "executor": "@daffodil/builders:generateFragmentTypes",
+      "executor": "@daffodil/driver:generateFragmentTypes",
       "options": {
         "path": "libs/driver/magento/2.4.8/src/introspection.json"
       }

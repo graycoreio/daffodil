@@ -12,6 +12,12 @@
     "url": "https://github.com/graycoreio/daffodil/issues"
   },
   "homepage": "https://github.com/graycoreio/daffodil",
+  "builders": "./builders.json",
+  "dependencies": {
+    "@graphql-codegen/cli": "0.0.0-PLACEHOLDER",
+    "@graphql-codegen/fragment-matcher": "0.0.0-PLACEHOLDER",
+    "@graphql-codegen/typescript": "0.0.0-PLACEHOLDER"
+  },
   "optionalDependencies": {
     "angular-in-memory-web-api": "0.0.0-PLACEHOLDER"
   },
@@ -19,10 +25,14 @@
     "@daffodil/platform-types-shopify": "0.0.0-PLACEHOLDER",
     "@angular/common": "0.0.0-PLACEHOLDER",
     "@angular/core": "0.0.0-PLACEHOLDER",
-    "rxjs": "0.0.0-PLACEHOLDER"
+    "rxjs": "0.0.0-PLACEHOLDER",
+    "@angular-devkit/architect": "0.0.0-PLACEHOLDER"
   },
   "peerDependenciesMeta": {
     "@daffodil/platform-types-shopify": {
+      "optional": true
+    },
+    "@angular-devkit/architect": {
       "optional": true
     }
   },

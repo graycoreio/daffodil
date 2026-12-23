@@ -4,5 +4,10 @@
   "deleteDestPath": false,
   "lib": {
     "entryFile": "src/index.ts"
-  }
+  },
+  "allowedNonPeerDependencies": [
+    "@graphql-codegen/cli",
+    "@graphql-codegen/fragment-matcher",
+    "@graphql-codegen/typescript"
+  ]
 }

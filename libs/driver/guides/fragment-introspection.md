@@ -6,7 +6,9 @@ In order for Apollo to properly match fragment types, the GraphQL schema must be
 
 ## Fetching and processing
 
-To help streamline the process, Daffodil provides a `@daffodil/builders` package that contains the `generateFragmentTypes` builder. This builder will fetch the schema from the specified URL and write the processed data to the specified file.
+To help streamline the process, `@daffodil/driver` has the `generateFragmentTypes` builder. This builder fetches the schema from the specified URL and writes the processed data to the specified file. It runs [GraphQL Code Generator](https://the-guild.dev/graphql/codegen), so install `@graphql-codegen/cli` and `@graphql-codegen/fragment-matcher` as dev dependencies first.
+
+If either `url` or `path` is empty, the builder does nothing and exits successfully. Use this to turn the builder off for environments where the schema is not available.
 
 We recommend adding a command to your `angular.json` to generate fragment types. The following example demonstrates this for a [mage2docker backend](https://github.com/graycoreio/mage2docker).
 
@@ -20,7 +22,7 @@ We recommend adding a command to your `angular.json` to generate fragment types.
       ...
       "architect": {
         "generateFragmentTypes": {
-          "builder": "@daffodil/builders:generateFragmentTypes",
+          "builder": "@daffodil/driver:generateFragmentTypes",
           "options": {
             "url": "",
             "path": ""
@@ -48,8 +50,6 @@ NODE_TLS_REJECT_UNAUTHORIZED=0 ng run app:generateFragmentTypes -c magento-local
 
 > [!WARNING]
 > Using `NODE_TLS_REJECT_UNAUTHORIZED=0` is _unsafe_. It is recommended _only_ for local services using self-signed certificates, such as mage2docker.
-
-Refer to the [`@daffodil/builders`](/tools/builders/README.md) documentation for more information.
 
 ## Adding to the codebase
 

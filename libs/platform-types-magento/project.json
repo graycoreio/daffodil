@@ -46,7 +46,7 @@
       }
     },
     "generateTypes": {
-      "executor": "@daffodil/builders:generateTypes",
+      "executor": "@daffodil/driver:generateTypes",
       "options": {
         "typesPrefix": "Magento"
       }

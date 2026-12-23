@@ -1,0 +1,14 @@
+{
+  "builders": {
+    "generateFragmentTypes": {
+      "implementation": "./builders/generate-fragment-types/builder",
+      "schema": "./builders/generate-fragment-types/schema.json",
+      "description": "Generates GraphQL fragment type data."
+    },
+    "generateTypes": {
+      "implementation": "./builders/generate-types/builder",
+      "schema": "./builders/generate-types/schema.json",
+      "description": "Generates the TypeScript types of a GraphQL schema."
+    }
+  }
+}

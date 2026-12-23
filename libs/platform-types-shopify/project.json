@@ -46,7 +46,7 @@
       }
     },
     "generateTypes": {
-      "executor": "@daffodil/builders:generateTypes",
+      "executor": "@daffodil/driver:generateTypes",
       "options": {
         "schema": "libs/platform-types-shopify/storefront-schema.json",
         "path": "libs/platform-types-shopify/src/generated-shopify-types.ts",

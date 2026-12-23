@@ -19,9 +19,9 @@
         "./libs/docs",
         "./dist/docs"
       ],
-      "@daffodil/builders": [
-        "./tools/builders",
-        "./dist/builders"
+      "@daffodil/driver": [
+        "./libs/driver",
+        "./dist/driver"
       ],
       "@daffodil/seo": [
         "./libs/seo",

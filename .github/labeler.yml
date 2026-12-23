@@ -212,11 +212,6 @@
   - changed-files:
       - any-glob-to-any-file: libs/upsell-products/**
 
-# Tools
-'package: builders':
-  - changed-files:
-      - any-glob-to-any-file: tools/builders/**
-
 # Platforms
 'platform: in-memory':
   - changed-files:

@@ -14,9 +14,9 @@ interface Options extends JsonObject {
 }
 
 const success = () => ({ success: true });
-const failure = error => ({
+const failure = (error: unknown) => ({
   success: false,
-  error,
+  error: String(error),
 });
 const noopPromise: Promise<{success: boolean}> = Promise.resolve(success());
 
