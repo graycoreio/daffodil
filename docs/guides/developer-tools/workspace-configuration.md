@@ -168,7 +168,7 @@ The other builders don't change these files. They log a warning when the `custom
 
 ### Other build target builders
 
-If you can't use `@daffodil/commerce:application`, for example because you use another builder, set `drivers` on the sync target, and `packages` if you use third-party drivers:
+If you can't use `@daffodil/commerce:application`, for example because you use another builder, set [`drivers`](/docs/guides/essentials/drivers.md#automatically-versioned-drivers) on the sync target, and [`packages`](/docs/guides/essentials/drivers.md#custom-drivers) if you use third-party drivers:
 
 ```json
 {
@@ -186,28 +186,95 @@ If you can't use `@daffodil/commerce:application`, for example because you use a
 > [!WARNING]
 > Only list specific packages that you trust in `packages`. Never use a broad glob such as `**` or `@*/**` that covers all of `node_modules`. Every package that matches can add build conditions, and those conditions change which files the bundler resolves for imports across your whole application. A broad glob lets any installed dependency, including transitive dependencies you have never reviewed, decide what code ends up in your production bundle.
 
-The sync builder then also writes the driver conditions into the `conditions` option of the build target, followed by Angular's default conditions. It replaces the existing `conditions`.
+The sync builder then also writes the driver conditions into the `conditions` option of the build target. When the build target uses `@daffodil/commerce:application`, the sync builder doesn't write `conditions`, because the builder computes them each time it runs. It removes driver conditions that an earlier run wrote there.
 
-With `@angular/build` 22.3.2 or later, Angular's own builders apply these `conditions` when they build, serve, and test your app, so `@angular/build:dev-server` and `@angular/build:unit-test` work without further changes. Older versions only apply them to the build.
+With `@angular/build` 22.3.2 or later, Angular's own builders apply these `conditions` when they build, serve, and test your app. Older versions only apply them to the build. The following sections show each target in this setup.
 
-<!-- TODO: remove once the minimum supported @angular/build is 22.3.2 -->
-If your `@angular/build` is older than 22.3.2 and you use `@angular/build:dev-server`, also set `prebundle` to `false` on your `serve` target. These versions [don't pass the build conditions to the dev server's dependency prebundling](https://github.com/angular/angular-cli/issues/34834), so `ng serve` would otherwise resolve the default driver:
+#### Build target
+
+Keep your build target on its builder, for example `@angular/build:application`. The sync builder writes one driver condition for each installed package that has automatically versioned drivers, followed by Angular's default conditions. It replaces the existing `conditions`:
 
 ```json
 {
-	"serve": {
-		"builder": "@angular/build:dev-server",
-		"options": {
-			"prebundle": false
-		}
-	}
+  "build": {
+    "builder": "@angular/build:application",
+    "options": {
+      "conditions": [
+        "driver-magento-2.4.7",
+        "cart-magento-2.4.7",
+        "module",
+        "production"
+      ]
+    },
+    "configurations": {
+      "development": {
+        "optimization": false,
+        "conditions": [
+          "driver-magento-2.4.7",
+          "cart-magento-2.4.7",
+          "module",
+          "development"
+        ]
+      }
+    }
+  }
+}
+```
+
+Angular stops adding its default conditions, `module` and either `production` or `development`, once `conditions` is set. The sync builder adds them back. A configuration gets its own `conditions` if it already sets them, or if its `optimization` selects a different default condition than the target's options.
+
+Don't edit the driver conditions by hand. Run the sync builder again whenever you change your platform version or upgrade Daffodil.
+
+#### Serve target
+
+With `@angular/build` 22.3.2 or later, `@angular/build:dev-server` needs no changes. It reads the `conditions` of its build target:
+
+```json
+{
+  "serve": {
+    "builder": "@angular/build:dev-server",
+    "configurations": {
+      "development": {
+        "buildTarget": "my-app:build:development"
+      }
+    }
+  }
 }
 ```
 
 <!-- TODO: remove once the minimum supported @angular/build is 22.3.2 -->
-If your `@angular/build` is older than 22.3.2, `ng test` doesn't work with `auto` drivers in this setup. These versions of `@angular/build:unit-test` [don't pass the build conditions to Vitest](https://github.com/angular/angular-cli/issues/34835), and `@daffodil/commerce:unit-test` requires a `@daffodil/commerce:application` build target.
+If your `@angular/build` is older than 22.3.2, also set `prebundle` to `false`. These versions [don't pass the build conditions to the dev server's dependency prebundling](https://github.com/angular/angular-cli/issues/34834), so `ng serve` would otherwise resolve the default driver:
 
-When the build target uses `@daffodil/commerce:application`, the sync builder doesn't write `conditions`, because the builder computes them each time it runs. It removes driver conditions that an earlier run wrote there.
+```json
+{
+  "serve": {
+    "builder": "@angular/build:dev-server",
+    "options": {
+      "prebundle": false
+    }
+  }
+}
+```
+
+#### Test target
+
+With `@angular/build` 22.3.2 or later, `@angular/build:unit-test` needs no changes. It reads the `conditions` of its build target and applies them to the test build and to the test runner, for both the `vitest` and the `karma` runner:
+
+```json
+{
+  "test": {
+    "builder": "@angular/build:unit-test",
+    "options": {
+      "buildTarget": "my-app:build:development"
+    }
+  }
+}
+```
+
+<!-- TODO: remove once the minimum supported @angular/build is 22.3.2 -->
+If your `@angular/build` is older than 22.3.2, `ng test` doesn't work with `auto` drivers in this setup. These versions of `@angular/build:unit-test` [don't pass the build conditions to Vitest](https://github.com/angular/angular-cli/issues/34835), and `@daffodil/commerce:unit-test` requires a `@daffodil/commerce:application` build target. Update `@angular/build` to 22.3.2 or later.
+
+For Jest, or a Vitest configuration that Angular's builder doesn't run, see [tests outside the builders](#tests-outside-the-builders).
 
 ## Tests outside the builders
 
