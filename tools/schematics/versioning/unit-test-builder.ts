@@ -11,6 +11,10 @@ import {
 import { json } from '@angular-devkit/core';
 
 import {
+  daffVersioningAngularAppliesConditions,
+  daffVersioningAngularBuildVersion,
+} from './angular-conditions';
+import {
   DAFF_APPLICATION_BUILDER,
   daffVersioningCreateBuildTargetContext,
 } from './build-target-context';
@@ -25,28 +29,28 @@ import {
   daffVersioningWriteVitestConfig,
 } from './vitest-runner-config';
 
-// TODO: allow the karma runner once the minimum supported @angular/build passes conditions to it
-// (https://github.com/angular/angular-cli/issues/34836, https://github.com/angular/angular-cli/pull/34843).
+// TODO: remove the version checks once the minimum supported @angular/build is 22.3.2
 /**
  * Returns an error message if the requested test runner cannot be used with driver auto versioning.
  *
- * Only the `vitest` runner (the default) is supported. The `karma` runner builds the tests with a fixed
- * set of options that does not include build conditions, so auto versioned driver imports would resolve to
- * their (empty) default entry points.
+ * The `vitest` runner (the default) is always supported. The `karma` runner requires `@angular/build` 22.3.2 or later;
+ * earlier versions build the tests with a fixed set of options that does not include build conditions,
+ * so auto versioned driver imports would resolve to their (empty) default entry points.
  */
-export const daffVersioningValidateUnitTestRunner = (runner: string | undefined): string | null =>
-  runner === undefined || runner === 'vitest'
+export const daffVersioningValidateUnitTestRunner = (runner: string | undefined, angularBuildVersion: string = daffVersioningAngularBuildVersion()): string | null =>
+  runner === undefined || runner === 'vitest' || daffVersioningAngularAppliesConditions(angularBuildVersion)
     ? null
-    : `The "@daffodil/commerce:unit-test" builder only supports the "vitest" runner; received "${runner}". `
-      + `Angular's karma runner does not pass build conditions to the test build, so auto versioned drivers cannot be resolved.`;
+    : `The "@daffodil/commerce:unit-test" builder only supports the "${runner}" runner with @angular/build 22.3.2 or later; found ${angularBuildVersion}. `
+      + `Earlier versions do not pass build conditions to the test build of this runner, so auto versioned drivers cannot be resolved.`;
 
 /**
  * A builder which wraps `@angular/build:unit-test` and enables the automatic managing of the
  * build conditions needed to support the driver auto versioning feature.
  *
- * Only the `vitest` runner is supported; see {@link daffVersioningValidateUnitTestRunner}.
- * The driver conditions are applied to the test build and, through a generated `runnerConfig` that extends
- * the configured one, to Vite's `resolve.conditions`, which resolves packages when the tests run.
+ * The driver conditions are applied to the test build, from which `@angular/build` 22.3.2 and later
+ * also apply them to the test runner. With earlier versions only the `vitest` runner is supported,
+ * see {@link daffVersioningValidateUnitTestRunner}, and the conditions reach Vite's `resolve.conditions`,
+ * which resolves packages when the tests run, through a generated `runnerConfig` that extends the configured one.
  *
  * The `buildTarget` should use the `@daffodil/commerce:application` builder;
  * driver versions are read from that target's options.
@@ -77,8 +81,12 @@ const builder: Builder<any> = createBuilder(async function* (options: UnitTestBu
   context.logger.debug(`Running unit tests with the following conditions: ${conditions}`);
   await daffVersioningCheckProjectTsConfig(context, project, typeof buildOptions.tsConfig === 'string' ? buildOptions.tsConfig : undefined, conditions);
 
-  // TODO: remove the generated runnerConfig once the minimum supported @angular/build passes conditions to Vitest
-  // (https://github.com/angular/angular-cli/issues/34835, https://github.com/angular/angular-cli/pull/34842).
+  const buildTargetContext = daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions));
+  if (daffVersioningAngularAppliesConditions(daffVersioningAngularBuildVersion())) {
+    yield* executeUnitTestBuilder(options, buildTargetContext);
+    return;
+  }
+
   const projectRoot = String((await context.getProjectMetadata(project)).root ?? '');
   const runnerConfig = daffVersioningWriteVitestConfig(
     context.workspaceRoot,
@@ -92,7 +100,7 @@ const builder: Builder<any> = createBuilder(async function* (options: UnitTestBu
       ...options,
       runnerConfig,
     },
-    daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions)),
+    buildTargetContext,
   );
 });
 

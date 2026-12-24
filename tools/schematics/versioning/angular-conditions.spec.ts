@@ -1,7 +1,7 @@
 import {
   daffVersioningAngularBuildVersion,
   daffVersioningAngularDefaultConditions,
-  daffVersioningPrebundlesWithConditions,
+  daffVersioningAngularAppliesConditions,
 } from './angular-conditions';
 
 describe('@daffodil/commerce/versioning | daffVersioningAngularDefaultConditions', () => {
@@ -26,25 +26,25 @@ describe('@daffodil/commerce/versioning | daffVersioningAngularDefaultConditions
   });
 });
 
-describe('@daffodil/commerce/versioning | daffVersioningPrebundlesWithConditions', () => {
+describe('@daffodil/commerce/versioning | daffVersioningAngularAppliesConditions', () => {
   it('is false before 22.3.2', () => {
-    expect(daffVersioningPrebundlesWithConditions('22.3.1')).toBe(false);
+    expect(daffVersioningAngularAppliesConditions('22.3.1')).toBe(false);
   });
 
   it('is true for 22.3.2', () => {
-    expect(daffVersioningPrebundlesWithConditions('22.3.2')).toBe(true);
+    expect(daffVersioningAngularAppliesConditions('22.3.2')).toBe(true);
   });
 
   it('is true for a later prerelease', () => {
-    expect(daffVersioningPrebundlesWithConditions('22.4.0-next.0')).toBe(true);
+    expect(daffVersioningAngularAppliesConditions('22.4.0-next.0')).toBe(true);
   });
 
   it('is true for a later major', () => {
-    expect(daffVersioningPrebundlesWithConditions('23.0.0')).toBe(true);
+    expect(daffVersioningAngularAppliesConditions('23.0.0')).toBe(true);
   });
 
   it('is false when the version cannot be parsed', () => {
-    expect(daffVersioningPrebundlesWithConditions('')).toBe(false);
+    expect(daffVersioningAngularAppliesConditions('')).toBe(false);
   });
 });
 
