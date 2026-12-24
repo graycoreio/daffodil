@@ -6,6 +6,8 @@ import {
   DaffInMemoryRoutableObjects,
 } from '@daffodil/driver/in-memory';
 import { DaffExternallyResolvableUrl } from '@daffodil/external-router';
+import { DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION } from '@daffodil/external-router/driver';
+
 /**
  * A lookup for a URL.
  * Returns an {@link DaffExternallyResolvableUrl} or
@@ -31,19 +33,17 @@ export const {
    * Provider function for {@link DAFF_EXTERNAL_ROUTER_DRIVER_IN_MEMORY_CONFIG}.
    */
   provider: provideDaffExternalRouterDriverInMemoryConfig,
-} = createConfigInjectionToken<DaffExternalRouterDriverInMemoryConfig>(undefined, 'DAFF_EXTERNAL_ROUTER_DRIVER_IN_MEMORY_CONFIG', {
-  factory: () => ({
-    resolver: (url: string): DaffExternallyResolvableUrl => {
-      const ROUTEABLE_OBJECTS: DaffInMemoryRoutableObjects = inject(DAFF_INMEMORY_ROUTABLE_OBJECTS);
-      if(!ROUTEABLE_OBJECTS.has(url)) {
-        return null;
-      }
-      return {
-        id: ROUTEABLE_OBJECTS.get(url).url,
+} = createConfigInjectionToken<DaffExternalRouterDriverInMemoryConfig>({
+  resolver: (url: string) => {
+    const ROUTEABLE_OBJECTS: DaffInMemoryRoutableObjects = inject(DAFF_INMEMORY_ROUTABLE_OBJECTS);
+    const routable = ROUTEABLE_OBJECTS.get(url);
+    return routable
+      ? {
+        id: routable.url,
         code: 200,
-        type: ROUTEABLE_OBJECTS.get(url).type,
-        url: ROUTEABLE_OBJECTS.get(url).url,
-      };
-    },
-  }),
-});
+        type: routable.type,
+        url: routable.url,
+      }
+      : DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION;
+  },
+}, 'DAFF_EXTERNAL_ROUTER_DRIVER_IN_MEMORY_CONFIG');

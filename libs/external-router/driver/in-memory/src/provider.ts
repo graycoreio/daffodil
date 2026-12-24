@@ -15,8 +15,8 @@ import { DaffExternalRouterInMemoryDriver } from './in-memory.service';
 /**
  * Provides an in-memory implementation of {@link DaffExternalRouterDriver}
  */
-export const provideDaffExternalRouterInMemoryDriver = (config:
-    DaffExternalRouterDriverInMemoryConfig  | InjectionToken<DaffExternalRouterDriverInMemoryConfig> = undefined,
+export const provideDaffExternalRouterInMemoryDriver = (
+  config?: DaffExternalRouterDriverInMemoryConfig | InjectionToken<DaffExternalRouterDriverInMemoryConfig>,
 ): EnvironmentProviders => makeEnvironmentProviders([
   provideDaffExternalRouterDriver(DaffExternalRouterInMemoryDriver),
   config ? provideDaffExternalRouterDriverInMemoryConfig(config) : [],

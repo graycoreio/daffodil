@@ -36,14 +36,13 @@ export const daffExternalMatcherTypeGuard = (type: string) => (route: DaffRouteW
   const config: DaffExternalRouterConfiguration = inject(DAFF_EXTERNAL_ROUTER_CONFIG);
   return inject(DaffExternalRouterDriver).resolve(daffConvertToPath(segments)).pipe(
     map(processRedirects),
-    map((r) => ({ result: r, isMatch: type === r.type })),
     tap((r) => {
-      if(r.isMatch) {
-        route.title = r.result.data?.title ?? route.data?.daffSeoData?.title ?? route.title;
-        route.data = { ...route.data, daffSeoData: r.result.data };
+      if(r.type === type) {
+        route.title = r.data?.title ?? route.data?.daffSeoData?.title ?? route.title;
+        route.data = { ...route.data, daffSeoData: r.data ?? {}};
       }
     }),
-    map((res) => res.isMatch),
+    map((r) => r.type === type),
     catchError(error => {
       if (
         !(error instanceof DaffExternalRouterPermanentRedirectError) &&

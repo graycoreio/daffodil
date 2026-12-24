@@ -2,14 +2,10 @@ import { MagentoRoute } from '@daffodil/external-router/driver/magento';
 
 import { clientifyUrlPath } from './schema/clientify-url-path';
 
-export const transformClientUrls = <T extends MagentoRoute>(route: T, origin: string) => {
-  if(!route) {
-    return route;
-  }
-
+export const transformClientUrls = <T extends MagentoRoute>(route: T, origin: string): T => {
   switch(route.type) {
     case 'CATEGORY':
-      return {
+      return <T>{
         ...route,
         canonical_url: clientifyUrlPath(route.canonical_url, origin),
         products: {
@@ -20,7 +16,7 @@ export const transformClientUrls = <T extends MagentoRoute>(route: T, origin: st
         },
       };
     case 'PRODUCT':
-      return {
+      return <T>{
         ...route,
         canonical_url: clientifyUrlPath(route.canonical_url, origin),
       };

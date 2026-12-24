@@ -2,6 +2,7 @@
 	"extends": "../../tsconfig.json",
 	"compilerOptions": {
 		"outDir": "../out-tsc/lib",
+		"strict": true,
 		"declarationMap": true,
 		"declaration": true,
 		"inlineSources": true,

@@ -48,11 +48,18 @@ implements DaffExternalRouterDriverInterface {
         },
       })
       .pipe(
-        map((response) => response.data.route),
+        map((response) => {
+          const route = response.data?.route;
+          if (!route) {
+            throw new DaffExternalRouterNotFoundError();
+          }
+
+          return route;
+        }),
         map((route) => transformClientUrls(route, this.document.location.origin)),
         map(route => transformResolutionToResolvableUrlv243(route)),
         map((resolution) => {
-          if (!resolution || resolution.code === 404) {
+          if (resolution.code === 404) {
             throw new DaffExternalRouterNotFoundError();
           }
 

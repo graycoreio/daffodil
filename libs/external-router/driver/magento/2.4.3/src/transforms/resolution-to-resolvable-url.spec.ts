@@ -1,5 +1,8 @@
 import { ID } from '@daffodil/core';
-import { DaffExternallyResolvableUrl } from '@daffodil/external-router';
+import {
+  DaffExternallyResolvableUrl,
+  DaffExternallyResolvedUrl,
+} from '@daffodil/external-router';
 import { DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION } from '@daffodil/external-router/driver';
 import {
   MagentoRoute,
@@ -12,13 +15,12 @@ import { createMagentoProductRoute } from '../../testing/create-product-route';
 import { createMagentoRoutable } from '../../testing/create-routable';
 
 describe('@daffodil/external-router/driver/magento | transformResolutionToResolvableUrlv243', () => {
-  let id: ID;
+  const id: ID = 'id';
   let url: string;
   let route: MagentoRoute;
   let resolvableUrl: DaffExternallyResolvableUrl;
 
   beforeEach(() => {
-    id = 'id';
     url = 'url';
     route = createMagentoProductRoute({
       relative_url: `/${url}?query=param#fragment`,
@@ -40,7 +42,7 @@ describe('@daffodil/external-router/driver/magento | transformResolutionToResolv
     expect(result.code).toEqual(200);
   });
 
-  const testCases = [
+  const testCases: Array<{ kind: string; routeData: MagentoRoute; result: DaffExternallyResolvableUrl }> = [
     {
       kind: 'product',
       routeData: createMagentoProductRoute({
@@ -179,8 +181,8 @@ describe('@daffodil/external-router/driver/magento | transformResolutionToResolv
     });
 
     expect(
-      transformResolutionToResolvableUrlv243(routeWithSeoData).data.title,
-    ).toEqual(routeWithSeoData.name);
+      (<DaffExternallyResolvedUrl>transformResolutionToResolvableUrlv243(routeWithSeoData)).data?.title,
+    ).toEqual('Test Name');
   });
 
   it('should return an empty title if meta_title and name are falsy', () => {
@@ -195,13 +197,40 @@ describe('@daffodil/external-router/driver/magento | transformResolutionToResolv
     });
 
     expect(
-      transformResolutionToResolvableUrlv243(routeWithSeoData).data.title,
+      (<DaffExternallyResolvedUrl>transformResolutionToResolvableUrlv243(routeWithSeoData)).data?.title,
     ).toEqual('');
   });
 
-  it('should transform null routes to the not found response', () => {
+  it('should transform a route with no relative_url to the not found response', () => {
     expect(
-      transformResolutionToResolvableUrlv243(null),
+      transformResolutionToResolvableUrlv243(createMagentoProductRoute({ relative_url: null, uid: id })),
     ).toEqual(DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION);
+  });
+
+  it('should transform a route with no id to the not found response', () => {
+    expect(
+      transformResolutionToResolvableUrlv243(createMagentoCategoryRoute({ relative_url: '/category.html', uid: '' })),
+    ).toEqual(DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION);
+  });
+
+  it('should leave the prices out of the schema of a product with no maximum_price', () => {
+    const routeWithoutMaximumPrice = createMagentoProductRoute({
+      relative_url: `/${url}`,
+      uid: id,
+      price_range: {
+        __typename: 'PriceRange',
+        maximum_price: null,
+        minimum_price: {
+          __typename: 'ProductPrice',
+          final_price: { __typename: 'Money', value: 20.99, currency: 'USD' },
+          regular_price: { __typename: 'Money', value: 30.99, currency: 'USD' },
+        },
+      },
+    });
+
+    const offers = <{ priceSpecification: Array<Record<string, unknown>> }>(<DaffExternallyResolvedUrl>transformResolutionToResolvableUrlv243(routeWithoutMaximumPrice)).data?.schema?.['offers'];
+
+    expect(offers.priceSpecification[0]['price']).toBeUndefined();
+    expect(offers.priceSpecification[1]['price']).toBeUndefined();
   });
 });
