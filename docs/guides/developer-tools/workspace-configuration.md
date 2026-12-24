@@ -225,7 +225,8 @@ Once `conditions` is set, Angular no longer adds its two default conditions: `mo
 
 Angular uses `development` when `optimization` is off and `production` otherwise. A configuration's `conditions` replace the whole list from `options`, so the `development` configuration above, which turns `optimization` off, gets its own full list that ends in `development`.
 
-Don't edit these lists by hand. Run the sync builder again whenever you change your platform version, upgrade Daffodil, or change `optimization` in a configuration.
+> [!TIP]
+> Don't edit these lists by hand. Run the sync builder again whenever you change your platform version, upgrade Daffodil, or change `optimization` in a configuration.
 
 #### Serve target
 
