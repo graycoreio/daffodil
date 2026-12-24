@@ -15,21 +15,16 @@ import {
 import * as ts from 'typescript';
 
 import { daffVersioningIsDriverCondition } from './driver-condition';
-
-const findProperty = (object: ts.ObjectLiteralExpression, name: string): ts.PropertyAssignment | undefined =>
-  object.properties.find((p): p is ts.PropertyAssignment => ts.isPropertyAssignment(p) && ts.isStringLiteral(p.name) && p.name.text === name);
-
-const lineIndent = (text: string, position: number): string => {
-  const lineStart = text.lastIndexOf('\n', position - 1) + 1;
-  return text.slice(lineStart).match(/^[ \t]*/)?.[0] ?? '';
-};
+import {
+  findProperty,
+  lineIndent,
+  splice,
+} from './json-text';
 
 const formatArray = (items: Array<string>, indent: string, unit: string): string =>
   items.length
     ? `[\n${items.map((item) => `${indent}${unit}${JSON.stringify(item)}`).join(',\n')}\n${indent}]`
     : '[]';
-
-const splice = (text: string, start: number, end: number, insert: string) => text.slice(0, start) + insert + text.slice(end);
 
 /**
  * Sets `compilerOptions.customConditions` in the text of a tsconfig file to the given driver conditions,

@@ -321,6 +321,123 @@ describe('@daffodil/commerce/versioning | syncBuilder', () => {
       expect(Object.keys(appA)).toEqual(['name', 'projectType', 'targets']);
     });
 
+    it('keeps the comments, trailing commas and formatting of project.json', async () => {
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a/project.json'), [
+        '{',
+        '  "name": "app-a",',
+        '  // the storefront',
+        '  "projectType": "application",',
+        '  "targets": {',
+        '    "build": {',
+        '      "executor": "@angular/build:application",',
+        '      "options": { "outputPath": "dist/app-a" },',
+        '    },',
+        '  },',
+        '}',
+        '',
+      ].join('\n'));
+
+      const { output, warnings } = await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      expect(output.success).toBe(true);
+      expect(warnings).toEqual([]);
+      expect(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8')).toEqual([
+        '{',
+        '  "name": "app-a",',
+        '  // the storefront',
+        '  "projectType": "application",',
+        '  "targets": {',
+        '    "build": {',
+        '      "executor": "@angular/build:application",',
+        '      "options": { "outputPath": "dist/app-a",',
+        '      "conditions": [',
+        '        "some-package-magento-2.4.1",',
+        '        "other-package-magento-2.4.1",',
+        '        "module",',
+        '        "production"',
+        '      ] },',
+        '    },',
+        '  },',
+        '}',
+        '',
+      ].join('\n'));
+    });
+
+    it('does not rewrite a project.json whose conditions are already in sync', async () => {
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      const text = '{"name":"app-a","projectType":"application","targets":{"build":{"executor":"@angular/build:application","options":{"conditions":["some-package-magento-2.4.1","other-package-magento-2.4.1","module","production"]}}}}';
+      await writeFile(join(workspaceRoot, 'apps/app-a/project.json'), text);
+
+      await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      expect(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8')).toEqual(text);
+    });
+
+    it('removes the driver conditions of a @daffodil/commerce:application build target', async () => {
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a/project.json'), [
+        '{',
+        '  "name": "app-a",',
+        '  "projectType": "application",',
+        '  "targets": {',
+        '    "build": {',
+        '      "executor": "@daffodil/commerce:application",',
+        '      "options": {',
+        '        "drivers": { "magento": "2.4.1" },',
+        '        "conditions": ["some-package-magento-2.4.1", "module", "production"]',
+        '      }',
+        '    }',
+        '  }',
+        '}',
+        '',
+      ].join('\n'));
+
+      await scheduleSync(workspaceRoot, {});
+
+      expect(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8')).toEqual([
+        '{',
+        '  "name": "app-a",',
+        '  "projectType": "application",',
+        '  "targets": {',
+        '    "build": {',
+        '      "executor": "@daffodil/commerce:application",',
+        '      "options": {',
+        '        "drivers": { "magento": "2.4.1" }',
+        '      }',
+        '    }',
+        '  }',
+        '}',
+        '',
+      ].join('\n'));
+    });
+
+    it('warns and skips a project.json that cannot be parsed, while still syncing the rest of the workspace', async () => {
+      mkdirSync(join(workspaceRoot, 'apps/app-a'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a/project.json'), '{"name":"app-a","projectType":"application","targets":{"build":{"executor":"@angular/build:application","options":{}}}}');
+      mkdirSync(join(workspaceRoot, 'apps/app-a-e2e'), { recursive: true });
+      await writeFile(join(workspaceRoot, 'apps/app-a-e2e/project.json'), '{"name": "app-a-e2e", "projectType": ');
+
+      const { output, warnings } = await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      expect(output.success).toBe(true);
+      expect(warnings.length).toEqual(1);
+      expect(warnings[0]).toMatch(/^Failed to read apps[\\/]app-a-e2e[\\/]project\.json, skipping\./);
+      const appA = JSON.parse(await readFile(join(workspaceRoot, 'apps/app-a/project.json'), 'utf-8'));
+      expect(appA.targets.build.options.conditions).toEqual(['some-package-magento-2.4.1', 'other-package-magento-2.4.1', 'module', 'production']);
+    });
+
+    it('ignores the project.json files of node_modules', async () => {
+      mkdirSync(join(workspaceRoot, 'node_modules/some-app'), { recursive: true });
+      const text = '{"name":"some-app","projectType":"application","targets":{"build":{"executor":"@angular/build:application","options":{}}}}';
+      await writeFile(join(workspaceRoot, 'node_modules/some-app/project.json'), text);
+
+      const { warnings } = await scheduleSync(workspaceRoot, { drivers: { magento: '2.4.1' }});
+
+      expect(warnings).toEqual([]);
+      expect(await readFile(join(workspaceRoot, 'node_modules/some-app/project.json'), 'utf-8')).toEqual(text);
+    });
+
     it('writes the driver conditions to the customConditions of the project tsconfig', async () => {
       await writeNxProject('apps/app-a', {
         name: 'app-a',

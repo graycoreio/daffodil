@@ -24,6 +24,11 @@ import {
 import { DAFF_APPLICATION_BUILDER } from './build-target-context';
 import { collectPlatformVersions } from './collect-platform-versions';
 import { daffVersioningGetConditions } from './get-conditions';
+import {
+  DaffVersioningJsonEdit,
+  daffVersioningParseJsonText,
+  daffVersioningUpdateJsonText,
+} from './json-text';
 import { DaffPackagePlatformVersions } from './packages.type';
 import { DaffVersioningProject } from './project.type';
 import { syncProjects } from './sync-projects';
@@ -76,15 +81,54 @@ export const daffVersioningResolveSyncOptions = (options: Options, buildTarget: 
   throw new Error(`Set drivers on the sync target, or use ${DAFF_APPLICATION_BUILDER} with drivers for the build target.`);
 };
 
-const nxProjects = async (dir: string) => {
-  const ret: Record<string, ProjectConfiguration> = {};
-  for await (const entry of glob(join(dir, '**', 'project.json'))) {
-    ret[entry] = JSON.parse(await readFile(entry, 'utf-8'));
+interface NxProjectFile {
+  /**
+   * The text of the `project.json` file.
+   */
+  text: string;
+  project: ProjectConfiguration;
+}
+
+/**
+ * Reads the `project.json` files of the workspace, which may contain comments and trailing commas as Nx allows them.
+ * A file that cannot be parsed is skipped with a warning, so that it does not prevent the other projects from syncing.
+ */
+const nxProjects = async (context: BuilderContext) => {
+  const ret: Record<string, NxProjectFile> = {};
+  for await (const entry of glob(join(context.workspaceRoot, '**', 'project.json'), { exclude: (name) => name === 'node_modules' })) {
+    try {
+      const text = await readFile(entry, 'utf-8');
+      ret[entry] = { text, project: daffVersioningParseJsonText(text) };
+    } catch (error: any) {
+      context.logger.warn(`Failed to read ${relative(context.workspaceRoot, entry)}, skipping. ${error.message}`);
+    }
   }
   return {
     nx: ret,
   };
 };
+
+/**
+ * Returns the `conditions` of a build target's options and of each of its configurations, keyed by their path in the project.
+ */
+const targetConditions = (project: ProjectConfiguration, targetName: string): Map<string, DaffVersioningJsonEdit> => {
+  const target = project.targets?.[targetName];
+  return new Map<string, DaffVersioningJsonEdit>([
+    ['targets', targetName, 'options', 'conditions'],
+    ...Object.keys(target?.configurations ?? {}).map((configuration) => ['targets', targetName, 'configurations', configuration, 'conditions']),
+  ].map((path) => [
+    JSON.stringify(path),
+    { path, value: path.slice(2, -1).reduce((acc: any, key) => acc?.[key], target)?.conditions },
+  ]));
+};
+
+/**
+ * Returns the edits that turn the `conditions` of a build target from those of `before` into those of `after`.
+ */
+const conditionEdits = (before: Map<string, DaffVersioningJsonEdit>, after: Map<string, DaffVersioningJsonEdit>): Array<DaffVersioningJsonEdit> =>
+  [...after.entries()]
+    .filter(([key, edit]) => JSON.stringify(before.get(key)?.value) !== JSON.stringify(edit.value))
+    .map(([_, edit]) => edit);
 
 const ngJson = (path: string) => {
   const host = workspaces.createWorkspaceHost(new NodeJsSyncHost());
@@ -139,7 +183,7 @@ export const createSyncBuilder = (): Builder<any> => createBuilder(async (option
   if (existsSync(join(context.workspaceRoot, 'angular.json'))) {
     workspaceOrProject = ngJson(join(context.workspaceRoot, 'angular.json'));
   } else if (existsSync(join(context.workspaceRoot, 'nx.json'))) {
-    workspaceOrProject = nxProjects(context.workspaceRoot);
+    workspaceOrProject = nxProjects(context);
   }
 
   if (!workspaceOrProject) {
@@ -180,27 +224,25 @@ export const createSyncBuilder = (): Builder<any> => createBuilder(async (option
     const {
       nx,
     } = await workspaceOrProject;
-    for (const [path, project] of Object.entries(nx).filter(([_, p]) => (!buildTarget.project || (p.name && buildTarget.project === p.name)) && p.projectType === 'application')) {
+    for (const [path, { text, project }] of Object.entries(nx).filter(([_, { project: p }]) => (!buildTarget.project || (p.name && buildTarget.project === p.name)) && p.projectType === 'application')) {
       try {
         const target = project.targets?.[buildTarget.target];
         const daff = daffVersioningResolveSyncOptions(options, target, buildTarget.configuration);
         const packages = await collectPackages(daff.packages);
-        await writeFile(
-          path,
-          JSON.stringify(
-            syncProjects(
-              daff,
-              {
-                nx: project,
-                name: project.name || path,
-              },
-              packages,
-              buildTarget.target,
-            ).nx,
-            null,
-            2,
-          ) + '\n',
+        const before = targetConditions(project, buildTarget.target);
+        syncProjects(
+          daff,
+          {
+            nx: project,
+            name: project.name || path,
+          },
+          packages,
+          buildTarget.target,
         );
+        const edits = conditionEdits(before, targetConditions(project, buildTarget.target));
+        if (edits.length) {
+          await writeFile(path, daffVersioningUpdateJsonText(text, edits));
+        }
         syncTsConfig(context, daffVersioningGetConditions(daff, packages), relative(context.workspaceRoot, dirname(path)), buildTargetOptions(target, buildTarget.configuration)?.tsConfig);
       } catch (error: any) {
         context.logger.warn(`Failed to update project config for ${project.name}, skipping. ${error.message}`);
