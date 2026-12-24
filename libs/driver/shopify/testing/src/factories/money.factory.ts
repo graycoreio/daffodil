@@ -8,6 +8,7 @@ import {
 } from '@daffodil/platform-types-shopify';
 
 class MockShopifyMoney implements ShopifyMoneyV2 {
+  __typename = <const>'MoneyV2';
   amount = parseFloat(faker.commerce.price());
   currencyCode = faker.helpers.arrayElement<ShopifyCurrencyCode>(['USD', 'EUR', 'GBP', 'CAD', 'AUD', 'JPY']);
 }

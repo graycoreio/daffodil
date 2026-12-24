@@ -28,25 +28,33 @@ describe('@daffodil/external-router | transformClientUrls', () => {
       review_count: 0,
       rating_summary: 0,
       image: {
+        __typename: 'ProductImage',
         url: '',
       },
       price_range: {
+        __typename: 'PriceRange',
         maximum_price: {
+          __typename: 'ProductPrice',
           final_price: {
+            __typename: 'Money',
             currency: 'USD',
             value: 0,
           },
           regular_price: {
+            __typename: 'Money',
             currency: 'USD',
             value: 0,
           },
         },
         minimum_price: {
+          __typename: 'ProductPrice',
           final_price: {
+            __typename: 'Money',
             currency: 'USD',
             value: 0,
           },
           regular_price: {
+            __typename: 'Money',
             currency: 'USD',
             value: 0,
           },

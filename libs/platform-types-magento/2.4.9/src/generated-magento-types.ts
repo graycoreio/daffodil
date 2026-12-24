@@ -24,7 +24,7 @@ export interface MagentoAddBundleProductsToCartInput {
 
 /** Contains details about the cart after adding bundle products. */
 export interface MagentoAddBundleProductsToCartOutput {
-  __typename?: 'AddBundleProductsToCartOutput';
+  __typename: 'AddBundleProductsToCartOutput';
   /** The cart after adding products. */
   cart: MagentoCart;
 }
@@ -39,7 +39,7 @@ export interface MagentoAddConfigurableProductsToCartInput {
 
 /** Contains details about the cart after adding configurable products. */
 export interface MagentoAddConfigurableProductsToCartOutput {
-  __typename?: 'AddConfigurableProductsToCartOutput';
+  __typename: 'AddConfigurableProductsToCartOutput';
   /** The cart after adding products. */
   cart: MagentoCart;
 }
@@ -53,14 +53,14 @@ export interface MagentoAddDownloadableProductsToCartInput {
 
 /** Contains details about the cart after adding downloadable products. */
 export interface MagentoAddDownloadableProductsToCartOutput {
-  __typename?: 'AddDownloadableProductsToCartOutput';
+  __typename: 'AddDownloadableProductsToCartOutput';
   /** The cart after adding products. */
   cart: MagentoCart;
 }
 
 /** Contains details about the cart after adding products to it. */
 export interface MagentoAddProductsToCartOutput {
-  __typename?: 'AddProductsToCartOutput';
+  __typename: 'AddProductsToCartOutput';
   /** The cart after products have been added. */
   cart: MagentoCart;
   /** Contains errors encountered while adding an item to the cart. */
@@ -77,7 +77,7 @@ export interface MagentoAddProductsToCompareListInput {
 
 /** Contains details about the cart after adding products to it. */
 export interface MagentoAddProductsToNewCartOutput {
-  __typename?: 'AddProductsToNewCartOutput';
+  __typename: 'AddProductsToNewCartOutput';
   /** The cart after products have been added. */
   cart?: Maybe<MagentoCart>;
   /** Contains errors encountered while adding an item to the cart. */
@@ -86,7 +86,7 @@ export interface MagentoAddProductsToNewCartOutput {
 
 /** Contains the customer's wish list and any errors encountered. */
 export interface MagentoAddProductsToWishlistOutput {
-  __typename?: 'AddProductsToWishlistOutput';
+  __typename: 'AddProductsToWishlistOutput';
   /** An array of errors encountered while adding products to a wish list. */
   user_errors: Array<Maybe<MagentoWishListUserInputError>>;
   /** Contains the wish list with all items that were successfully added. */
@@ -103,7 +103,7 @@ export interface MagentoAddSimpleProductsToCartInput {
 
 /** Contains details about the cart after adding simple or group products. */
 export interface MagentoAddSimpleProductsToCartOutput {
-  __typename?: 'AddSimpleProductsToCartOutput';
+  __typename: 'AddSimpleProductsToCartOutput';
   /** The cart after adding products. */
   cart: MagentoCart;
 }
@@ -118,14 +118,14 @@ export interface MagentoAddVirtualProductsToCartInput {
 
 /** Contains details about the cart after adding virtual products. */
 export interface MagentoAddVirtualProductsToCartOutput {
-  __typename?: 'AddVirtualProductsToCartOutput';
+  __typename: 'AddVirtualProductsToCartOutput';
   /** The cart after adding products. */
   cart: MagentoCart;
 }
 
 /** Contains the resultant wish list and any error information. */
 export interface MagentoAddWishlistItemsToCartOutput {
-  __typename?: 'AddWishlistItemsToCartOutput';
+  __typename: 'AddWishlistItemsToCartOutput';
   /** An array of errors encountered while adding products to the customer's cart. */
   add_wishlist_items_to_cart_user_errors: Array<Maybe<MagentoWishlistCartUserInputError>>;
   /** Indicates whether the attempt to add items to the customer's cart was successful. */
@@ -136,7 +136,7 @@ export interface MagentoAddWishlistItemsToCartOutput {
 
 /** Contains information for each filterable option (such as price, category `UID`, and custom attributes). */
 export interface MagentoAggregation {
-  __typename?: 'Aggregation';
+  __typename: 'Aggregation';
   /** Attribute code of the aggregation group. */
   attribute_code: Scalars['String']['output'];
   /** The number of options in the aggregation group. */
@@ -151,7 +151,7 @@ export interface MagentoAggregation {
 
 /** An implementation of `AggregationOptionInterface`. */
 export interface MagentoAggregationOption extends MagentoAggregationOptionInterface {
-  __typename?: 'AggregationOption';
+  __typename: 'AggregationOption';
   /** The number of items that match the aggregation option. */
   count?: Maybe<Scalars['Int']['output']>;
   /** The display label for an aggregation option. */
@@ -190,13 +190,13 @@ export interface MagentoAppendPaymentServicesStorefrontLogsInput {
 
 /** Output for appendPaymentServicesStorefrontLogs mutation */
 export interface MagentoAppendPaymentServicesStorefrontLogsOutput {
-  __typename?: 'AppendPaymentServicesStorefrontLogsOutput';
+  __typename: 'AppendPaymentServicesStorefrontLogsOutput';
   /** Indicates whether the log entries were successfully appended */
   success?: Maybe<Scalars['Boolean']['output']>;
 }
 
 export interface MagentoApplePayConfig extends MagentoPaymentConfigItem {
-  __typename?: 'ApplePayConfig';
+  __typename: 'ApplePayConfig';
   /** The styles for the ApplePay Smart Button configuration */
   button_styles?: Maybe<MagentoButtonStyles>;
   /** The payment method code as defined in the payment gateway */
@@ -227,7 +227,7 @@ export interface MagentoApplePayMethodInput {
 
 /** Contains the applied coupon code. */
 export interface MagentoAppliedCoupon {
-  __typename?: 'AppliedCoupon';
+  __typename: 'AppliedCoupon';
   /** The coupon code the shopper applied to the card. */
   code: Scalars['String']['output'];
 }
@@ -242,7 +242,7 @@ export interface MagentoApplyCouponToCartInput {
 
 /** Contains details about the cart after applying a coupon. */
 export interface MagentoApplyCouponToCartOutput {
-  __typename?: 'ApplyCouponToCartOutput';
+  __typename: 'ApplyCouponToCartOutput';
   /** The cart after applying a coupon. */
   cart: MagentoCart;
 }
@@ -257,7 +257,7 @@ export interface MagentoAreaInput {
 
 /** Contains the results of the request to assign a compare list. */
 export interface MagentoAssignCompareListToCustomerOutput {
-  __typename?: 'AssignCompareListToCustomerOutput';
+  __typename: 'AssignCompareListToCustomerOutput';
   /** The contents of the customer's compare list. */
   compare_list?: Maybe<MagentoCompareList>;
   /** Indicates whether the compare list was successfully assigned to the customer. */
@@ -266,7 +266,7 @@ export interface MagentoAssignCompareListToCustomerOutput {
 
 /** Contains details about the attribute, including the code and type. */
 export interface MagentoAttribute {
-  __typename?: 'Attribute';
+  __typename: 'Attribute';
   /** The unique identifier for an attribute code. This value should be in lowercase letters without spaces. */
   attribute_code?: Maybe<Scalars['String']['output']>;
   /** Attribute options list. */
@@ -349,7 +349,7 @@ export interface MagentoAttributeInputSelectedOption {
 
 /** Base EAV implementation of CustomAttributeMetadataInterface. */
 export interface MagentoAttributeMetadata extends MagentoCustomAttributeMetadataInterface {
-  __typename?: 'AttributeMetadata';
+  __typename: 'AttributeMetadata';
   /** The unique identifier for an attribute code. This value should be in lowercase letters without spaces. */
   code: Scalars['ID']['output'];
   /** Default attribute value. */
@@ -372,7 +372,7 @@ export interface MagentoAttributeMetadata extends MagentoCustomAttributeMetadata
 
 /** Attribute metadata retrieval error. */
 export interface MagentoAttributeMetadataError {
-  __typename?: 'AttributeMetadataError';
+  __typename: 'AttributeMetadataError';
   /** Attribute metadata retrieval error message. */
   message: Scalars['String']['output'];
   /** Attribute metadata retrieval error type. */
@@ -392,7 +392,7 @@ export type MagentoAttributeMetadataErrorType =
 
 /** Defines an attribute option. */
 export interface MagentoAttributeOption {
-  __typename?: 'AttributeOption';
+  __typename: 'AttributeOption';
   /** The label assigned to the attribute option. */
   label?: Maybe<Scalars['String']['output']>;
   /** The attribute option value. */
@@ -401,7 +401,7 @@ export interface MagentoAttributeOption {
 
 /** Base EAV implementation of CustomAttributeOptionInterface. */
 export interface MagentoAttributeOptionMetadata extends MagentoCustomAttributeOptionInterface {
-  __typename?: 'AttributeOptionMetadata';
+  __typename: 'AttributeOptionMetadata';
   /** Is the option value default. */
   is_default: Scalars['Boolean']['output'];
   /** The label assigned to the attribute option. */
@@ -411,7 +411,7 @@ export interface MagentoAttributeOptionMetadata extends MagentoCustomAttributeOp
 }
 
 export interface MagentoAttributeSelectedOption extends MagentoAttributeSelectedOptionInterface {
-  __typename?: 'AttributeSelectedOption';
+  __typename: 'AttributeSelectedOption';
   /** The attribute selected option label. */
   label: Scalars['String']['output'];
   /** The attribute selected option value. */
@@ -426,14 +426,14 @@ export interface MagentoAttributeSelectedOptionInterface {
 }
 
 export interface MagentoAttributeSelectedOptions extends MagentoAttributeValueInterface {
-  __typename?: 'AttributeSelectedOptions';
+  __typename: 'AttributeSelectedOptions';
   /** The attribute code. */
   code: Scalars['ID']['output'];
   selected_options: Array<Maybe<MagentoAttributeSelectedOptionInterface>>;
 }
 
 export interface MagentoAttributeValue extends MagentoAttributeValueInterface {
-  __typename?: 'AttributeValue';
+  __typename: 'AttributeValue';
   /** The attribute code. */
   code: Scalars['ID']['output'];
   /** The attribute value. */
@@ -457,7 +457,7 @@ export interface MagentoAttributeValueInterface {
 
 /** Metadata of EAV attributes associated to form */
 export interface MagentoAttributesFormOutput {
-  __typename?: 'AttributesFormOutput';
+  __typename: 'AttributesFormOutput';
   /** Errors of retrieving certain attributes metadata. */
   errors: Array<Maybe<MagentoAttributeMetadataError>>;
   /** Requested attributes metadata. */
@@ -466,7 +466,7 @@ export interface MagentoAttributesFormOutput {
 
 /** Metadata of EAV attributes. */
 export interface MagentoAttributesMetadataOutput {
-  __typename?: 'AttributesMetadataOutput';
+  __typename: 'AttributesMetadataOutput';
   /** Errors of retrieving certain attributes metadata. */
   errors: Array<Maybe<MagentoAttributeMetadataError>>;
   /** Requested attributes metadata. */
@@ -474,14 +474,14 @@ export interface MagentoAttributesMetadataOutput {
 }
 
 export interface MagentoAuthenticationResult {
-  __typename?: 'AuthenticationResult';
+  __typename: 'AuthenticationResult';
   /** Liability Shift */
   liability_shift?: Maybe<MagentoLiabilityShift>;
 }
 
 /** Describes a payment method that the shopper can use to pay for the order. */
 export interface MagentoAvailablePaymentMethod {
-  __typename?: 'AvailablePaymentMethod';
+  __typename: 'AvailablePaymentMethod';
   /** The payment method code. */
   code: Scalars['String']['output'];
   /** If the payment method is an online integration */
@@ -492,7 +492,7 @@ export interface MagentoAvailablePaymentMethod {
 
 /** Contains details about the possible shipping methods and carriers. */
 export interface MagentoAvailableShippingMethod {
-  __typename?: 'AvailableShippingMethod';
+  __typename: 'AvailableShippingMethod';
   /** The cost of shipping using this shipping method. */
   amount: MagentoMoney;
   /** Indicates whether this shipping method can be applied to the cart. */
@@ -552,7 +552,7 @@ export interface MagentoBillingAddressPaymentSourceInput {
 
 /** Contains details about the billing address. */
 export interface MagentoBillingCartAddress extends MagentoCartAddressInterface {
-  __typename?: 'BillingCartAddress';
+  __typename: 'BillingCartAddress';
   /** The city specified for the billing or shipping address. */
   city: Scalars['String']['output'];
   /** The company specified for the billing or shipping address. */
@@ -615,7 +615,7 @@ export interface MagentoBraintreeVaultInput {
 
 /** Contains details about an individual category that comprises a breadcrumb. */
 export interface MagentoBreadcrumb {
-  __typename?: 'Breadcrumb';
+  __typename: 'Breadcrumb';
   /**
    * The ID of the category.
    * @deprecated Use `category_uid` instead.
@@ -635,7 +635,7 @@ export interface MagentoBreadcrumb {
 
 /** An implementation for bundle product cart items. */
 export interface MagentoBundleCartItem extends MagentoCartItemInterface {
-  __typename?: 'BundleCartItem';
+  __typename: 'BundleCartItem';
   /** An array containing the bundle options the shopper selected. */
   bundle_options: Array<Maybe<MagentoSelectedBundleOption>>;
   /** An array containing the customizable options the shopper selected. */
@@ -662,7 +662,7 @@ export interface MagentoBundleCartItem extends MagentoCartItemInterface {
 
 /** Defines bundle product options for `CreditMemoItemInterface`. */
 export interface MagentoBundleCreditMemoItem extends MagentoCreditMemoItemInterface {
-  __typename?: 'BundleCreditMemoItem';
+  __typename: 'BundleCreditMemoItem';
   /** A list of bundle options that are assigned to a bundle product that is part of a credit memo. */
   bundle_options?: Maybe<Array<Maybe<MagentoItemSelectedBundleOption>>>;
   /** Details about the final discount amount for the base product, including discounts on options. */
@@ -683,7 +683,7 @@ export interface MagentoBundleCreditMemoItem extends MagentoCreditMemoItemInterf
 
 /** Defines bundle product options for `InvoiceItemInterface`. */
 export interface MagentoBundleInvoiceItem extends MagentoInvoiceItemInterface {
-  __typename?: 'BundleInvoiceItem';
+  __typename: 'BundleInvoiceItem';
   /** A list of bundle options that are assigned to an invoiced bundle product. */
   bundle_options?: Maybe<Array<Maybe<MagentoItemSelectedBundleOption>>>;
   /** Information about the final discount amount for the base product, including discounts on options. */
@@ -704,7 +704,7 @@ export interface MagentoBundleInvoiceItem extends MagentoInvoiceItemInterface {
 
 /** Defines an individual item within a bundle product. */
 export interface MagentoBundleItem {
-  __typename?: 'BundleItem';
+  __typename: 'BundleItem';
   /**
    * An ID assigned to each type of item in a bundle product.
    * @deprecated Use `uid` instead
@@ -730,7 +730,7 @@ export interface MagentoBundleItem {
 
 /** Defines the characteristics that comprise a specific bundle item and its options. */
 export interface MagentoBundleItemOption {
-  __typename?: 'BundleItemOption';
+  __typename: 'BundleItemOption';
   /** Indicates whether the customer can change the number of items for this option. */
   can_change_quantity?: Maybe<Scalars['Boolean']['output']>;
   /**
@@ -773,7 +773,7 @@ export interface MagentoBundleOptionInput {
 
 /** Defines bundle product options for `OrderItemInterface`. */
 export interface MagentoBundleOrderItem extends MagentoOrderItemInterface {
-  __typename?: 'BundleOrderItem';
+  __typename: 'BundleOrderItem';
   /** A list of bundle options that are assigned to the bundle product. */
   bundle_options?: Maybe<Array<Maybe<MagentoItemSelectedBundleOption>>>;
   /** The final discount information for the product. */
@@ -820,7 +820,7 @@ export interface MagentoBundleOrderItem extends MagentoOrderItemInterface {
 
 /** Defines basic features of a bundle product and contains multiple BundleItems. */
 export interface MagentoBundleProduct extends MagentoCustomizableProductInterface, MagentoPhysicalProductInterface, MagentoProductInterface, MagentoRoutableInterface {
-  __typename?: 'BundleProduct';
+  __typename: 'BundleProduct';
   /**
    * The attribute set assigned to the product.
    * @deprecated The field should not be used on the storefront.
@@ -1016,7 +1016,7 @@ export interface MagentoBundleProductCartItemInput {
 
 /** Defines bundle product options for `ShipmentItemInterface`. */
 export interface MagentoBundleShipmentItem extends MagentoShipmentItemInterface {
-  __typename?: 'BundleShipmentItem';
+  __typename: 'BundleShipmentItem';
   /** A list of bundle options that are assigned to a shipped product. */
   bundle_options?: Maybe<Array<Maybe<MagentoItemSelectedBundleOption>>>;
   /** The unique ID for a `ShipmentItemInterface` object. */
@@ -1035,7 +1035,7 @@ export interface MagentoBundleShipmentItem extends MagentoShipmentItemInterface 
 
 /** Defines bundle product options for `WishlistItemInterface`. */
 export interface MagentoBundleWishlistItem extends MagentoWishlistItemInterface {
-  __typename?: 'BundleWishlistItem';
+  __typename: 'BundleWishlistItem';
   /** The date and time the item was added to the wish list. */
   added_at: Scalars['String']['output'];
   /** An array containing information about the selected bundle items. */
@@ -1053,7 +1053,7 @@ export interface MagentoBundleWishlistItem extends MagentoWishlistItemInterface 
 }
 
 export interface MagentoButtonStyles {
-  __typename?: 'ButtonStyles';
+  __typename: 'ButtonStyles';
   /** The button color */
   color?: Maybe<Scalars['String']['output']>;
   /** The button height in pixels */
@@ -1071,7 +1071,7 @@ export interface MagentoButtonStyles {
 }
 
 export interface MagentoCancelOrderError {
-  __typename?: 'CancelOrderError';
+  __typename: 'CancelOrderError';
   /** An error code that is specific to cancel order. */
   code: MagentoCancelOrderErrorCode;
   /** A localized error message. */
@@ -1096,7 +1096,7 @@ export interface MagentoCancelOrderInput {
 
 /** Contains the updated customer order and error message if any. */
 export interface MagentoCancelOrderOutput {
-  __typename?: 'CancelOrderOutput';
+  __typename: 'CancelOrderOutput';
   /** Error encountered while cancelling the order. */
   error?: Maybe<Scalars['String']['output']>;
   errorV2?: Maybe<MagentoCancelOrderError>;
@@ -1105,12 +1105,12 @@ export interface MagentoCancelOrderOutput {
 }
 
 export interface MagentoCancellationReason {
-  __typename?: 'CancellationReason';
+  __typename: 'CancellationReason';
   description: Scalars['String']['output'];
 }
 
 export interface MagentoCard {
-  __typename?: 'Card';
+  __typename: 'Card';
   /** Authentication result */
   authentication_result?: Maybe<MagentoAuthenticationResult>;
   /** Card bin details */
@@ -1126,7 +1126,7 @@ export interface MagentoCard {
 }
 
 export interface MagentoCardBin {
-  __typename?: 'CardBin';
+  __typename: 'CardBin';
   /** Card bin number */
   bin?: Maybe<Scalars['String']['output']>;
 }
@@ -1141,7 +1141,7 @@ export interface MagentoCardPaymentSourceInput {
 
 /** The card payment source information */
 export interface MagentoCardPaymentSourceOutput {
-  __typename?: 'CardPaymentSourceOutput';
+  __typename: 'CardPaymentSourceOutput';
   /** The brand of the card */
   brand?: Maybe<Scalars['String']['output']>;
   /** The expiry of the card */
@@ -1152,7 +1152,7 @@ export interface MagentoCardPaymentSourceOutput {
 
 /** Contains the contents and other details about a guest or customer cart. */
 export interface MagentoCart {
-  __typename?: 'Cart';
+  __typename: 'Cart';
   /** @deprecated Use `applied_coupons` instead. */
   applied_coupon?: Maybe<MagentoAppliedCoupon>;
   /** An array of `AppliedCoupon` objects. Each object contains the `code` text attribute, which specifies the coupon code. */
@@ -1197,7 +1197,7 @@ export interface MagentoCartItemsV2Args {
 
 /** Contains details the country in a billing or shipping address. */
 export interface MagentoCartAddressCountry {
-  __typename?: 'CartAddressCountry';
+  __typename: 'CartAddressCountry';
   /** The country code. */
   code: Scalars['String']['output'];
   /** The display label for the country. */
@@ -1282,7 +1282,7 @@ export interface MagentoCartAddressInterface {
 
 /** Contains details about the region in a billing or shipping address. */
 export interface MagentoCartAddressRegion {
-  __typename?: 'CartAddressRegion';
+  __typename: 'CartAddressRegion';
   /** The state or province code. */
   code?: Maybe<Scalars['String']['output']>;
   /** The display label for the region. */
@@ -1293,7 +1293,7 @@ export interface MagentoCartAddressRegion {
 
 /** Contains information about discounts applied to the cart. */
 export interface MagentoCartDiscount {
-  __typename?: 'CartDiscount';
+  __typename: 'CartDiscount';
   /** The amount of the discount applied to the item. */
   amount: MagentoMoney;
   /** The description of the discount. */
@@ -1305,7 +1305,7 @@ export type MagentoCartDiscountType =
   | 'SHIPPING';
 
 export interface MagentoCartItemError {
-  __typename?: 'CartItemError';
+  __typename: 'CartItemError';
   /** An error code that describes the error encountered */
   code: MagentoCartItemErrorType;
   /** A localized error message */
@@ -1353,7 +1353,7 @@ export interface MagentoCartItemInterface {
 
 /** Contains details about the price of the item, including taxes and discounts. */
 export interface MagentoCartItemPrices {
-  __typename?: 'CartItemPrices';
+  __typename: 'CartItemPrices';
   /** The price discount for the unit price of the item represents the difference between its regular price and final price. */
   catalog_discount?: Maybe<MagentoProductDiscount>;
   /** An array of discounts to be applied to the cart item. */
@@ -1380,7 +1380,7 @@ export interface MagentoCartItemPrices {
 
 /** Deprecated: The `ShippingCartAddress.cart_items` field now returns `CartItemInterface`. */
 export interface MagentoCartItemQuantity {
-  __typename?: 'CartItemQuantity';
+  __typename: 'CartItemQuantity';
   /** @deprecated The `ShippingCartAddress.cart_items` field now returns `CartItemInterface`. */
   cart_item_id: Scalars['Int']['output'];
   /** @deprecated The `ShippingCartAddress.cart_items` field now returns `CartItemInterface`. */
@@ -1389,7 +1389,7 @@ export interface MagentoCartItemQuantity {
 
 /** Contains details about the price of a selected customizable value. */
 export interface MagentoCartItemSelectedOptionValuePrice {
-  __typename?: 'CartItemSelectedOptionValuePrice';
+  __typename: 'CartItemSelectedOptionValuePrice';
   /** Indicates whether the price type is fixed, percent, or dynamic. */
   type: MagentoPriceTypeEnum;
   /** A string that describes the unit of the value. */
@@ -1413,7 +1413,7 @@ export interface MagentoCartItemUpdateInput {
 }
 
 export interface MagentoCartItems {
-  __typename?: 'CartItems';
+  __typename: 'CartItems';
   /** An array of products that have been added to the cart. */
   items: Array<Maybe<MagentoCartItemInterface>>;
   /** Metadata for pagination rendering. */
@@ -1424,7 +1424,7 @@ export interface MagentoCartItems {
 
 /** Contains details about the final price of items in the cart, including discount and tax information. */
 export interface MagentoCartPrices {
-  __typename?: 'CartPrices';
+  __typename: 'CartPrices';
   /** An array containing the names and amounts of taxes applied to each item in the cart. */
   applied_taxes?: Maybe<Array<Maybe<MagentoCartTaxItem>>>;
   /** @deprecated Use discounts instead. */
@@ -1444,14 +1444,14 @@ export interface MagentoCartPrices {
 }
 
 export interface MagentoCartRuleStorefront {
-  __typename?: 'CartRuleStorefront';
+  __typename: 'CartRuleStorefront';
   /** The unique ID for a `CartRule` object. */
   uid: Scalars['ID']['output'];
 }
 
 /** Contains tax information about an item in the cart. */
 export interface MagentoCartTaxItem {
-  __typename?: 'CartTaxItem';
+  __typename: 'CartTaxItem';
   /** The amount of tax applied to the item. */
   amount: MagentoMoney;
   /** The description of the tax. */
@@ -1459,7 +1459,7 @@ export interface MagentoCartTaxItem {
 }
 
 export interface MagentoCartUserInputError extends MagentoError {
-  __typename?: 'CartUserInputError';
+  __typename: 'CartUserInputError';
   /** A cart-specific error code. */
   code: MagentoCartUserInputErrorType;
   /** A localized error message. */
@@ -1486,7 +1486,7 @@ export type MagentoCatalogAttributeApplyToEnum =
 
 /** Swatch attribute metadata. */
 export interface MagentoCatalogAttributeMetadata extends MagentoCustomAttributeMetadataInterface {
-  __typename?: 'CatalogAttributeMetadata';
+  __typename: 'CatalogAttributeMetadata';
   /** To which catalog types an attribute can be applied. */
   apply_to?: Maybe<Array<Maybe<MagentoCatalogAttributeApplyToEnum>>>;
   /** The unique identifier for an attribute code. This value should be in lowercase letters without spaces. */
@@ -1628,7 +1628,7 @@ export interface MagentoCategoryInterfaceProductsArgs {
 
 /** Contains details about the products assigned to a category. */
 export interface MagentoCategoryProducts {
-  __typename?: 'CategoryProducts';
+  __typename: 'CategoryProducts';
   /** An array of products that are assigned to the category. */
   items?: Maybe<Array<Maybe<MagentoProductInterface>>>;
   /** Pagination metadata. */
@@ -1639,7 +1639,7 @@ export interface MagentoCategoryProducts {
 
 /** Contains a collection of `CategoryTree` objects and pagination information. */
 export interface MagentoCategoryResult {
-  __typename?: 'CategoryResult';
+  __typename: 'CategoryResult';
   /** A list of categories that match the filter criteria. */
   items?: Maybe<Array<Maybe<MagentoCategoryTree>>>;
   /** An object that includes the `page_info` and `currentPage` values specified in the query. */
@@ -1650,7 +1650,7 @@ export interface MagentoCategoryResult {
 
 /** Contains the hierarchy of categories. */
 export interface MagentoCategoryTree extends MagentoCategoryInterface, MagentoRoutableInterface {
-  __typename?: 'CategoryTree';
+  __typename: 'CategoryTree';
   available_sort_by?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   /** An array of breadcrumb items. */
   breadcrumbs?: Maybe<Array<Maybe<MagentoBreadcrumb>>>;
@@ -1730,7 +1730,7 @@ export interface MagentoCategoryTreeProductsArgs {
 
 /** Defines details about an individual checkout agreement. */
 export interface MagentoCheckoutAgreement {
-  __typename?: 'CheckoutAgreement';
+  __typename: 'CheckoutAgreement';
   /** The ID for a checkout agreement. */
   agreement_id: Scalars['Int']['output'];
   /** The checkbox text for the checkout agreement. */
@@ -1756,7 +1756,7 @@ export type MagentoCheckoutAgreementMode =
 
 /** An error encountered while adding an item to the cart. */
 export interface MagentoCheckoutUserInputError {
-  __typename?: 'CheckoutUserInputError';
+  __typename: 'CheckoutUserInputError';
   /** An error code that is specific to Checkout. */
   code: MagentoCheckoutUserInputErrorCodes;
   /** A localized error message. */
@@ -1774,7 +1774,7 @@ export type MagentoCheckoutUserInputErrorCodes =
 
 /** Contains details about errors encountered when a customer clear cart. */
 export interface MagentoClearCartError {
-  __typename?: 'ClearCartError';
+  __typename: 'ClearCartError';
   /** A localized error message */
   message: Scalars['String']['output'];
   /** A cart-specific error type. */
@@ -1795,7 +1795,7 @@ export interface MagentoClearCartInput {
 
 /** Output of the request to clear the customer cart. */
 export interface MagentoClearCartOutput {
-  __typename?: 'ClearCartOutput';
+  __typename: 'ClearCartOutput';
   /** The cart after clear cart items. */
   cart?: Maybe<MagentoCart>;
   /** An array of errors encountered while clearing the cart item */
@@ -1804,7 +1804,7 @@ export interface MagentoClearCartOutput {
 
 /** Contains details about a specific CMS block. */
 export interface MagentoCmsBlock {
-  __typename?: 'CmsBlock';
+  __typename: 'CmsBlock';
   /** The content of the CMS block in raw HTML. */
   content?: Maybe<Scalars['String']['output']>;
   /** The CMS block identifier. */
@@ -1815,14 +1815,14 @@ export interface MagentoCmsBlock {
 
 /** Contains an array CMS block items. */
 export interface MagentoCmsBlocks {
-  __typename?: 'CmsBlocks';
+  __typename: 'CmsBlocks';
   /** An array of CMS blocks. */
   items?: Maybe<Array<Maybe<MagentoCmsBlock>>>;
 }
 
 /** Contains details about a CMS page. */
 export interface MagentoCmsPage extends MagentoRoutableInterface {
-  __typename?: 'CmsPage';
+  __typename: 'CmsPage';
   /** The content of the CMS page in raw HTML. */
   content?: Maybe<Scalars['String']['output']>;
   /** The heading that displays at the top of the CMS page. */
@@ -1850,14 +1850,14 @@ export interface MagentoCmsPage extends MagentoRoutableInterface {
 }
 
 export interface MagentoColorSwatchData extends MagentoSwatchDataInterface {
-  __typename?: 'ColorSwatchData';
+  __typename: 'ColorSwatchData';
   /** The value can be represented as color (HEX code), image link, or text. */
   value?: Maybe<Scalars['String']['output']>;
 }
 
 /** Contains an attribute code that is used for product comparisons. */
 export interface MagentoComparableAttribute {
-  __typename?: 'ComparableAttribute';
+  __typename: 'ComparableAttribute';
   /** An attribute code that is enabled for product comparisons. */
   code: Scalars['String']['output'];
   /** The label of the attribute code. */
@@ -1866,7 +1866,7 @@ export interface MagentoComparableAttribute {
 
 /** Defines an object used to iterate through items for product comparisons. */
 export interface MagentoComparableItem {
-  __typename?: 'ComparableItem';
+  __typename: 'ComparableItem';
   /** An array of product attributes that can be used to compare products. */
   attributes: Array<Maybe<MagentoProductAttribute>>;
   /** Details about a product in a compare list. */
@@ -1877,7 +1877,7 @@ export interface MagentoComparableItem {
 
 /** Contains iterable information such as the array of items, the count, and attributes that represent the compare list. */
 export interface MagentoCompareList {
-  __typename?: 'CompareList';
+  __typename: 'CompareList';
   /** An array of attributes that can be used for comparing products. */
   attributes?: Maybe<Array<Maybe<MagentoComparableAttribute>>>;
   /** The number of items in the compare list. */
@@ -1897,14 +1897,14 @@ export interface MagentoCompleteOrderInput {
 }
 
 export interface MagentoComplexTextValue {
-  __typename?: 'ComplexTextValue';
+  __typename: 'ComplexTextValue';
   /** Text that can contain HTML tags. */
   html: Scalars['String']['output'];
 }
 
 /** Contains details about a configurable product attribute option. */
 export interface MagentoConfigurableAttributeOption {
-  __typename?: 'ConfigurableAttributeOption';
+  __typename: 'ConfigurableAttributeOption';
   /** The ID assigned to the attribute. */
   code?: Maybe<Scalars['String']['output']>;
   /** A string that describes the configurable attribute option. */
@@ -1917,7 +1917,7 @@ export interface MagentoConfigurableAttributeOption {
 
 /** An implementation for configurable product cart items. */
 export interface MagentoConfigurableCartItem extends MagentoCartItemInterface {
-  __typename?: 'ConfigurableCartItem';
+  __typename: 'ConfigurableCartItem';
   /** An array containing the configuranle options the shopper selected. */
   configurable_options: Array<Maybe<MagentoSelectedConfigurableOption>>;
   /** Product details of the cart item. */
@@ -1946,7 +1946,7 @@ export interface MagentoConfigurableCartItem extends MagentoCartItemInterface {
 
 /** Describes configurable options that have been selected and can be selected as a result of the previous selections. */
 export interface MagentoConfigurableOptionAvailableForSelection {
-  __typename?: 'ConfigurableOptionAvailableForSelection';
+  __typename: 'ConfigurableOptionAvailableForSelection';
   /** An attribute code that uniquely identifies a configurable option. */
   attribute_code: Scalars['String']['output'];
   /** An array of selectable option value IDs. */
@@ -1954,7 +1954,7 @@ export interface MagentoConfigurableOptionAvailableForSelection {
 }
 
 export interface MagentoConfigurableOrderItem extends MagentoOrderItemInterface {
-  __typename?: 'ConfigurableOrderItem';
+  __typename: 'ConfigurableOrderItem';
   /** The final discount information for the product. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   /** The entered option for the base product, such as a logo or image. */
@@ -1999,7 +1999,7 @@ export interface MagentoConfigurableOrderItem extends MagentoOrderItemInterface 
 
 /** Defines basic features of a configurable product and its simple product variants. */
 export interface MagentoConfigurableProduct extends MagentoCustomizableProductInterface, MagentoPhysicalProductInterface, MagentoProductInterface, MagentoRoutableInterface {
-  __typename?: 'ConfigurableProduct';
+  __typename: 'ConfigurableProduct';
   /**
    * The attribute set assigned to the product.
    * @deprecated The field should not be used on the storefront.
@@ -2193,7 +2193,7 @@ export interface MagentoConfigurableProductCartItemInput {
 
 /** Contains details about configurable product options. */
 export interface MagentoConfigurableProductOption {
-  __typename?: 'ConfigurableProductOption';
+  __typename: 'ConfigurableProductOption';
   /** An attribute code that uniquely identifies a configurable option. */
   attribute_code: Scalars['String']['output'];
   /** The display name of the option. */
@@ -2206,7 +2206,7 @@ export interface MagentoConfigurableProductOption {
 
 /** Defines a value for a configurable product option. */
 export interface MagentoConfigurableProductOptionValue {
-  __typename?: 'ConfigurableProductOptionValue';
+  __typename: 'ConfigurableProductOptionValue';
   /** Indicates whether the product is available with this selected option. */
   is_available: Scalars['Boolean']['output'];
   /** Indicates whether the value is the default. */
@@ -2221,7 +2221,7 @@ export interface MagentoConfigurableProductOptionValue {
 
 /** Defines configurable attributes for the specified product. */
 export interface MagentoConfigurableProductOptions {
-  __typename?: 'ConfigurableProductOptions';
+  __typename: 'ConfigurableProductOptions';
   /** A string that identifies the attribute. */
   attribute_code?: Maybe<Scalars['String']['output']>;
   /**
@@ -2260,7 +2260,7 @@ export interface MagentoConfigurableProductOptions {
 
 /** Contains metadata corresponding to the selected configurable options. */
 export interface MagentoConfigurableProductOptionsSelection {
-  __typename?: 'ConfigurableProductOptionsSelection';
+  __typename: 'ConfigurableProductOptionsSelection';
   /** An array of all possible configurable options. */
   configurable_options?: Maybe<Array<Maybe<MagentoConfigurableProductOption>>>;
   /** Product images and videos corresponding to the specified configurable options selection. */
@@ -2273,7 +2273,7 @@ export interface MagentoConfigurableProductOptionsSelection {
 
 /** Contains the index number assigned to a configurable product option. */
 export interface MagentoConfigurableProductOptionsValues {
-  __typename?: 'ConfigurableProductOptionsValues';
+  __typename: 'ConfigurableProductOptionsValues';
   /** The label of the product on the default store. */
   default_label?: Maybe<Scalars['String']['output']>;
   /** The label of the product. */
@@ -2295,7 +2295,7 @@ export interface MagentoConfigurableProductOptionsValues {
 
 /** Contains all the simple product variants of a configurable product. */
 export interface MagentoConfigurableVariant {
-  __typename?: 'ConfigurableVariant';
+  __typename: 'ConfigurableVariant';
   /** An array of configurable attribute options. */
   attributes?: Maybe<Array<Maybe<MagentoConfigurableAttributeOption>>>;
   /** An array of linked simple products. */
@@ -2304,7 +2304,7 @@ export interface MagentoConfigurableVariant {
 
 /** A configurable product wish list item. */
 export interface MagentoConfigurableWishlistItem extends MagentoWishlistItemInterface {
-  __typename?: 'ConfigurableWishlistItem';
+  __typename: 'ConfigurableWishlistItem';
   /** The date and time the item was added to the wish list. */
   added_at: Scalars['String']['output'];
   /**
@@ -2363,13 +2363,13 @@ export interface MagentoContactUsInput {
 
 /** Contains the status of the request. */
 export interface MagentoContactUsOutput {
-  __typename?: 'ContactUsOutput';
+  __typename: 'ContactUsOutput';
   /** Indicates whether the request was successful. */
   status: Scalars['Boolean']['output'];
 }
 
 export interface MagentoCountry {
-  __typename?: 'Country';
+  __typename: 'Country';
   /** An array of regions within a particular country. */
   available_regions?: Maybe<Array<Maybe<MagentoRegion>>>;
   /** The name of the country in English. */
@@ -2889,14 +2889,14 @@ export interface MagentoCreateGuestCartInput {
 }
 
 export interface MagentoCreateGuestCartOutput {
-  __typename?: 'CreateGuestCartOutput';
+  __typename: 'CreateGuestCartOutput';
   /** The newly created cart. */
   cart?: Maybe<MagentoCart>;
 }
 
 /** Contains the secure information used to authorize transaction. Applies to Payflow Pro and Payments Pro payment methods. */
 export interface MagentoCreatePayflowProTokenOutput {
-  __typename?: 'CreatePayflowProTokenOutput';
+  __typename: 'CreatePayflowProTokenOutput';
   /** The RESPMSG returned by PayPal. If the `result` is `0`, then `response_message` is `Approved`. */
   response_message: Scalars['String']['output'];
   /** A non-zero value if any errors occurred. */
@@ -2925,7 +2925,7 @@ export interface MagentoCreatePaymentOrderInput {
 
 /** Contains payment order details that are used while processing the payment order */
 export interface MagentoCreatePaymentOrderOutput {
-  __typename?: 'CreatePaymentOrderOutput';
+  __typename: 'CreatePaymentOrderOutput';
   /** The amount of the payment order */
   amount?: Maybe<Scalars['Float']['output']>;
   /** The currency of the payment order */
@@ -2954,7 +2954,7 @@ export interface MagentoCreateProductReviewInput {
 
 /** Contains the completed product review. */
 export interface MagentoCreateProductReviewOutput {
-  __typename?: 'CreateProductReviewOutput';
+  __typename: 'CreateProductReviewOutput';
   /** Product review details. */
   review: MagentoProductReview;
 }
@@ -2969,7 +2969,7 @@ export interface MagentoCreateVaultCardPaymentTokenInput {
 
 /** The vault token id and information about the payment source */
 export interface MagentoCreateVaultCardPaymentTokenOutput {
-  __typename?: 'CreateVaultCardPaymentTokenOutput';
+  __typename: 'CreateVaultCardPaymentTokenOutput';
   /** The payment source information */
   payment_source: MagentoPaymentSourceOutput;
   /** The vault payment token information */
@@ -2986,7 +2986,7 @@ export interface MagentoCreateVaultCardSetupTokenInput {
 
 /** The setup token id information */
 export interface MagentoCreateVaultCardSetupTokenOutput {
-  __typename?: 'CreateVaultCardSetupTokenOutput';
+  __typename: 'CreateVaultCardSetupTokenOutput';
   /** The setup token id */
   setup_token: Scalars['String']['output'];
 }
@@ -3005,7 +3005,7 @@ export interface MagentoCreditCardDetailsInput {
 
 /** Contains credit memo details. */
 export interface MagentoCreditMemo {
-  __typename?: 'CreditMemo';
+  __typename: 'CreditMemo';
   /** Comments on the credit memo. */
   comments?: Maybe<Array<Maybe<MagentoSalesCommentItem>>>;
   /** The unique ID for a `CreditMemo` object. */
@@ -3019,7 +3019,7 @@ export interface MagentoCreditMemo {
 }
 
 export interface MagentoCreditMemoItem extends MagentoCreditMemoItemInterface {
-  __typename?: 'CreditMemoItem';
+  __typename: 'CreditMemoItem';
   /** Details about the final discount amount for the base product, including discounts on options. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   /** The unique ID for a `CreditMemoItemInterface` object. */
@@ -3056,7 +3056,7 @@ export interface MagentoCreditMemoItemInterface {
 
 /** Contains credit memo price details. */
 export interface MagentoCreditMemoTotal {
-  __typename?: 'CreditMemoTotal';
+  __typename: 'CreditMemoTotal';
   /** An adjustment manually applied to the order. */
   adjustment: MagentoMoney;
   /** The final base grand total amount in the base currency. */
@@ -3078,7 +3078,7 @@ export interface MagentoCreditMemoTotal {
 }
 
 export interface MagentoCurrency {
-  __typename?: 'Currency';
+  __typename: 'Currency';
   /** An array of three-letter currency codes accepted by the store, such as USD and EUR. */
   available_currency_codes?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   /** The base currency set for the store, such as USD. */
@@ -3272,7 +3272,7 @@ export type MagentoCurrencyEnum =
 
 /** Defines an array of custom attributes. */
 export interface MagentoCustomAttributeMetadata {
-  __typename?: 'CustomAttributeMetadata';
+  __typename: 'CustomAttributeMetadata';
   /** An array of attributes. */
   items?: Maybe<Array<Maybe<MagentoAttribute>>>;
 }
@@ -3310,7 +3310,7 @@ export interface MagentoCustomAttributeOptionInterface {
 
 /** Defines the customer name, addresses, and other details. */
 export interface MagentoCustomer {
-  __typename?: 'Customer';
+  __typename: 'Customer';
   /** An array containing the customer's shipping and billing addresses. */
   addresses?: Maybe<Array<Maybe<MagentoCustomerAddress>>>;
   /** An array containing the customer's shipping and billing addresses. */
@@ -3419,7 +3419,7 @@ export interface MagentoCustomerWishlistsArgs {
 
 /** Contains detailed information about a customer's billing or shipping address. */
 export interface MagentoCustomerAddress {
-  __typename?: 'CustomerAddress';
+  __typename: 'CustomerAddress';
   /** The customer's city or town. */
   city?: Maybe<Scalars['String']['output']>;
   /** The customer's company. */
@@ -3487,7 +3487,7 @@ export interface MagentoCustomerAddressCustom_AttributesV2Args {
 
 /** Specifies the attribute code and value of a customer address attribute. */
 export interface MagentoCustomerAddressAttribute {
-  __typename?: 'CustomerAddressAttribute';
+  __typename: 'CustomerAddressAttribute';
   /** The name assigned to the customer address attribute. */
   attribute_code?: Maybe<Scalars['String']['output']>;
   /** The value assigned to the customer address attribute. */
@@ -3544,7 +3544,7 @@ export interface MagentoCustomerAddressInput {
 
 /** Defines the customer's state or province. */
 export interface MagentoCustomerAddressRegion {
-  __typename?: 'CustomerAddressRegion';
+  __typename: 'CustomerAddressRegion';
   /** The state or province name. */
   region?: Maybe<Scalars['String']['output']>;
   /** The address region code. */
@@ -3564,7 +3564,7 @@ export interface MagentoCustomerAddressRegionInput {
 }
 
 export interface MagentoCustomerAddresses {
-  __typename?: 'CustomerAddresses';
+  __typename: 'CustomerAddresses';
   /** An array containing the customer's shipping and billing addresses. */
   items?: Maybe<Array<Maybe<MagentoCustomerAddress>>>;
   /** Contains pagination metadata. */
@@ -3575,7 +3575,7 @@ export interface MagentoCustomerAddresses {
 
 /** Customer attribute metadata. */
 export interface MagentoCustomerAttributeMetadata extends MagentoCustomAttributeMetadataInterface {
-  __typename?: 'CustomerAttributeMetadata';
+  __typename: 'CustomerAttributeMetadata';
   /** The unique identifier for an attribute code. This value should be in lowercase letters without spaces. */
   code: Scalars['ID']['output'];
   /** Default attribute value. */
@@ -3637,7 +3637,7 @@ export interface MagentoCustomerCreateInput {
 
 /** Contains details about a single downloadable product. */
 export interface MagentoCustomerDownloadableProduct {
-  __typename?: 'CustomerDownloadableProduct';
+  __typename: 'CustomerDownloadableProduct';
   /** The date and time the purchase was made. */
   date?: Maybe<Scalars['String']['output']>;
   /** The fully qualified URL to the download file. */
@@ -3652,14 +3652,14 @@ export interface MagentoCustomerDownloadableProduct {
 
 /** Contains a list of downloadable products. */
 export interface MagentoCustomerDownloadableProducts {
-  __typename?: 'CustomerDownloadableProducts';
+  __typename: 'CustomerDownloadableProducts';
   /** An array of purchased downloadable items. */
   items?: Maybe<Array<Maybe<MagentoCustomerDownloadableProduct>>>;
 }
 
 /** Data of customer group. */
 export interface MagentoCustomerGroupStorefront {
-  __typename?: 'CustomerGroupStorefront';
+  __typename: 'CustomerGroupStorefront';
   /** The unique ID for a `CustomerGroup` object. */
   uid: Scalars['ID']['output'];
 }
@@ -3693,7 +3693,7 @@ export interface MagentoCustomerInput {
 
 /** Contains details about each of the customer's orders. */
 export interface MagentoCustomerOrder {
-  __typename?: 'CustomerOrder';
+  __typename: 'CustomerOrder';
   /** Coupons applied to the order. */
   applied_coupons: Array<Maybe<MagentoAppliedCoupon>>;
   /** List of available order actions. */
@@ -3767,7 +3767,7 @@ export type MagentoCustomerOrderSortableField =
 
 /** The collection of orders that match the conditions defined in the filter. */
 export interface MagentoCustomerOrders {
-  __typename?: 'CustomerOrders';
+  __typename: 'CustomerOrders';
   /** Date of the first order placed in the store */
   date_of_first_order?: Maybe<Scalars['String']['output']>;
   /** An array of customer orders. */
@@ -3792,21 +3792,21 @@ export interface MagentoCustomerOrdersFilterInput {
 
 /** Contains details about a newly-created or updated customer. */
 export interface MagentoCustomerOutput {
-  __typename?: 'CustomerOutput';
+  __typename: 'CustomerOutput';
   /** Customer details after creating or updating a customer. */
   customer: MagentoCustomer;
 }
 
 /** Contains payment tokens stored in the customer's vault. */
 export interface MagentoCustomerPaymentTokens {
-  __typename?: 'CustomerPaymentTokens';
+  __typename: 'CustomerPaymentTokens';
   /** An array of payment tokens. */
   items: Array<Maybe<MagentoPaymentToken>>;
 }
 
 /** Contains a customer authorization token. */
 export interface MagentoCustomerToken {
-  __typename?: 'CustomerToken';
+  __typename: 'CustomerToken';
   /** The customer authorization token. */
   token?: Maybe<Scalars['String']['output']>;
 }
@@ -3840,7 +3840,7 @@ export interface MagentoCustomerUpdateInput {
 
 /** Contains information about a text area that is defined as part of a customizable option. */
 export interface MagentoCustomizableAreaOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableAreaOption';
+  __typename: 'CustomizableAreaOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -3862,7 +3862,7 @@ export interface MagentoCustomizableAreaOption extends MagentoCustomizableOption
 
 /** Defines the price and sku of a product whose page contains a customized text area. */
 export interface MagentoCustomizableAreaValue {
-  __typename?: 'CustomizableAreaValue';
+  __typename: 'CustomizableAreaValue';
   /** The maximum number of characters that can be entered for this customizable option. */
   max_characters?: Maybe<Scalars['Int']['output']>;
   /** The price assigned to this option. */
@@ -3877,7 +3877,7 @@ export interface MagentoCustomizableAreaValue {
 
 /** Contains information about a set of checkbox values that are defined as part of a customizable option. */
 export interface MagentoCustomizableCheckboxOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableCheckboxOption';
+  __typename: 'CustomizableCheckboxOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -3897,7 +3897,7 @@ export interface MagentoCustomizableCheckboxOption extends MagentoCustomizableOp
 
 /** Defines the price and sku of a product whose page contains a customized set of checkbox values. */
 export interface MagentoCustomizableCheckboxValue {
-  __typename?: 'CustomizableCheckboxValue';
+  __typename: 'CustomizableCheckboxValue';
   /** The ID assigned to the value. */
   option_type_id?: Maybe<Scalars['Int']['output']>;
   /** The price assigned to this option. */
@@ -3916,7 +3916,7 @@ export interface MagentoCustomizableCheckboxValue {
 
 /** Contains information about a date picker that is defined as part of a customizable option. */
 export interface MagentoCustomizableDateOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableDateOption';
+  __typename: 'CustomizableDateOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -3944,7 +3944,7 @@ export type MagentoCustomizableDateTypeEnum =
 
 /** Defines the price and sku of a product whose page contains a customized date picker. */
 export interface MagentoCustomizableDateValue {
-  __typename?: 'CustomizableDateValue';
+  __typename: 'CustomizableDateValue';
   /** The price assigned to this option. */
   price?: Maybe<Scalars['Float']['output']>;
   /** FIXED, PERCENT, or DYNAMIC. */
@@ -3959,7 +3959,7 @@ export interface MagentoCustomizableDateValue {
 
 /** Contains information about a drop down menu that is defined as part of a customizable option. */
 export interface MagentoCustomizableDropDownOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableDropDownOption';
+  __typename: 'CustomizableDropDownOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -3979,7 +3979,7 @@ export interface MagentoCustomizableDropDownOption extends MagentoCustomizableOp
 
 /** Defines the price and sku of a product whose page contains a customized drop down menu. */
 export interface MagentoCustomizableDropDownValue {
-  __typename?: 'CustomizableDropDownValue';
+  __typename: 'CustomizableDropDownValue';
   /** The ID assigned to the value. */
   option_type_id?: Maybe<Scalars['Int']['output']>;
   /** The price assigned to this option. */
@@ -3998,7 +3998,7 @@ export interface MagentoCustomizableDropDownValue {
 
 /** Contains information about a text field that is defined as part of a customizable option. */
 export interface MagentoCustomizableFieldOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableFieldOption';
+  __typename: 'CustomizableFieldOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -4020,7 +4020,7 @@ export interface MagentoCustomizableFieldOption extends MagentoCustomizableOptio
 
 /** Defines the price and sku of a product whose page contains a customized text field. */
 export interface MagentoCustomizableFieldValue {
-  __typename?: 'CustomizableFieldValue';
+  __typename: 'CustomizableFieldValue';
   /** The maximum number of characters that can be entered for this customizable option. */
   max_characters?: Maybe<Scalars['Int']['output']>;
   /** The price of the custom value. */
@@ -4035,7 +4035,7 @@ export interface MagentoCustomizableFieldValue {
 
 /** Contains information about a file picker that is defined as part of a customizable option. */
 export interface MagentoCustomizableFileOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableFileOption';
+  __typename: 'CustomizableFileOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -4057,7 +4057,7 @@ export interface MagentoCustomizableFileOption extends MagentoCustomizableOption
 
 /** Defines the price and sku of a product whose page contains a customized file picker. */
 export interface MagentoCustomizableFileValue {
-  __typename?: 'CustomizableFileValue';
+  __typename: 'CustomizableFileValue';
   /** The file extension to accept. */
   file_extension?: Maybe<Scalars['String']['output']>;
   /** The maximum width of an image. */
@@ -4076,7 +4076,7 @@ export interface MagentoCustomizableFileValue {
 
 /** Contains information about a multiselect that is defined as part of a customizable option. */
 export interface MagentoCustomizableMultipleOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableMultipleOption';
+  __typename: 'CustomizableMultipleOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -4096,7 +4096,7 @@ export interface MagentoCustomizableMultipleOption extends MagentoCustomizableOp
 
 /** Defines the price and sku of a product whose page contains a customized multiselect. */
 export interface MagentoCustomizableMultipleValue {
-  __typename?: 'CustomizableMultipleValue';
+  __typename: 'CustomizableMultipleValue';
   /** The ID assigned to the value. */
   option_type_id?: Maybe<Scalars['Int']['output']>;
   /** The price assigned to this option. */
@@ -4148,7 +4148,7 @@ export interface MagentoCustomizableProductInterface {
 
 /** Contains information about a set of radio buttons that are defined as part of a customizable option. */
 export interface MagentoCustomizableRadioOption extends MagentoCustomizableOptionInterface {
-  __typename?: 'CustomizableRadioOption';
+  __typename: 'CustomizableRadioOption';
   /**
    * Option ID.
    * @deprecated Use `uid` instead
@@ -4168,7 +4168,7 @@ export interface MagentoCustomizableRadioOption extends MagentoCustomizableOptio
 
 /** Defines the price and sku of a product whose page contains a customized set of radio buttons. */
 export interface MagentoCustomizableRadioValue {
-  __typename?: 'CustomizableRadioValue';
+  __typename: 'CustomizableRadioValue';
   /** The ID assigned to the value. */
   option_type_id?: Maybe<Scalars['Int']['output']>;
   /** The price assigned to this option. */
@@ -4187,14 +4187,14 @@ export interface MagentoCustomizableRadioValue {
 
 /** Contains the results of the request to delete a compare list. */
 export interface MagentoDeleteCompareListOutput {
-  __typename?: 'DeleteCompareListOutput';
+  __typename: 'DeleteCompareListOutput';
   /** Indicates whether the compare list was successfully deleted. */
   result: Scalars['Boolean']['output'];
 }
 
 /** Indicates whether the request succeeded and returns the remaining customer payment tokens. */
 export interface MagentoDeletePaymentTokenOutput {
-  __typename?: 'DeletePaymentTokenOutput';
+  __typename: 'DeletePaymentTokenOutput';
   /** A container for the customer's remaining payment tokens. */
   customerPaymentTokens?: Maybe<MagentoCustomerPaymentTokens>;
   /** Indicates whether the request succeeded. */
@@ -4203,7 +4203,7 @@ export interface MagentoDeletePaymentTokenOutput {
 
 /** Defines an individual discount. A discount can be applied to the cart as a whole or to an item, shipping. */
 export interface MagentoDiscount {
-  __typename?: 'Discount';
+  __typename: 'Discount';
   /** The amount of the discount. */
   amount: MagentoMoney;
   /** The type of the entity the discount is applied to. */
@@ -4216,7 +4216,7 @@ export interface MagentoDiscount {
 
 /** An implementation for downloadable product cart items. */
 export interface MagentoDownloadableCartItem extends MagentoCartItemInterface {
-  __typename?: 'DownloadableCartItem';
+  __typename: 'DownloadableCartItem';
   /** An array containing the customizable options the shopper selected. */
   customizable_options: Array<Maybe<MagentoSelectedCustomizableOption>>;
   /** An array of errors encountered while loading the cart item */
@@ -4243,7 +4243,7 @@ export interface MagentoDownloadableCartItem extends MagentoCartItemInterface {
 
 /** Defines downloadable product options for `CreditMemoItemInterface`. */
 export interface MagentoDownloadableCreditMemoItem extends MagentoCreditMemoItemInterface {
-  __typename?: 'DownloadableCreditMemoItem';
+  __typename: 'DownloadableCreditMemoItem';
   /** Details about the final discount amount for the base product, including discounts on options. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   /** A list of downloadable links that are refunded from the downloadable product. */
@@ -4268,7 +4268,7 @@ export type MagentoDownloadableFileTypeEnum =
 
 /** Defines downloadable product options for `InvoiceItemInterface`. */
 export interface MagentoDownloadableInvoiceItem extends MagentoInvoiceItemInterface {
-  __typename?: 'DownloadableInvoiceItem';
+  __typename: 'DownloadableInvoiceItem';
   /** Information about the final discount amount for the base product, including discounts on options. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   /** A list of downloadable links that are invoiced from the downloadable product. */
@@ -4289,7 +4289,7 @@ export interface MagentoDownloadableInvoiceItem extends MagentoInvoiceItemInterf
 
 /** Defines characteristics of the links for downloadable product. */
 export interface MagentoDownloadableItemsLinks {
-  __typename?: 'DownloadableItemsLinks';
+  __typename: 'DownloadableItemsLinks';
   /** A number indicating the sort order. */
   sort_order?: Maybe<Scalars['Int']['output']>;
   /** The display name of the link. */
@@ -4300,7 +4300,7 @@ export interface MagentoDownloadableItemsLinks {
 
 /** Defines downloadable product options for `OrderItemInterface`. */
 export interface MagentoDownloadableOrderItem extends MagentoOrderItemInterface {
-  __typename?: 'DownloadableOrderItem';
+  __typename: 'DownloadableOrderItem';
   /** The final discount information for the product. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   /** A list of downloadable links that are ordered from the downloadable product. */
@@ -4345,7 +4345,7 @@ export interface MagentoDownloadableOrderItem extends MagentoOrderItemInterface 
 
 /** Defines a product that the shopper downloads. */
 export interface MagentoDownloadableProduct extends MagentoCustomizableProductInterface, MagentoProductInterface, MagentoRoutableInterface {
-  __typename?: 'DownloadableProduct';
+  __typename: 'DownloadableProduct';
   /**
    * The attribute set assigned to the product.
    * @deprecated The field should not be used on the storefront.
@@ -4533,7 +4533,7 @@ export interface MagentoDownloadableProductCartItemInput {
 
 /** Defines characteristics of a downloadable product. */
 export interface MagentoDownloadableProductLinks {
-  __typename?: 'DownloadableProductLinks';
+  __typename: 'DownloadableProductLinks';
   /** @deprecated This information should not be exposed on frontend. */
   id?: Maybe<Scalars['Int']['output']>;
   /** @deprecated This information should not be exposed on frontend. */
@@ -4566,7 +4566,7 @@ export interface MagentoDownloadableProductLinksInput {
 
 /** Defines characteristics of a downloadable product. */
 export interface MagentoDownloadableProductSamples {
-  __typename?: 'DownloadableProductSamples';
+  __typename: 'DownloadableProductSamples';
   /** @deprecated This information should not be exposed on frontend. */
   id?: Maybe<Scalars['Int']['output']>;
   /** @deprecated `sample_url` serves to get the downloadable sample */
@@ -4583,7 +4583,7 @@ export interface MagentoDownloadableProductSamples {
 
 /** A downloadable product wish list item. */
 export interface MagentoDownloadableWishlistItem extends MagentoWishlistItemInterface {
-  __typename?: 'DownloadableWishlistItem';
+  __typename: 'DownloadableWishlistItem';
   /** The date and time the item was added to the wish list. */
   added_at: Scalars['String']['output'];
   /** Custom options selected for the wish list item. */
@@ -4612,7 +4612,7 @@ export interface MagentoEnteredOptionInput {
 
 /** Contains the `uid`, `relative_url`, and `type` attributes. */
 export interface MagentoEntityUrl {
-  __typename?: 'EntityUrl';
+  __typename: 'EntityUrl';
   /** @deprecated Use `relative_url` instead. */
   canonical_url?: Maybe<Scalars['String']['output']>;
   /** The unique ID for a `ProductInterface`, `CategoryInterface`, `CmsPage`, or similar object associated with the specified URL. This could be a product, category, or CMS page UID. */
@@ -4664,14 +4664,14 @@ export interface MagentoEstimateTotalsInput {
 
 /** Estimate totals output. */
 export interface MagentoEstimateTotalsOutput {
-  __typename?: 'EstimateTotalsOutput';
+  __typename: 'EstimateTotalsOutput';
   /** Cart after totals estimation */
   cart?: Maybe<MagentoCart>;
 }
 
 /** Lists the exchange rate. */
 export interface MagentoExchangeRate {
-  __typename?: 'ExchangeRate';
+  __typename: 'ExchangeRate';
   /** Specifies the store’s default currency to exchange to. */
   currency_to?: Maybe<Scalars['String']['output']>;
   /** The exchange rate for the store’s default currency. */
@@ -4679,7 +4679,7 @@ export interface MagentoExchangeRate {
 }
 
 export interface MagentoFastlaneConfig extends MagentoPaymentConfigItem {
-  __typename?: 'FastlaneConfig';
+  __typename: 'FastlaneConfig';
   /** The payment method code as defined in the payment gateway */
   code?: Maybe<Scalars['String']['output']>;
   /** Indicates whether the payment method is displayed */
@@ -4779,7 +4779,7 @@ export interface MagentoFilterTypeInput {
 
 /** A single FPT that can be applied to a product price. */
 export interface MagentoFixedProductTax {
-  __typename?: 'FixedProductTax';
+  __typename: 'FixedProductTax';
   /** The amount of the Fixed Product Tax. */
   amount?: Maybe<MagentoMoney>;
   /** The display label assigned to the Fixed Product Tax. */
@@ -4807,21 +4807,21 @@ export interface MagentoGenerateCustomerTokenAsAdminInput {
 
 /** Contains the generated customer token. */
 export interface MagentoGenerateCustomerTokenAsAdminOutput {
-  __typename?: 'GenerateCustomerTokenAsAdminOutput';
+  __typename: 'GenerateCustomerTokenAsAdminOutput';
   /** The generated customer token. */
   customer_token: Scalars['String']['output'];
 }
 
 /** Gets the payment SDK URLs and values */
 export interface MagentoGetPaymentSdkOutput {
-  __typename?: 'GetPaymentSDKOutput';
+  __typename: 'GetPaymentSDKOutput';
   /** The payment SDK parameters */
   sdkParams?: Maybe<Array<Maybe<MagentoPaymentSdkParamsItem>>>;
 }
 
 /** Contains the text of a gift message, its sender, and recipient */
 export interface MagentoGiftMessage {
-  __typename?: 'GiftMessage';
+  __typename: 'GiftMessage';
   /** Sender name */
   from: Scalars['String']['output'];
   /** Gift message text */
@@ -4841,7 +4841,7 @@ export interface MagentoGiftMessageInput {
 }
 
 export interface MagentoGooglePayButtonStyles {
-  __typename?: 'GooglePayButtonStyles';
+  __typename: 'GooglePayButtonStyles';
   /** The button color */
   color?: Maybe<Scalars['String']['output']>;
   /** The button height in pixels */
@@ -4851,7 +4851,7 @@ export interface MagentoGooglePayButtonStyles {
 }
 
 export interface MagentoGooglePayConfig extends MagentoPaymentConfigItem {
-  __typename?: 'GooglePayConfig';
+  __typename: 'GooglePayConfig';
   /** The styles for the GooglePay Button configuration */
   button_styles?: Maybe<MagentoGooglePayButtonStyles>;
   /** The payment method code as defined in the payment gateway */
@@ -4891,7 +4891,7 @@ export type MagentoGooglePayMode =
 
 /** Defines a grouped product, which consists of simple standalone products that are presented as a group. */
 export interface MagentoGroupedProduct extends MagentoPhysicalProductInterface, MagentoProductInterface, MagentoRoutableInterface {
-  __typename?: 'GroupedProduct';
+  __typename: 'GroupedProduct';
   /**
    * The attribute set assigned to the product.
    * @deprecated The field should not be used on the storefront.
@@ -5063,7 +5063,7 @@ export interface MagentoGroupedProductReviewsArgs {
 
 /** Contains information about an individual grouped product item. */
 export interface MagentoGroupedProductItem {
-  __typename?: 'GroupedProductItem';
+  __typename: 'GroupedProductItem';
   /** The relative position of this item compared to the other group items. */
   position?: Maybe<Scalars['Int']['output']>;
   /** Details about this product option. */
@@ -5074,7 +5074,7 @@ export interface MagentoGroupedProductItem {
 
 /** A grouped product wish list item. */
 export interface MagentoGroupedProductWishlistItem extends MagentoWishlistItemInterface {
-  __typename?: 'GroupedProductWishlistItem';
+  __typename: 'GroupedProductWishlistItem';
   /** The date and time the item was added to the wish list. */
   added_at: Scalars['String']['output'];
   /** Custom options selected for the wish list item. */
@@ -5108,7 +5108,7 @@ export interface MagentoGuestOrderInformationInput {
 }
 
 export interface MagentoHostedFieldsConfig extends MagentoPaymentConfigItem {
-  __typename?: 'HostedFieldsConfig';
+  __typename: 'HostedFieldsConfig';
   /** Vault payment method code */
   cc_vault_code?: Maybe<Scalars['String']['output']>;
   /** The payment method code as defined in the payment gateway */
@@ -5170,7 +5170,7 @@ export interface MagentoHostedProInput {
 
 /** Contains the secure URL used for the Payments Pro Hosted Solution payment method. */
 export interface MagentoHostedProUrl {
-  __typename?: 'HostedProUrl';
+  __typename: 'HostedProUrl';
   /** The secure URL generated by PayPal. */
   secure_form_url?: Maybe<Scalars['String']['output']>;
 }
@@ -5183,7 +5183,7 @@ export interface MagentoHostedProUrlInput {
 
 /** Contains target path parameters. */
 export interface MagentoHttpQueryParameter {
-  __typename?: 'HttpQueryParameter';
+  __typename: 'HttpQueryParameter';
   /** A parameter name. */
   name?: Maybe<Scalars['String']['output']>;
   /** A parameter value. */
@@ -5191,7 +5191,7 @@ export interface MagentoHttpQueryParameter {
 }
 
 export interface MagentoImageSwatchData extends MagentoSwatchDataInterface {
-  __typename?: 'ImageSwatchData';
+  __typename: 'ImageSwatchData';
   /** The URL assigned to the thumbnail of the swatch image. */
   thumbnail?: Maybe<Scalars['String']['output']>;
   /** The value can be represented as color (HEX code), image link, or text. */
@@ -5212,7 +5212,7 @@ export type MagentoInputFilterEnum =
   | 'TRIM';
 
 export interface MagentoInsufficientStockError extends MagentoError {
-  __typename?: 'InsufficientStockError';
+  __typename: 'InsufficientStockError';
   /** A cart-specific error code. */
   code: MagentoCartUserInputErrorType;
   /** A localized error message. */
@@ -5223,14 +5223,14 @@ export interface MagentoInsufficientStockError extends MagentoError {
 
 /** Contains an error message when an internal error occurred. */
 export interface MagentoInternalError extends MagentoErrorInterface {
-  __typename?: 'InternalError';
+  __typename: 'InternalError';
   /** The returned error message. */
   message: Scalars['String']['output'];
 }
 
 /** Contains invoice details. */
 export interface MagentoInvoice {
-  __typename?: 'Invoice';
+  __typename: 'Invoice';
   /** Comments on the invoice. */
   comments?: Maybe<Array<Maybe<MagentoSalesCommentItem>>>;
   /** The unique ID for a `Invoice` object. */
@@ -5244,7 +5244,7 @@ export interface MagentoInvoice {
 }
 
 export interface MagentoInvoiceItem extends MagentoInvoiceItemInterface {
-  __typename?: 'InvoiceItem';
+  __typename: 'InvoiceItem';
   /** Information about the final discount amount for the base product, including discounts on options. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   /** The unique ID for an `InvoiceItemInterface` object. */
@@ -5281,7 +5281,7 @@ export interface MagentoInvoiceItemInterface {
 
 /** Contains price details from an invoice. */
 export interface MagentoInvoiceTotal {
-  __typename?: 'InvoiceTotal';
+  __typename: 'InvoiceTotal';
   /** The final base grand total amount in the base currency. */
   base_grand_total: MagentoMoney;
   /** The applied discounts to the invoice. */
@@ -5302,14 +5302,14 @@ export interface MagentoInvoiceTotal {
 
 /** Contains the result of the `isEmailAvailable` query. */
 export interface MagentoIsEmailAvailableOutput {
-  __typename?: 'IsEmailAvailableOutput';
+  __typename: 'IsEmailAvailableOutput';
   /** Indicates whether the specified email address can be used to create a customer. */
   is_email_available?: Maybe<Scalars['Boolean']['output']>;
 }
 
 /** A list of options of the selected bundle product. */
 export interface MagentoItemSelectedBundleOption {
-  __typename?: 'ItemSelectedBundleOption';
+  __typename: 'ItemSelectedBundleOption';
   /**
    * The unique ID for a `ItemSelectedBundleOption` object.
    * @deprecated Use `uid` instead.
@@ -5325,7 +5325,7 @@ export interface MagentoItemSelectedBundleOption {
 
 /** A list of values for the selected bundle product. */
 export interface MagentoItemSelectedBundleOptionValue {
-  __typename?: 'ItemSelectedBundleOptionValue';
+  __typename: 'ItemSelectedBundleOptionValue';
   /**
    * The unique ID for a `ItemSelectedBundleOptionValue` object.
    * @deprecated Use `uid` instead.
@@ -5345,7 +5345,7 @@ export interface MagentoItemSelectedBundleOptionValue {
 
 /** Contains a key-value pair. */
 export interface MagentoKeyValue {
-  __typename?: 'KeyValue';
+  __typename: 'KeyValue';
   /** The name part of the key/value pair. */
   name?: Maybe<Scalars['String']['output']>;
   /** The value part of the key/value pair. */
@@ -5354,7 +5354,7 @@ export interface MagentoKeyValue {
 
 /** Contains information for rendering layered navigation. */
 export interface MagentoLayerFilter {
-  __typename?: 'LayerFilter';
+  __typename: 'LayerFilter';
   /**
    * An array of filter items.
    * @deprecated Use `Aggregation.options` instead.
@@ -5378,7 +5378,7 @@ export interface MagentoLayerFilter {
 }
 
 export interface MagentoLayerFilterItem extends MagentoLayerFilterItemInterface {
-  __typename?: 'LayerFilterItem';
+  __typename: 'LayerFilterItem';
   /**
    * The count of items per filter.
    * @deprecated Use `AggregationOption.count` instead.
@@ -5422,7 +5422,7 @@ export type MagentoLiabilityShift =
 
 /** Defines characteristics about images and videos associated with a specific product. */
 export interface MagentoMediaGalleryEntry {
-  __typename?: 'MediaGalleryEntry';
+  __typename: 'MediaGalleryEntry';
   /** Details about the content of the media gallery item. */
   content?: Maybe<MagentoProductMediaGalleryEntriesContent>;
   /** Indicates whether the image is hidden from view. */
@@ -5463,7 +5463,7 @@ export interface MagentoMediaGalleryInterface {
 }
 
 export interface MagentoMessageStyleLogo {
-  __typename?: 'MessageStyleLogo';
+  __typename: 'MessageStyleLogo';
   /** The position of the logo for the PayPal Pay Later messaging */
   position?: Maybe<Scalars['String']['output']>;
   /** The type of logo for the PayPal Pay Later messaging */
@@ -5471,7 +5471,7 @@ export interface MagentoMessageStyleLogo {
 }
 
 export interface MagentoMessageStyleText {
-  __typename?: 'MessageStyleText';
+  __typename: 'MessageStyleText';
   /** The alignment of the text */
   align?: Maybe<Scalars['String']['output']>;
   /** The color of the text */
@@ -5481,7 +5481,7 @@ export interface MagentoMessageStyleText {
 }
 
 export interface MagentoMessageStyles {
-  __typename?: 'MessageStyles';
+  __typename: 'MessageStyles';
   /** The message layout */
   layout?: Maybe<Scalars['String']['output']>;
   /** The message logo */
@@ -5492,7 +5492,7 @@ export interface MagentoMessageStyles {
 
 /** Defines a monetary value, including a numeric value and a currency code. */
 export interface MagentoMoney {
-  __typename?: 'Money';
+  __typename: 'Money';
   /** A three-letter currency code, such as USD or EUR. */
   currency?: Maybe<MagentoCurrencyEnum>;
   /** A number expressing a monetary value. */
@@ -5500,7 +5500,7 @@ export interface MagentoMoney {
 }
 
 export interface MagentoMutation {
-  __typename?: 'Mutation';
+  __typename: 'Mutation';
   /** Add one or more bundle products to the specified cart. We recommend using `addProductsToCart` instead. */
   addBundleProductsToCart?: Maybe<MagentoAddBundleProductsToCartOutput>;
   /** Add one or more configurable products to the specified cart. We recommend using `addProductsToCart` instead. */
@@ -6042,7 +6042,7 @@ export interface MagentoMutationUpdateProductsInWishlistArgs {
 
 /** Contains an error message when an invalid UID was specified. */
 export interface MagentoNoSuchEntityUidError extends MagentoErrorInterface {
-  __typename?: 'NoSuchEntityUidError';
+  __typename: 'NoSuchEntityUidError';
   /** The returned error message. */
   message: Scalars['String']['output'];
   /** The specified invalid unique ID of an object. */
@@ -6051,7 +6051,7 @@ export interface MagentoNoSuchEntityUidError extends MagentoErrorInterface {
 
 /** Contains the order ID. */
 export interface MagentoOrder {
-  __typename?: 'Order';
+  __typename: 'Order';
   /** @deprecated Use `order_number` instead. */
   order_id?: Maybe<Scalars['String']['output']>;
   /** The unique ID for an `Order` object. */
@@ -6065,7 +6065,7 @@ export type MagentoOrderActionType =
 
 /** Contains detailed information about an order's billing and shipping addresses. */
 export interface MagentoOrderAddress {
-  __typename?: 'OrderAddress';
+  __typename: 'OrderAddress';
   /** The city or town. */
   city: Scalars['String']['output'];
   /** The customer's company. */
@@ -6099,7 +6099,7 @@ export interface MagentoOrderAddress {
 }
 
 export interface MagentoOrderCustomerInfo {
-  __typename?: 'OrderCustomerInfo';
+  __typename: 'OrderCustomerInfo';
   /** First name of the customer */
   firstname: Scalars['String']['output'];
   /** Last name of the customer */
@@ -6125,7 +6125,7 @@ export interface MagentoOrderInformationInput {
 }
 
 export interface MagentoOrderItem extends MagentoOrderItemInterface {
-  __typename?: 'OrderItem';
+  __typename: 'OrderItem';
   /** The final discount information for the product. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   /** The entered option for the base product, such as a logo or image. */
@@ -6210,7 +6210,7 @@ export interface MagentoOrderItemInterface {
 
 /** Represents order item options like selected or entered. */
 export interface MagentoOrderItemOption {
-  __typename?: 'OrderItemOption';
+  __typename: 'OrderItemOption';
   /** The name of the option. */
   label: Scalars['String']['output'];
   /** The value of the option. */
@@ -6218,7 +6218,7 @@ export interface MagentoOrderItemOption {
 }
 
 export interface MagentoOrderItemPrices {
-  __typename?: 'OrderItemPrices';
+  __typename: 'OrderItemPrices';
   /** An array of discounts to be applied to the cart item. */
   discounts?: Maybe<Array<Maybe<MagentoDiscount>>>;
   fixed_product_taxes: Array<Maybe<MagentoFixedProductTax>>;
@@ -6244,7 +6244,7 @@ export interface MagentoOrderItemPrices {
 
 /** Contains details about the payment method used to pay for the order. */
 export interface MagentoOrderPaymentMethod {
-  __typename?: 'OrderPaymentMethod';
+  __typename: 'OrderPaymentMethod';
   /** Additional data per payment method type. */
   additional_data?: Maybe<Array<Maybe<MagentoKeyValue>>>;
   /** The label that describes the payment method. */
@@ -6255,7 +6255,7 @@ export interface MagentoOrderPaymentMethod {
 
 /** Contains order shipment details. */
 export interface MagentoOrderShipment {
-  __typename?: 'OrderShipment';
+  __typename: 'OrderShipment';
   /** Comments added to the shipment. */
   comments?: Maybe<Array<Maybe<MagentoSalesCommentItem>>>;
   /** The unique ID for a `OrderShipment` object. */
@@ -6276,7 +6276,7 @@ export interface MagentoOrderTokenInput {
 
 /** Contains details about the sales total amounts used to calculate the final price. */
 export interface MagentoOrderTotal {
-  __typename?: 'OrderTotal';
+  __typename: 'OrderTotal';
   /** The final base grand total amount in the base currency. */
   base_grand_total: MagentoMoney;
   /** The applied discounts to the order. */
@@ -6329,7 +6329,7 @@ export type MagentoPayflowLinkMode =
 
 /** Contains information used to generate PayPal iframe for transaction. Applies to Payflow Link and Payments Advanced payment methods. */
 export interface MagentoPayflowLinkToken {
-  __typename?: 'PayflowLinkToken';
+  __typename: 'PayflowLinkToken';
   /** The mode for the Payflow transaction. */
   mode?: Maybe<MagentoPayflowLinkMode>;
   /** The PayPal URL used for requesting a Payflow form. */
@@ -6363,14 +6363,14 @@ export interface MagentoPayflowProResponseInput {
 }
 
 export interface MagentoPayflowProResponseOutput {
-  __typename?: 'PayflowProResponseOutput';
+  __typename: 'PayflowProResponseOutput';
   /** The cart with the updated selected payment method. */
   cart: MagentoCart;
 }
 
 /** Contains the secure information used to authorize transaction. Applies to Payflow Pro and Payments Pro payment methods. */
 export interface MagentoPayflowProToken {
-  __typename?: 'PayflowProToken';
+  __typename: 'PayflowProToken';
   /** The RESPMSG returned by PayPal. If the `result` is `0`, then `response_message` is `Approved`. */
   response_message: Scalars['String']['output'];
   /** A non-zero value if any errors occurred. */
@@ -6402,7 +6402,7 @@ export interface MagentoPayflowProUrlInput {
 }
 
 export interface MagentoPaymentCommonConfig extends MagentoPaymentConfigItem {
-  __typename?: 'PaymentCommonConfig';
+  __typename: 'PaymentCommonConfig';
   /** The payment method code as defined in the payment gateway */
   code?: Maybe<Scalars['String']['output']>;
   /** Indicates whether the payment method is displayed */
@@ -6435,7 +6435,7 @@ export interface MagentoPaymentConfigItem {
 
 /** Retrieves the payment configuration for a given location */
 export interface MagentoPaymentConfigOutput {
-  __typename?: 'PaymentConfigOutput';
+  __typename: 'PaymentConfigOutput';
   /** ApplePay payment method configuration */
   apple_pay?: Maybe<MagentoApplePayConfig>;
   /** Fastlane payment method configuration */
@@ -6499,7 +6499,7 @@ export interface MagentoPaymentMethodInput {
 
 /** Contains the payment order details */
 export interface MagentoPaymentOrderOutput {
-  __typename?: 'PaymentOrderOutput';
+  __typename: 'PaymentOrderOutput';
   /** PayPal order ID */
   id?: Maybe<Scalars['String']['output']>;
   /** The order ID generated by Payment Services */
@@ -6511,7 +6511,7 @@ export interface MagentoPaymentOrderOutput {
 }
 
 export interface MagentoPaymentSdkParamsItem {
-  __typename?: 'PaymentSDKParamsItem';
+  __typename: 'PaymentSDKParamsItem';
   /** The payment method code used in the order */
   code?: Maybe<Scalars['String']['output']>;
   /** The payment SDK parameters */
@@ -6525,7 +6525,7 @@ export interface MagentoPaymentServicesStorefrontLogInput {
 }
 
 export interface MagentoPaymentSourceDetails {
-  __typename?: 'PaymentSourceDetails';
+  __typename: 'PaymentSourceDetails';
   /** Details about the card used on the order */
   card?: Maybe<MagentoCard>;
 }
@@ -6538,14 +6538,14 @@ export interface MagentoPaymentSourceInput {
 
 /** The payment source information */
 export interface MagentoPaymentSourceOutput {
-  __typename?: 'PaymentSourceOutput';
+  __typename: 'PaymentSourceOutput';
   /** The card payment source information */
   card: MagentoCardPaymentSourceOutput;
 }
 
 /** The stored payment method available to the customer. */
 export interface MagentoPaymentToken {
-  __typename?: 'PaymentToken';
+  __typename: 'PaymentToken';
   /** A description of the stored account details. */
   details?: Maybe<Scalars['String']['output']>;
   /** The payment method code associated with the token. */
@@ -6573,7 +6573,7 @@ export interface MagentoPaypalExpressInput {
 
 /** Deprecated. Use `PaypalExpressTokenOutput` instead. */
 export interface MagentoPaypalExpressToken {
-  __typename?: 'PaypalExpressToken';
+  __typename: 'PaypalExpressToken';
   /**
    * A set of URLs that allow the buyer to authorize payment and adjust checkout details.
    * @deprecated Use `PaypalExpressTokenOutput.paypal_urls` instead.
@@ -6602,7 +6602,7 @@ export interface MagentoPaypalExpressTokenInput {
 
 /** Contains the token returned by PayPal and a set of URLs that allow the buyer to authorize payment and adjust checkout details. Applies to Express Checkout and Payments Standard payment methods. */
 export interface MagentoPaypalExpressTokenOutput {
-  __typename?: 'PaypalExpressTokenOutput';
+  __typename: 'PaypalExpressTokenOutput';
   /** A set of URLs that allow the buyer to authorize payment and adjust checkout details. */
   paypal_urls?: Maybe<MagentoPaypalExpressUrlList>;
   /** The token returned by PayPal. */
@@ -6611,7 +6611,7 @@ export interface MagentoPaypalExpressTokenOutput {
 
 /** Contains a set of URLs that allow the buyer to authorize payment and adjust checkout details for Express Checkout and Payments Standard transactions. */
 export interface MagentoPaypalExpressUrlList {
-  __typename?: 'PaypalExpressUrlList';
+  __typename: 'PaypalExpressUrlList';
   /** The PayPal URL that allows the buyer to edit their checkout details. */
   edit?: Maybe<Scalars['String']['output']>;
   /** The URL to the PayPal login page. */
@@ -6638,7 +6638,7 @@ export interface MagentoPhysicalProductInterface {
 
 /** Defines Pickup Location information. */
 export interface MagentoPickupLocation {
-  __typename?: 'PickupLocation';
+  __typename: 'PickupLocation';
   city?: Maybe<Scalars['String']['output']>;
   contact_name?: Maybe<Scalars['String']['output']>;
   country_id?: Maybe<Scalars['String']['output']>;
@@ -6714,7 +6714,7 @@ export interface MagentoPickupLocationSortInput {
 
 /** Top level object returned in a pickup locations search. */
 export interface MagentoPickupLocations {
-  __typename?: 'PickupLocations';
+  __typename: 'PickupLocations';
   /** An array of pickup locations that match the specific search request. */
   items?: Maybe<Array<Maybe<MagentoPickupLocation>>>;
   /** An object that includes the page_info and currentPage values specified in the query. */
@@ -6725,7 +6725,7 @@ export interface MagentoPickupLocations {
 
 /** An error encountered while placing an order. */
 export interface MagentoPlaceOrderError {
-  __typename?: 'PlaceOrderError';
+  __typename: 'PlaceOrderError';
   /** An error code that is specific to place order. */
   code: MagentoPlaceOrderErrorCodes;
   /** A localized error message. */
@@ -6747,7 +6747,7 @@ export interface MagentoPlaceOrderInput {
 
 /** Contains the results of the request to place an order. */
 export interface MagentoPlaceOrderOutput {
-  __typename?: 'PlaceOrderOutput';
+  __typename: 'PlaceOrderOutput';
   /** An array of place order errors. */
   errors?: Maybe<Array<Maybe<MagentoPlaceOrderError>>>;
   /**
@@ -6761,7 +6761,7 @@ export interface MagentoPlaceOrderOutput {
 
 /** Deprecated. Use `ProductPrice` instead. Defines the price of a product as well as any tax-related adjustments. */
 export interface MagentoPrice {
-  __typename?: 'Price';
+  __typename: 'Price';
   /**
    * An array that provides information about tax, weee, or weee_tax adjustments.
    * @deprecated Use `ProductPrice` instead.
@@ -6776,7 +6776,7 @@ export interface MagentoPrice {
 
 /** Deprecated. Taxes will be included or excluded in the price. Defines the amount of money to apply as an adjustment, the type of adjustment to apply, and whether the item is included or excluded from the adjustment. */
 export interface MagentoPriceAdjustment {
-  __typename?: 'PriceAdjustment';
+  __typename: 'PriceAdjustment';
   /** The amount of the price adjustment and its currency code. */
   amount?: Maybe<MagentoMoney>;
   /**
@@ -6804,7 +6804,7 @@ export type MagentoPriceAdjustmentDescriptionEnum =
 
 /** Can be used to retrieve the main price details in case of bundle product */
 export interface MagentoPriceDetails {
-  __typename?: 'PriceDetails';
+  __typename: 'PriceDetails';
   /** The percentage of discount applied to the main product price */
   discount_percentage?: Maybe<Scalars['Float']['output']>;
   /** The final price after applying the discount to the main product */
@@ -6815,7 +6815,7 @@ export interface MagentoPriceDetails {
 
 /** Contains the price range for a product. If the product has a single price, the minimum and maximum price will be the same. */
 export interface MagentoPriceRange {
-  __typename?: 'PriceRange';
+  __typename: 'PriceRange';
   /** The highest possible price for the product. */
   maximum_price?: Maybe<MagentoProductPrice>;
   /** The lowest possible price for the product. */
@@ -6835,7 +6835,7 @@ export type MagentoPriceViewEnum =
 
 /** Contains a product attribute code and value. */
 export interface MagentoProductAttribute {
-  __typename?: 'ProductAttribute';
+  __typename: 'ProductAttribute';
   /** The unique identifier for a product attribute code. */
   code: Scalars['String']['output'];
   /** The display value of the attribute. */
@@ -6878,7 +6878,7 @@ export interface MagentoProductAttributeSortInput {
 
 /** Product custom attributes */
 export interface MagentoProductCustomAttributes {
-  __typename?: 'ProductCustomAttributes';
+  __typename: 'ProductCustomAttributes';
   /** Errors when retrieving custom attributes metadata. */
   errors: Array<Maybe<MagentoAttributeMetadataError>>;
   /** Requested custom attributes */
@@ -6887,7 +6887,7 @@ export interface MagentoProductCustomAttributes {
 
 /** Contains the discount applied to a product price. */
 export interface MagentoProductDiscount {
-  __typename?: 'ProductDiscount';
+  __typename: 'ProductDiscount';
   /** The actual value of the discount. */
   amount_off?: Maybe<Scalars['Float']['output']>;
   /** The discount expressed a percentage. */
@@ -6975,7 +6975,7 @@ export interface MagentoProductFilterInput {
 
 /** Contains product image information, including the image URL and label. */
 export interface MagentoProductImage extends MagentoMediaGalleryInterface {
-  __typename?: 'ProductImage';
+  __typename: 'ProductImage';
   /** Indicates whether the image is hidden from view. */
   disabled?: Maybe<Scalars['Boolean']['output']>;
   /** The label of the product image or video. */
@@ -7163,7 +7163,7 @@ export interface MagentoProductInterfaceReviewsArgs {
 
 /** An implementation of `ProductLinksInterface`. */
 export interface MagentoProductLinks extends MagentoProductLinksInterface {
-  __typename?: 'ProductLinks';
+  __typename: 'ProductLinks';
   /** One of related, associated, upsell, or crosssell. */
   link_type?: Maybe<Scalars['String']['output']>;
   /** The SKU of the linked product. */
@@ -7192,7 +7192,7 @@ export interface MagentoProductLinksInterface {
 
 /** Contains an image in base64 format and basic information about the image. */
 export interface MagentoProductMediaGalleryEntriesContent {
-  __typename?: 'ProductMediaGalleryEntriesContent';
+  __typename: 'ProductMediaGalleryEntriesContent';
   /** The image in base64 format. */
   base64_encoded_data?: Maybe<Scalars['String']['output']>;
   /** The file name of the image. */
@@ -7203,7 +7203,7 @@ export interface MagentoProductMediaGalleryEntriesContent {
 
 /** Contains a link to a video file and basic information about the video. */
 export interface MagentoProductMediaGalleryEntriesVideoContent {
-  __typename?: 'ProductMediaGalleryEntriesVideoContent';
+  __typename: 'ProductMediaGalleryEntriesVideoContent';
   /** Must be external-video. */
   media_type?: Maybe<Scalars['String']['output']>;
   /** A description of the video. */
@@ -7220,7 +7220,7 @@ export interface MagentoProductMediaGalleryEntriesVideoContent {
 
 /** Represents a product price. */
 export interface MagentoProductPrice {
-  __typename?: 'ProductPrice';
+  __typename: 'ProductPrice';
   /** The price discount. Represents the difference between the regular and final price. */
   discount?: Maybe<MagentoProductDiscount>;
   /** The final price of the product after applying discounts. */
@@ -7233,7 +7233,7 @@ export interface MagentoProductPrice {
 
 /** Deprecated. Use `PriceRange` instead. Contains the regular price of an item, as well as its minimum and maximum prices. Only composite products, which include bundle, configurable, and grouped products, can contain a minimum and maximum price. */
 export interface MagentoProductPrices {
-  __typename?: 'ProductPrices';
+  __typename: 'ProductPrices';
   /**
    * The highest possible final price for all the options defined within a composite product. If you are specifying a price range, this would be the `to` value.
    * @deprecated Use `PriceRange.maximum_price` instead.
@@ -7253,7 +7253,7 @@ export interface MagentoProductPrices {
 
 /** Contains details of a product review. */
 export interface MagentoProductReview {
-  __typename?: 'ProductReview';
+  __typename: 'ProductReview';
   /** The average of all ratings for this product. */
   average_rating: Scalars['Float']['output'];
   /** The date the review was created. */
@@ -7272,7 +7272,7 @@ export interface MagentoProductReview {
 
 /** Contains data about a single aspect of a product review. */
 export interface MagentoProductReviewRating {
-  __typename?: 'ProductReviewRating';
+  __typename: 'ProductReviewRating';
   /** The label assigned to an aspect of a product that is being rated, such as quality or price. */
   name: Scalars['String']['output'];
   /** The rating value given by customer. By default, possible values range from 1 to 5. */
@@ -7289,7 +7289,7 @@ export interface MagentoProductReviewRatingInput {
 
 /** Contains details about a single aspect of a product review. */
 export interface MagentoProductReviewRatingMetadata {
-  __typename?: 'ProductReviewRatingMetadata';
+  __typename: 'ProductReviewRatingMetadata';
   /** An encoded rating ID. */
   id: Scalars['String']['output'];
   /** The label assigned to an aspect of a product that is being rated, such as quality or price. */
@@ -7300,7 +7300,7 @@ export interface MagentoProductReviewRatingMetadata {
 
 /** Contains details about a single value in a product review. */
 export interface MagentoProductReviewRatingValueMetadata {
-  __typename?: 'ProductReviewRatingValueMetadata';
+  __typename: 'ProductReviewRatingValueMetadata';
   /** A ratings scale, such as the number of stars awarded. */
   value: Scalars['String']['output'];
   /** An encoded rating value ID. */
@@ -7309,14 +7309,14 @@ export interface MagentoProductReviewRatingValueMetadata {
 
 /** Contains an array of metadata about each aspect of a product review. */
 export interface MagentoProductReviewRatingsMetadata {
-  __typename?: 'ProductReviewRatingsMetadata';
+  __typename: 'ProductReviewRatingsMetadata';
   /** An array of product reviews sorted by position. */
   items: Array<Maybe<MagentoProductReviewRatingMetadata>>;
 }
 
 /** Contains an array of product reviews. */
 export interface MagentoProductReviews {
-  __typename?: 'ProductReviews';
+  __typename: 'ProductReviews';
   /** An array of product reviews. */
   items: Array<Maybe<MagentoProductReview>>;
   /** Metadata for pagination rendering. */
@@ -7401,7 +7401,7 @@ export type MagentoProductStockStatus =
 
 /** Deprecated. Use `TierPrice` instead. Defines a tier price, which is a quantity discount offered to a specific customer group. */
 export interface MagentoProductTierPrices {
-  __typename?: 'ProductTierPrices';
+  __typename: 'ProductTierPrices';
   /**
    * The ID of the customer group.
    * @deprecated Not relevant for the storefront.
@@ -7431,7 +7431,7 @@ export interface MagentoProductTierPrices {
 
 /** Contains information about a product video. */
 export interface MagentoProductVideo extends MagentoMediaGalleryInterface {
-  __typename?: 'ProductVideo';
+  __typename: 'ProductVideo';
   /** Indicates whether the image is hidden from view. */
   disabled?: Maybe<Scalars['Boolean']['output']>;
   /** The label of the product image or video. */
@@ -7448,7 +7448,7 @@ export interface MagentoProductVideo extends MagentoMediaGalleryInterface {
 
 /** Contains the results of a `products` query. */
 export interface MagentoProducts {
-  __typename?: 'Products';
+  __typename: 'Products';
   /** A bucket that contains the attribute code and label for each filterable option. */
   aggregations?: Maybe<Array<Maybe<MagentoAggregation>>>;
   /**
@@ -7475,7 +7475,7 @@ export interface MagentoProductsAggregationsArgs {
 }
 
 export interface MagentoQuery {
-  __typename?: 'Query';
+  __typename: 'Query';
   /** Retrieve EAV attributes associated to a frontend form. Use countries query provided by DirectoryGraphQl module to retrieve region_id and country_id attribute options. */
   attributesForm: MagentoAttributesFormOutput;
   /** Returns a list of attributes metadata for a given entity type. */
@@ -7727,7 +7727,7 @@ export interface MagentoQuoteItemsSortInput {
 }
 
 export interface MagentoReCaptchaConfigOutput {
-  __typename?: 'ReCaptchaConfigOutput';
+  __typename: 'ReCaptchaConfigOutput';
   /** Configuration details for reCaptcha type */
   configurations?: Maybe<MagentoReCaptchaConfiguration>;
   /** Indicates whether reCaptcha type is enabled */
@@ -7736,7 +7736,7 @@ export interface MagentoReCaptchaConfigOutput {
 
 /** Contains reCAPTCHA form configuration details. */
 export interface MagentoReCaptchaConfiguration {
-  __typename?: 'ReCaptchaConfiguration';
+  __typename: 'ReCaptchaConfiguration';
   /** The position of the invisible reCAPTCHA badge on each page. */
   badge_position?: Maybe<Scalars['String']['output']>;
   /** A two-character code that specifies the language that is used for Google reCAPTCHA text and messaging. */
@@ -7756,7 +7756,7 @@ export interface MagentoReCaptchaConfiguration {
 
 /** Contains reCAPTCHA V3-Invisible configuration details. */
 export interface MagentoReCaptchaConfigurationV3 {
-  __typename?: 'ReCaptchaConfigurationV3';
+  __typename: 'ReCaptchaConfigurationV3';
   /** The position of the invisible reCAPTCHA badge on each page. */
   badge_position: Scalars['String']['output'];
   /** The message that appears to the user if validation fails. */
@@ -7794,7 +7794,7 @@ export type MagentoReCaptchaTypeEmum =
   | 'RECAPTCHA_V3';
 
 export interface MagentoRegion {
-  __typename?: 'Region';
+  __typename: 'Region';
   /** The two-letter code for the region, such as TX for Texas. */
   code?: Maybe<Scalars['String']['output']>;
   /** The unique ID for a `Region` object. */
@@ -7811,7 +7811,7 @@ export interface MagentoRemoveCouponFromCartInput {
 
 /** Contains details about the cart after removing a coupon. */
 export interface MagentoRemoveCouponFromCartOutput {
-  __typename?: 'RemoveCouponFromCartOutput';
+  __typename: 'RemoveCouponFromCartOutput';
   /** The cart after removing a coupon. */
   cart?: Maybe<MagentoCart>;
 }
@@ -7828,7 +7828,7 @@ export interface MagentoRemoveItemFromCartInput {
 
 /** Contains details about the cart after removing an item. */
 export interface MagentoRemoveItemFromCartOutput {
-  __typename?: 'RemoveItemFromCartOutput';
+  __typename: 'RemoveItemFromCartOutput';
   /** The cart after removing an item. */
   cart: MagentoCart;
 }
@@ -7843,7 +7843,7 @@ export interface MagentoRemoveProductsFromCompareListInput {
 
 /** Contains the customer's wish list and any errors encountered. */
 export interface MagentoRemoveProductsFromWishlistOutput {
-  __typename?: 'RemoveProductsFromWishlistOutput';
+  __typename: 'RemoveProductsFromWishlistOutput';
   /** An array of errors encountered while deleting products from a wish list. */
   user_errors: Array<Maybe<MagentoWishListUserInputError>>;
   /** Contains the wish list with after items were successfully deleted. */
@@ -7852,7 +7852,7 @@ export interface MagentoRemoveProductsFromWishlistOutput {
 
 /** Contains the cart and any errors after adding products. */
 export interface MagentoReorderItemsOutput {
-  __typename?: 'ReorderItemsOutput';
+  __typename: 'ReorderItemsOutput';
   /** Detailed information about the customer's cart. */
   cart: MagentoCart;
   /** An array of reordering errors. */
@@ -7861,7 +7861,7 @@ export interface MagentoReorderItemsOutput {
 
 /** Contains the result of a request to revoke a customer token. */
 export interface MagentoRevokeCustomerTokenOutput {
-  __typename?: 'RevokeCustomerTokenOutput';
+  __typename: 'RevokeCustomerTokenOutput';
   /** The result of a request to revoke a customer token. */
   result: Scalars['Boolean']['output'];
 }
@@ -7878,7 +7878,7 @@ export interface MagentoRoutableInterface {
 
 /** Default implementation of RoutableInterface. This type is returned when the URL is not linked to an entity. */
 export interface MagentoRoutableUrl extends MagentoRoutableInterface {
-  __typename?: 'RoutableUrl';
+  __typename: 'RoutableUrl';
   /** Contains 0 when there is no redirect error. A value of 301 indicates the URL of the requested resource has been changed permanently, while a value of 302 indicates a temporary redirect. */
   redirect_code: Scalars['Int']['output'];
   /** The internal relative URL. If the specified URL is a redirect, the query returns the redirected URL, not the original. */
@@ -7889,7 +7889,7 @@ export interface MagentoRoutableUrl extends MagentoRoutableInterface {
 
 /** Defines the name and value of a SDK parameter */
 export interface MagentoSdkParams {
-  __typename?: 'SDKParams';
+  __typename: 'SDKParams';
   /** The name of the SDK parameter */
   name?: Maybe<Scalars['String']['output']>;
   /** The value of the SDK parameter */
@@ -7898,7 +7898,7 @@ export interface MagentoSdkParams {
 
 /** Contains details about a comment. */
 export interface MagentoSalesCommentItem {
-  __typename?: 'SalesCommentItem';
+  __typename: 'SalesCommentItem';
   /** The text of the message. */
   message: Scalars['String']['output'];
   /** The timestamp of the comment. */
@@ -7906,7 +7906,7 @@ export interface MagentoSalesCommentItem {
 }
 
 export interface MagentoSalesItemInterface {
-  __typename?: 'SalesItemInterface';
+  __typename: 'SalesItemInterface';
   /** The entered gift message for the order item */
   gift_message?: Maybe<MagentoGiftMessage>;
 }
@@ -7919,7 +7919,7 @@ export type MagentoScopeTypeEnum =
 
 /** Provides navigation for the query response. */
 export interface MagentoSearchResultPageInfo {
-  __typename?: 'SearchResultPageInfo';
+  __typename: 'SearchResultPageInfo';
   /** The specific page to return. */
   current_page?: Maybe<Scalars['Int']['output']>;
   /** The maximum number of items to return per page of results. */
@@ -7930,14 +7930,14 @@ export interface MagentoSearchResultPageInfo {
 
 /** A string that contains search suggestion */
 export interface MagentoSearchSuggestion {
-  __typename?: 'SearchSuggestion';
+  __typename: 'SearchSuggestion';
   /** The search suggestion of existing product. */
   search: Scalars['String']['output'];
 }
 
 /** Contains details about a selected bundle option. */
 export interface MagentoSelectedBundleOption {
-  __typename?: 'SelectedBundleOption';
+  __typename: 'SelectedBundleOption';
   /** @deprecated Use `uid` instead */
   id: Scalars['Int']['output'];
   /** The display name of the selected bundle product option. */
@@ -7952,7 +7952,7 @@ export interface MagentoSelectedBundleOption {
 
 /** Contains details about a value for a selected bundle option. */
 export interface MagentoSelectedBundleOptionValue {
-  __typename?: 'SelectedBundleOptionValue';
+  __typename: 'SelectedBundleOptionValue';
   /** Use `uid` instead */
   id: Scalars['Int']['output'];
   /** The display name of the value for the selected bundle product option. */
@@ -7974,7 +7974,7 @@ export interface MagentoSelectedBundleOptionValue {
 
 /** Contains details about a selected configurable option. */
 export interface MagentoSelectedConfigurableOption {
-  __typename?: 'SelectedConfigurableOption';
+  __typename: 'SelectedConfigurableOption';
   /** The unique ID for a `ConfigurableProductOptions` object. */
   configurable_product_option_uid: Scalars['ID']['output'];
   /** The unique ID for a `ConfigurableProductOptionsValues` object. */
@@ -7991,7 +7991,7 @@ export interface MagentoSelectedConfigurableOption {
 
 /** Identifies a customized product that has been placed in a cart. */
 export interface MagentoSelectedCustomizableOption {
-  __typename?: 'SelectedCustomizableOption';
+  __typename: 'SelectedCustomizableOption';
   /** The unique ID for a specific `CustomizableOptionInterface` object, such as a `CustomizableFieldOption`, `CustomizableFileOption`, or `CustomizableAreaOption` object. */
   customizable_option_uid: Scalars['ID']['output'];
   /** @deprecated Use `SelectedCustomizableOption.customizable_option_uid` instead. */
@@ -8010,7 +8010,7 @@ export interface MagentoSelectedCustomizableOption {
 
 /** Identifies the value of the selected customized option. */
 export interface MagentoSelectedCustomizableOptionValue {
-  __typename?: 'SelectedCustomizableOptionValue';
+  __typename: 'SelectedCustomizableOptionValue';
   /** The unique ID for a value object that corresponds to the object represented by the `customizable_option_uid` attribute. */
   customizable_option_value_uid: Scalars['ID']['output'];
   /** @deprecated Use `SelectedCustomizableOptionValue.customizable_option_value_uid` instead. */
@@ -8025,7 +8025,7 @@ export interface MagentoSelectedCustomizableOptionValue {
 
 /** Describes the payment method the shopper selected. */
 export interface MagentoSelectedPaymentMethod {
-  __typename?: 'SelectedPaymentMethod';
+  __typename: 'SelectedPaymentMethod';
   /** The payment method code. */
   code: Scalars['String']['output'];
   /** The purchase order number. */
@@ -8036,7 +8036,7 @@ export interface MagentoSelectedPaymentMethod {
 
 /** Contains details about the selected shipping method and carrier. */
 export interface MagentoSelectedShippingMethod {
-  __typename?: 'SelectedShippingMethod';
+  __typename: 'SelectedShippingMethod';
   /** The cost of shipping using this shipping method. */
   amount: MagentoMoney;
   /** @deprecated The field should not be used on the storefront. */
@@ -8067,7 +8067,7 @@ export interface MagentoSendEmailToFriendInput {
 
 /** Contains information about the sender and recipients. */
 export interface MagentoSendEmailToFriendOutput {
-  __typename?: 'SendEmailToFriendOutput';
+  __typename: 'SendEmailToFriendOutput';
   /** An array containing information about each recipient. */
   recipients?: Maybe<Array<Maybe<MagentoSendEmailToFriendRecipient>>>;
   /** Information about the customer and the content of the message. */
@@ -8076,7 +8076,7 @@ export interface MagentoSendEmailToFriendOutput {
 
 /** An output object that contains information about the recipient. */
 export interface MagentoSendEmailToFriendRecipient {
-  __typename?: 'SendEmailToFriendRecipient';
+  __typename: 'SendEmailToFriendRecipient';
   /** The email address of the recipient. */
   email: Scalars['String']['output'];
   /** The name of the recipient. */
@@ -8093,7 +8093,7 @@ export interface MagentoSendEmailToFriendRecipientInput {
 
 /** An output object that contains information about the sender. */
 export interface MagentoSendEmailToFriendSender {
-  __typename?: 'SendEmailToFriendSender';
+  __typename: 'SendEmailToFriendSender';
   /** The email address of the sender. */
   email: Scalars['String']['output'];
   /** The text of the message to be sent. */
@@ -8114,7 +8114,7 @@ export interface MagentoSendEmailToFriendSenderInput {
 
 /** Contains details about the configuration of the Email to a Friend feature. */
 export interface MagentoSendFriendConfiguration {
-  __typename?: 'SendFriendConfiguration';
+  __typename: 'SendFriendConfiguration';
   /** Indicates whether the Email to a Friend feature is enabled. */
   enabled_for_customers: Scalars['Boolean']['output'];
   /** Indicates whether the Email to a Friend feature is enabled for guests. */
@@ -8131,14 +8131,14 @@ export interface MagentoSetBillingAddressOnCartInput {
 
 /** Contains details about the cart after setting the billing address. */
 export interface MagentoSetBillingAddressOnCartOutput {
-  __typename?: 'SetBillingAddressOnCartOutput';
+  __typename: 'SetBillingAddressOnCartOutput';
   /** The cart after setting the billing address. */
   cart: MagentoCart;
 }
 
 /** Sets the cart as inactive */
 export interface MagentoSetCartAsInactiveOutput {
-  __typename?: 'SetCartAsInactiveOutput';
+  __typename: 'SetCartAsInactiveOutput';
   /** The error message returned after failing to set the cart as inactive */
   error?: Maybe<Scalars['String']['output']>;
   /** Indicates whether the cart was set as inactive */
@@ -8155,7 +8155,7 @@ export interface MagentoSetGuestEmailOnCartInput {
 
 /** Contains details about the cart after setting the email of a guest. */
 export interface MagentoSetGuestEmailOnCartOutput {
-  __typename?: 'SetGuestEmailOnCartOutput';
+  __typename: 'SetGuestEmailOnCartOutput';
   /** The cart after setting the guest email. */
   cart: MagentoCart;
 }
@@ -8178,7 +8178,7 @@ export interface MagentoSetPaymentMethodOnCartInput {
 
 /** Contains details about the cart after setting the payment method. */
 export interface MagentoSetPaymentMethodOnCartOutput {
-  __typename?: 'SetPaymentMethodOnCartOutput';
+  __typename: 'SetPaymentMethodOnCartOutput';
   /** The cart after setting the payment method. */
   cart: MagentoCart;
 }
@@ -8193,7 +8193,7 @@ export interface MagentoSetShippingAddressesOnCartInput {
 
 /** Contains details about the cart after setting the shipping addresses. */
 export interface MagentoSetShippingAddressesOnCartOutput {
-  __typename?: 'SetShippingAddressesOnCartOutput';
+  __typename: 'SetShippingAddressesOnCartOutput';
   /** The cart after setting the shipping addresses. */
   cart: MagentoCart;
 }
@@ -8208,7 +8208,7 @@ export interface MagentoSetShippingMethodsOnCartInput {
 
 /** Contains details about the cart after setting the shipping methods. */
 export interface MagentoSetShippingMethodsOnCartOutput {
-  __typename?: 'SetShippingMethodsOnCartOutput';
+  __typename: 'SetShippingMethodsOnCartOutput';
   /** The cart after setting the shipping methods. */
   cart: MagentoCart;
 }
@@ -8219,7 +8219,7 @@ export type MagentoShipBundleItemsEnum =
   | 'TOGETHER';
 
 export interface MagentoShipmentItem extends MagentoShipmentItemInterface {
-  __typename?: 'ShipmentItem';
+  __typename: 'ShipmentItem';
   /** The unique ID for a `ShipmentItemInterface` object. */
   id: Scalars['ID']['output'];
   /** The order item associated with the shipment item. */
@@ -8252,7 +8252,7 @@ export interface MagentoShipmentItemInterface {
 
 /** Contains order shipment tracking details. */
 export interface MagentoShipmentTracking {
-  __typename?: 'ShipmentTracking';
+  __typename: 'ShipmentTracking';
   /** The shipping carrier for the order delivery. */
   carrier: Scalars['String']['output'];
   /** The tracking number of the order shipment. */
@@ -8277,7 +8277,7 @@ export interface MagentoShippingAddressInput {
 
 /** Contains shipping addresses and methods. */
 export interface MagentoShippingCartAddress extends MagentoCartAddressInterface {
-  __typename?: 'ShippingCartAddress';
+  __typename: 'ShippingCartAddress';
   /** An array that lists the shipping methods that can be applied to the cart. */
   available_shipping_methods?: Maybe<Array<Maybe<MagentoAvailableShippingMethod>>>;
   /** @deprecated Use `cart_items_v2` instead. */
@@ -8334,14 +8334,14 @@ export interface MagentoShippingCartAddress extends MagentoCartAddressInterface 
 
 /** Defines an individual shipping discount. This discount can be applied to shipping. */
 export interface MagentoShippingDiscount {
-  __typename?: 'ShippingDiscount';
+  __typename: 'ShippingDiscount';
   /** The amount of the discount. */
   amount: MagentoMoney;
 }
 
 /** Contains details about shipping and handling costs. */
 export interface MagentoShippingHandling {
-  __typename?: 'ShippingHandling';
+  __typename: 'ShippingHandling';
   /** The shipping amount, excluding tax. */
   amount_excluding_tax?: Maybe<MagentoMoney>;
   /** The shipping amount, including tax. */
@@ -8364,7 +8364,7 @@ export interface MagentoShippingMethodInput {
 
 /** An implementation for simple product cart items. */
 export interface MagentoSimpleCartItem extends MagentoCartItemInterface {
-  __typename?: 'SimpleCartItem';
+  __typename: 'SimpleCartItem';
   /** An array containing the customizable options the shopper selected. */
   customizable_options: Array<Maybe<MagentoSelectedCustomizableOption>>;
   /** An array of errors encountered while loading the cart item */
@@ -8389,7 +8389,7 @@ export interface MagentoSimpleCartItem extends MagentoCartItemInterface {
 
 /** Defines a simple product, which is tangible and is usually sold in single units or in fixed quantities. */
 export interface MagentoSimpleProduct extends MagentoCustomizableProductInterface, MagentoPhysicalProductInterface, MagentoProductInterface, MagentoRoutableInterface {
-  __typename?: 'SimpleProduct';
+  __typename: 'SimpleProduct';
   /**
    * The attribute set assigned to the product.
    * @deprecated The field should not be used on the storefront.
@@ -8569,7 +8569,7 @@ export interface MagentoSimpleProductCartItemInput {
 
 /** Contains a simple product wish list item. */
 export interface MagentoSimpleWishlistItem extends MagentoWishlistItemInterface {
-  __typename?: 'SimpleWishlistItem';
+  __typename: 'SimpleWishlistItem';
   /** The date and time the item was added to the wish list. */
   added_at: Scalars['String']['output'];
   /** Custom options selected for the wish list item. */
@@ -8595,7 +8595,7 @@ export interface MagentoSmartButtonMethodInput {
 }
 
 export interface MagentoSmartButtonsConfig extends MagentoPaymentConfigItem {
-  __typename?: 'SmartButtonsConfig';
+  __typename: 'SmartButtonsConfig';
   /** Indicated whether to use App Switch on enabled mobile devices */
   app_switch_when_available?: Maybe<Scalars['Boolean']['output']>;
   /** The styles for the PayPal Smart Button configuration */
@@ -8627,7 +8627,7 @@ export type MagentoSortEnum =
 
 /** Defines a possible sort field. */
 export interface MagentoSortField {
-  __typename?: 'SortField';
+  __typename: 'SortField';
   /** The label of the sort field. */
   label?: Maybe<Scalars['String']['output']>;
   /** The attribute code of the sort field. */
@@ -8636,7 +8636,7 @@ export interface MagentoSortField {
 
 /** Contains a default value for sort fields and all available sort fields. */
 export interface MagentoSortFields {
-  __typename?: 'SortFields';
+  __typename: 'SortFields';
   /** The default sort field value. */
   default?: Maybe<Scalars['String']['output']>;
   /** An array of possible sort fields. */
@@ -8681,7 +8681,7 @@ export type MagentoSortQuoteItemsEnum =
 
 /** Contains information about a store's configuration. */
 export interface MagentoStoreConfig {
-  __typename?: 'StoreConfig';
+  __typename: 'StoreConfig';
   /** Contains scripts that must be included in the HTML before the closing `<body>` tag. */
   absolute_footer?: Maybe<Scalars['String']['output']>;
   /** Indicates whether guest users can write product reviews. Possible values: 1 (Yes) and 0 (No). */
@@ -9120,7 +9120,7 @@ export interface MagentoStoreConfig {
 
 /** Indicates where an attribute can be displayed. */
 export interface MagentoStorefrontProperties {
-  __typename?: 'StorefrontProperties';
+  __typename: 'StorefrontProperties';
   /** The relative position of the attribute in the layered navigation block. */
   position?: Maybe<Scalars['Int']['output']>;
   /** Indicates whether the attribute is filterable with results, without results, or not at all. */
@@ -9135,7 +9135,7 @@ export interface MagentoStorefrontProperties {
 
 /** Contains the result of the `subscribeEmailToNewsletter` operation. */
 export interface MagentoSubscribeEmailToNewsletterOutput {
-  __typename?: 'SubscribeEmailToNewsletterOutput';
+  __typename: 'SubscribeEmailToNewsletterOutput';
   /** The status of the subscription request. */
   status?: Maybe<MagentoSubscriptionStatusesEnum>;
 }
@@ -9149,7 +9149,7 @@ export type MagentoSubscriptionStatusesEnum =
 
 /** Describes the swatch type and a value. */
 export interface MagentoSwatchData {
-  __typename?: 'SwatchData';
+  __typename: 'SwatchData';
   /** The type of swatch filter item: 1 - text; 2 - image. */
   type?: Maybe<Scalars['String']['output']>;
   /** The value for the swatch item. It could be text or an image link. */
@@ -9183,7 +9183,7 @@ export type MagentoSwatchInputTypeEnum =
   | 'WEIGHT';
 
 export interface MagentoSwatchLayerFilterItem extends MagentoLayerFilterItemInterface, MagentoSwatchLayerFilterItemInterface {
-  __typename?: 'SwatchLayerFilterItem';
+  __typename: 'SwatchLayerFilterItem';
   /**
    * The count of items per filter.
    * @deprecated Use `AggregationOption.count` instead.
@@ -9218,7 +9218,7 @@ export interface MagentoSyncPaymentOrderInput {
 
 /** Contains tax item details. */
 export interface MagentoTaxItem {
-  __typename?: 'TaxItem';
+  __typename: 'TaxItem';
   /** The amount of tax applied to the item. */
   amount: MagentoMoney;
   /** The rate used to calculate the tax. */
@@ -9233,7 +9233,7 @@ export type MagentoTaxWrappingEnum =
   | 'DISPLAY_TYPE_BOTH';
 
 export interface MagentoTextSwatchData extends MagentoSwatchDataInterface {
-  __typename?: 'TextSwatchData';
+  __typename: 'TextSwatchData';
   /** The value can be represented as color (HEX code), image link, or text. */
   value?: Maybe<Scalars['String']['output']>;
 }
@@ -9246,7 +9246,7 @@ export type MagentoThreeDsMode =
 
 /** Defines a price based on the quantity purchased. */
 export interface MagentoTierPrice {
-  __typename?: 'TierPrice';
+  __typename: 'TierPrice';
   /** The price discount that this tier represents. */
   discount?: Maybe<MagentoProductDiscount>;
   /** The price of the product at this tier. */
@@ -9265,7 +9265,7 @@ export interface MagentoUpdateCartItemsInput {
 
 /** Contains details about the cart after updating items. */
 export interface MagentoUpdateCartItemsOutput {
-  __typename?: 'UpdateCartItemsOutput';
+  __typename: 'UpdateCartItemsOutput';
   /** The cart after updating products. */
   cart: MagentoCart;
   /** Contains errors encountered while updating an item to the cart. */
@@ -9274,7 +9274,7 @@ export interface MagentoUpdateCartItemsOutput {
 
 /** Contains the customer's wish list and any errors encountered. */
 export interface MagentoUpdateProductsInWishlistOutput {
-  __typename?: 'UpdateProductsInWishlistOutput';
+  __typename: 'UpdateProductsInWishlistOutput';
   /** An array of errors encountered while updating products in a wish list. */
   user_errors: Array<Maybe<MagentoWishListUserInputError>>;
   /** Contains the wish list with all items that were successfully updated. */
@@ -9283,7 +9283,7 @@ export interface MagentoUpdateProductsInWishlistOutput {
 
 /** Contains URL rewrite details. */
 export interface MagentoUrlRewrite {
-  __typename?: 'UrlRewrite';
+  __typename: 'UrlRewrite';
   /** An array of request parameters. */
   parameters?: Maybe<Array<Maybe<MagentoHttpQueryParameter>>>;
   /** The request URL. */
@@ -9304,7 +9304,7 @@ export type MagentoUseInLayeredNavigationOptions =
 
 /** Defines a customer attribute validation rule. */
 export interface MagentoValidationRule {
-  __typename?: 'ValidationRule';
+  __typename: 'ValidationRule';
   /** Validation rule name applied to a customer attribute. */
   name?: Maybe<MagentoValidationRuleEnum>;
   /** Validation rule value. */
@@ -9325,13 +9325,13 @@ export type MagentoValidationRuleEnum =
 
 /** Retrieves the vault configuration */
 export interface MagentoVaultConfigOutput {
-  __typename?: 'VaultConfigOutput';
+  __typename: 'VaultConfigOutput';
   /** Credit card vault method configuration */
   credit_card?: Maybe<MagentoVaultCreditCardConfig>;
 }
 
 export interface MagentoVaultCreditCardConfig {
-  __typename?: 'VaultCreditCardConfig';
+  __typename: 'VaultCreditCardConfig';
   /** Is vault enabled */
   is_vault_enabled?: Maybe<Scalars['Boolean']['output']>;
   /** The parameters required to load the Paypal JS SDK */
@@ -9366,7 +9366,7 @@ export interface MagentoVaultTokenInput {
 
 /** An implementation for virtual product cart items. */
 export interface MagentoVirtualCartItem extends MagentoCartItemInterface {
-  __typename?: 'VirtualCartItem';
+  __typename: 'VirtualCartItem';
   /** An array containing customizable options the shopper selected. */
   customizable_options: Array<Maybe<MagentoSelectedCustomizableOption>>;
   /** An array of errors encountered while loading the cart item */
@@ -9389,7 +9389,7 @@ export interface MagentoVirtualCartItem extends MagentoCartItemInterface {
 
 /** Defines a virtual product, which is a non-tangible product that does not require shipping and is not kept in inventory. */
 export interface MagentoVirtualProduct extends MagentoCustomizableProductInterface, MagentoProductInterface, MagentoRoutableInterface {
-  __typename?: 'VirtualProduct';
+  __typename: 'VirtualProduct';
   /**
    * The attribute set assigned to the product.
    * @deprecated The field should not be used on the storefront.
@@ -9567,7 +9567,7 @@ export interface MagentoVirtualProductCartItemInput {
 
 /** Contains a virtual product wish list item. */
 export interface MagentoVirtualWishlistItem extends MagentoWishlistItemInterface {
-  __typename?: 'VirtualWishlistItem';
+  __typename: 'VirtualWishlistItem';
   /** The date and time the item was added to the wish list. */
   added_at: Scalars['String']['output'];
   /** Custom options selected for the wish list item. */
@@ -9584,7 +9584,7 @@ export interface MagentoVirtualWishlistItem extends MagentoWishlistItemInterface
 
 /** Deprecated. It should not be used on the storefront. Contains information about a website. */
 export interface MagentoWebsite {
-  __typename?: 'Website';
+  __typename: 'Website';
   /**
    * A code assigned to the website to identify it.
    * @deprecated The field should not be used on the storefront.
@@ -9619,7 +9619,7 @@ export interface MagentoWebsite {
 
 /** An error encountered while performing operations with WishList. */
 export interface MagentoWishListUserInputError {
-  __typename?: 'WishListUserInputError';
+  __typename: 'WishListUserInputError';
   /** A wish list-specific error code. */
   code: MagentoWishListUserInputErrorType;
   /** A localized error message. */
@@ -9633,7 +9633,7 @@ export type MagentoWishListUserInputErrorType =
 
 /** Contains a customer wish list. */
 export interface MagentoWishlist {
-  __typename?: 'Wishlist';
+  __typename: 'Wishlist';
   /** The unique ID for a `Wishlist` object. */
   id?: Maybe<Scalars['ID']['output']>;
   /** @deprecated Use the `items_v2` field instead. */
@@ -9657,7 +9657,7 @@ export interface MagentoWishlistItems_V2Args {
 
 /** Contains details about errors encountered when a customer added wish list items to the cart. */
 export interface MagentoWishlistCartUserInputError {
-  __typename?: 'WishlistCartUserInputError';
+  __typename: 'WishlistCartUserInputError';
   /** An error code that describes the error encountered. */
   code: MagentoWishlistCartUserInputErrorType;
   /** A localized error message. */
@@ -9678,7 +9678,7 @@ export type MagentoWishlistCartUserInputErrorType =
 
 /** Contains details about a wish list item. */
 export interface MagentoWishlistItem {
-  __typename?: 'WishlistItem';
+  __typename: 'WishlistItem';
   /** The time when the customer added the item to the wish list. */
   added_at?: Maybe<Scalars['String']['output']>;
   /** The customer's comment about this item. */
@@ -9737,7 +9737,7 @@ export interface MagentoWishlistItemUpdateInput {
 
 /** Contains an array of items in a wish list. */
 export interface MagentoWishlistItems {
-  __typename?: 'WishlistItems';
+  __typename: 'WishlistItems';
   /** A list of items in the wish list. */
   items: Array<Maybe<MagentoWishlistItemInterface>>;
   /** Contains pagination metadata. */
@@ -9746,7 +9746,7 @@ export interface MagentoWishlistItems {
 
 /** Deprecated: Use the `Wishlist` type instead. */
 export interface MagentoWishlistOutput {
-  __typename?: 'WishlistOutput';
+  __typename: 'WishlistOutput';
   /**
    * An array of items in the customer's wish list
    * @deprecated Use the `Wishlist.items` field instead.

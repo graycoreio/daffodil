@@ -5,6 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import { ShopifyImage } from '@daffodil/platform-types-shopify';
 
 class MockShopifyImageNode implements ShopifyImage {
+  __typename = <const>'Image';
   id = '';
   url = faker.image.url();
   altText = faker.lorem.words(5);

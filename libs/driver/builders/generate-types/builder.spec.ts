@@ -65,6 +65,21 @@ describe('@daffodil/driver | generateTypes', () => {
     expect(types).not.toContain('export enum');
   });
 
+  it('generates a required __typename for each object type', async () => {
+    const options = {
+      schema: 'libs/driver/builders/generate-types/test-data/schema.graphql',
+      path: 'tmp/driver/generate-types/typename.ts',
+      typesPrefix: 'Magento',
+    };
+    const run = await architect.scheduleBuilder(BUILDER, options);
+    await run.result;
+    await run.stop();
+
+    const types = await readFile(join(WORKSPACE_ROOT, options.path), 'utf8');
+    expect(types).toContain('__typename: \'Money\';');
+    expect(types).not.toContain('__typename?:');
+  });
+
   it('does nothing without a schema', async () => {
     const options = {
       schema: '',

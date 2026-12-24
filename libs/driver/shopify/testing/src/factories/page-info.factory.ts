@@ -5,6 +5,7 @@ import { DaffModelFactory } from '@daffodil/core/testing';
 import { ShopifyPageInfo } from '@daffodil/platform-types-shopify';
 
 class MockShopifyPageInfo implements ShopifyPageInfo {
+  __typename = <const>'PageInfo';
   endCursor = faker.lorem.word();
   hasNextPage = faker.datatype.boolean();
   hasPreviousPage = faker.datatype.boolean();

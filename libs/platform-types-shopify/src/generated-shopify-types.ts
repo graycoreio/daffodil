@@ -29,7 +29,7 @@ export interface Scalars {
  *
  */
 export interface ShopifyApiVersion {
-  __typename?: 'ApiVersion';
+  __typename: 'ApiVersion';
   /** The human-readable name of the version. */
   displayName: Scalars['String']['output'];
   /** The unique identifier of an ApiVersion. All supported API versions have a date-based (YYYY-MM) or `unstable` handle. */
@@ -74,7 +74,7 @@ export interface ShopifyApplePayWalletHeaderInput {
 
 /** Details about the gift card used on the checkout. */
 export interface ShopifyAppliedGiftCard extends ShopifyNode {
-  __typename?: 'AppliedGiftCard';
+  __typename: 'AppliedGiftCard';
   /** The amount that was taken from the gift card by applying it. */
   amountUsed: ShopifyMoneyV2;
   /**
@@ -104,7 +104,7 @@ export interface ShopifyAppliedGiftCard extends ShopifyNode {
  *
  */
 export interface ShopifyArticle extends ShopifyHasMetafields, ShopifyNode, ShopifyOnlineStorePublishable, ShopifyTrackable {
-  __typename?: 'Article';
+  __typename: 'Article';
   /**
    * The article's author.
    * @deprecated Use `authorV2` instead.
@@ -213,7 +213,7 @@ export interface ShopifyArticleMetafieldsArgs {
 
 /** The author of an article. */
 export interface ShopifyArticleAuthor {
-  __typename?: 'ArticleAuthor';
+  __typename: 'ArticleAuthor';
   /** The author's bio. */
   bio?: Maybe<Scalars['String']['output']>;
   /** The author’s email. */
@@ -231,7 +231,7 @@ export interface ShopifyArticleAuthor {
  *
  */
 export interface ShopifyArticleConnection {
-  __typename?: 'ArticleConnection';
+  __typename: 'ArticleConnection';
   /** A list of edges. */
   edges: Array<ShopifyArticleEdge>;
   /** A list of the nodes contained in ArticleEdge. */
@@ -245,7 +245,7 @@ export interface ShopifyArticleConnection {
  *
  */
 export interface ShopifyArticleEdge {
-  __typename?: 'ArticleEdge';
+  __typename: 'ArticleEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of ArticleEdge. */
@@ -280,7 +280,7 @@ export type ShopifyArticleSortKeys =
  *
  */
 export interface ShopifyAttribute {
-  __typename?: 'Attribute';
+  __typename: 'Attribute';
   /**
    * The key or name of the attribute. For example, `"customersFirstOrder"`.
    *
@@ -311,7 +311,7 @@ export interface ShopifyAttributeInput {
  *
  */
 export interface ShopifyAutomaticDiscountApplication extends ShopifyDiscountApplication {
-  __typename?: 'AutomaticDiscountApplication';
+  __typename: 'AutomaticDiscountApplication';
   /** The method by which the discount's value is allocated to its entitled items. */
   allocationMethod: ShopifyDiscountApplicationAllocationMethod;
   /** Which lines of targetType that the discount is allocated over. */
@@ -370,7 +370,7 @@ export interface ShopifyBaseCartLineAttributeArgs {
  *
  */
 export interface ShopifyBaseCartLineConnection {
-  __typename?: 'BaseCartLineConnection';
+  __typename: 'BaseCartLineConnection';
   /** A list of edges. */
   edges: Array<ShopifyBaseCartLineEdge>;
   /** A list of the nodes contained in BaseCartLineEdge. */
@@ -384,7 +384,7 @@ export interface ShopifyBaseCartLineConnection {
  *
  */
 export interface ShopifyBaseCartLineEdge {
-  __typename?: 'BaseCartLineEdge';
+  __typename: 'BaseCartLineEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of BaseCartLineEdge. */
@@ -398,7 +398,7 @@ export interface ShopifyBaseCartLineEdge {
  *
  */
 export interface ShopifyBlog extends ShopifyHasMetafields, ShopifyNode, ShopifyOnlineStorePublishable {
-  __typename?: 'Blog';
+  __typename: 'Blog';
   /** Find an article by its handle. */
   articleByHandle?: Maybe<ShopifyArticle>;
   /** List of the blog's articles. */
@@ -480,7 +480,7 @@ export interface ShopifyBlogMetafieldsArgs {
  *
  */
 export interface ShopifyBlogConnection {
-  __typename?: 'BlogConnection';
+  __typename: 'BlogConnection';
   /** A list of edges. */
   edges: Array<ShopifyBlogEdge>;
   /** A list of the nodes contained in BlogEdge. */
@@ -494,7 +494,7 @@ export interface ShopifyBlogConnection {
  *
  */
 export interface ShopifyBlogEdge {
-  __typename?: 'BlogEdge';
+  __typename: 'BlogEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of BlogEdge. */
@@ -521,7 +521,7 @@ export type ShopifyBlogSortKeys =
  *
  */
 export interface ShopifyBrand {
-  __typename?: 'Brand';
+  __typename: 'Brand';
   /** The colors of the store's brand. */
   colors: ShopifyBrandColors;
   /** The store's cover image. */
@@ -541,7 +541,7 @@ export interface ShopifyBrand {
  *
  */
 export interface ShopifyBrandColorGroup {
-  __typename?: 'BrandColorGroup';
+  __typename: 'BrandColorGroup';
   /** The background color. */
   background?: Maybe<Scalars['Color']['output']>;
   /** The foreground color. */
@@ -553,7 +553,7 @@ export interface ShopifyBrandColorGroup {
  *
  */
 export interface ShopifyBrandColors {
-  __typename?: 'BrandColors';
+  __typename: 'BrandColors';
   /** The shop's primary brand colors. */
   primary: Array<ShopifyBrandColorGroup>;
   /** The shop's secondary brand colors. */
@@ -597,7 +597,7 @@ export type ShopifyCardBrand =
  *
  */
 export interface ShopifyCart extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'Cart';
+  __typename: 'Cart';
   /** The gift cards that have been applied to the cart. */
   appliedGiftCards: Array<ShopifyAppliedGiftCard>;
   /** An attribute associated with the cart. */
@@ -736,7 +736,7 @@ export interface ShopifyCartAddressInput {
 
 /** Return type for `cartAttributesUpdate` mutation. */
 export interface ShopifyCartAttributesUpdatePayload {
-  __typename?: 'CartAttributesUpdatePayload';
+  __typename: 'CartAttributesUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -750,7 +750,7 @@ export interface ShopifyCartAttributesUpdatePayload {
  *
  */
 export interface ShopifyCartAutomaticDiscountAllocation extends ShopifyCartDiscountAllocation {
-  __typename?: 'CartAutomaticDiscountAllocation';
+  __typename: 'CartAutomaticDiscountAllocation';
   /** The discount that have been applied on the cart line. */
   discountApplication: ShopifyCartDiscountApplication;
   /** The discounted amount that has been applied to the cart line. */
@@ -763,7 +763,7 @@ export interface ShopifyCartAutomaticDiscountAllocation extends ShopifyCartDisco
 
 /** Return type for `cartBillingAddressUpdate` mutation. */
 export interface ShopifyCartBillingAddressUpdatePayload {
-  __typename?: 'CartBillingAddressUpdatePayload';
+  __typename: 'CartBillingAddressUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -779,7 +779,7 @@ export interface ShopifyCartBillingAddressUpdatePayload {
  *
  */
 export interface ShopifyCartBuyerIdentity {
-  __typename?: 'CartBuyerIdentity';
+  __typename: 'CartBuyerIdentity';
   /** The country where the buyer is located. */
   countryCode?: Maybe<ShopifyCountryCode>;
   /** The customer account associated with the cart. */
@@ -842,7 +842,7 @@ export interface ShopifyCartBuyerIdentityInput {
 
 /** Return type for `cartBuyerIdentityUpdate` mutation. */
 export interface ShopifyCartBuyerIdentityUpdatePayload {
-  __typename?: 'CartBuyerIdentityUpdatePayload';
+  __typename: 'CartBuyerIdentityUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -868,7 +868,7 @@ export type ShopifyCartCardSource =
  *
  */
 export interface ShopifyCartCodeDiscountAllocation extends ShopifyCartDiscountAllocation {
-  __typename?: 'CartCodeDiscountAllocation';
+  __typename: 'CartCodeDiscountAllocation';
   /** The code used to apply the discount. */
   code: Scalars['String']['output'];
   /** The discount that have been applied on the cart line. */
@@ -884,7 +884,7 @@ export type ShopifyCartCompletionAction = ShopifyCompletePaymentChallenge;
 
 /** The required completion action to checkout a cart. */
 export interface ShopifyCartCompletionActionRequired {
-  __typename?: 'CartCompletionActionRequired';
+  __typename: 'CartCompletionActionRequired';
   /** The action required to complete the cart completion attempt. */
   action?: Maybe<ShopifyCartCompletionAction>;
   /** The ID of the cart completion attempt. */
@@ -896,7 +896,7 @@ export type ShopifyCartCompletionAttemptResult = ShopifyCartCompletionActionRequ
 
 /** A failed completion to checkout a cart. */
 export interface ShopifyCartCompletionFailed {
-  __typename?: 'CartCompletionFailed';
+  __typename: 'CartCompletionFailed';
   /** The errors that caused the checkout to fail. */
   errors: Array<ShopifyCompletionError>;
   /** The ID of the cart completion attempt. */
@@ -905,7 +905,7 @@ export interface ShopifyCartCompletionFailed {
 
 /** A cart checkout completion that's still processing. */
 export interface ShopifyCartCompletionProcessing {
-  __typename?: 'CartCompletionProcessing';
+  __typename: 'CartCompletionProcessing';
   /** The ID of the cart completion attempt. */
   id: Scalars['String']['output'];
   /** The number of milliseconds to wait before polling again. */
@@ -914,7 +914,7 @@ export interface ShopifyCartCompletionProcessing {
 
 /** A successful completion to checkout a cart and a created order. */
 export interface ShopifyCartCompletionSuccess {
-  __typename?: 'CartCompletionSuccess';
+  __typename: 'CartCompletionSuccess';
   /** The date and time when the job completed. */
   completedAt?: Maybe<Scalars['DateTime']['output']>;
   /** The ID of the cart completion attempt. */
@@ -932,7 +932,7 @@ export interface ShopifyCartCompletionSuccess {
  *
  */
 export interface ShopifyCartCost {
-  __typename?: 'CartCost';
+  __typename: 'CartCost';
   /** The estimated amount, before taxes and discounts, for the customer to pay at checkout. The checkout charge amount doesn't include any deferred payments that'll be paid at a later date. If the cart has no deferred payments, then the checkout charge amount is equivalent to `subtotalAmount`. */
   checkoutChargeAmount: ShopifyMoneyV2;
   /** The amount, before taxes and cart-level discounts, for the customer to pay. */
@@ -979,7 +979,7 @@ export interface ShopifyCartCost {
 
 /** Return type for `cartCreate` mutation. */
 export interface ShopifyCartCreatePayload {
-  __typename?: 'CartCreatePayload';
+  __typename: 'CartCreatePayload';
   /** The new cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -990,7 +990,7 @@ export interface ShopifyCartCreatePayload {
 
 /** The discounts automatically applied to the cart line based on prerequisites that have been met. */
 export interface ShopifyCartCustomDiscountAllocation extends ShopifyCartDiscountAllocation {
-  __typename?: 'CartCustomDiscountAllocation';
+  __typename: 'CartCustomDiscountAllocation';
   /** The discount that have been applied on the cart line. */
   discountApplication: ShopifyCartDiscountApplication;
   /** The discounted amount that has been applied to the cart line. */
@@ -1006,7 +1006,7 @@ export interface ShopifyCartCustomDiscountAllocation extends ShopifyCartDiscount
  *
  */
 export interface ShopifyCartDelivery {
-  __typename?: 'CartDelivery';
+  __typename: 'CartDelivery';
   /** Selectable addresses to present to the buyer on the cart. */
   addresses: Array<ShopifyCartSelectableAddress>;
 }
@@ -1022,7 +1022,7 @@ export interface ShopifyCartDeliveryAddressesArgs {
 
 /** Represents a mailing address for customers and shipping. */
 export interface ShopifyCartDeliveryAddress {
-  __typename?: 'CartDeliveryAddress';
+  __typename: 'CartDeliveryAddress';
   /** The first line of the address. Typically the street address or PO Box number. */
   address1?: Maybe<Scalars['String']['output']>;
   /**
@@ -1123,7 +1123,7 @@ export interface ShopifyCartDeliveryAddressInput {
 
 /** Return type for `cartDeliveryAddressesAdd` mutation. */
 export interface ShopifyCartDeliveryAddressesAddPayload {
-  __typename?: 'CartDeliveryAddressesAddPayload';
+  __typename: 'CartDeliveryAddressesAddPayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1134,7 +1134,7 @@ export interface ShopifyCartDeliveryAddressesAddPayload {
 
 /** Return type for `cartDeliveryAddressesRemove` mutation. */
 export interface ShopifyCartDeliveryAddressesRemovePayload {
-  __typename?: 'CartDeliveryAddressesRemovePayload';
+  __typename: 'CartDeliveryAddressesRemovePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1145,7 +1145,7 @@ export interface ShopifyCartDeliveryAddressesRemovePayload {
 
 /** Return type for `cartDeliveryAddressesUpdate` mutation. */
 export interface ShopifyCartDeliveryAddressesUpdatePayload {
-  __typename?: 'CartDeliveryAddressesUpdatePayload';
+  __typename: 'CartDeliveryAddressesUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1156,7 +1156,7 @@ export interface ShopifyCartDeliveryAddressesUpdatePayload {
 
 /** Preferred location used to find the closest pick up point based on coordinates. */
 export interface ShopifyCartDeliveryCoordinatesPreference {
-  __typename?: 'CartDeliveryCoordinatesPreference';
+  __typename: 'CartDeliveryCoordinatesPreference';
   /**
    * The two-letter code for the country of the preferred location.
    *
@@ -1192,7 +1192,7 @@ export interface ShopifyCartDeliveryCoordinatesPreferenceInput {
  *
  */
 export interface ShopifyCartDeliveryGroup {
-  __typename?: 'CartDeliveryGroup';
+  __typename: 'CartDeliveryGroup';
   /** A list of cart lines for the delivery group. */
   cartLines: ShopifyBaseCartLineConnection;
   /** The destination address for the delivery group. */
@@ -1227,7 +1227,7 @@ export interface ShopifyCartDeliveryGroupCartLinesArgs {
  *
  */
 export interface ShopifyCartDeliveryGroupConnection {
-  __typename?: 'CartDeliveryGroupConnection';
+  __typename: 'CartDeliveryGroupConnection';
   /** A list of edges. */
   edges: Array<ShopifyCartDeliveryGroupEdge>;
   /** A list of the nodes contained in CartDeliveryGroupEdge. */
@@ -1241,7 +1241,7 @@ export interface ShopifyCartDeliveryGroupConnection {
  *
  */
 export interface ShopifyCartDeliveryGroupEdge {
-  __typename?: 'CartDeliveryGroupEdge';
+  __typename: 'CartDeliveryGroupEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of CartDeliveryGroupEdge. */
@@ -1279,7 +1279,7 @@ export interface ShopifyCartDeliveryInput {
  *
  */
 export interface ShopifyCartDeliveryOption {
-  __typename?: 'CartDeliveryOption';
+  __typename: 'CartDeliveryOption';
   /** The code of the delivery option. */
   code?: Maybe<Scalars['String']['output']>;
   /** The method for the delivery option. */
@@ -1300,7 +1300,7 @@ export interface ShopifyCartDeliveryOption {
  *
  */
 export interface ShopifyCartDeliveryPreference {
-  __typename?: 'CartDeliveryPreference';
+  __typename: 'CartDeliveryPreference';
   /** Preferred location used to find the closest pick up point based on coordinates. */
   coordinates?: Maybe<ShopifyCartDeliveryCoordinatesPreference>;
   /** The preferred delivery methods such as shipping, local pickup or through pickup points. */
@@ -1369,7 +1369,7 @@ export interface ShopifyCartDiscountAllocation {
  *
  */
 export interface ShopifyCartDiscountApplication {
-  __typename?: 'CartDiscountApplication';
+  __typename: 'CartDiscountApplication';
   /** The method by which the discount's value is allocated to its entitled items. */
   allocationMethod: ShopifyDiscountApplicationAllocationMethod;
   /** Which lines of targetType that the discount is allocated over. */
@@ -1387,7 +1387,7 @@ export interface ShopifyCartDiscountApplication {
  *
  */
 export interface ShopifyCartDiscountCode {
-  __typename?: 'CartDiscountCode';
+  __typename: 'CartDiscountCode';
   /** Whether the discount code is applicable to the cart's current contents. */
   applicable: Scalars['Boolean']['output'];
   /** The code for the discount. */
@@ -1396,7 +1396,7 @@ export interface ShopifyCartDiscountCode {
 
 /** Return type for `cartDiscountCodesUpdate` mutation. */
 export interface ShopifyCartDiscountCodesUpdatePayload {
-  __typename?: 'CartDiscountCodesUpdatePayload';
+  __typename: 'CartDiscountCodesUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1502,7 +1502,7 @@ export type ShopifyCartErrorCode =
  *
  */
 export interface ShopifyCartEstimatedCost {
-  __typename?: 'CartEstimatedCost';
+  __typename: 'CartEstimatedCost';
   /** The estimated amount, before taxes and discounts, for the customer to pay at checkout. The checkout charge amount doesn't include any deferred payments that'll be paid at a later date. If the cart has no deferred payments, then the checkout charge amount is equivalent to`subtotal_amount`. */
   checkoutChargeAmount: ShopifyMoneyV2;
   /** The estimated amount, before taxes and discounts, for the customer to pay. */
@@ -1526,7 +1526,7 @@ export interface ShopifyCartFreePaymentMethodInput {
 
 /** Return type for `cartGiftCardCodesRemove` mutation. */
 export interface ShopifyCartGiftCardCodesRemovePayload {
-  __typename?: 'CartGiftCardCodesRemovePayload';
+  __typename: 'CartGiftCardCodesRemovePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1537,7 +1537,7 @@ export interface ShopifyCartGiftCardCodesRemovePayload {
 
 /** Return type for `cartGiftCardCodesUpdate` mutation. */
 export interface ShopifyCartGiftCardCodesUpdatePayload {
-  __typename?: 'CartGiftCardCodesUpdatePayload';
+  __typename: 'CartGiftCardCodesUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1628,7 +1628,7 @@ export interface ShopifyCartInputMetafieldInput {
  *
  */
 export interface ShopifyCartLine extends ShopifyBaseCartLine, ShopifyNode {
-  __typename?: 'CartLine';
+  __typename: 'CartLine';
   /** An attribute associated with the cart line. */
   attribute?: Maybe<ShopifyAttribute>;
   /** The attributes associated with the cart line. Attributes are represented as key-value pairs. */
@@ -1670,7 +1670,7 @@ export interface ShopifyCartLineAttributeArgs {
  *
  */
 export interface ShopifyCartLineCost {
-  __typename?: 'CartLineCost';
+  __typename: 'CartLineCost';
   /** The amount of the merchandise line. */
   amountPerQuantity: ShopifyMoneyV2;
   /** The compare at amount of the merchandise line. */
@@ -1686,7 +1686,7 @@ export interface ShopifyCartLineCost {
  *
  */
 export interface ShopifyCartLineEstimatedCost {
-  __typename?: 'CartLineEstimatedCost';
+  __typename: 'CartLineEstimatedCost';
   /** The amount of the merchandise line. */
   amount: ShopifyMoneyV2;
   /** The compare at amount of the merchandise line. */
@@ -1743,7 +1743,7 @@ export interface ShopifyCartLineUpdateInput {
 
 /** Return type for `cartLinesAdd` mutation. */
 export interface ShopifyCartLinesAddPayload {
-  __typename?: 'CartLinesAddPayload';
+  __typename: 'CartLinesAddPayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1754,7 +1754,7 @@ export interface ShopifyCartLinesAddPayload {
 
 /** Return type for `cartLinesRemove` mutation. */
 export interface ShopifyCartLinesRemovePayload {
-  __typename?: 'CartLinesRemovePayload';
+  __typename: 'CartLinesRemovePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1765,7 +1765,7 @@ export interface ShopifyCartLinesRemovePayload {
 
 /** Return type for `cartLinesUpdate` mutation. */
 export interface ShopifyCartLinesUpdatePayload {
-  __typename?: 'CartLinesUpdatePayload';
+  __typename: 'CartLinesUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1788,7 +1788,7 @@ export interface ShopifyCartMetafieldDeleteInput {
 
 /** Return type for `cartMetafieldDelete` mutation. */
 export interface ShopifyCartMetafieldDeletePayload {
-  __typename?: 'CartMetafieldDeletePayload';
+  __typename: 'CartMetafieldDeletePayload';
   /** The ID of the deleted cart metafield. */
   deletedId?: Maybe<Scalars['ID']['output']>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1816,7 +1816,7 @@ export interface ShopifyCartMetafieldsSetInput {
 
 /** Return type for `cartMetafieldsSet` mutation. */
 export interface ShopifyCartMetafieldsSetPayload {
-  __typename?: 'CartMetafieldsSetPayload';
+  __typename: 'CartMetafieldsSetPayload';
   /** The list of cart metafields that were set. */
   metafields?: Maybe<Array<ShopifyMetafield>>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1825,7 +1825,7 @@ export interface ShopifyCartMetafieldsSetPayload {
 
 /** Return type for `cartNoteUpdate` mutation. */
 export interface ShopifyCartNoteUpdatePayload {
-  __typename?: 'CartNoteUpdatePayload';
+  __typename: 'CartNoteUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1836,7 +1836,7 @@ export interface ShopifyCartNoteUpdatePayload {
 
 /** An error occurred during the cart operation. */
 export interface ShopifyCartOperationError {
-  __typename?: 'CartOperationError';
+  __typename: 'CartOperationError';
   /** The error code. */
   code: Scalars['String']['output'];
   /** The error message. */
@@ -1876,7 +1876,7 @@ export interface ShopifyCartPaymentInput {
 
 /** Return type for `cartPaymentUpdate` mutation. */
 export interface ShopifyCartPaymentUpdatePayload {
-  __typename?: 'CartPaymentUpdatePayload';
+  __typename: 'CartPaymentUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1891,7 +1891,7 @@ export interface ShopifyCartPaymentUpdatePayload {
  *
  */
 export interface ShopifyCartPreferences {
-  __typename?: 'CartPreferences';
+  __typename: 'CartPreferences';
   /** Delivery preferences can be used to prefill the delivery section in at checkout. */
   delivery?: Maybe<ShopifyCartDeliveryPreference>;
   /**
@@ -1917,7 +1917,7 @@ export interface ShopifyCartPreferencesInput {
 
 /** Return type for `cartPrepareForCompletion` mutation. */
 export interface ShopifyCartPrepareForCompletionPayload {
-  __typename?: 'CartPrepareForCompletionPayload';
+  __typename: 'CartPrepareForCompletionPayload';
   /** The result of cart preparation for completion. */
   result?: Maybe<ShopifyCartPrepareForCompletionResult>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1932,7 +1932,7 @@ export type ShopifyCartPrepareForCompletionResult = ShopifyCartStatusNotReady | 
  *
  */
 export interface ShopifyCartSelectableAddress {
-  __typename?: 'CartSelectableAddress';
+  __typename: 'CartSelectableAddress';
   /** The delivery address. */
   address: ShopifyCartAddress;
   /** A unique identifier for the address, specific to this cart. */
@@ -1987,7 +1987,7 @@ export interface ShopifyCartSelectedDeliveryOptionInput {
 
 /** Return type for `cartSelectedDeliveryOptionsUpdate` mutation. */
 export interface ShopifyCartSelectedDeliveryOptionsUpdatePayload {
-  __typename?: 'CartSelectedDeliveryOptionsUpdatePayload';
+  __typename: 'CartSelectedDeliveryOptionsUpdatePayload';
   /** The updated cart. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that occurred from executing the mutation. */
@@ -1998,7 +1998,7 @@ export interface ShopifyCartSelectedDeliveryOptionsUpdatePayload {
 
 /** Cart is not ready for payment update and completion. */
 export interface ShopifyCartStatusNotReady {
-  __typename?: 'CartStatusNotReady';
+  __typename: 'CartStatusNotReady';
   /** The result of cart preparation for completion. */
   cart?: Maybe<ShopifyCart>;
   /** The list of errors that caused the cart to not be ready for payment update and completion. */
@@ -2007,14 +2007,14 @@ export interface ShopifyCartStatusNotReady {
 
 /** Cart is ready for payment update and completion. */
 export interface ShopifyCartStatusReady {
-  __typename?: 'CartStatusReady';
+  __typename: 'CartStatusReady';
   /** The result of cart preparation for completion. */
   cart?: Maybe<ShopifyCart>;
 }
 
 /** Return type for `cartSubmitForCompletion` mutation. */
 export interface ShopifyCartSubmitForCompletionPayload {
-  __typename?: 'CartSubmitForCompletionPayload';
+  __typename: 'CartSubmitForCompletionPayload';
   /** The result of cart submission for completion. */
   result?: Maybe<ShopifyCartSubmitForCompletionResult>;
   /** The list of errors that occurred from executing the mutation. */
@@ -2030,7 +2030,7 @@ export type ShopifyCartSubmitForCompletionResult = ShopifySubmitAlreadyAccepted 
  *
  */
 export interface ShopifyCartThrottled {
-  __typename?: 'CartThrottled';
+  __typename: 'CartThrottled';
   /** The result of cart preparation for completion. */
   cart?: Maybe<ShopifyCart>;
   /** The polling delay. */
@@ -2039,7 +2039,7 @@ export interface ShopifyCartThrottled {
 
 /** Represents an error that happens during execution of a cart mutation. */
 export interface ShopifyCartUserError extends ShopifyDisplayableError {
-  __typename?: 'CartUserError';
+  __typename: 'CartUserError';
   /** The error code. */
   code?: Maybe<ShopifyCartErrorCode>;
   /** The path to the input field that caused the error. */
@@ -2066,7 +2066,7 @@ export interface ShopifyCartWalletPaymentMethodInput {
  *
  */
 export interface ShopifyCartWarning {
-  __typename?: 'CartWarning';
+  __typename: 'CartWarning';
   /** The code of the warning. */
   code: ShopifyCartWarningCode;
   /** The message text of the warning. */
@@ -2102,7 +2102,7 @@ export interface ShopifyCategoryFilter {
  *
  */
 export interface ShopifyCollection extends ShopifyHasMetafields, ShopifyNode, ShopifyOnlineStorePublishable, ShopifyTrackable {
-  __typename?: 'Collection';
+  __typename: 'Collection';
   /** Stripped description of the collection, single line with HTML tags removed. */
   description: Scalars['String']['output'];
   /** The description of the collection, complete with HTML formatting. */
@@ -2191,7 +2191,7 @@ export interface ShopifyCollectionProductsArgs {
  *
  */
 export interface ShopifyCollectionConnection {
-  __typename?: 'CollectionConnection';
+  __typename: 'CollectionConnection';
   /** A list of edges. */
   edges: Array<ShopifyCollectionEdge>;
   /** A list of the nodes contained in CollectionEdge. */
@@ -2207,7 +2207,7 @@ export interface ShopifyCollectionConnection {
  *
  */
 export interface ShopifyCollectionEdge {
-  __typename?: 'CollectionEdge';
+  __typename: 'CollectionEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of CollectionEdge. */
@@ -2231,7 +2231,7 @@ export type ShopifyCollectionSortKeys =
 
 /** A comment on an article. */
 export interface ShopifyComment extends ShopifyNode {
-  __typename?: 'Comment';
+  __typename: 'Comment';
   /** The comment’s author. */
   author: ShopifyCommentAuthor;
   /** Stripped content of the comment, single line with HTML tags removed. */
@@ -2250,7 +2250,7 @@ export interface ShopifyCommentContentArgs {
 
 /** The author of a comment. */
 export interface ShopifyCommentAuthor {
-  __typename?: 'CommentAuthor';
+  __typename: 'CommentAuthor';
   /** The author's email. */
   email: Scalars['String']['output'];
   /** The author’s name. */
@@ -2262,7 +2262,7 @@ export interface ShopifyCommentAuthor {
  *
  */
 export interface ShopifyCommentConnection {
-  __typename?: 'CommentConnection';
+  __typename: 'CommentConnection';
   /** A list of edges. */
   edges: Array<ShopifyCommentEdge>;
   /** A list of the nodes contained in CommentEdge. */
@@ -2276,7 +2276,7 @@ export interface ShopifyCommentConnection {
  *
  */
 export interface ShopifyCommentEdge {
-  __typename?: 'CommentEdge';
+  __typename: 'CommentEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of CommentEdge. */
@@ -2290,7 +2290,7 @@ export interface ShopifyCommentEdge {
  *
  */
 export interface ShopifyCompany extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'Company';
+  __typename: 'Company';
   /** The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) at which the company was created in Shopify. */
   createdAt: Scalars['DateTime']['output'];
   /** A unique externally-supplied ID for the company. */
@@ -2332,7 +2332,7 @@ export interface ShopifyCompanyMetafieldsArgs {
 
 /** A company's main point of contact. */
 export interface ShopifyCompanyContact extends ShopifyNode {
-  __typename?: 'CompanyContact';
+  __typename: 'CompanyContact';
   /** The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) at which the company contact was created in Shopify. */
   createdAt: Scalars['DateTime']['output'];
   /** A globally-unique ID. */
@@ -2352,7 +2352,7 @@ export interface ShopifyCompanyContact extends ShopifyNode {
  *
  */
 export interface ShopifyCompanyLocation extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'CompanyLocation';
+  __typename: 'CompanyLocation';
   /** The date and time ([ISO 8601 format](http://en.wikipedia.org/wiki/ISO_8601)) at which the company location was created in Shopify. */
   createdAt: Scalars['DateTime']['output'];
   /** A unique externally-supplied ID for the company. */
@@ -2396,14 +2396,14 @@ export interface ShopifyCompanyLocationMetafieldsArgs {
 
 /** The action for the 3DS payment redirect. */
 export interface ShopifyCompletePaymentChallenge {
-  __typename?: 'CompletePaymentChallenge';
+  __typename: 'CompletePaymentChallenge';
   /** The URL for the 3DS payment redirect. */
   redirectUrl?: Maybe<Scalars['URL']['output']>;
 }
 
 /** An error that occurred during a cart completion attempt. */
 export interface ShopifyCompletionError {
-  __typename?: 'CompletionError';
+  __typename: 'CompletionError';
   /** The error code. */
   code: ShopifyCompletionErrorCode;
   /** The error message. */
@@ -2428,7 +2428,7 @@ export type ShopifyCompletionErrorCode =
 
 /** Represents information about the grouped merchandise in the cart. */
 export interface ShopifyComponentizableCartLine extends ShopifyBaseCartLine, ShopifyNode {
-  __typename?: 'ComponentizableCartLine';
+  __typename: 'ComponentizableCartLine';
   /** An attribute associated with the cart line. */
   attribute?: Maybe<ShopifyAttribute>;
   /** The attributes associated with the cart line. Attributes are represented as key-value pairs. */
@@ -2462,7 +2462,7 @@ export interface ShopifyComponentizableCartLineAttributeArgs {
 
 /** Details for count of elements. */
 export interface ShopifyCount {
-  __typename?: 'Count';
+  __typename: 'Count';
   /** Count of elements. */
   count: Scalars['Int']['output'];
   /** Precision of count, how exact is the value. */
@@ -2483,7 +2483,7 @@ export type ShopifyCountPrecision =
  *
  */
 export interface ShopifyCountry {
-  __typename?: 'Country';
+  __typename: 'Country';
   /** The languages available for the country. */
   availableLanguages: Array<ShopifyLanguage>;
   /** The currency of the country. */
@@ -3017,7 +3017,7 @@ export type ShopifyCropRegion =
 
 /** A currency. */
 export interface ShopifyCurrency {
-  __typename?: 'Currency';
+  __typename: 'Currency';
   /** The ISO code of the currency. */
   isoCode: ShopifyCurrencyCode;
   /** The name of the currency. */
@@ -3365,7 +3365,7 @@ export type ShopifyCurrencyCode =
  *
  */
 export interface ShopifyCustomer extends ShopifyHasMetafields {
-  __typename?: 'Customer';
+  __typename: 'Customer';
   /** Indicates whether the customer has consented to be sent marketing material via email. */
   acceptsMarketing: Scalars['Boolean']['output'];
   /** A list of addresses for the customer. */
@@ -3474,7 +3474,7 @@ export interface ShopifyCustomerOrdersArgs {
  *
  */
 export interface ShopifyCustomerAccessToken {
-  __typename?: 'CustomerAccessToken';
+  __typename: 'CustomerAccessToken';
   /** The customer’s access token. */
   accessToken: Scalars['String']['output'];
   /** The date and time when the customer access token expires. */
@@ -3494,7 +3494,7 @@ export interface ShopifyCustomerAccessTokenCreateInput {
 
 /** Return type for `customerAccessTokenCreate` mutation. */
 export interface ShopifyCustomerAccessTokenCreatePayload {
-  __typename?: 'CustomerAccessTokenCreatePayload';
+  __typename: 'CustomerAccessTokenCreatePayload';
   /** The newly created customer access token object. */
   customerAccessToken?: Maybe<ShopifyCustomerAccessToken>;
   /** The list of errors that occurred from executing the mutation. */
@@ -3508,7 +3508,7 @@ export interface ShopifyCustomerAccessTokenCreatePayload {
 
 /** Return type for `customerAccessTokenCreateWithMultipass` mutation. */
 export interface ShopifyCustomerAccessTokenCreateWithMultipassPayload {
-  __typename?: 'CustomerAccessTokenCreateWithMultipassPayload';
+  __typename: 'CustomerAccessTokenCreateWithMultipassPayload';
   /** An access token object associated with the customer. */
   customerAccessToken?: Maybe<ShopifyCustomerAccessToken>;
   /** The list of errors that occurred from executing the mutation. */
@@ -3517,7 +3517,7 @@ export interface ShopifyCustomerAccessTokenCreateWithMultipassPayload {
 
 /** Return type for `customerAccessTokenDelete` mutation. */
 export interface ShopifyCustomerAccessTokenDeletePayload {
-  __typename?: 'CustomerAccessTokenDeletePayload';
+  __typename: 'CustomerAccessTokenDeletePayload';
   /** The destroyed access token. */
   deletedAccessToken?: Maybe<Scalars['String']['output']>;
   /** ID of the destroyed customer access token. */
@@ -3528,7 +3528,7 @@ export interface ShopifyCustomerAccessTokenDeletePayload {
 
 /** Return type for `customerAccessTokenRenew` mutation. */
 export interface ShopifyCustomerAccessTokenRenewPayload {
-  __typename?: 'CustomerAccessTokenRenewPayload';
+  __typename: 'CustomerAccessTokenRenewPayload';
   /** The renewed customer access token object. */
   customerAccessToken?: Maybe<ShopifyCustomerAccessToken>;
   /** The list of errors that occurred from executing the mutation. */
@@ -3537,7 +3537,7 @@ export interface ShopifyCustomerAccessTokenRenewPayload {
 
 /** Return type for `customerActivateByUrl` mutation. */
 export interface ShopifyCustomerActivateByUrlPayload {
-  __typename?: 'CustomerActivateByUrlPayload';
+  __typename: 'CustomerActivateByUrlPayload';
   /** The customer that was activated. */
   customer?: Maybe<ShopifyCustomer>;
   /** A new customer access token for the customer. */
@@ -3556,7 +3556,7 @@ export interface ShopifyCustomerActivateInput {
 
 /** Return type for `customerActivate` mutation. */
 export interface ShopifyCustomerActivatePayload {
-  __typename?: 'CustomerActivatePayload';
+  __typename: 'CustomerActivatePayload';
   /** The customer object. */
   customer?: Maybe<ShopifyCustomer>;
   /** A newly created customer access token object for the customer. */
@@ -3572,7 +3572,7 @@ export interface ShopifyCustomerActivatePayload {
 
 /** Return type for `customerAddressCreate` mutation. */
 export interface ShopifyCustomerAddressCreatePayload {
-  __typename?: 'CustomerAddressCreatePayload';
+  __typename: 'CustomerAddressCreatePayload';
   /** The new customer address object. */
   customerAddress?: Maybe<ShopifyMailingAddress>;
   /** The list of errors that occurred from executing the mutation. */
@@ -3586,7 +3586,7 @@ export interface ShopifyCustomerAddressCreatePayload {
 
 /** Return type for `customerAddressDelete` mutation. */
 export interface ShopifyCustomerAddressDeletePayload {
-  __typename?: 'CustomerAddressDeletePayload';
+  __typename: 'CustomerAddressDeletePayload';
   /** The list of errors that occurred from executing the mutation. */
   customerUserErrors: Array<ShopifyCustomerUserError>;
   /** ID of the deleted customer address. */
@@ -3600,7 +3600,7 @@ export interface ShopifyCustomerAddressDeletePayload {
 
 /** Return type for `customerAddressUpdate` mutation. */
 export interface ShopifyCustomerAddressUpdatePayload {
-  __typename?: 'CustomerAddressUpdatePayload';
+  __typename: 'CustomerAddressUpdatePayload';
   /** The customer’s updated mailing address. */
   customerAddress?: Maybe<ShopifyMailingAddress>;
   /** The list of errors that occurred from executing the mutation. */
@@ -3643,7 +3643,7 @@ export interface ShopifyCustomerCreateInput {
 
 /** Return type for `customerCreate` mutation. */
 export interface ShopifyCustomerCreatePayload {
-  __typename?: 'CustomerCreatePayload';
+  __typename: 'CustomerCreatePayload';
   /** The created customer object. */
   customer?: Maybe<ShopifyCustomer>;
   /** The list of errors that occurred from executing the mutation. */
@@ -3657,7 +3657,7 @@ export interface ShopifyCustomerCreatePayload {
 
 /** Return type for `customerDefaultAddressUpdate` mutation. */
 export interface ShopifyCustomerDefaultAddressUpdatePayload {
-  __typename?: 'CustomerDefaultAddressUpdatePayload';
+  __typename: 'CustomerDefaultAddressUpdatePayload';
   /** The updated customer object. */
   customer?: Maybe<ShopifyCustomer>;
   /** The list of errors that occurred from executing the mutation. */
@@ -3707,7 +3707,7 @@ export type ShopifyCustomerErrorCode =
 
 /** Return type for `customerRecover` mutation. */
 export interface ShopifyCustomerRecoverPayload {
-  __typename?: 'CustomerRecoverPayload';
+  __typename: 'CustomerRecoverPayload';
   /** The list of errors that occurred from executing the mutation. */
   customerUserErrors: Array<ShopifyCustomerUserError>;
   /**
@@ -3719,7 +3719,7 @@ export interface ShopifyCustomerRecoverPayload {
 
 /** Return type for `customerResetByUrl` mutation. */
 export interface ShopifyCustomerResetByUrlPayload {
-  __typename?: 'CustomerResetByUrlPayload';
+  __typename: 'CustomerResetByUrlPayload';
   /** The customer object which was reset. */
   customer?: Maybe<ShopifyCustomer>;
   /** A newly created customer access token object for the customer. */
@@ -3743,7 +3743,7 @@ export interface ShopifyCustomerResetInput {
 
 /** Return type for `customerReset` mutation. */
 export interface ShopifyCustomerResetPayload {
-  __typename?: 'CustomerResetPayload';
+  __typename: 'CustomerResetPayload';
   /** The customer object which was reset. */
   customer?: Maybe<ShopifyCustomer>;
   /** A newly created customer access token object for the customer. */
@@ -3786,7 +3786,7 @@ export interface ShopifyCustomerUpdateInput {
 
 /** Return type for `customerUpdate` mutation. */
 export interface ShopifyCustomerUpdatePayload {
-  __typename?: 'CustomerUpdatePayload';
+  __typename: 'CustomerUpdatePayload';
   /** The updated customer object. */
   customer?: Maybe<ShopifyCustomer>;
   /**
@@ -3806,7 +3806,7 @@ export interface ShopifyCustomerUpdatePayload {
 
 /** Represents an error that happens during execution of a customer mutation. */
 export interface ShopifyCustomerUserError extends ShopifyDisplayableError {
-  __typename?: 'CustomerUserError';
+  __typename: 'CustomerUserError';
   /** The error code. */
   code?: Maybe<ShopifyCustomerErrorCode>;
   /** The path to the input field that caused the error. */
@@ -3889,7 +3889,7 @@ export type ShopifyDigitalWallet =
  *
  */
 export interface ShopifyDiscountAllocation {
-  __typename?: 'DiscountAllocation';
+  __typename: 'DiscountAllocation';
   /** Amount of discount allocated. */
   allocatedAmount: ShopifyMoneyV2;
   /** The discount this allocated amount originated from. */
@@ -3932,7 +3932,7 @@ export type ShopifyDiscountApplicationAllocationMethod =
  *
  */
 export interface ShopifyDiscountApplicationConnection {
-  __typename?: 'DiscountApplicationConnection';
+  __typename: 'DiscountApplicationConnection';
   /** A list of edges. */
   edges: Array<ShopifyDiscountApplicationEdge>;
   /** A list of the nodes contained in DiscountApplicationEdge. */
@@ -3946,7 +3946,7 @@ export interface ShopifyDiscountApplicationConnection {
  *
  */
 export interface ShopifyDiscountApplicationEdge {
-  __typename?: 'DiscountApplicationEdge';
+  __typename: 'DiscountApplicationEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of DiscountApplicationEdge. */
@@ -3986,7 +3986,7 @@ export type ShopifyDiscountApplicationTargetType =
  *
  */
 export interface ShopifyDiscountCodeApplication extends ShopifyDiscountApplication {
-  __typename?: 'DiscountCodeApplication';
+  __typename: 'DiscountCodeApplication';
   /** The method by which the discount's value is allocated to its entitled items. */
   allocationMethod: ShopifyDiscountApplicationAllocationMethod;
   /** Specifies whether the discount code was applied successfully. */
@@ -4014,7 +4014,7 @@ export interface ShopifyDisplayableError {
  *
  */
 export interface ShopifyDomain {
-  __typename?: 'Domain';
+  __typename: 'Domain';
   /** The host name of the domain (eg: `example.com`). */
   host: Scalars['String']['output'];
   /** Whether SSL is enabled or not. */
@@ -4025,7 +4025,7 @@ export interface ShopifyDomain {
 
 /** Represents a video hosted outside of Shopify. */
 export interface ShopifyExternalVideo extends ShopifyMedia, ShopifyNode {
-  __typename?: 'ExternalVideo';
+  __typename: 'ExternalVideo';
   /** A word or phrase to share the nature or contents of a media. */
   alt?: Maybe<Scalars['String']['output']>;
   /** The embed URL of the video for the respective host. */
@@ -4056,7 +4056,7 @@ export interface ShopifyExternalVideo extends ShopifyMedia, ShopifyNode {
  *
  */
 export interface ShopifyFilter {
-  __typename?: 'Filter';
+  __typename: 'Filter';
   /** A unique identifier. */
   id: Scalars['String']['output'];
   /** A human-friendly string for this filter. */
@@ -4107,7 +4107,7 @@ export type ShopifyFilterType =
  *
  */
 export interface ShopifyFilterValue {
-  __typename?: 'FilterValue';
+  __typename: 'FilterValue';
   /** The number of results that match this filter value. */
   count: Scalars['Int']['output'];
   /** A unique identifier. */
@@ -4136,7 +4136,7 @@ export interface ShopifyFilterValue {
  *
  */
 export interface ShopifyFulfillment {
-  __typename?: 'Fulfillment';
+  __typename: 'Fulfillment';
   /** List of the fulfillment's line items. */
   fulfillmentLineItems: ShopifyFulfillmentLineItemConnection;
   /** The name of the tracking company. */
@@ -4180,7 +4180,7 @@ export interface ShopifyFulfillmentTrackingInfoArgs {
  *
  */
 export interface ShopifyFulfillmentLineItem {
-  __typename?: 'FulfillmentLineItem';
+  __typename: 'FulfillmentLineItem';
   /** The associated order's line item. */
   lineItem: ShopifyOrderLineItem;
   /** The amount fulfilled in this fulfillment. */
@@ -4192,7 +4192,7 @@ export interface ShopifyFulfillmentLineItem {
  *
  */
 export interface ShopifyFulfillmentLineItemConnection {
-  __typename?: 'FulfillmentLineItemConnection';
+  __typename: 'FulfillmentLineItemConnection';
   /** A list of edges. */
   edges: Array<ShopifyFulfillmentLineItemEdge>;
   /** A list of the nodes contained in FulfillmentLineItemEdge. */
@@ -4206,7 +4206,7 @@ export interface ShopifyFulfillmentLineItemConnection {
  *
  */
 export interface ShopifyFulfillmentLineItemEdge {
-  __typename?: 'FulfillmentLineItemEdge';
+  __typename: 'FulfillmentLineItemEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of FulfillmentLineItemEdge. */
@@ -4215,7 +4215,7 @@ export interface ShopifyFulfillmentLineItemEdge {
 
 /** Tracking information associated with the fulfillment. */
 export interface ShopifyFulfillmentTrackingInfo {
-  __typename?: 'FulfillmentTrackingInfo';
+  __typename: 'FulfillmentTrackingInfo';
   /** The tracking number of the fulfillment. */
   number?: Maybe<Scalars['String']['output']>;
   /** The URL to track the fulfillment. */
@@ -4231,7 +4231,7 @@ export interface ShopifyFulfillmentTrackingInfo {
  *
  */
 export interface ShopifyGenericFile extends ShopifyNode {
-  __typename?: 'GenericFile';
+  __typename: 'GenericFile';
   /** A word or phrase to indicate the contents of a file. */
   alt?: Maybe<Scalars['String']['output']>;
   /** A globally-unique ID. */
@@ -4310,7 +4310,7 @@ export interface ShopifyHasMetafieldsIdentifier {
  *
  */
 export interface ShopifyImage {
-  __typename?: 'Image';
+  __typename: 'Image';
   /** A word or phrase to share the nature or contents of an image. */
   altText?: Maybe<Scalars['String']['output']>;
   /** The original height of the image in pixels. Returns `null` if the image isn't hosted by Shopify. */
@@ -4385,7 +4385,7 @@ export interface ShopifyImageUrlArgs {
  *
  */
 export interface ShopifyImageConnection {
-  __typename?: 'ImageConnection';
+  __typename: 'ImageConnection';
   /** A list of edges. */
   edges: Array<ShopifyImageEdge>;
   /** A list of the nodes contained in ImageEdge. */
@@ -4408,7 +4408,7 @@ export type ShopifyImageContentType =
  *
  */
 export interface ShopifyImageEdge {
-  __typename?: 'ImageEdge';
+  __typename: 'ImageEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of ImageEdge. */
@@ -4459,14 +4459,14 @@ export interface ShopifyImageTransformInput {
 
 /** Provide details about the contexts influenced by the @inContext directive on a field. */
 export interface ShopifyInContextAnnotation {
-  __typename?: 'InContextAnnotation';
+  __typename: 'InContextAnnotation';
   description: Scalars['String']['output'];
   type: ShopifyInContextAnnotationType;
 }
 
 /** This gives information about the type of context that impacts a field. For example, for a query with @inContext(language: "EN"), the type would point to the name: LanguageCode and kind: ENUM. */
 export interface ShopifyInContextAnnotationType {
-  __typename?: 'InContextAnnotationType';
+  __typename: 'InContextAnnotationType';
   kind: Scalars['String']['output'];
   name: Scalars['String']['output'];
 }
@@ -4478,7 +4478,7 @@ export interface ShopifyInContextAnnotationType {
  *
  */
 export interface ShopifyLanguage {
-  __typename?: 'Language';
+  __typename: 'Language';
   /** The name of the language in the language itself. If the language uses capitalization, it is capitalized for a mid-sentence position. */
   endonymName: Scalars['String']['output'];
   /** The ISO code. */
@@ -4790,7 +4790,7 @@ export type ShopifyLanguageCode =
  *
  */
 export interface ShopifyLocalization {
-  __typename?: 'Localization';
+  __typename: 'Localization';
   /** The list of countries with enabled localized experiences. */
   availableCountries: Array<ShopifyCountry>;
   /** The list of languages available for the active country. */
@@ -4813,7 +4813,7 @@ export interface ShopifyLocalization {
  *
  */
 export interface ShopifyLocation extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'Location';
+  __typename: 'Location';
   /** The address of the location. */
   address: ShopifyLocationAddress;
   /** A globally-unique ID. */
@@ -4854,7 +4854,7 @@ export interface ShopifyLocationMetafieldsArgs {
  *
  */
 export interface ShopifyLocationAddress {
-  __typename?: 'LocationAddress';
+  __typename: 'LocationAddress';
   /** The first line of the address for the location. */
   address1?: Maybe<Scalars['String']['output']>;
   /** The second line of the address for the location. */
@@ -4889,7 +4889,7 @@ export interface ShopifyLocationAddress {
  *
  */
 export interface ShopifyLocationConnection {
-  __typename?: 'LocationConnection';
+  __typename: 'LocationConnection';
   /** A list of edges. */
   edges: Array<ShopifyLocationEdge>;
   /** A list of the nodes contained in LocationEdge. */
@@ -4903,7 +4903,7 @@ export interface ShopifyLocationConnection {
  *
  */
 export interface ShopifyLocationEdge {
-  __typename?: 'LocationEdge';
+  __typename: 'LocationEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of LocationEdge. */
@@ -4928,7 +4928,7 @@ export type ShopifyLocationSortKeys =
  *
  */
 export interface ShopifyMailingAddress extends ShopifyNode {
-  __typename?: 'MailingAddress';
+  __typename: 'MailingAddress';
   /** The first line of the address. Typically the street address or PO Box number. */
   address1?: Maybe<Scalars['String']['output']>;
   /**
@@ -5010,7 +5010,7 @@ export interface ShopifyMailingAddressFormattedArgs {
  *
  */
 export interface ShopifyMailingAddressConnection {
-  __typename?: 'MailingAddressConnection';
+  __typename: 'MailingAddressConnection';
   /** A list of edges. */
   edges: Array<ShopifyMailingAddressEdge>;
   /** A list of the nodes contained in MailingAddressEdge. */
@@ -5024,7 +5024,7 @@ export interface ShopifyMailingAddressConnection {
  *
  */
 export interface ShopifyMailingAddressEdge {
-  __typename?: 'MailingAddressEdge';
+  __typename: 'MailingAddressEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of MailingAddressEdge. */
@@ -5082,7 +5082,7 @@ export interface ShopifyMailingAddressInput {
  *
  */
 export interface ShopifyManualDiscountApplication extends ShopifyDiscountApplication {
-  __typename?: 'ManualDiscountApplication';
+  __typename: 'ManualDiscountApplication';
   /** The method by which the discount's value is allocated to its entitled items. */
   allocationMethod: ShopifyDiscountApplicationAllocationMethod;
   /** The description of the application. */
@@ -5104,7 +5104,7 @@ export interface ShopifyManualDiscountApplication extends ShopifyDiscountApplica
  *
  */
 export interface ShopifyMarket extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'Market';
+  __typename: 'Market';
   /**
    * A human-readable unique string for the market automatically generated from its title.
    *
@@ -5165,7 +5165,7 @@ export interface ShopifyMedia {
  *
  */
 export interface ShopifyMediaConnection {
-  __typename?: 'MediaConnection';
+  __typename: 'MediaConnection';
   /** A list of edges. */
   edges: Array<ShopifyMediaEdge>;
   /** A list of the nodes contained in MediaEdge. */
@@ -5190,7 +5190,7 @@ export type ShopifyMediaContentType =
  *
  */
 export interface ShopifyMediaEdge {
-  __typename?: 'MediaEdge';
+  __typename: 'MediaEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of MediaEdge. */
@@ -5211,7 +5211,7 @@ export type ShopifyMediaHost =
  *
  */
 export interface ShopifyMediaImage extends ShopifyMedia, ShopifyNode {
-  __typename?: 'MediaImage';
+  __typename: 'MediaImage';
   /** A word or phrase to share the nature or contents of a media. */
   alt?: Maybe<Scalars['String']['output']>;
   /** A globally-unique ID. */
@@ -5228,7 +5228,7 @@ export interface ShopifyMediaImage extends ShopifyMedia, ShopifyNode {
 
 /** A media presentation. */
 export interface ShopifyMediaPresentation extends ShopifyNode {
-  __typename?: 'MediaPresentation';
+  __typename: 'MediaPresentation';
   /** A JSON object representing a presentation view. */
   asJson?: Maybe<Scalars['JSON']['output']>;
   /**
@@ -5258,7 +5258,7 @@ export type ShopifyMediaPresentationFormat =
  *
  */
 export interface ShopifyMenu extends ShopifyNode {
-  __typename?: 'Menu';
+  __typename: 'Menu';
   /** The menu's handle. */
   handle: Scalars['String']['output'];
   /** A globally-unique ID. */
@@ -5278,7 +5278,7 @@ export interface ShopifyMenu extends ShopifyNode {
  *
  */
 export interface ShopifyMenuItem extends ShopifyNode {
-  __typename?: 'MenuItem';
+  __typename: 'MenuItem';
   /** A globally-unique ID. */
   id: Scalars['ID']['output'];
   /** The menu item's child items. */
@@ -5345,7 +5345,7 @@ export type ShopifyMerchandise = ShopifyProductVariant;
  *
  */
 export interface ShopifyMetafield extends ShopifyNode {
-  __typename?: 'Metafield';
+  __typename: 'Metafield';
   /** The date and time when the storefront metafield was created. */
   createdAt: Scalars['DateTime']['output'];
   /** The description of a metafield. */
@@ -5399,7 +5399,7 @@ export type ShopifyMetafieldDeleteErrorCode =
 
 /** An error that occurs during the execution of cart metafield deletion. */
 export interface ShopifyMetafieldDeleteUserError extends ShopifyDisplayableError {
-  __typename?: 'MetafieldDeleteUserError';
+  __typename: 'MetafieldDeleteUserError';
   /** The error code. */
   code?: Maybe<ShopifyMetafieldDeleteErrorCode>;
   /** The path to the input field that caused the error. */
@@ -5442,7 +5442,7 @@ export type ShopifyMetafieldReference = ShopifyCollection | ShopifyGenericFile |
  *
  */
 export interface ShopifyMetafieldReferenceConnection {
-  __typename?: 'MetafieldReferenceConnection';
+  __typename: 'MetafieldReferenceConnection';
   /** A list of edges. */
   edges: Array<ShopifyMetafieldReferenceEdge>;
   /** A list of the nodes contained in MetafieldReferenceEdge. */
@@ -5456,7 +5456,7 @@ export interface ShopifyMetafieldReferenceConnection {
  *
  */
 export interface ShopifyMetafieldReferenceEdge {
-  __typename?: 'MetafieldReferenceEdge';
+  __typename: 'MetafieldReferenceEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of MetafieldReferenceEdge. */
@@ -5465,7 +5465,7 @@ export interface ShopifyMetafieldReferenceEdge {
 
 /** An error that occurs during the execution of `MetafieldsSet`. */
 export interface ShopifyMetafieldsSetUserError extends ShopifyDisplayableError {
-  __typename?: 'MetafieldsSetUserError';
+  __typename: 'MetafieldsSetUserError';
   /** The error code. */
   code?: Maybe<ShopifyMetafieldsSetUserErrorCode>;
   /** The index of the array element that's causing the error. */
@@ -5506,7 +5506,7 @@ export type ShopifyMetafieldsSetUserErrorCode =
  *
  */
 export interface ShopifyMetaobject extends ShopifyNode, ShopifyOnlineStorePublishable {
-  __typename?: 'Metaobject';
+  __typename: 'Metaobject';
   /** Accesses a field of the object by key. */
   field?: Maybe<ShopifyMetaobjectField>;
   /**
@@ -5549,7 +5549,7 @@ export interface ShopifyMetaobjectFieldArgs {
  *
  */
 export interface ShopifyMetaobjectConnection {
-  __typename?: 'MetaobjectConnection';
+  __typename: 'MetaobjectConnection';
   /** A list of edges. */
   edges: Array<ShopifyMetaobjectEdge>;
   /** A list of the nodes contained in MetaobjectEdge. */
@@ -5563,7 +5563,7 @@ export interface ShopifyMetaobjectConnection {
  *
  */
 export interface ShopifyMetaobjectEdge {
-  __typename?: 'MetaobjectEdge';
+  __typename: 'MetaobjectEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of MetaobjectEdge. */
@@ -5575,7 +5575,7 @@ export interface ShopifyMetaobjectEdge {
  *
  */
 export interface ShopifyMetaobjectField {
-  __typename?: 'MetaobjectField';
+  __typename: 'MetaobjectField';
   /** The field key. */
   key: Scalars['String']['output'];
   /** A referenced object if the field type is a resource reference. */
@@ -5614,7 +5614,7 @@ export interface ShopifyMetaobjectHandleInput {
 
 /** SEO information for a metaobject. */
 export interface ShopifyMetaobjectSeo {
-  __typename?: 'MetaobjectSEO';
+  __typename: 'MetaobjectSEO';
   /** The meta description. */
   description?: Maybe<ShopifyMetaobjectField>;
   /** The SEO title. */
@@ -5623,7 +5623,7 @@ export interface ShopifyMetaobjectSeo {
 
 /** Represents a Shopify hosted 3D model. */
 export interface ShopifyModel3d extends ShopifyMedia, ShopifyNode {
-  __typename?: 'Model3d';
+  __typename: 'Model3d';
   /** A word or phrase to share the nature or contents of a media. */
   alt?: Maybe<Scalars['String']['output']>;
   /** A globally-unique ID. */
@@ -5640,7 +5640,7 @@ export interface ShopifyModel3d extends ShopifyMedia, ShopifyNode {
 
 /** Represents a source for a Shopify hosted 3d model. */
 export interface ShopifyModel3dSource {
-  __typename?: 'Model3dSource';
+  __typename: 'Model3dSource';
   /** The filesize of the 3d model. */
   filesize: Scalars['Int']['output'];
   /** The format of the 3d model. */
@@ -5664,7 +5664,7 @@ export interface ShopifyMoneyInput {
  *
  */
 export interface ShopifyMoneyV2 {
-  __typename?: 'MoneyV2';
+  __typename: 'MoneyV2';
   /** Decimal money amount. */
   amount: Scalars['Decimal']['output'];
   /** Currency of the money. */
@@ -5673,7 +5673,7 @@ export interface ShopifyMoneyV2 {
 
 /** The schema’s entry-point for mutations. This acts as the public, top-level API from which all mutation queries must start. */
 export interface ShopifyMutation {
-  __typename?: 'Mutation';
+  __typename: 'Mutation';
   /**
    * Updates the attributes on a [`Cart`](https://shopify.dev/docs/api/storefront/current/objects/Cart). Attributes are custom key-value pairs that store additional information, such as gift messages, special instructions, or order notes.
    *
@@ -6204,7 +6204,7 @@ export interface ShopifyOnlineStorePublishable {
 
 /** An order is a customer’s completed request to purchase one or more products from a shop. An order is created when a customer completes the checkout process, during which time they provides an email address, billing address and payment information. */
 export interface ShopifyOrder extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'Order';
+  __typename: 'Order';
   /** The address associated with the payment method. */
   billingAddress?: Maybe<ShopifyMailingAddress>;
   /** The reason for the order's cancellation. Returns `null` if the order wasn't canceled. */
@@ -6375,7 +6375,7 @@ export type ShopifyOrderCancelReason =
  *
  */
 export interface ShopifyOrderConnection {
-  __typename?: 'OrderConnection';
+  __typename: 'OrderConnection';
   /** A list of edges. */
   edges: Array<ShopifyOrderEdge>;
   /** A list of the nodes contained in OrderEdge. */
@@ -6391,7 +6391,7 @@ export interface ShopifyOrderConnection {
  *
  */
 export interface ShopifyOrderEdge {
-  __typename?: 'OrderEdge';
+  __typename: 'OrderEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of OrderEdge. */
@@ -6445,7 +6445,7 @@ export type ShopifyOrderFulfillmentStatus =
 
 /** Represents a single line in an order. There is one line item for each distinct product variant. */
 export interface ShopifyOrderLineItem {
-  __typename?: 'OrderLineItem';
+  __typename: 'OrderLineItem';
   /** The number of entries associated to the line item minus the items that have been removed. */
   currentQuantity: Scalars['Int']['output'];
   /** List of custom attributes associated to the line item. */
@@ -6469,7 +6469,7 @@ export interface ShopifyOrderLineItem {
  *
  */
 export interface ShopifyOrderLineItemConnection {
-  __typename?: 'OrderLineItemConnection';
+  __typename: 'OrderLineItemConnection';
   /** A list of edges. */
   edges: Array<ShopifyOrderLineItemEdge>;
   /** A list of the nodes contained in OrderLineItemEdge. */
@@ -6483,7 +6483,7 @@ export interface ShopifyOrderLineItemConnection {
  *
  */
 export interface ShopifyOrderLineItemEdge {
-  __typename?: 'OrderLineItemEdge';
+  __typename: 'OrderLineItemEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of OrderLineItemEdge. */
@@ -6512,7 +6512,7 @@ export type ShopifyOrderSortKeys =
  *
  */
 export interface ShopifyPage extends ShopifyHasMetafields, ShopifyNode, ShopifyOnlineStorePublishable, ShopifyTrackable {
-  __typename?: 'Page';
+  __typename: 'Page';
   /** The description of the page, complete with HTML formatting. */
   body: Scalars['HTML']['output'];
   /** Summary of the page body. */
@@ -6567,7 +6567,7 @@ export interface ShopifyPageMetafieldsArgs {
  *
  */
 export interface ShopifyPageConnection {
-  __typename?: 'PageConnection';
+  __typename: 'PageConnection';
   /** A list of edges. */
   edges: Array<ShopifyPageEdge>;
   /** A list of the nodes contained in PageEdge. */
@@ -6581,7 +6581,7 @@ export interface ShopifyPageConnection {
  *
  */
 export interface ShopifyPageEdge {
-  __typename?: 'PageEdge';
+  __typename: 'PageEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of PageEdge. */
@@ -6595,7 +6595,7 @@ export interface ShopifyPageEdge {
  *
  */
 export interface ShopifyPageInfo {
-  __typename?: 'PageInfo';
+  __typename: 'PageInfo';
   /** The cursor corresponding to the last node in edges. */
   endCursor?: Maybe<Scalars['String']['output']>;
   /** Whether there are more pages to fetch following the current page. */
@@ -6623,7 +6623,7 @@ export type ShopifyPageSortKeys =
 
 /** Type for paginating through multiple sitemap's resources. */
 export interface ShopifyPaginatedSitemapResources {
-  __typename?: 'PaginatedSitemapResources';
+  __typename: 'PaginatedSitemapResources';
   /** Whether there are more pages to fetch following the current page. */
   hasNextPage: Scalars['Boolean']['output'];
   /**
@@ -6636,7 +6636,7 @@ export interface ShopifyPaginatedSitemapResources {
 
 /** Settings related to payments. */
 export interface ShopifyPaymentSettings {
-  __typename?: 'PaymentSettings';
+  __typename: 'PaymentSettings';
   /** List of the card brands which the business entity accepts. */
   acceptedCardBrands: Array<ShopifyCardBrand>;
   /** The url pointing to the endpoint to vault credit cards. */
@@ -6669,7 +6669,7 @@ export type ShopifyPredictiveSearchLimitScope =
  *
  */
 export interface ShopifyPredictiveSearchResult {
-  __typename?: 'PredictiveSearchResult';
+  __typename: 'PredictiveSearchResult';
   /** The articles that match the search query. */
   articles: Array<ShopifyArticle>;
   /** The articles that match the search query. */
@@ -6722,7 +6722,7 @@ export interface ShopifyPriceRangeFilter {
  *
  */
 export interface ShopifyPricingPercentageValue {
-  __typename?: 'PricingPercentageValue';
+  __typename: 'PricingPercentageValue';
   /** The percentage value of the object. */
   percentage: Scalars['Float']['output'];
 }
@@ -6741,7 +6741,7 @@ export type ShopifyPricingValue = ShopifyMoneyV2 | ShopifyPricingPercentageValue
  *
  */
 export interface ShopifyProduct extends ShopifyHasMetafields, ShopifyNode, ShopifyOnlineStorePublishable, ShopifyTrackable {
-  __typename?: 'Product';
+  __typename: 'Product';
   /**
    * A list of variants whose selected options differ with the provided selected options by one, ordered by variant id.
    * If selected options are not provided, adjacent variants to the first available variant is returned.
@@ -7189,7 +7189,7 @@ export type ShopifyProductCollectionSortKeys =
  *
  */
 export interface ShopifyProductConnection {
-  __typename?: 'ProductConnection';
+  __typename: 'ProductConnection';
   /** A list of edges. */
   edges: Array<ShopifyProductEdge>;
   /** A list of available filters. */
@@ -7205,7 +7205,7 @@ export interface ShopifyProductConnection {
  *
  */
 export interface ShopifyProductEdge {
-  __typename?: 'ProductEdge';
+  __typename: 'ProductEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of ProductEdge. */
@@ -7278,7 +7278,7 @@ export type ShopifyProductMediaSortKeys =
  *
  */
 export interface ShopifyProductOption extends ShopifyNode {
-  __typename?: 'ProductOption';
+  __typename: 'ProductOption';
   /** A globally-unique ID. */
   id: Scalars['ID']['output'];
   /** The product option’s name. */
@@ -7301,7 +7301,7 @@ export interface ShopifyProductOption extends ShopifyNode {
  *
  */
 export interface ShopifyProductOptionValue extends ShopifyNode {
-  __typename?: 'ProductOptionValue';
+  __typename: 'ProductOptionValue';
   /**
    * The product variant that combines this option value with the
    * lowest-position option values for all other options.
@@ -7323,7 +7323,7 @@ export interface ShopifyProductOptionValue extends ShopifyNode {
  *
  */
 export interface ShopifyProductOptionValueSwatch {
-  __typename?: 'ProductOptionValueSwatch';
+  __typename: 'ProductOptionValueSwatch';
   /** The swatch color. */
   color?: Maybe<Scalars['Color']['output']>;
   /** The swatch image. */
@@ -7335,7 +7335,7 @@ export interface ShopifyProductOptionValueSwatch {
  *
  */
 export interface ShopifyProductPriceRange {
-  __typename?: 'ProductPriceRange';
+  __typename: 'ProductPriceRange';
   /** The highest variant's price. */
   maxVariantPrice: ShopifyMoneyV2;
   /** The lowest variant's price. */
@@ -7392,7 +7392,7 @@ export type ShopifyProductSortKeys =
  *
  */
 export interface ShopifyProductVariant extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'ProductVariant';
+  __typename: 'ProductVariant';
   /** Indicates if the product variant is available for sale. */
   availableForSale: Scalars['Boolean']['output'];
   /** The barcode (for example, ISBN, UPC, or GTIN) associated with the variant. */
@@ -7588,7 +7588,7 @@ export interface ShopifyProductVariantStoreAvailabilityArgs {
  *
  */
 export interface ShopifyProductVariantComponent {
-  __typename?: 'ProductVariantComponent';
+  __typename: 'ProductVariantComponent';
   /** The product variant object that the component belongs to. */
   productVariant: ShopifyProductVariant;
   /** The quantity of component present in the bundle. */
@@ -7600,7 +7600,7 @@ export interface ShopifyProductVariantComponent {
  *
  */
 export interface ShopifyProductVariantComponentConnection {
-  __typename?: 'ProductVariantComponentConnection';
+  __typename: 'ProductVariantComponentConnection';
   /** A list of edges. */
   edges: Array<ShopifyProductVariantComponentEdge>;
   /** A list of the nodes contained in ProductVariantComponentEdge. */
@@ -7614,7 +7614,7 @@ export interface ShopifyProductVariantComponentConnection {
  *
  */
 export interface ShopifyProductVariantComponentEdge {
-  __typename?: 'ProductVariantComponentEdge';
+  __typename: 'ProductVariantComponentEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of ProductVariantComponentEdge. */
@@ -7626,7 +7626,7 @@ export interface ShopifyProductVariantComponentEdge {
  *
  */
 export interface ShopifyProductVariantConnection {
-  __typename?: 'ProductVariantConnection';
+  __typename: 'ProductVariantConnection';
   /** A list of edges. */
   edges: Array<ShopifyProductVariantEdge>;
   /** A list of the nodes contained in ProductVariantEdge. */
@@ -7640,7 +7640,7 @@ export interface ShopifyProductVariantConnection {
  *
  */
 export interface ShopifyProductVariantEdge {
-  __typename?: 'ProductVariantEdge';
+  __typename: 'ProductVariantEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of ProductVariantEdge. */
@@ -7666,7 +7666,7 @@ export type ShopifyProductVariantSortKeys =
 
 /** Represents information about the buyer that is interacting with the cart. */
 export interface ShopifyPurchasingCompany {
-  __typename?: 'PurchasingCompany';
+  __typename: 'PurchasingCompany';
   /** The company associated to the order or draft order. */
   company: ShopifyCompany;
   /** The company contact associated to the order or draft order. */
@@ -7681,7 +7681,7 @@ export interface ShopifyPurchasingCompany {
  *
  */
 export interface ShopifyQuantityPriceBreak {
-  __typename?: 'QuantityPriceBreak';
+  __typename: 'QuantityPriceBreak';
   /**
    * Minimum quantity required to reach new quantity break price.
    *
@@ -7699,7 +7699,7 @@ export interface ShopifyQuantityPriceBreak {
  *
  */
 export interface ShopifyQuantityPriceBreakConnection {
-  __typename?: 'QuantityPriceBreakConnection';
+  __typename: 'QuantityPriceBreakConnection';
   /** A list of edges. */
   edges: Array<ShopifyQuantityPriceBreakEdge>;
   /** A list of the nodes contained in QuantityPriceBreakEdge. */
@@ -7713,7 +7713,7 @@ export interface ShopifyQuantityPriceBreakConnection {
  *
  */
 export interface ShopifyQuantityPriceBreakEdge {
-  __typename?: 'QuantityPriceBreakEdge';
+  __typename: 'QuantityPriceBreakEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of QuantityPriceBreakEdge. */
@@ -7725,7 +7725,7 @@ export interface ShopifyQuantityPriceBreakEdge {
  *
  */
 export interface ShopifyQuantityRule {
-  __typename?: 'QuantityRule';
+  __typename: 'QuantityRule';
   /**
    * The value that specifies the quantity increment between minimum and maximum of the rule.
    * Only quantities divisible by this value will be considered valid.
@@ -7758,7 +7758,7 @@ export interface ShopifyQuantityRule {
  *
  */
 export interface ShopifyQueryRoot {
-  __typename?: 'QueryRoot';
+  __typename: 'QueryRoot';
   /**
    * Returns an [`Article`](https://shopify.dev/docs/api/storefront/current/objects/Article) by its ID. Each article belongs to a [`Blog`](https://shopify.dev/docs/api/storefront/current/objects/Blog) and includes content in both plain text and HTML formats, [`ArticleAuthor`](https://shopify.dev/docs/api/storefront/current/objects/ArticleAuthor) information, [`Comment`](https://shopify.dev/docs/api/storefront/current/objects/Comment) objects, tags, and [`SEO`](https://shopify.dev/docs/api/storefront/current/objects/SEO) data.
    *
@@ -8433,7 +8433,7 @@ export interface ShopifyQueryRootUrlRedirectsArgs {
  *
  */
 export interface ShopifySeo {
-  __typename?: 'SEO';
+  __typename: 'SEO';
   /** The meta description. */
   description?: Maybe<Scalars['String']['output']>;
   /** The SEO title. */
@@ -8445,7 +8445,7 @@ export interface ShopifySeo {
  *
  */
 export interface ShopifyScriptDiscountApplication extends ShopifyDiscountApplication {
-  __typename?: 'ScriptDiscountApplication';
+  __typename: 'ScriptDiscountApplication';
   /** The method by which the discount's value is allocated to its entitled items. */
   allocationMethod: ShopifyDiscountApplicationAllocationMethod;
   /** Which lines of targetType that the discount is allocated over. */
@@ -8472,7 +8472,7 @@ export type ShopifySearchPrefixQueryType =
  *
  */
 export interface ShopifySearchQuerySuggestion extends ShopifyTrackable {
-  __typename?: 'SearchQuerySuggestion';
+  __typename: 'SearchQuerySuggestion';
   /** The text of the search query suggestion with highlighted HTML tags. */
   styledText: Scalars['String']['output'];
   /** The text of the search query suggestion. */
@@ -8492,7 +8492,7 @@ export type ShopifySearchResultItem = ShopifyArticle | ShopifyPage | ShopifyProd
  *
  */
 export interface ShopifySearchResultItemConnection {
-  __typename?: 'SearchResultItemConnection';
+  __typename: 'SearchResultItemConnection';
   /** A list of edges. */
   edges: Array<ShopifySearchResultItemEdge>;
   /** A list of the nodes contained in SearchResultItemEdge. */
@@ -8510,7 +8510,7 @@ export interface ShopifySearchResultItemConnection {
  *
  */
 export interface ShopifySearchResultItemEdge {
-  __typename?: 'SearchResultItemEdge';
+  __typename: 'SearchResultItemEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of SearchResultItemEdge. */
@@ -8568,7 +8568,7 @@ export type ShopifySearchableField =
  *
  */
 export interface ShopifySelectedOption {
-  __typename?: 'SelectedOption';
+  __typename: 'SelectedOption';
   /** The product option’s name. */
   name: Scalars['String']['output'];
   /** The product option’s value. */
@@ -8588,7 +8588,7 @@ export interface ShopifySelectedOptionInput {
  *
  */
 export interface ShopifySellingPlan extends ShopifyHasMetafields {
-  __typename?: 'SellingPlan';
+  __typename: 'SellingPlan';
   /** The billing policy for the selling plan. */
   billingPolicy?: Maybe<ShopifySellingPlanBillingPolicy>;
   /** The initial payment due for the purchase. */
@@ -8639,7 +8639,7 @@ export interface ShopifySellingPlanMetafieldsArgs {
  *
  */
 export interface ShopifySellingPlanAllocation {
-  __typename?: 'SellingPlanAllocation';
+  __typename: 'SellingPlanAllocation';
   /** The checkout charge amount due for the purchase. */
   checkoutChargeAmount: ShopifyMoneyV2;
   /** A list of price adjustments, with a maximum of two. When there are two, the first price adjustment goes into effect at the time of purchase, while the second one starts after a certain number of orders. A price adjustment represents how a selling plan affects pricing when a variant is purchased with a selling plan. Prices display in the customer's currency if the shop is configured for it. */
@@ -8655,7 +8655,7 @@ export interface ShopifySellingPlanAllocation {
  *
  */
 export interface ShopifySellingPlanAllocationConnection {
-  __typename?: 'SellingPlanAllocationConnection';
+  __typename: 'SellingPlanAllocationConnection';
   /** A list of edges. */
   edges: Array<ShopifySellingPlanAllocationEdge>;
   /** A list of the nodes contained in SellingPlanAllocationEdge. */
@@ -8669,7 +8669,7 @@ export interface ShopifySellingPlanAllocationConnection {
  *
  */
 export interface ShopifySellingPlanAllocationEdge {
-  __typename?: 'SellingPlanAllocationEdge';
+  __typename: 'SellingPlanAllocationEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of SellingPlanAllocationEdge. */
@@ -8678,7 +8678,7 @@ export interface ShopifySellingPlanAllocationEdge {
 
 /** The resulting prices for variants when they're purchased with a specific selling plan. */
 export interface ShopifySellingPlanAllocationPriceAdjustment {
-  __typename?: 'SellingPlanAllocationPriceAdjustment';
+  __typename: 'SellingPlanAllocationPriceAdjustment';
   /** The price of the variant when it's purchased without a selling plan for the same number of deliveries. For example, if a customer purchases 6 deliveries of $10.00 granola separately, then the price is 6 x $10.00 = $60.00. */
   compareAtPrice: ShopifyMoneyV2;
   /** The effective price for a single delivery. For example, for a prepaid subscription plan that includes 6 deliveries at the price of $48.00, the per delivery price is $8.00. */
@@ -8694,7 +8694,7 @@ export type ShopifySellingPlanBillingPolicy = ShopifySellingPlanRecurringBilling
 
 /** The initial payment due for the purchase. */
 export interface ShopifySellingPlanCheckoutCharge {
-  __typename?: 'SellingPlanCheckoutCharge';
+  __typename: 'SellingPlanCheckoutCharge';
   /** The charge type for the checkout charge. */
   type: ShopifySellingPlanCheckoutChargeType;
   /** The charge value for the checkout charge. */
@@ -8703,7 +8703,7 @@ export interface ShopifySellingPlanCheckoutCharge {
 
 /** The percentage value of the price used for checkout charge. */
 export interface ShopifySellingPlanCheckoutChargePercentageValue {
-  __typename?: 'SellingPlanCheckoutChargePercentageValue';
+  __typename: 'SellingPlanCheckoutChargePercentageValue';
   /** The percentage value of the price used for checkout charge. */
   percentage: Scalars['Float']['output'];
 }
@@ -8723,7 +8723,7 @@ export type ShopifySellingPlanCheckoutChargeValue = ShopifyMoneyV2 | ShopifySell
  *
  */
 export interface ShopifySellingPlanConnection {
-  __typename?: 'SellingPlanConnection';
+  __typename: 'SellingPlanConnection';
   /** A list of edges. */
   edges: Array<ShopifySellingPlanEdge>;
   /** A list of the nodes contained in SellingPlanEdge. */
@@ -8740,7 +8740,7 @@ export type ShopifySellingPlanDeliveryPolicy = ShopifySellingPlanRecurringDelive
  *
  */
 export interface ShopifySellingPlanEdge {
-  __typename?: 'SellingPlanEdge';
+  __typename: 'SellingPlanEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of SellingPlanEdge. */
@@ -8749,14 +8749,14 @@ export interface ShopifySellingPlanEdge {
 
 /** A fixed amount that's deducted from the original variant price. For example, $10.00 off. */
 export interface ShopifySellingPlanFixedAmountPriceAdjustment {
-  __typename?: 'SellingPlanFixedAmountPriceAdjustment';
+  __typename: 'SellingPlanFixedAmountPriceAdjustment';
   /** The money value of the price adjustment. */
   adjustmentAmount: ShopifyMoneyV2;
 }
 
 /** A fixed price adjustment for a variant that's purchased with a selling plan. */
 export interface ShopifySellingPlanFixedPriceAdjustment {
-  __typename?: 'SellingPlanFixedPriceAdjustment';
+  __typename: 'SellingPlanFixedPriceAdjustment';
   /** A new price of the variant when it's purchased with the selling plan. */
   price: ShopifyMoneyV2;
 }
@@ -8768,7 +8768,7 @@ export interface ShopifySellingPlanFixedPriceAdjustment {
  *
  */
 export interface ShopifySellingPlanGroup {
-  __typename?: 'SellingPlanGroup';
+  __typename: 'SellingPlanGroup';
   /** A display friendly name for the app that created the selling plan group. */
   appName?: Maybe<Scalars['String']['output']>;
   /** The name of the selling plan group. */
@@ -8799,7 +8799,7 @@ export interface ShopifySellingPlanGroupSellingPlansArgs {
  *
  */
 export interface ShopifySellingPlanGroupConnection {
-  __typename?: 'SellingPlanGroupConnection';
+  __typename: 'SellingPlanGroupConnection';
   /** A list of edges. */
   edges: Array<ShopifySellingPlanGroupEdge>;
   /** A list of the nodes contained in SellingPlanGroupEdge. */
@@ -8813,7 +8813,7 @@ export interface ShopifySellingPlanGroupConnection {
  *
  */
 export interface ShopifySellingPlanGroupEdge {
-  __typename?: 'SellingPlanGroupEdge';
+  __typename: 'SellingPlanGroupEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of SellingPlanGroupEdge. */
@@ -8826,7 +8826,7 @@ export interface ShopifySellingPlanGroupEdge {
  * Individual selling plans contribute their options to the associated selling plan group. For example, a selling plan group might have an option called `option1: Delivery every`. One selling plan in that group could contribute `option1: 2 weeks` with the pricing for that option, and another selling plan could contribute `option1: 4 weeks`, with different pricing.
  */
 export interface ShopifySellingPlanGroupOption {
-  __typename?: 'SellingPlanGroupOption';
+  __typename: 'SellingPlanGroupOption';
   /** The name of the option. For example, 'Delivery every'. */
   name: Scalars['String']['output'];
   /** The values for the options specified by the selling plans in the selling plan group. For example, '1 week', '2 weeks', '3 weeks'. */
@@ -8846,7 +8846,7 @@ export type ShopifySellingPlanInterval =
 
 /** An option provided by a Selling Plan. */
 export interface ShopifySellingPlanOption {
-  __typename?: 'SellingPlanOption';
+  __typename: 'SellingPlanOption';
   /** The name of the option (ie "Delivery every"). */
   name?: Maybe<Scalars['String']['output']>;
   /** The value of the option (ie "Month"). */
@@ -8855,14 +8855,14 @@ export interface ShopifySellingPlanOption {
 
 /** A percentage amount that's deducted from the original variant price. For example, 10% off. */
 export interface ShopifySellingPlanPercentagePriceAdjustment {
-  __typename?: 'SellingPlanPercentagePriceAdjustment';
+  __typename: 'SellingPlanPercentagePriceAdjustment';
   /** The percentage value of the price adjustment. */
   adjustmentPercentage: Scalars['Float']['output'];
 }
 
 /** Represents by how much the price of a variant associated with a selling plan is adjusted. Each variant can have up to two price adjustments. If a variant has multiple price adjustments, then the first price adjustment applies when the variant is initially purchased. The second price adjustment applies after a certain number of orders (specified by the `orderCount` field) are made. If a selling plan doesn't have any price adjustments, then the unadjusted price of the variant is the effective price. */
 export interface ShopifySellingPlanPriceAdjustment {
-  __typename?: 'SellingPlanPriceAdjustment';
+  __typename: 'SellingPlanPriceAdjustment';
   /** The type of price adjustment. An adjustment value can have one of three types: percentage, amount off, or a new price. */
   adjustmentValue: ShopifySellingPlanPriceAdjustmentValue;
   /** The number of orders that the price adjustment applies to. If the price adjustment always applies, then this field is `null`. */
@@ -8874,7 +8874,7 @@ export type ShopifySellingPlanPriceAdjustmentValue = ShopifySellingPlanFixedAmou
 
 /** The recurring billing policy for the selling plan. */
 export interface ShopifySellingPlanRecurringBillingPolicy {
-  __typename?: 'SellingPlanRecurringBillingPolicy';
+  __typename: 'SellingPlanRecurringBillingPolicy';
   /** The billing frequency, it can be either: day, week, month or year. */
   interval: ShopifySellingPlanInterval;
   /** The number of intervals between billings. */
@@ -8883,7 +8883,7 @@ export interface ShopifySellingPlanRecurringBillingPolicy {
 
 /** The recurring delivery policy for the selling plan. */
 export interface ShopifySellingPlanRecurringDeliveryPolicy {
-  __typename?: 'SellingPlanRecurringDeliveryPolicy';
+  __typename: 'SellingPlanRecurringDeliveryPolicy';
   /** The delivery frequency, it can be either: day, week, month or year. */
   interval: ShopifySellingPlanInterval;
   /** The number of intervals between deliveries. */
@@ -8897,7 +8897,7 @@ export interface ShopifySellingPlanRecurringDeliveryPolicy {
  *
  */
 export interface ShopifyShop extends ShopifyHasMetafields, ShopifyNode {
-  __typename?: 'Shop';
+  __typename: 'Shop';
   /** The shop's branding configuration. */
   brand?: Maybe<ShopifyBrand>;
   /** A description of the shop. */
@@ -8957,7 +8957,7 @@ export interface ShopifyShopMetafieldsArgs {
 
 /** The financing plan in Shop Pay Installments. */
 export interface ShopifyShopPayInstallmentsFinancingPlan extends ShopifyNode {
-  __typename?: 'ShopPayInstallmentsFinancingPlan';
+  __typename: 'ShopPayInstallmentsFinancingPlan';
   /** A globally-unique ID. */
   id: Scalars['ID']['output'];
   /** The maximum price to qualify for the financing plan. */
@@ -8977,7 +8977,7 @@ export type ShopifyShopPayInstallmentsFinancingPlanFrequency =
 
 /** The terms of the financing plan in Shop Pay Installments. */
 export interface ShopifyShopPayInstallmentsFinancingPlanTerm extends ShopifyNode {
-  __typename?: 'ShopPayInstallmentsFinancingPlanTerm';
+  __typename: 'ShopPayInstallmentsFinancingPlanTerm';
   /** The annual percentage rate (APR) of the financing plan. */
   apr: Scalars['Int']['output'];
   /** The payment frequency for the financing plan. */
@@ -9001,7 +9001,7 @@ export type ShopifyShopPayInstallmentsLoan =
 
 /** The result for a Shop Pay Installments pricing request. */
 export interface ShopifyShopPayInstallmentsPricing {
-  __typename?: 'ShopPayInstallmentsPricing';
+  __typename: 'ShopPayInstallmentsPricing';
   /** The financing plans available for the given price range. */
   financingPlans: Array<ShopifyShopPayInstallmentsFinancingPlan>;
   /** The maximum price to qualify for financing. */
@@ -9012,7 +9012,7 @@ export interface ShopifyShopPayInstallmentsPricing {
 
 /** The shop pay installments pricing information for a product variant. */
 export interface ShopifyShopPayInstallmentsProductVariantPricing extends ShopifyNode {
-  __typename?: 'ShopPayInstallmentsProductVariantPricing';
+  __typename: 'ShopPayInstallmentsProductVariantPricing';
   /** Whether the product variant is available. */
   available: Scalars['Boolean']['output'];
   /** Whether the product variant is eligible for Shop Pay Installments. */
@@ -9029,7 +9029,7 @@ export interface ShopifyShopPayInstallmentsProductVariantPricing extends Shopify
 
 /** Represents a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequest {
-  __typename?: 'ShopPayPaymentRequest';
+  __typename: 'ShopPayPaymentRequest';
   /** The delivery methods for the payment request. */
   deliveryMethods: Array<ShopifyShopPayPaymentRequestDeliveryMethod>;
   /** The discount codes for the payment request. */
@@ -9060,7 +9060,7 @@ export interface ShopifyShopPayPaymentRequest {
 
 /** Represents a contact field for a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequestContactField {
-  __typename?: 'ShopPayPaymentRequestContactField';
+  __typename: 'ShopPayPaymentRequestContactField';
   /** The first address line of the contact field. */
   address1: Scalars['String']['output'];
   /** The second address line of the contact field. */
@@ -9087,7 +9087,7 @@ export interface ShopifyShopPayPaymentRequestContactField {
 
 /** Represents a delivery method for a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequestDeliveryMethod {
-  __typename?: 'ShopPayPaymentRequestDeliveryMethod';
+  __typename: 'ShopPayPaymentRequestDeliveryMethod';
   /** The amount for the delivery method. */
   amount: ShopifyMoneyV2;
   /** The code of the delivery method. */
@@ -9131,7 +9131,7 @@ export type ShopifyShopPayPaymentRequestDeliveryMethodType =
 
 /** Represents a discount for a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequestDiscount {
-  __typename?: 'ShopPayPaymentRequestDiscount';
+  __typename: 'ShopPayPaymentRequestDiscount';
   /** The amount of the discount. */
   amount: ShopifyMoneyV2;
   /** The label of the discount. */
@@ -9148,7 +9148,7 @@ export interface ShopifyShopPayPaymentRequestDiscountInput {
 
 /** Represents an image for a Shop Pay payment request line item. */
 export interface ShopifyShopPayPaymentRequestImage {
-  __typename?: 'ShopPayPaymentRequestImage';
+  __typename: 'ShopPayPaymentRequestImage';
   /** The alt text of the image. */
   alt?: Maybe<Scalars['String']['output']>;
   /** The source URL of the image. */
@@ -9215,7 +9215,7 @@ export interface ShopifyShopPayPaymentRequestInput {
 
 /** Represents a line item for a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequestLineItem {
-  __typename?: 'ShopPayPaymentRequestLineItem';
+  __typename: 'ShopPayPaymentRequestLineItem';
   /** The final item price for the line item. */
   finalItemPrice: ShopifyMoneyV2;
   /** The final line price for the line item. */
@@ -9276,7 +9276,7 @@ export interface ShopifyShopPayPaymentRequestLineItemInput {
 
 /** Represents a receipt for a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequestReceipt {
-  __typename?: 'ShopPayPaymentRequestReceipt';
+  __typename: 'ShopPayPaymentRequestReceipt';
   /** The payment request object. */
   paymentRequest: ShopifyShopPayPaymentRequest;
   /** The processing status. */
@@ -9287,7 +9287,7 @@ export interface ShopifyShopPayPaymentRequestReceipt {
 
 /** Represents a Shop Pay payment request session. */
 export interface ShopifyShopPayPaymentRequestSession {
-  __typename?: 'ShopPayPaymentRequestSession';
+  __typename: 'ShopPayPaymentRequestSession';
   /** The checkout URL of the Shop Pay payment request session. */
   checkoutUrl: Scalars['URL']['output'];
   /** The payment request associated with the Shop Pay payment request session. */
@@ -9300,7 +9300,7 @@ export interface ShopifyShopPayPaymentRequestSession {
 
 /** Return type for `shopPayPaymentRequestSessionCreate` mutation. */
 export interface ShopifyShopPayPaymentRequestSessionCreatePayload {
-  __typename?: 'ShopPayPaymentRequestSessionCreatePayload';
+  __typename: 'ShopPayPaymentRequestSessionCreatePayload';
   /** The new Shop Pay payment request session object. */
   shopPayPaymentRequestSession?: Maybe<ShopifyShopPayPaymentRequestSession>;
   /** Error codes for failed Shop Pay payment request session mutations. */
@@ -9309,7 +9309,7 @@ export interface ShopifyShopPayPaymentRequestSessionCreatePayload {
 
 /** Return type for `shopPayPaymentRequestSessionSubmit` mutation. */
 export interface ShopifyShopPayPaymentRequestSessionSubmitPayload {
-  __typename?: 'ShopPayPaymentRequestSessionSubmitPayload';
+  __typename: 'ShopPayPaymentRequestSessionSubmitPayload';
   /** The checkout on which the payment was applied. */
   paymentRequestReceipt?: Maybe<ShopifyShopPayPaymentRequestReceipt>;
   /** Error codes for failed Shop Pay payment request session mutations. */
@@ -9318,7 +9318,7 @@ export interface ShopifyShopPayPaymentRequestSessionSubmitPayload {
 
 /** Represents a shipping line for a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequestShippingLine {
-  __typename?: 'ShopPayPaymentRequestShippingLine';
+  __typename: 'ShopPayPaymentRequestShippingLine';
   /** The amount for the shipping line. */
   amount: ShopifyMoneyV2;
   /** The code of the shipping line. */
@@ -9339,7 +9339,7 @@ export interface ShopifyShopPayPaymentRequestShippingLineInput {
 
 /** Represents a shipping total for a Shop Pay payment request. */
 export interface ShopifyShopPayPaymentRequestTotalShippingPrice {
-  __typename?: 'ShopPayPaymentRequestTotalShippingPrice';
+  __typename: 'ShopPayPaymentRequestTotalShippingPrice';
   /** The discounts for the shipping total. */
   discounts: Array<ShopifyShopPayPaymentRequestDiscount>;
   /** The final total for the shipping total. */
@@ -9375,7 +9375,7 @@ export interface ShopifyShopPayWalletContentInput {
 
 /** Policy that a merchant has configured for their store, such as their refund or privacy policy. */
 export interface ShopifyShopPolicy extends ShopifyNode {
-  __typename?: 'ShopPolicy';
+  __typename: 'ShopPolicy';
   /** Policy text, maximum size of 64kb. */
   body: Scalars['String']['output'];
   /** Policy’s handle. */
@@ -9395,7 +9395,7 @@ export interface ShopifyShopPolicy extends ShopifyNode {
  *
  */
 export interface ShopifyShopPolicyWithDefault {
-  __typename?: 'ShopPolicyWithDefault';
+  __typename: 'ShopPolicyWithDefault';
   /** The text of the policy. Maximum size: 64KB. */
   body: Scalars['String']['output'];
   /** The handle of the policy. */
@@ -9410,7 +9410,7 @@ export interface ShopifyShopPolicyWithDefault {
 
 /** Contains all fields required to generate sitemaps. */
 export interface ShopifySitemap {
-  __typename?: 'Sitemap';
+  __typename: 'Sitemap';
   /** The number of sitemap's pages for a given type. */
   pagesCount?: Maybe<ShopifyCount>;
   /**
@@ -9433,7 +9433,7 @@ export interface ShopifySitemapResourcesArgs {
 
 /** Represents a sitemap's image. */
 export interface ShopifySitemapImage {
-  __typename?: 'SitemapImage';
+  __typename: 'SitemapImage';
   /** Image's alt text. */
   alt?: Maybe<Scalars['String']['output']>;
   /** Path to the image. */
@@ -9444,7 +9444,7 @@ export interface ShopifySitemapImage {
 
 /** Represents a sitemap resource that is not a metaobject. */
 export interface ShopifySitemapResource extends ShopifySitemapResourceInterface {
-  __typename?: 'SitemapResource';
+  __typename: 'SitemapResource';
   /** Resource's handle. */
   handle: Scalars['String']['output'];
   /** Resource's image. */
@@ -9469,7 +9469,7 @@ export interface ShopifySitemapResourceInterface {
  *
  */
 export interface ShopifySitemapResourceMetaobject extends ShopifySitemapResourceInterface {
-  __typename?: 'SitemapResourceMetaobject';
+  __typename: 'SitemapResourceMetaobject';
   /** Resource's handle. */
   handle: Scalars['String']['output'];
   /** The URL handle for accessing pages of this metaobject type in the Online Store. */
@@ -9509,7 +9509,7 @@ export type ShopifySitemapType =
  *
  */
 export interface ShopifyStoreAvailability {
-  __typename?: 'StoreAvailability';
+  __typename: 'StoreAvailability';
   /** Whether the product variant is in-stock at this location. */
   available: Scalars['Boolean']['output'];
   /** The location where this product variant is stocked at. */
@@ -9525,7 +9525,7 @@ export interface ShopifyStoreAvailability {
  *
  */
 export interface ShopifyStoreAvailabilityConnection {
-  __typename?: 'StoreAvailabilityConnection';
+  __typename: 'StoreAvailabilityConnection';
   /** A list of edges. */
   edges: Array<ShopifyStoreAvailabilityEdge>;
   /** A list of the nodes contained in StoreAvailabilityEdge. */
@@ -9539,7 +9539,7 @@ export interface ShopifyStoreAvailabilityConnection {
  *
  */
 export interface ShopifyStoreAvailabilityEdge {
-  __typename?: 'StoreAvailabilityEdge';
+  __typename: 'StoreAvailabilityEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of StoreAvailabilityEdge. */
@@ -9551,7 +9551,7 @@ export interface ShopifyStoreAvailabilityEdge {
  *
  */
 export interface ShopifyStringConnection {
-  __typename?: 'StringConnection';
+  __typename: 'StringConnection';
   /** A list of edges. */
   edges: Array<ShopifyStringEdge>;
   /** A list of the nodes contained in StringEdge. */
@@ -9565,7 +9565,7 @@ export interface ShopifyStringConnection {
  *
  */
 export interface ShopifyStringEdge {
-  __typename?: 'StringEdge';
+  __typename: 'StringEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of StringEdge. */
@@ -9574,7 +9574,7 @@ export interface ShopifyStringEdge {
 
 /** An error that occurred during cart submit for completion. */
 export interface ShopifySubmissionError {
-  __typename?: 'SubmissionError';
+  __typename: 'SubmissionError';
   /** The error code. */
   code: ShopifySubmissionErrorCode;
   /** The error message. */
@@ -9683,14 +9683,14 @@ export type ShopifySubmissionErrorCode =
 
 /** Cart submit for checkout completion is successful. */
 export interface ShopifySubmitAlreadyAccepted {
-  __typename?: 'SubmitAlreadyAccepted';
+  __typename: 'SubmitAlreadyAccepted';
   /** The ID of the cart completion attempt that will be used for polling for the result. */
   attemptId: Scalars['String']['output'];
 }
 
 /** Cart submit for checkout completion failed. */
 export interface ShopifySubmitFailed {
-  __typename?: 'SubmitFailed';
+  __typename: 'SubmitFailed';
   /** The URL of the checkout for the cart. */
   checkoutUrl?: Maybe<Scalars['URL']['output']>;
   /** The list of errors that occurred from executing the mutation. */
@@ -9699,7 +9699,7 @@ export interface ShopifySubmitFailed {
 
 /** Cart submit for checkout completion is already accepted. */
 export interface ShopifySubmitSuccess {
-  __typename?: 'SubmitSuccess';
+  __typename: 'SubmitSuccess';
   /** The ID of the cart completion attempt that will be used for polling for the result. */
   attemptId: Scalars['String']['output'];
   /** The url to which the buyer should be redirected after the cart is successfully submitted. */
@@ -9708,7 +9708,7 @@ export interface ShopifySubmitSuccess {
 
 /** Cart submit for checkout completion is throttled. */
 export interface ShopifySubmitThrottled {
-  __typename?: 'SubmitThrottled';
+  __typename: 'SubmitThrottled';
   /**
    * UTC date time string that indicates the time after which clients should make their next
    * poll request. Any poll requests sent before this time will be ignored. Use this value to schedule the
@@ -9723,7 +9723,7 @@ export interface ShopifySubmitThrottled {
  *
  */
 export interface ShopifySwatch {
-  __typename?: 'Swatch';
+  __typename: 'Swatch';
   /** The swatch color. */
   color?: Maybe<Scalars['Color']['output']>;
   /** The swatch image. */
@@ -9739,7 +9739,7 @@ export interface ShopifySwatch {
  *
  */
 export interface ShopifyTaxonomyCategory extends ShopifyNode {
-  __typename?: 'TaxonomyCategory';
+  __typename: 'TaxonomyCategory';
   /** All parent nodes of the current taxonomy category. */
   ancestors: Array<ShopifyTaxonomyCategory>;
   /** A static identifier for the taxonomy category. */
@@ -9774,7 +9774,7 @@ export interface ShopifyTrackable {
  *
  */
 export interface ShopifyUnitPriceMeasurement {
-  __typename?: 'UnitPriceMeasurement';
+  __typename: 'UnitPriceMeasurement';
   /** The type of unit of measurement for the unit price measurement. */
   measuredType?: Maybe<ShopifyUnitPriceMeasurementMeasuredType>;
   /** The quantity unit for the unit price measurement. */
@@ -9832,7 +9832,7 @@ export type ShopifyUnitSystem =
 
 /** A redirect on the online store. */
 export interface ShopifyUrlRedirect extends ShopifyNode {
-  __typename?: 'UrlRedirect';
+  __typename: 'UrlRedirect';
   /** The ID of the URL redirect. */
   id: Scalars['ID']['output'];
   /** The old path to be redirected from. When the user visits this path, they'll be redirected to the target location. */
@@ -9846,7 +9846,7 @@ export interface ShopifyUrlRedirect extends ShopifyNode {
  *
  */
 export interface ShopifyUrlRedirectConnection {
-  __typename?: 'UrlRedirectConnection';
+  __typename: 'UrlRedirectConnection';
   /** A list of edges. */
   edges: Array<ShopifyUrlRedirectEdge>;
   /** A list of the nodes contained in UrlRedirectEdge. */
@@ -9860,7 +9860,7 @@ export interface ShopifyUrlRedirectConnection {
  *
  */
 export interface ShopifyUrlRedirectEdge {
-  __typename?: 'UrlRedirectEdge';
+  __typename: 'UrlRedirectEdge';
   /** A cursor for use in pagination. */
   cursor: Scalars['String']['output'];
   /** The item at the end of UrlRedirectEdge. */
@@ -9869,7 +9869,7 @@ export interface ShopifyUrlRedirectEdge {
 
 /** Represents an error in the input of a mutation. */
 export interface ShopifyUserError extends ShopifyDisplayableError {
-  __typename?: 'UserError';
+  __typename: 'UserError';
   /** The path to the input field that caused the error. */
   field?: Maybe<Array<Scalars['String']['output']>>;
   /** The error message. */
@@ -9878,7 +9878,7 @@ export interface ShopifyUserError extends ShopifyDisplayableError {
 
 /** Error codes for failed Shop Pay payment request session mutations. */
 export interface ShopifyUserErrorsShopPayPaymentRequestSessionUserErrors extends ShopifyDisplayableError {
-  __typename?: 'UserErrorsShopPayPaymentRequestSessionUserErrors';
+  __typename: 'UserErrorsShopPayPaymentRequestSessionUserErrors';
   /** The error code. */
   code?: Maybe<ShopifyUserErrorsShopPayPaymentRequestSessionUserErrorsCode>;
   /** The path to the input field that caused the error. */
@@ -9911,7 +9911,7 @@ export interface ShopifyVariantOptionFilter {
  *
  */
 export interface ShopifyVideo extends ShopifyMedia, ShopifyNode {
-  __typename?: 'Video';
+  __typename: 'Video';
   /** A word or phrase to share the nature or contents of a media. */
   alt?: Maybe<Scalars['String']['output']>;
   /** A globally-unique ID. */
@@ -9928,7 +9928,7 @@ export interface ShopifyVideo extends ShopifyMedia, ShopifyNode {
 
 /** Represents a source for a Shopify hosted video. */
 export interface ShopifyVideoSource {
-  __typename?: 'VideoSource';
+  __typename: 'VideoSource';
   /** The format of the video source. */
   format: Scalars['String']['output'];
   /** The height of the video. */

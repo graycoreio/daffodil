@@ -54,26 +54,34 @@ describe('@daffodil/external-router/driver/magento | transformResolutionToResolv
         uid: id,
         sku: 'test-sku',
         image: {
+          __typename: 'ProductImage',
           url: 'https://example.com/test.jpg',
         },
         stock_status: 'IN_STOCK',
         price_range: {
+          __typename: 'PriceRange',
           maximum_price: {
+            __typename: 'ProductPrice',
             final_price: {
+              __typename: 'Money',
               value: 20.99,
               currency: 'USD',
             },
             regular_price: {
+              __typename: 'Money',
               value: 30.99,
               currency: 'USD',
             },
           },
           minimum_price: {
+            __typename: 'ProductPrice',
             final_price: {
+              __typename: 'Money',
               value: 20.99,
               currency: 'USD',
             },
             regular_price: {
+              __typename: 'Money',
               value: 30.99,
               currency: 'USD',
             },

@@ -56,6 +56,7 @@ The `schema` option also takes the path of a schema file, from the root of your 
 
 - Each type of the schema becomes a TypeScript `interface`, with `typesPrefix` in front of its name. With the prefix `Api`, `Money` becomes `ApiMoney`.
 - Each enum of the schema becomes a union of strings, not a TypeScript `enum`. The file only has types, so it adds nothing to the JavaScript of your storefront.
+- Each object type has a required `__typename` with its name in the schema, such as `'Money'`. A GraphQL client such as Apollo adds `__typename` to every selection, so you can use it to tell the types of an interface or a union apart.
 
 ## Options
 

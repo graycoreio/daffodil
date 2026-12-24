@@ -6,6 +6,7 @@ import { ShopifyProductPriceRange } from '@daffodil/platform-types-shopify';
 import { ShopifyMoneyFactory } from './money.factory';
 
 class MockShopifyProductVariantsPriceRange implements ShopifyProductPriceRange {
+  __typename = <const>'ProductPriceRange';
   maxVariantPrice = this.shopifyMoneyFactory.create();
   minVariantPrice = this.shopifyMoneyFactory.create();
   constructor(
