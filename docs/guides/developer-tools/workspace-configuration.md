@@ -168,7 +168,7 @@ The other builders don't change these files. They log a warning when the `custom
 
 ### Other build target builders
 
-If you can't use `@daffodil/commerce:application`, for example because you use another builder, set [`drivers`](/docs/guides/essentials/drivers.md#automatically-versioned-drivers) on the sync target, and [`packages`](/docs/guides/essentials/drivers.md#custom-drivers) if you use third-party drivers:
+If you can't use `@daffodil/commerce:application`, for example because you use another builder, set [`drivers`](#sync-builder) on the sync target, and [`packages`](#sync-builder) if you use third-party drivers:
 
 ```json
 {
