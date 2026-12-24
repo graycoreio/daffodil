@@ -102,26 +102,7 @@ Whether Karma works with automatically versioned drivers depends on the builder 
 <!-- TODO: remove the older versions once the minimum supported @angular/build is 22.3.2 -->
 Where Karma doesn't work, Angular's Karma test build doesn't get the `conditions` of your build target. As a result, every `driver/<platform>/auto` import in your tests resolves to the default entrypoint, which exports nothing, and the build fails with errors such as `Module has no exported member`.
 
-We recommend updating `@angular/build` and using the `karma` runner of the unit test builder, or moving your tests to Vitest. However, if you can't do either, map each `auto` import to the files of its selected driver version with `paths` in the tsconfig your tests use. List two extensionless paths: the type declarations first, then the bundled code. TypeScript adds `.d.ts` and matches the first path, while the bundler adds `.mjs` and falls through to the second:
-
-```json
-{
-	"compilerOptions": {
-		"paths": {
-			"@daffodil/customer-order/driver/magento/auto": [
-				"node_modules/@daffodil/customer-order/types/daffodil-customer-order-driver-magento-2.4.6",
-				"node_modules/@daffodil/customer-order/fesm2022/daffodil-customer-order-driver-magento-2.4.6"
-			]
-		}
-	}
-}
-```
-
-Keep the following in mind with this workaround:
-
-- You need one entry per `auto` entrypoint you import, including `auto/testing` entrypoints.
-- `paths` replaces the `paths` of any tsconfig it extends, so copy over any mappings you still need.
-- The entries point at specific files inside the packages, and they take precedence over `drivers`. Update them whenever you change your platform version or upgrade Daffodil.
+If Karma doesn't work in your setup, update `@angular/build` to 22.3.2 or later and use the `karma` runner of the unit test builder, or move your tests to Vitest.
 
 ## i18n extraction builder
 
