@@ -85,16 +85,24 @@ It uses the [`@angular/build:unit-test` schema](https://github.com/angular/angul
 }
 ```
 
-The builder applies the driver conditions to the test build and to Vitest, which resolves packages when your tests run. If you set `runnerConfig`, your Vitest configuration is still used.
+The builder applies the driver conditions to the test build and to the test runner, which resolves packages when your tests run. If you set `runnerConfig`, your Vitest configuration is still used.
 
-The builder only supports the `vitest` runner, which is Angular's default. If `runner` is `karma`, the builder fails with an error. See [Karma](#karma).
+The `vitest` runner, which is Angular's default, works with every supported version of `@angular/build`. The `karma` runner requires `@angular/build` 22.3.2 or later. With an older version, the builder fails with an error if `runner` is `karma`. See [Karma](#karma).
 
 ### Karma
 
-<!-- TODO: once the minimum supported Angular version includes https://github.com/angular/angular-cli/pull/34843, document the karma runner of @daffodil/commerce:unit-test as supported -->
-Karma can't be used with automatically versioned drivers. Angular's Karma test builds, from `@angular/build:karma`, `@angular-devkit/build-angular:karma`, or the `karma` runner of `@angular/build:unit-test`, don't pass `conditions` to the build. As a result, every `driver/<platform>/auto` import in your tests resolves to the default entrypoint, which exports nothing, and the build fails with errors such as `Module has no exported member`.
+Whether Karma works with automatically versioned drivers depends on the builder of your `test` target and your version of `@angular/build`:
 
-We recommend moving your tests to Vitest. However, if you need to stay on Karma, map each `auto` import to the files of its selected driver version with `paths` in the tsconfig your tests use. List two extensionless paths: the type declarations first, then the bundled code. TypeScript adds `.d.ts` and matches the first path, while the bundler adds `.mjs` and falls through to the second:
+| Test builder                                                              | `@angular/build` 22.3.2 or later | Older versions |
+| ------------------------------------------------------------------------- | -------------------------------- | -------------- |
+| `@daffodil/commerce:unit-test` with `runner` set to `karma`               | Works                            | Doesn't work   |
+| `@angular/build:unit-test` with `runner` set to `karma`                   | Works, see [other build target builders](#other-build-target-builders) | Doesn't work |
+| `@angular/build:karma` and `@angular-devkit/build-angular:karma`          | Doesn't work                     | Doesn't work   |
+
+<!-- TODO: remove the older versions once the minimum supported @angular/build is 22.3.2 -->
+Where Karma doesn't work, Angular's Karma test build doesn't get the `conditions` of your build target. As a result, every `driver/<platform>/auto` import in your tests resolves to the default entrypoint, which exports nothing, and the build fails with errors such as `Module has no exported member`.
+
+We recommend updating `@angular/build` and using the `karma` runner of the unit test builder, or moving your tests to Vitest. However, if you can't do either, map each `auto` import to the files of its selected driver version with `paths` in the tsconfig your tests use. List two extensionless paths: the type declarations first, then the bundled code. TypeScript adds `.d.ts` and matches the first path, while the bundler adds `.mjs` and falls through to the second:
 
 ```json
 {
@@ -199,6 +207,8 @@ If you can't use `@daffodil/commerce:application`, for example because you use a
 
 The sync builder then also writes the driver conditions into the `conditions` option of the build target, followed by Angular's default conditions. It replaces the existing `conditions`.
 
+With `@angular/build` 22.3.2 or later, Angular's own builders apply these `conditions` when they build, serve, and test your app, so `@angular/build:dev-server` and `@angular/build:unit-test` work without further changes. Older versions only apply them to the build.
+
 <!-- TODO: remove once the minimum supported @angular/build is 22.3.2 -->
 If your `@angular/build` is older than 22.3.2 and you use `@angular/build:dev-server`, also set `prebundle` to `false` on your `serve` target. These versions [don't pass the build conditions to the dev server's dependency prebundling](https://github.com/angular/angular-cli/issues/34834), so `ng serve` would otherwise resolve the default driver:
 
@@ -213,8 +223,8 @@ If your `@angular/build` is older than 22.3.2 and you use `@angular/build:dev-se
 }
 ```
 
-<!-- TODO: remove once the minimum supported Angular version includes https://github.com/angular/angular-cli/pull/34842 -->
-`ng test` doesn't work with `auto` drivers in this setup yet. `@angular/build:unit-test` [doesn't currently pass the build conditions to Vitest](https://github.com/angular/angular-cli/issues/34835), and `@daffodil/commerce:unit-test` requires a `@daffodil/commerce:application` build target.
+<!-- TODO: remove once the minimum supported @angular/build is 22.3.2 -->
+If your `@angular/build` is older than 22.3.2, `ng test` doesn't work with `auto` drivers in this setup. These versions of `@angular/build:unit-test` [don't pass the build conditions to Vitest](https://github.com/angular/angular-cli/issues/34835), and `@daffodil/commerce:unit-test` requires a `@daffodil/commerce:application` build target.
 
 When the build target uses `@daffodil/commerce:application`, the sync builder doesn't write `conditions`, because the builder computes them each time it runs. It removes driver conditions that an earlier run wrote there.
 

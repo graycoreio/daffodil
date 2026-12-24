@@ -216,7 +216,7 @@ In `angular.json`, each target is under `projects.<your-project>.architect`, whe
    }
    ```
 
-3. If your project has a `test` target, change its `builder` to `@daffodil/commerce:unit-test`. Otherwise, your tests can't resolve `auto` imports. This builder only supports Vitest. If your project uses Karma, see [Karma](/docs/guides/developer-tools/workspace-configuration.md#karma).
+3. If your project has a `test` target, change its `builder` to `@daffodil/commerce:unit-test`. Otherwise, your tests can't resolve `auto` imports. If your project uses Karma, see [Karma](/docs/guides/developer-tools/workspace-configuration.md#karma).
 4. Add a `sync-drivers` target next to the others:
 
    ```json

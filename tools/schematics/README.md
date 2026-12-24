@@ -57,7 +57,7 @@ This package also exports builders that [let Angular applications automatically 
 
 - [`@daffodil/commerce:application`](/docs/guides/developer-tools/workspace-configuration.md#application-builder)
 - [`@daffodil/commerce:dev-server`](/docs/guides/developer-tools/workspace-configuration.md#dev-server-builder)
-- [`@daffodil/commerce:unit-test`](/docs/guides/developer-tools/workspace-configuration.md#unit-test-builder) (Vitest only; see [Karma](/docs/guides/developer-tools/workspace-configuration.md#karma))
+- [`@daffodil/commerce:unit-test`](/docs/guides/developer-tools/workspace-configuration.md#unit-test-builder) (see [Karma](/docs/guides/developer-tools/workspace-configuration.md#karma) for the `karma` runner)
 - [`@daffodil/commerce:extract-i18n`](/docs/guides/developer-tools/workspace-configuration.md#i18n-extraction-builder)
 - [`@daffodil/commerce:sync`](/docs/guides/developer-tools/workspace-configuration.md#sync-builder)
 

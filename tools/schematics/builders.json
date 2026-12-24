@@ -13,7 +13,7 @@
     "unit-test": {
       "implementation": "./versioning/unit-test-builder",
       "schema": "./versioning/unit-test.schema.json",
-      "description": "Wraps the angular unit test builder with driver conditions from a @daffodil/commerce:application build target. Only the vitest runner is supported."
+      "description": "Wraps the angular unit test builder with driver conditions from a @daffodil/commerce:application build target. The karma runner requires @angular/build 22.3.2 or later."
     },
     "extract-i18n": {
       "implementation": "./versioning/extract-i18n-builder",

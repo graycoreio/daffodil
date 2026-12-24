@@ -12,7 +12,7 @@ import { json } from '@angular-devkit/core';
 
 import {
   daffVersioningAngularBuildVersion,
-  daffVersioningPrebundlesWithConditions,
+  daffVersioningAngularAppliesConditions,
 } from './angular-conditions';
 import {
   DAFF_APPLICATION_BUILDER,
@@ -63,7 +63,7 @@ const builder: Builder<any> = createBuilder(async function* (options: DevServerB
 
   yield* executeDevServerBuilder(
     // TODO: remove once the minimum supported @angular/build is 22.3.2
-    daffVersioningPrebundlesWithConditions(daffVersioningAngularBuildVersion()) ? options : { ...options, prebundle: false },
+    daffVersioningAngularAppliesConditions(daffVersioningAngularBuildVersion()) ? options : { ...options, prebundle: false },
     daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions)),
   );
 });

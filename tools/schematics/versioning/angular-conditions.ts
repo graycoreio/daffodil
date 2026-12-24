@@ -23,11 +23,14 @@ export const daffVersioningAngularDefaultConditions = (optimization: unknown): A
 };
 
 /**
- * Whether a version of `@angular/build` passes the build conditions to the dev server's dependency prebundling.
- * Earlier versions prebundle packages with their default exports instead of the conditional driver versions
- * (https://github.com/angular/angular-cli/issues/34834), which `@angular/build` 22.3.2 fixed.
+ * Whether a version of `@angular/build` applies the `conditions` of the build target everywhere it resolves packages:
+ * the dev server's dependency prebundling, Vitest and the `karma` runner of `@angular/build:unit-test`.
+ * Earlier versions only apply them to the build itself, so those tools resolve the default exports of packages
+ * instead of the conditional driver versions (https://github.com/angular/angular-cli/issues/34834,
+ * https://github.com/angular/angular-cli/issues/34835, https://github.com/angular/angular-cli/issues/34836),
+ * which `@angular/build` 22.3.2 fixed.
  */
-export const daffVersioningPrebundlesWithConditions = (angularBuildVersion: string): boolean => {
+export const daffVersioningAngularAppliesConditions = (angularBuildVersion: string): boolean => {
   const version = parseSemanticVersion(angularBuildVersion);
   return !!version && semanticCompareVersions(version, { major: 22, minor: 3, patch: 2 }) >= 0;
 };
