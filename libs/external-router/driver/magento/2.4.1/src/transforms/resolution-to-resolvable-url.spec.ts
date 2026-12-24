@@ -36,4 +36,14 @@ describe('@daffodil/external-router/driver/magento | transformResolutionToResolv
     expect(result.id).toEqual(String(numberId));
     expect(result.code).toEqual(200);
   });
+
+  it('should transform a resolution with no id to the not found response', () => {
+    const result = transformResolutionToResolvableUrlv241({
+      relative_url: '/url',
+      type: 'PRODUCT',
+      redirectCode: 0,
+    });
+
+    expect(result).toEqual({ id: null, url: null, code: 404, type: null });
+  });
 });

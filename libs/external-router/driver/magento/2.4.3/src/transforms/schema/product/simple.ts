@@ -14,14 +14,14 @@ export const transformMagentoSimpleProduct = (resolution: MagentoProductRoute): 
     priceSpecification: [
       {
         '@type': 'UnitPriceSpecification',
-        price: resolution.price_range.maximum_price.final_price.value,
-        priceCurrency: resolution.price_range.maximum_price.final_price.currency,
+        price: resolution.price_range.maximum_price?.final_price.value,
+        priceCurrency: resolution.price_range.maximum_price?.final_price.currency,
       },
       {
         '@type': 'UnitPriceSpecification',
         priceType: 'https://schema.org/ListPrice',
-        price: resolution.price_range.maximum_price.regular_price.value,
-        priceCurrency: resolution.price_range.maximum_price.regular_price.currency,
+        price: resolution.price_range.maximum_price?.regular_price.value,
+        priceCurrency: resolution.price_range.maximum_price?.regular_price.currency,
       },
     ],
   },

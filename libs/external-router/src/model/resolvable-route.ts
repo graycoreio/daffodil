@@ -4,19 +4,20 @@ import { DaffRouteData } from './route-data';
 import { DaffExternalRouteType } from './route-type';
 
 /**
- * A `DaffExternallyResolvableUrl` describes the relationship between a "type" of route
+ * A `DaffExternallyResolvedUrl` describes the relationship between a "type" of route
  * as determined by an external platform and a URI.
  *
  * @example
  * ```ts
- * export const resolvableRoute: DaffExternallyResolvableUrl = {
+ * export const resolvedRoute: DaffExternallyResolvedUrl = {
  *  id: "id-of-resource",
  * 	url: "some/path/to-a-resource",
- * 	type: "RESOURCE_TYPE"
+ * 	type: "RESOURCE_TYPE",
+ * 	code: 200
  * }
  * ```
  */
-export interface DaffExternallyResolvableUrl extends DaffIdentifiable {
+export interface DaffExternallyResolvedUrl extends DaffIdentifiable {
   /**
    * The URL that will be used for the path of the route inserted
    * into the Angular routing config.
@@ -42,3 +43,21 @@ export interface DaffExternallyResolvableUrl extends DaffIdentifiable {
    */
   data?: DaffRouteData;
 }
+
+/**
+ * The resolution of a URL that the external platform has no route for.
+ */
+export interface DaffExternalRouterNotFoundResolution {
+  id: null;
+  url: null;
+  type: null;
+  code: 404;
+}
+
+/**
+ * The resolution of a URL by an external platform:
+ * a {@link DaffExternallyResolvedUrl}, or a {@link DaffExternalRouterNotFoundResolution}
+ * if the platform has no route for the URL.
+ * The `url` of a resolution is `null` only if the platform has no route for the URL.
+ */
+export type DaffExternallyResolvableUrl = DaffExternallyResolvedUrl | DaffExternalRouterNotFoundResolution;

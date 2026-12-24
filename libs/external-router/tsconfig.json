@@ -9,6 +9,7 @@
     }
   ],
   "compilerOptions": {
+    "strict": true,
     "paths": {
       "@daffodil/*": [
         "../../dist/*"

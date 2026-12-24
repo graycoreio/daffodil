@@ -12,7 +12,7 @@ import {
 
 export const transformResolutionToResolvableUrlv242 = (
   resolution: MagentoUrlResolver,
-): DaffExternallyResolvableUrl => (resolution ? {
+): DaffExternallyResolvableUrl => (resolution.entity_uid !== undefined ? {
   id: resolution.entity_uid,
   url: daffUriTruncateLeadingSlash(daffUriTruncateQueryFragment(resolution.relative_url)),
   type: resolution.type,

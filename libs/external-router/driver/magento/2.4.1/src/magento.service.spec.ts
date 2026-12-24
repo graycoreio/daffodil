@@ -51,7 +51,7 @@ describe('@daffodil/external-router/driver/magento/2.4.1 | DaffExternalRouterMag
         relative_url: responseUrl,
         type: MagentoUrlRewriteEntityTypeEnum.PRODUCT,
         redirectCode: 0,
-        id: null,
+        id: 1,
       },
     };
 

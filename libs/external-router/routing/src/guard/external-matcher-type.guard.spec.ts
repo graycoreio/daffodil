@@ -39,7 +39,7 @@ describe('daffExternalMatcherTypeGuard', () => {
           'seo-path': { type: 'SEO_TYPE', url: 'seo-path', code: 200, id: 'seo', data: { canonical_url: 'test-path', meta_description: 'test', title: 'custom-title' }},
           'temp-redirect-path': { type: 'UNKNOWN', url: 'temp-redirect-result', code: 301, id: 'test' },
           'redirect-path' : { type: 'UNKNOWN', url: 'redirect-result', code: 302, id: 'test' },
-          'error-path' : { type: 'UNKNOWN', url: null, code: 500, id: 'test' },
+          'error-path' : { type: 'UNKNOWN', url: 'error-path', code: 500, id: 'test' },
         })),
       ],
     });

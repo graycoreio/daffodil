@@ -11,8 +11,8 @@ import {
 
 export const transformResolutionToResolvableUrlv241 = (
   resolution: MagentoUrlResolver,
-): DaffExternallyResolvableUrl => (resolution ? {
-  id: resolution.id?.toString(),
+): DaffExternallyResolvableUrl => (resolution.id !== undefined ? {
+  id: resolution.id.toString(),
   url: daffUriTruncateLeadingSlash(daffUriTruncateQueryFragment(resolution.relative_url)),
   type: resolution.type,
   code: magentoTransformRedirectToHttpCode(resolution.redirectCode),
