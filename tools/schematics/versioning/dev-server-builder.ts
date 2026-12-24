@@ -11,6 +11,10 @@ import {
 import { json } from '@angular-devkit/core';
 
 import {
+  daffVersioningAngularBuildVersion,
+  daffVersioningPrebundlesWithConditions,
+} from './angular-conditions';
+import {
   DAFF_APPLICATION_BUILDER,
   daffVersioningCreateBuildTargetContext,
 } from './build-target-context';
@@ -34,8 +38,8 @@ export const createDevServerContext = daffVersioningCreateBuildTargetContext;
  * driver versions are read from that target's options.
  * See {@link DaffVersioningProject} for configuration options.
  *
- * Dependency prebundling is disabled because Angular does not pass build conditions to Vite's
- * dependency optimizer; prebundled packages would resolve their default exports instead of the
+ * Dependency prebundling is disabled with `@angular/build` before 22.3.2, which does not pass build conditions
+ * to Vite's dependency optimizer; prebundled packages would resolve their default exports instead of the
  * conditional driver versions. This only affects the dev server, not production builds.
  */
 const builder: Builder<any> = createBuilder(async function* (options: DevServerBuilderOptions, context: BuilderContext) {
@@ -58,12 +62,8 @@ const builder: Builder<any> = createBuilder(async function* (options: DevServerB
   await daffVersioningCheckProjectTsConfig(context, project, typeof buildOptions.tsConfig === 'string' ? buildOptions.tsConfig : undefined, conditions);
 
   yield* executeDevServerBuilder(
-    {
-      ...options,
-      // TODO: stop disabling prebundling once the minimum supported @angular/build passes conditions to it
-      // (https://github.com/angular/angular-cli/issues/34834, https://github.com/angular/angular-cli/pull/34839).
-      prebundle: false,
-    },
+    // TODO: remove once the minimum supported @angular/build is 22.3.2
+    daffVersioningPrebundlesWithConditions(daffVersioningAngularBuildVersion()) ? options : { ...options, prebundle: false },
     daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions)),
   );
 });
