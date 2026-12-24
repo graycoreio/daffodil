@@ -51,6 +51,8 @@ The builder computes the driver conditions each time it runs and adds them to th
 
 `@daffodil/commerce:dev-server` wraps [`@angular/build:dev-server`](https://angular.dev/tools/cli/serve), takes all of its options, and reads `drivers` and `packages` from the build target.
 
+With `@angular/build` older than 22.3.2, it also turns off dependency prebundling, because those versions don't pass the build conditions to it. This makes the bundles of `ng serve` larger, so a build target with `budgets` in its development configuration can fail. Update `@angular/build` to 22.3.2 or later to keep prebundling on.
+
 It uses the [`@angular/build:dev-server` schema](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/builders/dev-server/schema.json). `drivers` and `packages` are set in the [`@daffodil/commerce:application` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/daff.schema.json) of the build target.
 
 ```json
@@ -197,8 +199,8 @@ If you can't use `@daffodil/commerce:application`, for example because you use a
 
 The sync builder then also writes the driver conditions into the `conditions` option of the build target, followed by Angular's default conditions. It replaces the existing `conditions`.
 
-<!-- TODO: remove once the minimum supported Angular version includes https://github.com/angular/angular-cli/pull/34839 -->
-With `@angular/build:dev-server`, also set `prebundle` to `false` on your `serve` target for now. Angular [doesn't currently pass the build conditions to the dev server's dependency prebundling](https://github.com/angular/angular-cli/issues/34834), so `ng serve` would otherwise resolve the default driver:
+<!-- TODO: remove once the minimum supported @angular/build is 22.3.2 -->
+If your `@angular/build` is older than 22.3.2 and you use `@angular/build:dev-server`, also set `prebundle` to `false` on your `serve` target. These versions [don't pass the build conditions to the dev server's dependency prebundling](https://github.com/angular/angular-cli/issues/34834), so `ng serve` would otherwise resolve the default driver:
 
 ```json
 {
