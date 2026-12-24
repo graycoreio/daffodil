@@ -5,4 +5,5 @@ export { MagentoRoute } from './route';
 export { MagentoRouteResponse } from './route-response';
 export { MagentoProductRoute } from './product-route';
 export { MagentoCategoryRoute } from './category-route';
+export { MagentoCategoryRouteProduct } from './category-route-product';
 export { MagentoCmsPageRoute } from './page-route.type';

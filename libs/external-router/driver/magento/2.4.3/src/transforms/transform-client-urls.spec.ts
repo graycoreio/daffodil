@@ -33,21 +33,21 @@ describe('@daffodil/external-router | transformClientUrls', () => {
       price_range: {
         maximum_price: {
           final_price: {
-            currency: '',
+            currency: 'USD',
             value: 0,
           },
           regular_price: {
-            currency: '',
+            currency: 'USD',
             value: 0,
           },
         },
         minimum_price: {
           final_price: {
-            currency: '',
+            currency: 'USD',
             value: 0,
           },
           regular_price: {
-            currency: '',
+            currency: 'USD',
             value: 0,
           },
         },
