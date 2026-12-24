@@ -13,6 +13,7 @@ import { ShopifyImageNodeFactory } from './image-node.factory';
 import { ShopifyProductVariantsPriceRangeFactory } from './product-variants-price-range.factory';
 
 class MockShopifyProductNode implements ShopifyProduct {
+  __typename = <const>'Product';
   availableForSale = faker.datatype.boolean();
   collections = null;
   compareAtPriceRange = this.shopifyProductVariantsPriceRangeFactory.create();
@@ -22,9 +23,11 @@ class MockShopifyProductNode implements ShopifyProduct {
   handle = shopifyHandleTransformer(faker.commerce.productName());
   id = shopifyIdTransformer(`${faker.number.int({ min: 100000000000 })}`, 'Product');
   images = {
+    __typename: <const>'ImageConnection',
     edges: [],
     nodes: this.shopifyImageNodeFactory.createMany().map(node => (<any>shopifyImageTransformer(node, 'ProductImage'))),
     pageInfo: {
+      __typename: <const>'PageInfo',
       hasNextPage: false,
       hasPreviousPage: false,
     },
@@ -39,7 +42,7 @@ class MockShopifyProductNode implements ShopifyProduct {
   publishedAt = faker.date.past();
   requiresSellingPlan = faker.datatype.boolean();
   sellingPlanGroups = null;
-  seo = {};
+  seo = { __typename: <const>'SEO' };
   tags = [];
   title = faker.commerce.productName();
   updatedAt = faker.date.past();

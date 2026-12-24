@@ -25,6 +25,7 @@ export default createBuilder(generateTypesBuilder);
 /**
  * Generates the TypeScript types of a GraphQL schema.
  * The file only has types: an enum of the schema is a union of strings.
+ * The `__typename` of each object type is required, as a GraphQL client such as Apollo adds it to every selection.
  */
 function generateTypesBuilder(
   options: Options,
@@ -39,6 +40,7 @@ function generateTypesBuilder(
           typesPrefix: options.typesPrefix,
           declarationKind: 'interface',
           enumsAsTypes: true,
+          nonOptionalTypename: true,
         },
       },
     },

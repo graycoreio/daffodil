@@ -7,6 +7,7 @@ import { ShopifyPageInfoFactory } from './page-info.factory';
 import { ShopifyProductNodeFactory } from './product-node.factory';
 
 class MockShopifyProductGraph implements ShopifyProductConnection {
+  __typename = <const>'ProductConnection';
   nodes = this.shopifyProductNodeFactory.createMany();
   edges = [];
   filters = [];
