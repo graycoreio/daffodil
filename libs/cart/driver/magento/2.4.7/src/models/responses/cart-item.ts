@@ -62,6 +62,8 @@ export interface MagentoBundleCartItem extends MagentoCartItem {
  */
 export interface MagentoConfigurableCartItem extends MagentoCartItem {
   configurable_options: {
+    configurable_product_option_uid: string;
+    configurable_product_option_value_uid: string;
     option_label: string;
     value_label: string;
   }[];

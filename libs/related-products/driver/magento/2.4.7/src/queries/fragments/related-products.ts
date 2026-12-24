@@ -9,6 +9,7 @@ import { magentoProductPreviewFragment } from '@daffodil/product/driver/magento/
 
 export const magentoRelatedProductsFragment = (extraProductFragments: DocumentNode[] = []) => gql`
   fragment relatedProducts on ProductInterface {
+    uid
     related_products {
       ...magentoProductPreview
       ${daffBuildFragmentNameSpread(...extraProductFragments)}

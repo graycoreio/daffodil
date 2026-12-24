@@ -14,6 +14,7 @@ export const getSelectedShippingMethod = (extraCartFragments: DocumentNode[] = [
   query MagentoGetSelectedShippingMethod($cartId: String!) {
     cart(cart_id: $cartId) {
       shipping_addresses {
+        street
         selected_shipping_method {
           ...selectedShippingMethod
         }

@@ -15,6 +15,12 @@ export const getCmsSchemaPage = () => gql<Response, Variables>`
       ... on CmsPage {
         ...cmsSchemaPage
       }
+      ... on CategoryInterface {
+        uid
+      }
+      ... on ProductInterface {
+        uid
+      }
     }
   }
   ${cmsSchemaPageFragment}
