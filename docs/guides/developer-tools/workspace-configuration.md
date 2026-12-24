@@ -49,7 +49,7 @@ The builder computes the driver conditions each time it runs and adds them to th
 
 ## Dev server builder
 
-`@daffodil/commerce:dev-server` wraps [`@angular/build:dev-server`](https://angular.dev/tools/cli/serve), takes all of its options, and reads `drivers` and `packages` from the build target.
+`@daffodil/commerce:dev-server` wraps [`@angular/build:dev-server`](https://angular.dev/tools/cli/serve), takes all of its options, and reads [`drivers`](#application-builder) and [`packages`](#application-builder) from the build target.
 
 With `@angular/build` older than 22.3.2, it also turns off dependency prebundling, because those versions don't pass the build conditions to it. This makes the bundles of `ng serve` larger, so a build target with `budgets` in its development configuration can fail. Update `@angular/build` to 22.3.2 or later to keep prebundling on.
 
@@ -70,7 +70,7 @@ It uses the [`@angular/build:dev-server` schema](https://github.com/angular/angu
 
 ## Unit test builder
 
-`@daffodil/commerce:unit-test` wraps `@angular/build:unit-test`, takes all of its options, and reads `drivers` and `packages` from the build target.
+`@daffodil/commerce:unit-test` wraps `@angular/build:unit-test`, takes all of its options, and reads [`drivers`](#application-builder) and [`packages`](#application-builder) from the build target.
 
 It uses the [`@angular/build:unit-test` schema](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/builders/unit-test/schema.json). `drivers` and `packages` are set in the [`@daffodil/commerce:application` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/daff.schema.json) of the build target.
 
@@ -106,7 +106,7 @@ If Karma doesn't work in your setup, update `@angular/build` to 22.3.2 or later 
 
 ## i18n extraction builder
 
-`@daffodil/commerce:extract-i18n` wraps `@angular/build:extract-i18n`, takes all of its options, and reads `drivers` and `packages` from the build target.
+`@daffodil/commerce:extract-i18n` wraps `@angular/build:extract-i18n`, takes all of its options, and reads [`drivers`](#application-builder) and [`packages`](#application-builder) from the build target.
 
 It uses the [`@angular/build:extract-i18n` schema](https://github.com/angular/angular-cli/blob/main/packages/angular/build/src/builders/extract-i18n/schema.json). `drivers` and `packages` are set in the [`@daffodil/commerce:application` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/daff.schema.json) of the build target.
 
@@ -135,7 +135,7 @@ If the build target doesn't use `@daffodil/commerce:application`, the builder lo
 
 See the [`@daffodil/commerce:sync` schema](https://github.com/graycoreio/daffodil/blob/develop/tools/schematics/versioning/sync.schema.json).
 
-If your build target uses `@daffodil/commerce:application`, the sync builder reads `drivers` and `packages` from it, so the target needs no options:
+If your build target uses `@daffodil/commerce:application`, the sync builder reads [`drivers`](#application-builder) and [`packages`](#application-builder) from it, so the target needs no options:
 
 ```json
 {
@@ -278,7 +278,7 @@ For Jest, or a Vitest configuration that Angular's builder doesn't run, see [tes
 
 ## Tests outside the builders
 
-Jest, and Vitest configurations that Angular's builder doesn't run, resolve packages without the builders. Pass them the driver conditions with `daffCommerceConditions` from `@daffodil/commerce/conditions`. It reads `drivers` and `packages` from the `build` target of the nearest project above the directory you pass.
+Jest, and Vitest configurations that Angular's builder doesn't run, resolve packages without the builders. Pass them the driver conditions with `daffCommerceConditions` from `@daffodil/commerce/conditions`. It reads [`drivers`](#application-builder) and [`packages`](#application-builder) from the `build` target of the nearest project above the directory you pass.
 
 If your build target doesn't use `@daffodil/commerce:application`, the `drivers` are on your sync target instead. Pass its name as `target`, for example `daffCommerceConditions(__dirname, { target: 'sync-drivers' })`.
 
