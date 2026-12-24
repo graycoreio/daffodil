@@ -221,9 +221,11 @@ Keep your build target on its builder, for example `@angular/build:application`.
 }
 ```
 
-Angular stops adding its default conditions, `module` and either `production` or `development`, once `conditions` is set. The sync builder adds them back. A configuration gets its own `conditions` if it already sets them, or if its `optimization` selects a different default condition than the target's options.
+Once `conditions` is set, Angular no longer adds its two default conditions: `module`, and either `production` or `development`. The sync builder writes them into the list for you.
 
-Don't edit the driver conditions by hand. Run the sync builder again whenever you change your platform version or upgrade Daffodil.
+Angular uses `development` when `optimization` is off and `production` otherwise. A configuration's `conditions` replace the whole list from `options`, so the `development` configuration above, which turns `optimization` off, gets its own full list that ends in `development`.
+
+Don't edit these lists by hand. Run the sync builder again whenever you change your platform version, upgrade Daffodil, or change `optimization` in a configuration.
 
 #### Serve target
 
