@@ -12,17 +12,75 @@
     "@daffodil/product"
   ],
   "targets": {
-    "build": {
-      "executor": "nx:run-commands",
+    "build:bundle": {
+      "executor": "@nx/esbuild:esbuild",
+      "cache": true,
+      "inputs": [
+        "production",
+        "^production",
+        "sharedGlobals"
+      ],
       "outputs": [
-        "{workspaceRoot}/dist/commerce"
+        "{options.outputPath}"
       ],
       "options": {
-        "commands": [
-          "rm -rf ../../dist/commerce/*",
-          "bash scripts/build.sh"
+        "main": "tools/schematics/ng-add/index.ts",
+        "additionalEntryPoints": [
+          "tools/schematics/versioning/application-builder.ts",
+          "tools/schematics/versioning/dev-server-builder.ts",
+          "tools/schematics/versioning/unit-test-builder.ts",
+          "tools/schematics/versioning/extract-i18n-builder.ts",
+          "tools/schematics/versioning/sync-builder.ts",
+          "tools/schematics/conditions/index.ts"
         ],
-        "parallel": false,
+        "outputPath": "dist/commerce",
+        "tsConfig": "tools/schematics/tsconfig.json",
+        "platform": "node",
+        "format": [
+          "cjs"
+        ],
+        "thirdParty": false,
+        "declaration": true,
+        "declarationRootDir": "tools/schematics",
+        "assets": [
+          "tools/schematics/README.md",
+          "tools/schematics/package.json",
+          "tools/schematics/collection.json",
+          "tools/schematics/builders.json",
+          {
+            "glob": "schema.json",
+            "input": "tools/schematics/ng-add",
+            "output": "ng-add"
+          },
+          {
+            "glob": "**/*",
+            "input": "tools/schematics/ng-add/files",
+            "output": "ng-add/files"
+          },
+          {
+            "glob": "*.schema.json",
+            "input": "tools/schematics/versioning",
+            "output": "versioning"
+          }
+        ],
+        "esbuildOptions": {
+          "outbase": "tools/schematics",
+          "outExtension": {
+            ".js": ".js"
+          },
+          "packages": "external"
+        }
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        "^build",
+        "build:bundle"
+      ],
+      "options": {
+        "command": "bash scripts/build.sh",
         "cwd": "tools/schematics"
       }
     },
