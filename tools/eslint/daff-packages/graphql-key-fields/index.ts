@@ -1,9 +1,6 @@
 import type { Rule } from 'eslint';
 import { existsSync } from 'node:fs';
-import {
-  relative,
-  resolve,
-} from 'node:path';
+import { resolve } from 'node:path';
 
 import { findMissingKeyFields } from './check';
 import {
@@ -81,8 +78,8 @@ export const rule: Rule.RuleModule = {
   create: (context) => ({
     Program: (program) => {
       const options: Options = { ...DEFAULTS, ...context.options[0] };
-      const typePolicies = resolve(context.cwd, options.typePolicies);
-      const { problem, documents, schemas } = readPlatform(context, options);
+      const { workspace, problem, documents, schemas } = readPlatform(context, options);
+      const typePolicies = resolve(workspace, options.typePolicies);
 
       if (!documents.length) {
         return;
@@ -92,7 +89,7 @@ export const rule: Rule.RuleModule = {
           node: program,
           messageId: 'configuration',
           data: {
-            reason: problem || `${relative(context.cwd, typePolicies)} does not exist`,
+            reason: problem || `${typePolicies} does not exist`,
           },
         });
         return;

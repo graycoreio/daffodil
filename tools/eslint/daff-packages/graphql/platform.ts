@@ -5,6 +5,7 @@ import {
   statSync,
 } from 'node:fs';
 import {
+  dirname,
   join,
   relative,
   resolve,
@@ -114,6 +115,10 @@ export const PLATFORM_DEFAULTS: PlatformOptions = {
  */
 export interface Platform {
   /**
+   * The directory that the paths of the options are relative to.
+   */
+  workspace: string;
+  /**
    * The directory that has the types of the platform.
    */
   types: string;
@@ -183,6 +188,21 @@ export const describeSchemas = (platform: PlatformName, versions: Array<string |
   [platform, versions.filter((version) => version !== undefined).join(', ')].filter(Boolean).join(' ');
 
 /**
+ * Finds the directory that the paths of the options are relative to: the closest one, from the directory that ESLint runs in and up, that has the types of the platform.
+ * An editor can run ESLint in the directory of a package instead of in the workspace.
+ */
+const findWorkspace = (cwd: string, options: PlatformOptions): string => {
+  for (let directory = cwd; ; directory = dirname(directory)) {
+    if (existsSync(resolve(directory, options.packages, `platform-types-${options.platform}`))) {
+      return directory;
+    }
+    if (directory === dirname(directory)) {
+      return cwd;
+    }
+  }
+};
+
+/**
  * Reads the GraphQL documents of the file that a rule lints, and finds the schemas of the platform to check them against.
  *
  * - A document is a `gql` template. It is read from source and nothing is run.
@@ -190,7 +210,8 @@ export const describeSchemas = (platform: PlatformName, versions: Array<string |
  *   A platform with versions has the types of each in a directory that is named for the version.
  */
 export const readPlatform = (context: Rule.RuleContext, options: PlatformOptions): Platform => {
-  const packages = resolve(context.cwd, options.packages);
+  const workspace = findWorkspace(context.cwd, options);
+  const packages = resolve(workspace, options.packages);
   const types = join(packages, `platform-types-${options.platform}`);
   const prefix = options.platform[0].toUpperCase() + options.platform.slice(1);
   const { roots, versioning }: PlatformDefinition = PLATFORMS[options.platform];
@@ -203,20 +224,23 @@ export const readPlatform = (context: Rule.RuleContext, options: PlatformOptions
   if (!versioning) {
     const file = join(types, 'src', `generated-${options.platform}-types.ts`);
     return {
+      workspace,
       types,
-      problem: existsSync(file) ? undefined : `${relative(context.cwd, file)} does not exist`,
+      problem: existsSync(file) ? undefined : `${file} does not exist`,
       documents,
       schemas: [source()],
     };
   }
 
   const typedVersions = versioning.versionsIn(types);
+  const missing = existsSync(types)
+    ? `${types} has the types of no version of ${options.platform}`
+    : `${types} does not exist`;
 
   return {
+    workspace,
     types,
-    problem: typedVersions.length
-      ? undefined
-      : `${relative(context.cwd, types)} has the types of no version of ${options.platform}`,
+    problem: typedVersions.length ? undefined : missing,
     documents,
     schemas: versionsFor(context.filename, packages, options.platform, versioning, typedVersions).map(source),
   };
