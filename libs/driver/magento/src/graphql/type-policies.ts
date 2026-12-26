@@ -9,6 +9,8 @@ import { TypePolicies } from '@apollo/client';
  *
  * https://www.apollographql.com/docs/react/caching/cache-configuration/#typepolicy-fields
  * https://www.apollographql.com/docs/react/caching/cache-field-behavior/
+ *
+ * @deprecated in favor of the type policies that the driver uses when its configuration has no `typePolicies`. Deprecated in version 0.96.0. Will be removed in version 1.0.0.
  */
 export const DAFF_MAGENTO_2_4_3_TYPE_POLICIES: TypePolicies = {
   Query: {
