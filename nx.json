@@ -19,8 +19,8 @@
 			{ "runtime": "node --version" }
 		],
 		"eslint": [
-			"{workspaceRoot}/.eslintrc.js",
-			"{workspaceRoot}/tools/eslint/config/index.js",
+			"{workspaceRoot}/eslint.config.mts",
+			"{workspaceRoot}/tools/eslint/**/*",
 			"{workspaceRoot}/.stylelintrc"
 		],
 		"docs": [
@@ -58,7 +58,7 @@
 		},
 		"lint": {
 			"cache": true,
-			"inputs": ["default", "eslint"],
+			"inputs": ["default", "^production", "eslint"],
 			"dependsOn": [
 				{
 					"projects": ["@daffodil/eslint-config"],
@@ -68,7 +68,7 @@
 		},
 		"lint:fix": {
 			"cache": true,
-			"inputs": ["default", "eslint"],
+			"inputs": ["default", "^production", "eslint"],
 			"dependsOn": [
 				{
 					"projects": ["@daffodil/eslint-config"],
