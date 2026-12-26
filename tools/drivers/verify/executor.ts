@@ -1,5 +1,4 @@
 import {
-  existsSync,
   globSync,
   readdirSync,
   readFileSync,
@@ -14,32 +13,18 @@ import {
 import { styleText } from 'node:util';
 import ts from 'typescript';
 
-import {
-  compareVersions,
-  servedVersions,
-} from './served-versions.ts';
+import { magentoServedVersions } from '../../versions/magento/served-versions.ts';
+import { magentoVersionsIn } from '../../versions/magento/versions-in.ts';
 
 interface Options {
   platform: string;
   packages: string;
 }
 
-const VERSION = /^\d+(\.\d+)*$/;
-
 /**
  * The code of the TypeScript error for an import that does not resolve.
  */
 const MODULE_NOT_FOUND = 2307;
-
-/**
- * Lists the versions that a directory has an entry point for.
- */
-const versionsIn = (directory: string): Array<string> => existsSync(directory)
-  ? readdirSync(directory, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && VERSION.test(entry.name))
-    .map((entry) => entry.name)
-    .sort(compareVersions)
-  : [];
 
 /**
  * Prints a check that passed, in green with a check mark.
@@ -86,7 +71,7 @@ export default async function verifyDriversExecutor(
   const packages = resolve(root, options.packages);
   const typesPackage = `platform-types-${options.platform}`;
   const specifier = `@daffodil/${typesPackage}/auto`;
-  const versions = versionsIn(join(packages, typesPackage));
+  const versions = magentoVersionsIn(join(packages, typesPackage));
   const formatHost: ts.FormatDiagnosticsHost = {
     getCanonicalFileName: (fileName) => fileName,
     getCurrentDirectory: () => root,
@@ -106,12 +91,12 @@ export default async function verifyDriversExecutor(
 
   readdirSync(packages).forEach((name) => {
     const drivers = [join(packages, name, 'driver', options.platform), join(packages, name, options.platform)]
-      .find((directory) => versionsIn(directory).length);
+      .find((directory) => magentoVersionsIn(directory).length);
     if (!drivers) {
       return;
     }
     const label = (driver: string) => `@daffodil/${name} ${driver}`;
-    const { served, unserved } = servedVersions(versionsIn(drivers), versions);
+    const { served, unserved } = magentoServedVersions(magentoVersionsIn(drivers), versions);
 
     if (unserved.length) {
       fail(`@daffodil/${name}: no driver serves ${options.platform} ${unserved.join(', ')}`);

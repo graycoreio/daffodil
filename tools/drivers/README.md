@@ -44,13 +44,3 @@ The target first builds every package that has automatically versioned drivers, 
 | ---------- | --------- | ------------------------------------------------------------------------- |
 | `platform` | `magento` | The platform of the drivers.                                              |
 | `packages` | `libs`    | The path of the directory that has the packages, from the workspace root. |
-
-## Structure
-
-| Path                        | Contents                                                        |
-| --------------------------- | --------------------------------------------------------------- |
-| `verify/executor.ts`        | The nx executor behind the `verify` target.                     |
-| `verify/served-versions.ts` | The rule that gives each version of a platform to a driver.     |
-| `verify/test-data`          | The workspaces that the spec of the executor runs against.      |
-| `plugin.ts`                 | The nx plugin that finds the packages to build before `verify`. |
-| `test-data`                 | The packages that the spec of the plugin runs against.          |

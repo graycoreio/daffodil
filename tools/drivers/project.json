@@ -3,6 +3,7 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "tools/drivers",
   "projectType": "library",
+  "implicitDependencies": ["@daffodil/tools-versions"],
   "targets": {
     "verify": {
       "executor": "./tools/drivers:verify",
