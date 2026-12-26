@@ -3,6 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "tools/eslint/daff-packages",
   "projectType": "library",
+  "implicitDependencies": ["@daffodil/tools-versions"],
   "targets": {
     "build:copy-package": {
       "executor": "nx:run-commands",

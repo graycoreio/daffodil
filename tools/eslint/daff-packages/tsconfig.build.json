@@ -1,11 +1,18 @@
 {
   "extends": "../../tsconfig.tools.json",
+  "references": [
+    {
+      "path": "../../versions"
+    }
+  ],
   "compilerOptions": {
     "module": "commonjs",
     "moduleResolution": "node",
     "ignoreDeprecations": "6.0",
     "outDir": "../../../dist/eslint/daff-packages",
     "rootDir": ".",
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
     "declaration": true,
     "types": ["node"]
   },

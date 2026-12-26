@@ -1,10 +1,16 @@
 {
   "extends": "../../tsconfig.tools.json",
+  "references": [
+    {
+      "path": "../../versions"
+    }
+  ],
   "compilerOptions": {
     "module": "esnext",
     "moduleResolution": "bundler",
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "types": ["node"]
   },
-  "include": ["*.spec.ts", "vitest.config.mts"]
+  "include": ["**/*.spec.ts", "vitest.config.mts"]
 }
