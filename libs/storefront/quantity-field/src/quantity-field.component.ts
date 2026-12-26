@@ -300,6 +300,10 @@ export class DaffSfQuantityFieldComponent extends DaffFormFieldControl<number> i
    * Called when child components change value
    */
   _onChildValueChange(value: number) {
+    if (value === this.quantity()) {
+      return;
+    }
+
     this.quantity.set(value);
     this.onChange(value);
 
