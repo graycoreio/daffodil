@@ -1,5 +1,117 @@
 # Changelog
 
+## [0.96.0](https://github.com/graycoreio/daffodil/compare/v0.95.1...v0.96.0) (2026-12-26)
+
+
+### ⚠ BREAKING CHANGES
+
+* **external-router:** `DaffExternallyResolvableUrl` is a union of `DaffExternallyResolvedUrl` and `DaffExternalRouterNotFoundResolution`, so its `id`, `url` and `type` can be `null`. Check that the `url` is not `null` before you read them. An interface can no longer extend `DaffExternallyResolvableUrl`. Extend `DaffExternallyResolvedUrl` instead.
+* **external-router:** The fields of `MagentoCmsPageRoute`, `MagentoCategoryRoute`, `MagentoCategoryRouteProduct` and `MagentoProductRoute` have the types of the Magento schema, so most of them can be `null` or `undefined`.
+* **driver,builders:** `@daffodil/builders` is removed. `@daffodil/builders:generateFragmentTypes` and `@daffodil/builders:generateTypes` are now `@daffodil/driver:generateFragmentTypes` and `@daffodil/driver:generateTypes`.
+* **seo,builders:** `@daffodil/builders:generateSitemap` is now `@daffodil/seo:generateSitemap`.
+* **design:** `DaffSizableEnum` is removed from `@daffodil/design`. Use the `DaffSizeAllType` string values (`xs`, `sm`, `md`, `lg`, `xl`) instead. The `status` input of `DaffTagComponent` and its status styles are removed. Use the `color` input instead.
+* **driver:** `@daffodil/driver/magento/2.4.7` and `@daffodil/driver/magento/auto` only export `provideMagentoDriver` and `MAGENTO_POSSIBLE_TYPES`. Import everything else from `@daffodil/driver/magento`. `@daffodil/driver/magento/2.4.7/testing` and `@daffodil/driver/magento/auto/testing` are removed. Use `@daffodil/driver/magento/testing` instead.
+* **design:** the `light` and `dark` mixins have been removed from the design library. Please update your code to use `daff-light-mode` and `daff-dark-mode` instead.
+* **driver,product,category:** `ShopifyCategory`, `ShopifyProductNode`, `ShopifyProductGraph`, `ShopifyImageNode` and `ShopifyMoney` are removed from `@daffodil/driver/shopify`. Use `ShopifyCollection`, `ShopifyProduct`, `ShopifyProductConnection`, `ShopifyImage` and `ShopifyMoneyV2` from `@daffodil/platform-types-shopify` instead.
+* **driver,platform-types-shopify:** `@daffodil/driver/shopify/types` is removed.
+* **driver:** `@daffodil/driver/shopify` no longer exports the generated Shopify types or the Shopify models, such as `ShopifyProductNode` and `ShopifyCategory`. Import them from `@daffodil/driver/shopify/types`.
+* **design:** `dismissible` on `DaffSidebarHeaderComponent` is a signal input. Read it as `sidebarHeader.dismissible()`. `closeSidebar` is an `OutputEmitterRef` instead of an `EventEmitter`.
+* **design:** `side` and `mode` on `DaffSidebarComponent` are signal inputs. Read them as `sidebar.side()` and `sidebar.mode()`. `escapePressed` is an `OutputEmitterRef` instead of an `EventEmitter`.
+* **design:** the state classes on `daff-radio` and `daff-radio-set` are now `daff-checked`, `daff-disabled`, `daff-focused`, `daff-vertical`, and `daff-horizontal`. `daff-radio` no longer has a role of `radio`; the role is on its native input. The `id` of a radio set is now set on its host element.
+* **design:** `DaffSwatchGroupComponent` no longer provides `DaffSizableDirective`. Inject `DaffSwatchSizableDirective` instead.
+* **design:** `@daffodil/design/modal` now exposes the `DaffModalHeaderComponent` `dismissible` input as a signal rather than a plain property. Template bindings (`[dismissible]="..."`) continue to work unchanged. Programmatic reads must invoke the signal: `header.dismissible` → `header.dismissible()`. `dismissible` is now read-only and can no longer be assigned imperatively. `ariaLabelledBy` on `DaffModalComponent` is now a writable signal: read it with `modal.ariaLabelledBy()` and set it with `modal.ariaLabelledBy.set(...)`.
+* **design:** `undefined` passed to the `loading`, `compact`, and `skeleton` inputs will now be treated as `false`.
+* **commerce:** `@daffodil/commerce/ts-plugin` is removed. Remove it from the `plugins` in your tsconfig, add a target that uses `@daffodil/commerce:sync` and run this target. Sorry about this, we probably took the iron out of the fire a little too early!
+* **design:** `undefined` passed to the `elevated` input will now be treated as `false` on cards.
+
+### Features
+
+* **builders,daffio:** generate robots.txt with the sitemap ([#5379](https://github.com/graycoreio/daffodil/issues/5379)) ([4d0d20f](https://github.com/graycoreio/daffodil/commit/4d0d20f0b32d1cd0e4287c11d404c38d951bebf5))
+* **builders:** add the `generateTypes` builder ([#5416](https://github.com/graycoreio/daffodil/issues/5416)) ([56eb572](https://github.com/graycoreio/daffodil/commit/56eb5723981b4470bc29c23e8c0192d11c3f6699))
+* **commerce:** add a health check route to SSR apps in ng-add ([#5248](https://github.com/graycoreio/daffodil/issues/5248)) ([3b39f5f](https://github.com/graycoreio/daffodil/commit/3b39f5fae95e2ec637df7ac42b1de37a1950e7e9))
+* **commerce:** read sync drivers from the build target ([#5215](https://github.com/graycoreio/daffodil/issues/5215)) ([169eb91](https://github.com/graycoreio/daffodil/commit/169eb915c48df1d1985f84011823ad034d46b2a5))
+* **commerce:** remove the TypeScript plugin ([#5216](https://github.com/graycoreio/daffodil/issues/5216)) ([6404757](https://github.com/graycoreio/daffodil/commit/6404757bdb6ed819a3456f0f067f53756d3454a7))
+* **design, daffio:** render mermaid diagrams in articles ([#5251](https://github.com/graycoreio/daffodil/issues/5251)) ([9dfb067](https://github.com/graycoreio/daffodil/commit/9dfb067e7adff1be43b6e1b89e953434ff5d6207))
+* **design,docs,daffio:** render heading links on the heading and remove the nested article ([#5406](https://github.com/graycoreio/daffodil/issues/5406)) ([ccf7115](https://github.com/graycoreio/daffodil/commit/ccf7115e68548d29cdcdc1b45f6233290adf39eb))
+* **design:** add boolean and number transforms to button inputs ([#5212](https://github.com/graycoreio/daffodil/issues/5212)) ([08472b8](https://github.com/graycoreio/daffodil/commit/08472b88c84e0bf9c53ff18a6e2c5a6a38ac26ac))
+* **design:** add boolean attribute to accordion input ([#5233](https://github.com/graycoreio/daffodil/issues/5233)) ([21ebfbb](https://github.com/graycoreio/daffodil/commit/21ebfbbf9d6771b020549af4f54dec89af87d1c5))
+* **design:** add boolean attribute to hint input ([#5239](https://github.com/graycoreio/daffodil/issues/5239)) ([05fd929](https://github.com/graycoreio/daffodil/commit/05fd929bf3f6c05f4e687472f7d129db84803476))
+* **design:** add boolean attribute to list input ([#5236](https://github.com/graycoreio/daffodil/issues/5236)) ([b5cc0da](https://github.com/graycoreio/daffodil/commit/b5cc0da85498767812ed32c1217c463dc253c932))
+* **design:** add boolean attribute to media gallery input ([#5238](https://github.com/graycoreio/daffodil/issues/5238)) ([62709ed](https://github.com/graycoreio/daffodil/commit/62709ed36e7df5dc7d401856c655f7282da08666))
+* **design:** add boolean attribute to progress bar input ([#5241](https://github.com/graycoreio/daffodil/issues/5241)) ([6910a3d](https://github.com/graycoreio/daffodil/commit/6910a3d9ff4c464dca80d9faad0b5a95694dbe81))
+* **design:** add boolean attribute to switch input ([#5240](https://github.com/graycoreio/daffodil/issues/5240)) ([86bb2f6](https://github.com/graycoreio/daffodil/commit/86bb2f67b5907b4d4ce0d084614a2fec57fc7671))
+* **design:** add boolean attribute to tabs input ([#5234](https://github.com/graycoreio/daffodil/issues/5234)) ([43f5f5c](https://github.com/graycoreio/daffodil/commit/43f5f5cf37f1c0a640812189fa43745d592a5f1c))
+* **design:** add boolean attribute to tree input ([#5237](https://github.com/graycoreio/daffodil/issues/5237)) ([bab4320](https://github.com/graycoreio/daffodil/commit/bab43205495ecba15ef1c49e4a40e16d38b86b1c))
+* **design:** add boolean attribute to youtube player inputs ([#5242](https://github.com/graycoreio/daffodil/issues/5242)) ([0f00a84](https://github.com/graycoreio/daffodil/commit/0f00a84fd4cdfc72cecaba9721990df2c6ac2239))
+* **design:** add boolean attributes to paginator inputs ([#5235](https://github.com/graycoreio/daffodil/issues/5235)) ([bc24a03](https://github.com/graycoreio/daffodil/commit/bc24a03c2b01b83c93e8591b696c2b15a9363625))
+* **design:** add boolean transform to card input ([#5213](https://github.com/graycoreio/daffodil/issues/5213)) ([9629d19](https://github.com/graycoreio/daffodil/commit/9629d1925f734cd663e38738c8302deeb84822d6))
+* **design:** add boolean transform to core directives inputs ([#5243](https://github.com/graycoreio/daffodil/issues/5243)) ([42dccc6](https://github.com/graycoreio/daffodil/commit/42dccc6acb06aa95bd6cccc07f82f556c484a8b5))
+* **design:** add boolean transform to modal input ([#5232](https://github.com/graycoreio/daffodil/issues/5232)) ([7c726cb](https://github.com/graycoreio/daffodil/commit/7c726cb4e007c3fc9635c81dd3421b242614e008))
+* **design:** add boolean transform to navbar input ([#5220](https://github.com/graycoreio/daffodil/issues/5220)) ([55db12b](https://github.com/graycoreio/daffodil/commit/55db12b190a5bca2224fb96cb7999017be5f6767))
+* **design:** add boolean transform to notification input ([#5231](https://github.com/graycoreio/daffodil/issues/5231)) ([e71022d](https://github.com/graycoreio/daffodil/commit/e71022d3cf2d22ad3c9e1e937ce5ef8ea00bee63))
+* **design:** add viewport ([#5396](https://github.com/graycoreio/daffodil/issues/5396)) ([7107e4a](https://github.com/graycoreio/daffodil/commit/7107e4afefbe987bfdd26bf4e9cf07857ecd1f5b))
+* **design:** convert `@daffodil/design/modal` to use signals ([#5263](https://github.com/graycoreio/daffodil/issues/5263)) ([bc1b75b](https://github.com/graycoreio/daffodil/commit/bc1b75bcf8e35f792435bf7de4933355e5697d68))
+* **design:** convert sidebar header inputs and outputs to signals ([#5408](https://github.com/graycoreio/daffodil/issues/5408)) ([302b35c](https://github.com/graycoreio/daffodil/commit/302b35c1d9f8313d1fb53f88fe05e5b7b17059f2))
+* **design:** convert sidebar inputs and outputs to signals ([#5403](https://github.com/graycoreio/daffodil/issues/5403)) ([5da2e25](https://github.com/graycoreio/daffodil/commit/5da2e25e1751c7a8eff5808751e8580d62e56fa8))
+* **design:** create swatch component ([#5198](https://github.com/graycoreio/daffodil/issues/5198)) ([26aa6de](https://github.com/graycoreio/daffodil/commit/26aa6dea5fca5211a60b898a1c086570f05e52e2))
+* **design:** deprecate `DaffSidebarViewportComponent` ([#5397](https://github.com/graycoreio/daffodil/issues/5397)) ([28768d9](https://github.com/graycoreio/daffodil/commit/28768d9c7c4ebf603e3f5375fe324f077d229c35))
+* **design:** deprecate DaffSelectable ([#5291](https://github.com/graycoreio/daffodil/issues/5291)) ([f476067](https://github.com/graycoreio/daffodil/commit/f4760677efb7557d540a9ed7ca206628684cff32))
+* **design:** deprecate DaffStatusable and DaffStatusableEnum ([#5292](https://github.com/graycoreio/daffodil/issues/5292)) ([078534f](https://github.com/graycoreio/daffodil/commit/078534fb92cc4cbf04c48ba2db3ac5b2ca467c09))
+* **design:** emit the sidebar side from sidebar header `closeSidebar` ([#5395](https://github.com/graycoreio/daffodil/issues/5395)) ([d0e30ca](https://github.com/graycoreio/daffodil/commit/d0e30cac62c1f9cec2b3c3ddb4652beb9dab2d06))
+* **design:** export `DaffTreeFlatNode` ([#5327](https://github.com/graycoreio/daffodil/issues/5327)) ([6aa7148](https://github.com/graycoreio/daffodil/commit/6aa714825d27aaef3dff8e586755b464f283831d))
+* **design:** overhaul radio implementation ([#4239](https://github.com/graycoreio/daffodil/issues/4239)) ([3d4eac2](https://github.com/graycoreio/daffodil/commit/3d4eac24a3a64eeaf81af8df5ab1cd8551f70e1b))
+* **design:** remove `DaffSizableEnum` and the `status` input of `DaffTagComponent` ([#5426](https://github.com/graycoreio/daffodil/issues/5426)) ([30297db](https://github.com/graycoreio/daffodil/commit/30297dbeed3922fd8470ae375ecfd3068df599e4))
+* **design:** remove article heading link dependency on `@angular/router` ([#5423](https://github.com/graycoreio/daffodil/issues/5423)) ([45b3742](https://github.com/graycoreio/daffodil/commit/45b374251cd35b4eb45190a066d557cf66d019b1))
+* **design:** remove light and dark theme mixins ([#5424](https://github.com/graycoreio/daffodil/issues/5424)) ([6632037](https://github.com/graycoreio/daffodil/commit/6632037e8262700d06998b6d91b5a9fb6c676cba))
+* **design:** style code blocks to match inside article alerts ([#5287](https://github.com/graycoreio/daffodil/issues/5287)) ([fe153b0](https://github.com/graycoreio/daffodil/commit/fe153b02a9fd43beb555426fb044b255b6d05630))
+* **design:** style markdown images in an article ([#5388](https://github.com/graycoreio/daffodil/issues/5388)) ([6cac6e6](https://github.com/graycoreio/daffodil/commit/6cac6e68b646813d56333b5131e762cb4d93d37c))
+* **design:** tighten article spacing and frame images ([#5391](https://github.com/graycoreio/daffodil/issues/5391)) ([d4b977f](https://github.com/graycoreio/daffodil/commit/d4b977f03f8a8520f1b9fb9919b9056928cf5718))
+* **design:** update checkbox implementation ([#4180](https://github.com/graycoreio/daffodil/issues/4180)) ([ccc5647](https://github.com/graycoreio/daffodil/commit/ccc56479a87620121c8d918465dafe7a49d983ac))
+* **dgeni, design:** render GitHub alerts in docs ([#5250](https://github.com/graycoreio/daffodil/issues/5250)) ([2610466](https://github.com/graycoreio/daffodil/commit/26104660cddb525cdb36f9b9b71e0db4f0c8840e))
+* **dgeni:** highlight dockerfile code blocks ([#5269](https://github.com/graycoreio/daffodil/issues/5269)) ([d2f5416](https://github.com/graycoreio/daffodil/commit/d2f5416185bd15a19a62cf3ada0b167e7d714033))
+* **docs-compiler,daffio:** write the size and a class on markdown images ([#5387](https://github.com/graycoreio/daffodil/issues/5387)) ([2c93ff8](https://github.com/graycoreio/daffodil/commit/2c93ff8bd9d81733d8a39279458887cf7bc3dc44))
+* **docs-compiler:** add the docs compiler package with its output contract ([#5313](https://github.com/graycoreio/daffodil/issues/5313)) ([6150e8f](https://github.com/graycoreio/daffodil/commit/6150e8f0a4d3323f49324fe0a03ade39be341c0a))
+* **docs-utils, dgeni, docs, daffio:** add a driver support table for guides ([#5249](https://github.com/graycoreio/daffodil/issues/5249)) ([8b7e1a2](https://github.com/graycoreio/daffodil/commit/8b7e1a2ab9f48ceef5c3521485941ac485e0a288))
+* **docs-utils, dgeni:** generate Open Graph images for docs ([#5276](https://github.com/graycoreio/daffodil/issues/5276)) ([0632f5a](https://github.com/graycoreio/daffodil/commit/0632f5a2039dd573ef131193f39014ab145f832d))
+* **driver,builders:** move the GraphQL builders to @daffodil/driver ([#5447](https://github.com/graycoreio/daffodil/issues/5447)) ([31559ea](https://github.com/graycoreio/daffodil/commit/31559eaa3fa8326821c0d5660673dac70556f5d2))
+* **driver,platform-types-magento,platform-types-shopify:** require `__typename` in the generated types ([#5453](https://github.com/graycoreio/daffodil/issues/5453)) ([6eb5d99](https://github.com/graycoreio/daffodil/commit/6eb5d99c0c7308dc085def935574e3a5e0b36e5a))
+* **driver,platform-types-shopify:** move the generated Shopify types to `@daffodil/platform-types-shopify` ([#5415](https://github.com/graycoreio/daffodil/issues/5415)) ([8b5ad27](https://github.com/graycoreio/daffodil/commit/8b5ad27ac038873b26839dd339c3e6c5784611ac))
+* **driver,product,category:** use the types of `@daffodil/platform-types-shopify` in the Shopify drivers ([#5422](https://github.com/graycoreio/daffodil/issues/5422)) ([4a72ef5](https://github.com/graycoreio/daffodil/commit/4a72ef54ff45e6dc0f43d42fb3590e3718bb8b54))
+* **driver:** add magento datetime transform ([#5225](https://github.com/graycoreio/daffodil/issues/5225)) ([efbc03e](https://github.com/graycoreio/daffodil/commit/efbc03ebd409bcff8039aef4809b572f4e8d3143))
+* **driver:** move the Shopify types to `@daffodil/driver/shopify/types` ([#5402](https://github.com/graycoreio/daffodil/issues/5402)) ([1e9cb93](https://github.com/graycoreio/daffodil/commit/1e9cb93498bbb99f363468fddc421394331aa8f0))
+* **driver:** split the Magento driver from the possible types of each Magento version ([#5427](https://github.com/graycoreio/daffodil/issues/5427)) ([1940046](https://github.com/graycoreio/daffodil/commit/194004663e7aad137e02fae5e684af63c062e564))
+* **external-router:** compile with strict type checking ([#5455](https://github.com/graycoreio/daffodil/issues/5455)) ([5149df8](https://github.com/graycoreio/daffodil/commit/5149df878444bd0dbd642f1d92ba45b9688c3c61))
+* **external-router:** use the types of `@daffodil/platform-types-magento` in the Magento driver ([#5432](https://github.com/graycoreio/daffodil/issues/5432)) ([e20ee1d](https://github.com/graycoreio/daffodil/commit/e20ee1dc45e7cfe92859897bedcf57b56df44ee8))
+* **platform-types-magento:** add the `auto` entry point ([#5431](https://github.com/graycoreio/daffodil/issues/5431)) ([662e543](https://github.com/graycoreio/daffodil/commit/662e54369b44a57dfb41ec50fe4a76afb6dba77d))
+* **platform-types-magento:** add the package ([#5413](https://github.com/graycoreio/daffodil/issues/5413)) ([f3b16b7](https://github.com/graycoreio/daffodil/commit/f3b16b7e7a6a061eb013084026433530198970da))
+* **platform-types-magento:** generate the Magento types ([#5421](https://github.com/graycoreio/daffodil/issues/5421)) ([f7800d7](https://github.com/graycoreio/daffodil/commit/f7800d72ac370f9533ba8099dd92eb1bd17f1a9a))
+* replace `withXhr()` with `withFetch()` in `provideHttpClient` ([#5224](https://github.com/graycoreio/daffodil/issues/5224)) ([9c4c532](https://github.com/graycoreio/daffodil/commit/9c4c532fd3393699457c6a550571681a67f72461))
+* **search-category:** export `DaffSearchCategoryMagentoDriver` ([#5328](https://github.com/graycoreio/daffodil/issues/5328)) ([cd656e5](https://github.com/graycoreio/daffodil/commit/cd656e5f346060480843729dc34c8aea670efb57))
+* **search-product:** export `DaffSearchProductInMemoryBackendService` ([#5329](https://github.com/graycoreio/daffodil/issues/5329)) ([a388361](https://github.com/graycoreio/daffodil/commit/a388361e4286b5677c617b0fca60d3f5a9c19278))
+* **seo,builders:** move the generateSitemap builder to @daffodil/seo ([#5447](https://github.com/graycoreio/daffodil/issues/5447)) ([dc2a1c5](https://github.com/graycoreio/daffodil/commit/dc2a1c5c7ce033838ddff664d0845abedc584d15))
+
+
+### Bug Fixes
+
+* **builders:** add missing required dependencies ([#5268](https://github.com/graycoreio/daffodil/issues/5268)) ([fbdc280](https://github.com/graycoreio/daffodil/commit/fbdc2800d270c8119afc6c5d0b5821b7a2035402))
+* **commerce:** apply driver conditions across the Angular toolchain ([#5214](https://github.com/graycoreio/daffodil/issues/5214)) ([4f42b62](https://github.com/graycoreio/daffodil/commit/4f42b62a99e98dbb2abd8d56b4929b6c7e298926))
+* **commerce:** keep dev server prebundling on with @angular/build 22.3.2 and later ([#5452](https://github.com/graycoreio/daffodil/issues/5452)) ([1167f17](https://github.com/graycoreio/daffodil/commit/1167f1736f6f363dcb2aa949be328b1ed54d3fe8))
+* **commerce:** keep sync from failing on or reformatting project.json files ([#5451](https://github.com/graycoreio/daffodil/issues/5451)) ([812abc7](https://github.com/graycoreio/daffodil/commit/812abc7a38d15c4c51f2b8020c9fd415bf602682))
+* **commerce:** rely on @angular/build 22.3.2 to apply conditions to unit tests ([#5454](https://github.com/graycoreio/daffodil/issues/5454)) ([051e413](https://github.com/graycoreio/daffodil/commit/051e413d67aee9a737f6d80aee30fe1132909f34))
+* **core,design,driver:** make the const enums regular enums ([#5368](https://github.com/graycoreio/daffodil/issues/5368)) ([01d8d5e](https://github.com/graycoreio/daffodil/commit/01d8d5e83676142891f8078ee9755b239f27fd13))
+* **core:** type a merge strategy's mergers for present values ([#5376](https://github.com/graycoreio/daffodil/issues/5376)) ([189d6c8](https://github.com/graycoreio/daffodil/commit/189d6c8f8da7299c690fd857c50373da324d300d))
+* **design,daffio:** keep icons, inline code and links in article headings ([#5308](https://github.com/graycoreio/daffodil/issues/5308)) ([6acced1](https://github.com/graycoreio/daffodil/commit/6acced1b93ac0ae22c1b1a5b26e7bc0508c95c31))
+* **design,daffio:** show the API sidebar tree on a direct visit ([#5311](https://github.com/graycoreio/daffodil/issues/5311)) ([ecb3da3](https://github.com/graycoreio/daffodil/commit/ecb3da35a5d2c263051f47f36602a5f855d455c8))
+* **design:** check the badge prefix signal's value instead of the signal itself ([#5289](https://github.com/graycoreio/daffodil/issues/5289)) ([beba308](https://github.com/graycoreio/daffodil/commit/beba308401f36e7a75b0bb7a6c674416c52d9235))
+* **design:** close select when it becomes disabled while open ([#5193](https://github.com/graycoreio/daffodil/issues/5193)) ([0519b83](https://github.com/graycoreio/daffodil/commit/0519b830aef202f6968845ad9e68e0529ca3572f))
+* **design:** destroy the copy buttons of code blocks the article no longer has ([#5362](https://github.com/graycoreio/daffodil/issues/5362)) ([5327579](https://github.com/graycoreio/daffodil/commit/532757994c93415982d6ee3ea0fd4b72abd353a6))
+* **design:** dispatch focusout in the swatch group touched specs ([#5369](https://github.com/graycoreio/daffodil/issues/5369)) ([b771945](https://github.com/graycoreio/daffodil/commit/b771945837ef438427fe1501f226bb61c203f600))
+* **design:** give swatch group its own sizable directive ([#5357](https://github.com/graycoreio/daffodil/issues/5357)) ([e1b9dda](https://github.com/graycoreio/daffodil/commit/e1b9dda2f41bd6598a18b256250aa9e5913f45d8))
+* **design:** prevent article styles from leaking into paginator ([#5301](https://github.com/graycoreio/daffodil/issues/5301)) ([bccf1d4](https://github.com/graycoreio/daffodil/commit/bccf1d49c1d1a6d50f6649458bbbc023635256e3))
+* **design:** remove the unused image factory and its faker dependency ([#5363](https://github.com/graycoreio/daffodil/issues/5363)) ([1e505cc](https://github.com/graycoreio/daffodil/commit/1e505cc279cdc6d410faf26f63679348148f0f10))
+* **plugins/magento/cms-ai-builder:** allow php 8.5 ([#5201](https://github.com/graycoreio/daffodil/issues/5201)) ([3d80c33](https://github.com/graycoreio/daffodil/commit/3d80c33a62f5df8ba3305c3e1c68cc08435eaae7))
+* **seo:** let a meta router update return undefined ([#5372](https://github.com/graycoreio/daffodil/issues/5372)) ([abd36be](https://github.com/graycoreio/daffodil/commit/abd36becdcc9ef59368e4101dd227f075db7d4c5))
+
 ## [0.95.1](https://github.com/graycoreio/daffodil/compare/v0.95.0...v0.95.1) (2026-11-20)
 
 
