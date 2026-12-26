@@ -17,6 +17,13 @@
   "ng-add": {
     "save": "dependencies"
   },
+  "exports": {
+    "./conditions": {
+      "types": "./conditions/index.d.ts",
+      "default": "./conditions/index.js"
+    },
+    "./package.json": "./package.json"
+  },
   "files": [
     "**/*.js",
     "**/*.d.ts",
