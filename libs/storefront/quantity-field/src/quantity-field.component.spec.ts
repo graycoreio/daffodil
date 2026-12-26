@@ -141,6 +141,67 @@ describe('@daffodil/storefront/quantity-field | DaffSfQuantityFieldComponent', (
     });
   });
 
+  describe('valueChanges of the bound control', () => {
+    let emitted: number[];
+
+    beforeEach(() => {
+      emitted = [];
+      fixture = TestBed.createComponent(WrapperComponent);
+      wrapper = fixture.componentInstance;
+    });
+
+    describe('when the select is rendered', () => {
+      beforeEach(() => {
+        wrapper.formControl = new UntypedFormControl(1);
+        wrapper.formControl.valueChanges.subscribe((value) => emitted.push(value));
+        fixture.detectChanges();
+      });
+
+      it('should not emit when the component initializes', () => {
+        expect(emitted).toEqual([]);
+      });
+
+      it('should emit once when the user selects a different value', () => {
+        const selectElement: HTMLSelectElement = fixture.debugElement.query(By.css('daff-sf-quantity-select select')).nativeElement;
+        selectElement.value = '3';
+        selectElement.dispatchEvent(new Event('change'));
+        fixture.detectChanges();
+
+        expect(emitted).toEqual([3]);
+      });
+    });
+
+    describe('when the input is rendered', () => {
+      beforeEach(() => {
+        wrapper.formControl = new UntypedFormControl(11);
+        wrapper.formControl.valueChanges.subscribe((value) => emitted.push(value));
+        fixture.detectChanges();
+      });
+
+      it('should not emit when the component initializes', () => {
+        expect(emitted).toEqual([]);
+      });
+
+      it('should emit once when the user enters a different value', () => {
+        const inputElement: HTMLInputElement = fixture.debugElement.query(By.css('daff-sf-quantity-input input')).nativeElement;
+        inputElement.value = '12';
+        inputElement.dispatchEvent(new Event('change'));
+        fixture.detectChanges();
+
+        expect(emitted).toEqual([12]);
+      });
+
+      it('should not emit when the user enters a value that resolves to the current value', () => {
+        const inputElement: HTMLInputElement = fixture.debugElement.query(By.css('daff-sf-quantity-input input')).nativeElement;
+        inputElement.value = '0';
+        inputElement.dispatchEvent(new Event('change'));
+        fixture.detectChanges();
+
+        expect(emitted).toEqual([]);
+      });
+    });
+  });
+
   describe('when the select value is less than the selectMax value', () => {
     describe('and the select is focused', () => {
       beforeEach(() => {

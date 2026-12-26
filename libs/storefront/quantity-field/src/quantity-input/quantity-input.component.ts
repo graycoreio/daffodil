@@ -77,14 +77,13 @@ export class DaffSfQuantityInputComponent implements OnInit, OnDestroy {
   _destroyed = new Subject();
 
   get value(): number {
-    return this.ngControl?.control.value || this.quantity();
+    return this.quantity() ?? this.ngControl?.control.value;
   }
   set value(value: number) {
     if (value === 0 || Number.isNaN(value)) {
       value = this.value;
     }
     const val = Math.max(Math.min(Math.round(value), this.max()), this.min());
-    this.ngControl?.control.patchValue(val);
     this._inputControl.patchValue(val);
     this.quantity.set(val);
     this.changeDetectorRef.markForCheck();
