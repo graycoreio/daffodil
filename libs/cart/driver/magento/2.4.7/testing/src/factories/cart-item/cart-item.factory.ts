@@ -3,6 +3,7 @@ import { faker } from '@faker-js/faker/locale/en_US';
 
 import {
   MagentoCartItem,
+  MagentoCartItemError,
   MagentoCartItemTypeEnum,
   MagentoCartItemProduct,
 } from '@daffodil/cart/driver/magento/2.4.7';
@@ -28,6 +29,7 @@ export class MockMagentoCartItem implements MagentoCartItem {
   };
   product = this.createProduct();
   quantity = faker.number.int({ min: 1, max: 20 });
+  errors: MagentoCartItemError[] = [];
 
   private createProduct(): MagentoCartItemProduct {
     return {

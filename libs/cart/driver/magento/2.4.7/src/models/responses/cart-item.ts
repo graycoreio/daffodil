@@ -26,6 +26,24 @@ export interface MagentoCartItemProduct {
 }
 
 /**
+ * The kinds of errors that Magento reports on a cart item.
+ */
+export enum MagentoCartItemErrorType {
+  ITEM_QTY = 'ITEM_QTY',
+  ITEM_INCREMENTS = 'ITEM_INCREMENTS',
+  UNDEFINED = 'UNDEFINED',
+}
+
+/**
+ * An error that Magento reports on a cart item.
+ */
+export interface MagentoCartItemError {
+  __typename?: 'CartItemError';
+  code: MagentoCartItemErrorType;
+  message: string;
+}
+
+/**
  * An object for defining what the cart service requests and retrieves from a magento backend.
  */
 export interface MagentoCartItem {
@@ -38,6 +56,12 @@ export interface MagentoCartItem {
   };
   product: MagentoCartItemProduct;
   quantity: number;
+  /**
+   * The errors that Magento found on the item.
+   * These cover the selected options of a composite item,
+   * which the stock status of the product does not.
+   */
+  errors?: MagentoCartItemError[];
 }
 
 /**

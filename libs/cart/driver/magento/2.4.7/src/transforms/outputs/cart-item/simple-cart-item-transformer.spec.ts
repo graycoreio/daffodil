@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DaffCartItemInputType } from '@daffodil/cart';
+import { MagentoCartItemErrorType } from '@daffodil/cart/driver/magento/2.4.7';
 import { MagentoCartItemFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { DaffCartItemFactory } from '@daffodil/cart/testing';
 import { MagentoProductStockStatusEnum } from '@daffodil/product/driver/magento/2.4.7';
@@ -72,6 +73,63 @@ describe('@daffodil/cart/driver/magento | Transformer | SimpleMagentoCartItem', 
       expect(transformedCartItem.image.url).toEqual(url);
       expect(transformedCartItem.image.label).toEqual(label);
       expect(transformedCartItem.discounts[0].amount).toEqual(discount0);
+    });
+
+    describe('when the product is out of stock', () => {
+      beforeEach(() => {
+        mockMagentoCartItem.product.stock_status = MagentoProductStockStatusEnum.OutOfStock;
+
+        transformedCartItem = transformMagentoSimpleCartItem(mockMagentoCartItem);
+      });
+
+      it('should set in_stock to false', () => {
+        expect(transformedCartItem.in_stock).toEqual(false);
+      });
+    });
+
+    describe('when the product is in stock and the item has a quantity error', () => {
+      beforeEach(() => {
+        mockMagentoCartItem.product.stock_status = MagentoProductStockStatusEnum.InStock;
+        mockMagentoCartItem.errors = [{
+          code: MagentoCartItemErrorType.ITEM_QTY,
+          message: 'This product is out of stock.',
+        }];
+
+        transformedCartItem = transformMagentoSimpleCartItem(mockMagentoCartItem);
+      });
+
+      it('should set in_stock to false', () => {
+        expect(transformedCartItem.in_stock).toEqual(false);
+      });
+    });
+
+    describe('when the product is in stock and the item has an error that is not about quantity', () => {
+      beforeEach(() => {
+        mockMagentoCartItem.product.stock_status = MagentoProductStockStatusEnum.InStock;
+        mockMagentoCartItem.errors = [{
+          code: MagentoCartItemErrorType.ITEM_INCREMENTS,
+          message: 'You can buy this product only in quantities of 2 at a time.',
+        }];
+
+        transformedCartItem = transformMagentoSimpleCartItem(mockMagentoCartItem);
+      });
+
+      it('should set in_stock to true', () => {
+        expect(transformedCartItem.in_stock).toEqual(true);
+      });
+    });
+
+    describe('when the product is in stock and the errors are null', () => {
+      beforeEach(() => {
+        mockMagentoCartItem.product.stock_status = MagentoProductStockStatusEnum.InStock;
+        mockMagentoCartItem.errors = null;
+
+        transformedCartItem = transformMagentoSimpleCartItem(mockMagentoCartItem);
+      });
+
+      it('should set in_stock to true', () => {
+        expect(transformedCartItem.in_stock).toEqual(true);
+      });
     });
 
     describe('when the discounts are null', () => {

@@ -41,6 +41,10 @@ export const cartItemFragment = gql`
         label
       }
 		}
+    errors {
+      code
+      message
+    }
 		...on ConfigurableCartItem {
 			configurable_options {
 				configurable_product_option_uid
