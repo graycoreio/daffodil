@@ -1,11 +1,8 @@
 /* eslint-disable no-restricted-globals */
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
-import {
-  hot,
-  cold,
-} from 'jasmine-marbles';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffPaypalExpressTokenResponse } from '@daffodil/paypal';
 import { DaffGeneratePaypalExpressTokenSuccess } from '@daffodil/paypal/state';
@@ -16,6 +13,7 @@ import { DaffPaypalExpressRedirectEffects } from './express-redirect.effects';
 describe('@daffodil/paypal/routing | DaffPaypalExpressRedirectEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffPaypalExpressRedirectEffects;
+  let testScheduler: TestScheduler;
 
   let paypalTokenResponseFactory: DaffPaypalExpressTokenResponseFactory;
   let paypalTokenResponse: DaffPaypalExpressTokenResponse;
@@ -42,6 +40,10 @@ describe('@daffodil/paypal/routing | DaffPaypalExpressRedirectEffects', () => {
     paypalTokenResponseFactory = TestBed.inject(DaffPaypalExpressTokenResponseFactory);
 
     paypalTokenResponse = paypalTokenResponseFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -49,19 +51,19 @@ describe('@daffodil/paypal/routing | DaffPaypalExpressRedirectEffects', () => {
   });
 
   describe('when DaffGeneratePaypalExpressTokenSuccess is triggered', () => {
-    let expected;
     let paypalLoadAction: DaffGeneratePaypalExpressTokenSuccess;
 
     beforeEach(() => {
       window.location = <string & Location>{};
       paypalLoadAction = new DaffGeneratePaypalExpressTokenSuccess(paypalTokenResponse);
-      actions$ = hot('--a', { a: paypalLoadAction });
-      expected = cold('---');
     });
 
     // can't mock window.location
     xit('should navigate to the start URL', () => {
-      expect(effects.redirectUserToStartUrl$).toBeObservable(expected);
+      testScheduler.run(helpers => {
+        actions$ = helpers.hot('--a', { a: paypalLoadAction });
+        helpers.expectObservable(effects.redirectUserToStartUrl$).toBe('---');
+      });
     });
   });
 });

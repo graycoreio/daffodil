@@ -105,6 +105,7 @@ describe('@daffodil/product/routing | DaffProductRoutingCollectionEffects', () =
   let actions$: Observable<any>;
   let effects: TestEffects;
   let facade: MockDaffCollectionFacade;
+  let testScheduler: TestScheduler;
 
   let productCollectionMetadataFactory: DaffCollectionMetadataFactory;
   let filterFactory: DaffFilterFactory;
@@ -114,10 +115,6 @@ describe('@daffodil/product/routing | DaffProductRoutingCollectionEffects', () =
 
   const testDriverSuccess = (cb: () => Action) => {
     it('should set the query params to the product collection request', fakeAsync(() => {
-      const testScheduler = new TestScheduler((actual, expected) => {
-        expect(actual).toEqual(expected);
-      });
-
       const stubCollectionMetadata = productCollectionMetadataFactory.create({
         filters: daffFilterArrayToDict(filterFactory.createMany(3)),
       });
@@ -176,6 +173,10 @@ describe('@daffodil/product/routing | DaffProductRoutingCollectionEffects', () =
     filterFactory = TestBed.inject(DaffFilterFactory);
     filterRequestFactory = TestBed.inject(DaffFilterRequestFactory);
     filterToggleRequestFactory = TestBed.inject(DaffFilterToggleRequestFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {

@@ -4,9 +4,9 @@ import {
   ApolloTestingController,
 } from 'apollo-angular/testing';
 import { GraphQLError } from 'graphql';
-import { cold } from 'jasmine-marbles';
 import { of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffAuthToken,
@@ -37,6 +37,7 @@ import { DaffMagentoResetPasswordService } from './reset-password.service';
 describe('@daffodil/auth/driver/magento | DaffMagentoResetPasswordService', () => {
   let controller: ApolloTestingController;
   let service: DaffMagentoResetPasswordService;
+  let testScheduler: TestScheduler;
 
   const authTransformerServiceSpy = jasmine.createSpyObj('DaffMagentoAuthTransformerService', ['transform']);
   let loginServiceSpy: jasmine.SpyObj<DaffMagentoLoginService>;
@@ -85,6 +86,10 @@ describe('@daffodil/auth/driver/magento | DaffMagentoResetPasswordService', () =
     email = mockResetInfo.email;
     password = mockResetInfo.password;
     mockLoginInfo = { email, password };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -271,9 +276,9 @@ describe('@daffodil/auth/driver/magento | DaffMagentoResetPasswordService', () =
 
       describe('and the response passes validation', () => {
         it('should return void and not throw an error', () => {
-          const expected = cold('-', {});
-
-          expect(service.resetPasswordOnly(mockResetInfo)).toBeObservable(expected);
+          testScheduler.run(({ expectObservable }) => {
+            expectObservable(service.resetPasswordOnly(mockResetInfo)).toBe('-', {});
+          });
 
           const op = controller.expectOne(resetPasswordMutation);
 

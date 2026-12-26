@@ -8,8 +8,8 @@ import {
   MockStore,
   provideMockStore,
 } from '@ngrx/store/testing';
-import { hot } from 'jasmine-marbles';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffIdentifiable } from '@daffodil/core';
 import {
@@ -43,6 +43,7 @@ describe('@daffodil/core/state | daffOperationEntityStateSelectorFactory', () =>
   let store: MockStore<TestState>;
   let error: DaffStateError;
   let adapter: DaffOperationEntityStateAdapter;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     adapter = daffCreateOperationEntityStateAdapter(entityAdapter);
@@ -67,6 +68,10 @@ describe('@daffodil/core/state | daffOperationEntityStateSelectorFactory', () =>
     store.setState({
       test: adapter.list(entities, adapter.getInitialState()),
     });
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectEntity', () => {
@@ -77,8 +82,9 @@ describe('@daffodil/core/state | daffOperationEntityStateSelectorFactory', () =>
     });
 
     it('should return the specified entity', () => {
-      const expected = hot('a', { a: jasmine.objectContaining(entity) });
-      expect(result).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(result).toBe('a', { a: jasmine.objectContaining(entity) });
+      });
     });
   });
 
@@ -112,8 +118,9 @@ describe('@daffodil/core/state | daffOperationEntityStateSelectorFactory', () =>
         });
 
         it('should return the rest of the entities', () => {
-          const expected = hot('a', { a: jasmine.arrayContaining(entities.map(e => jasmine.objectContaining(e))) });
-          expect(result).toBeObservable(expected);
+          testScheduler.run(({ expectObservable }) => {
+            expectObservable(result).toBe('a', { a: jasmine.arrayContaining(entities.map(e => jasmine.objectContaining(e))) });
+          });
         });
       });
 
@@ -141,8 +148,9 @@ describe('@daffodil/core/state | daffOperationEntityStateSelectorFactory', () =>
         });
 
         it('should return the rest of the entities', () => {
-          const expected = hot('a', { a: jasmine.arrayContaining(entities.map(e => jasmine.objectContaining(e))) });
-          expect(result).toBeObservable(expected);
+          testScheduler.run(({ expectObservable }) => {
+            expectObservable(result).toBe('a', { a: jasmine.arrayContaining(entities.map(e => jasmine.objectContaining(e))) });
+          });
         });
       });
     });

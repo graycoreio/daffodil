@@ -10,7 +10,6 @@ describe('DaffExternalScriptTestingService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = TestBed.inject(DaffExternalScriptTestingService);
-
     testScheduler = new TestScheduler((actual, expected) => {
       expect(actual).toEqual(expected);
     });

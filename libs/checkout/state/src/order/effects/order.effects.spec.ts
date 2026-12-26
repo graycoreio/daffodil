@@ -1,13 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
-import {
-  hot,
-  cold,
-} from 'jasmine-marbles';
+import { Action } from '@ngrx/store';
 import {
   Observable,
   of,
+  throwError,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -48,6 +47,7 @@ import { DaffCheckoutOrderEffects } from './order.effects';
 describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCheckoutOrderEffects;
+  let testScheduler: TestScheduler;
 
   let mockDaffCartPayment: DaffCartPaymentMethod;
   let mockCart: DaffCart;
@@ -101,6 +101,10 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
       errors: [],
       response: mockCart,
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -108,7 +112,7 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
   });
 
   describe('placeOrder$ | placing an order', () => {
-    let expected: ReturnType<typeof cold>;
+    let expected: Action;
     const cartPlaceOrderAction = new DaffCheckoutPlaceOrder();
 
     describe('when the call to CartOrderService is successful', () => {
@@ -120,28 +124,32 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
         const cartPlaceOrderSuccessAction = new DaffCheckoutPlaceOrderSuccess(response);
 
         driverPlaceOrderSpy.and.returnValue(of(response));
-        actions$ = hot('--a', { a: cartPlaceOrderAction });
-        expected = cold('--b', { b: cartPlaceOrderSuccessAction });
+        expected = cartPlaceOrderSuccessAction;
       });
 
       it('should dispatch a CartPlaceOrderSuccess action', () => {
-        expect(effects.placeOrder$).toBeObservable(expected);
+        testScheduler.run(({ hot, expectObservable }) => {
+          actions$ = hot('--a', { a: cartPlaceOrderAction });
+          expectObservable(effects.placeOrder$).toBe('--b', { b: expected });
+        });
       });
     });
 
     describe('and the call to CartOrderService fails', () => {
       beforeEach(() => {
         const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to place order' };
-        const response = cold('#', {}, error);
+        const response = throwError(() => error);
         const cartPlaceOrderFailureAction = new DaffCheckoutPlaceOrderFailure([error]);
 
         driverPlaceOrderSpy.and.returnValue(response);
-        actions$ = hot('--a', { a: cartPlaceOrderAction });
-        expected = cold('--b', { b: cartPlaceOrderFailureAction });
+        expected = cartPlaceOrderFailureAction;
       });
 
       it('should dispatch a CartPlaceOrderFailure action', () => {
-        expect(effects.placeOrder$).toBeObservable(expected);
+        testScheduler.run(({ hot, expectObservable }) => {
+          actions$ = hot('--a', { a: cartPlaceOrderAction });
+          expectObservable(effects.placeOrder$).toBe('--b', { b: expected });
+        });
       });
     });
 
@@ -150,14 +158,16 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
 
       beforeEach(() => {
         error = daffTransformErrorToStateError(new DaffProductOutOfStockError('Product out of stock'));
-        const response = cold('#', {}, error);
+        const response = throwError(() => error);
 
         driverPlaceOrderSpy.and.returnValue(response);
-        actions$ = hot('--a', { a: cartPlaceOrderAction });
       });
 
       it('should try to resolve the cart', () => {
-        expect(effects.placeOrder$).toBeObservable(cold('--b', { b: jasmine.anything() }));
+        testScheduler.run(({ hot, expectObservable }) => {
+          actions$ = hot('--a', { a: cartPlaceOrderAction });
+          expectObservable(effects.placeOrder$).toBe('--b', { b: jasmine.anything() });
+        });
         expect(getCartSpy.getCartOrFail).toHaveBeenCalledWith();
       });
 
@@ -169,12 +179,14 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
             errors: [],
             response: mockCart,
           }));
-          actions$ = hot('--a', { a: cartPlaceOrderAction });
-          expected = cold('--b', { b: failureFromOoSAction });
+          expected = failureFromOoSAction;
         });
 
         it('should dispatch a DaffCheckoutPlaceOrderFailureFromOutOfStockProduct action', () => {
-          expect(effects.placeOrder$).toBeObservable(expected);
+          testScheduler.run(({ hot, expectObservable }) => {
+            actions$ = hot('--a', { a: cartPlaceOrderAction });
+            expectObservable(effects.placeOrder$).toBe('--b', { b: expected });
+          });
         });
       });
 
@@ -187,28 +199,32 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
             errors: [<any>cartResolveError],
             response: mockCart,
           }));
-          actions$ = hot('--a', { a: cartPlaceOrderAction });
-          expected = cold('--b', { b: cartPlaceOrderFailureAction });
+          expected = cartPlaceOrderFailureAction;
         });
 
         it('should dispatch a CartPlaceOrderFailure action', () => {
-          expect(effects.placeOrder$).toBeObservable(expected);
+          testScheduler.run(({ hot, expectObservable }) => {
+            actions$ = hot('--a', { a: cartPlaceOrderAction });
+            expectObservable(effects.placeOrder$).toBe('--b', { b: expected });
+          });
         });
       });
 
       describe('and the resolve cart fails', () => {
         beforeEach(() => {
           const cartResolveError: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to get cart' };
-          const response = cold('#', {}, cartResolveError);
+          const response = throwError(() => cartResolveError);
           const cartPlaceOrderFailureAction = new DaffCheckoutPlaceOrderFailure([error, cartResolveError]);
 
           getCartSpy.getCartOrFail.and.returnValue(response);
-          actions$ = hot('--a', { a: cartPlaceOrderAction });
-          expected = cold('--b', { b: cartPlaceOrderFailureAction });
+          expected = cartPlaceOrderFailureAction;
         });
 
         it('should dispatch a CartPlaceOrderFailure action', () => {
-          expect(effects.placeOrder$).toBeObservable(expected);
+          testScheduler.run(({ hot, expectObservable }) => {
+            actions$ = hot('--a', { a: cartPlaceOrderAction });
+            expectObservable(effects.placeOrder$).toBe('--b', { b: expected });
+          });
         });
       });
     });
@@ -216,21 +232,23 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
     describe('and the storage service throws an error', () => {
       beforeEach(() => {
         const cartResolveError = new DaffStorageServiceError('An error occurred during storage.');
-        const response = cold('#', {}, cartResolveError);
+        const response = throwError(() => cartResolveError);
         getCartSpy.getCartIdOrFail.and.returnValue(response);
 
-        actions$ = hot('--a', { a: cartPlaceOrderAction });
-        expected = cold('--b', { b: cartStorageFailureAction });
+        expected = cartStorageFailureAction;
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        expect(effects.placeOrder$).toBeObservable(expected);
+        testScheduler.run(({ hot, expectObservable }) => {
+          actions$ = hot('--a', { a: cartPlaceOrderAction });
+          expectObservable(effects.placeOrder$).toBe('--b', { b: expected });
+        });
       });
     });
   });
 
   describe('resetCart$ | resetting the cart after a successful order', () => {
-    let expected: ReturnType<typeof cold>;
+    let expected: Action;
     let cartOrderSuccessAction;
 
     beforeEach(() => {
@@ -240,12 +258,14 @@ describe('@daffodil/checkout/state | DaffCheckoutOrderEffects', () => {
         cartId: mockCart.id,
       };
       cartOrderSuccessAction = new DaffCheckoutPlaceOrderSuccess(response);
-      actions$ = hot('--a', { a: cartOrderSuccessAction });
-      expected = cold('--b', { b: cartCreateAction });
+      expected = cartCreateAction;
     });
 
     it('should create a new cart', () => {
-      expect(effects.resetCart$).toBeObservable(expected);
+      testScheduler.run(({ hot, expectObservable }) => {
+        actions$ = hot('--a', { a: cartOrderSuccessAction });
+        expectObservable(effects.resetCart$).toBe('--b', { b: expected });
+      });
     });
   });
 });

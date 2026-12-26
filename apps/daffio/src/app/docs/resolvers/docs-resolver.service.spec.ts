@@ -5,12 +5,12 @@ import {
   Router,
 } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
-import { cold } from 'jasmine-marbles';
 import {
   of,
   Observable,
   throwError,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffDocFactory } from '@daffodil/docs/testing';
 import { DaffDoc } from '@daffodil/docs-compiler/contract';
@@ -25,6 +25,7 @@ describe('DocsResolver', () => {
   let router: Router;
   let docFactory: DaffDocFactory;
   let doc: DaffDoc;
+  let testScheduler: TestScheduler;
 
   const stubDocService: DaffioDocsServiceInterface = {
     get: <T>(path: string): Observable<T> => of(<T>doc),
@@ -46,6 +47,10 @@ describe('DocsResolver', () => {
     docFactory = TestBed.inject(DaffDocFactory);
 
     doc = docFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -53,8 +58,9 @@ describe('DocsResolver', () => {
   });
 
   it('should complete with a doc', () => {
-    const expected = cold('(a|)', { a: doc });
-    expect(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
+    testScheduler.run(({ expectObservable }) => {
+      expectObservable(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBe('(a|)', { a: doc });
+    });
   });
 
   it('should request the doc at the URL path, without the query and fragment', () => {
@@ -72,8 +78,9 @@ describe('DocsResolver', () => {
     });
 
     it('should resolve with an empty observable', () => {
-      const expected = cold('(|)');
-      expect(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(resolver.resolve(<ActivatedRouteSnapshot>{}, <RouterStateSnapshot>{ url: 'my/path' })).toBe('(|)');
+      });
     });
 
     it('should redirect to the 404 page', () => {

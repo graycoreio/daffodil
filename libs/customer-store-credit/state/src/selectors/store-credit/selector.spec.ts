@@ -5,7 +5,7 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomerStoreCredit } from '@daffodil/customer-store-credit';
 import {
@@ -23,6 +23,7 @@ import { daffCustomerStoreCreditGetSelectors } from './selector';
 describe('@daffodil/customer-store-credit/state | daffCustomerStoreCreditGetSelectors', () => {
   let store: Store<DaffCustomerStoreCreditStateRootSlice>;
   let storeCreditFactory: DaffCustomerStoreCreditFactory;
+  let testScheduler: TestScheduler;
 
   let mockStoreCredit: DaffCustomerStoreCredit;
   let loading: boolean;
@@ -49,15 +50,20 @@ describe('@daffodil/customer-store-credit/state | daffCustomerStoreCreditGetSele
     mockStoreCredit = storeCreditFactory.create();
     loading = false;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectStoreCredit', () => {
     describe('before the store credit is loaded', () => {
       it('should return the initial state', () => {
         const selector = store.pipe(select(selectStoreCredit));
-        const expected = cold('a', { a: daffCustomerStoreCreditInitialState.storeCredit });
 
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: daffCustomerStoreCreditInitialState.storeCredit });
+        });
       });
     });
 
@@ -68,9 +74,10 @@ describe('@daffodil/customer-store-credit/state | daffCustomerStoreCreditGetSele
 
       it('should select the store credit', () => {
         const selector = store.pipe(select(selectStoreCredit));
-        const expected = cold('a', { a: mockStoreCredit });
 
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: mockStoreCredit });
+        });
       });
     });
   });

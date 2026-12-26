@@ -2,15 +2,12 @@ import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import {
-  hot,
-  cold,
-} from 'jasmine-marbles';
-import {
   EMPTY,
   Observable,
   of,
   throwError,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -44,6 +41,7 @@ import { DaffCartResolverEffects } from './cart-resolver.effects';
 describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () => {
   let actions$: Observable<any>;
   let effects: DaffCartResolverEffects;
+  let testScheduler: TestScheduler;
 
   let cartFactory: DaffCartFactory;
   let stubCart: DaffCart;
@@ -81,6 +79,10 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       response: stubCart,
       errors: [],
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -108,22 +110,15 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
   });
 
   describe('onResolveCart() | when DaffResolveCartSuccess is dispatched', () => {
-    beforeEach(() => {
-      actions$ = hot('--a', { a: new DaffResolveCartSuccess(stubCart) });
-    });
-
     it('should emit nothing', () => {
-      const expected = cold('---');
-
-      expect(effects.onResolveCart()).toBeObservable(expected);
+      testScheduler.run(helpers => {
+        actions$ = helpers.hot('--a', { a: new DaffResolveCartSuccess(stubCart) });
+        helpers.expectObservable(effects.onResolveCart()).toBe('---');
+      });
     });
   });
 
   describe('onResolveCart() | when DaffResolveCart is dispatched', () => {
-    beforeEach(() => {
-      actions$ = hot('--a', { a: new DaffResolveCart() });
-    });
-
     describe('when cart resolution is attempted on the server', () => {
       let errorMessage: string;
 
@@ -137,13 +132,14 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should emit an action indicating that server side resolution occurred', () => {
-        const error = new DaffCartServerSideResolutionError(errorMessage);
-        const resolveCartServerSide = new DaffResolveCartServerSide([daffTransformErrorToStateError(error)]);
-        const expected = cold('--a', {
-          a: resolveCartServerSide,
+        testScheduler.run(helpers => {
+          actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
+          const error = new DaffCartServerSideResolutionError(errorMessage);
+          const resolveCartServerSide = new DaffResolveCartServerSide([daffTransformErrorToStateError(error)]);
+          helpers.expectObservable(effects.onResolveCart()).toBe('--a', {
+            a: resolveCartServerSide,
+          });
         });
-
-        expect(effects.onResolveCart()).toBeObservable(expected);
       });
     });
 
@@ -158,66 +154,62 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should indicate cart resolution failure due to cart ID retrieval', () => {
-        const error = new DaffCartStorageResolutionError(errorMessage);
-        const resolveCartFailureAction = new DaffResolveCartFailure([
-          daffTransformErrorToStateError(error),
-        ]);
-        const expected = cold('--b', {
-          b: resolveCartFailureAction,
+        testScheduler.run(helpers => {
+          actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
+          const error = new DaffCartStorageResolutionError(errorMessage);
+          const resolveCartFailureAction = new DaffResolveCartFailure([
+            daffTransformErrorToStateError(error),
+          ]);
+          helpers.expectObservable(effects.onResolveCart()).toBe('--b', {
+            b: resolveCartFailureAction,
+          });
         });
-
-        expect(effects.onResolveCart()).toBeObservable(expected);
       });
     });
 
     describe('when the cart fails to resolve', () => {
-      let errorMessage: string;
-      let error: DaffError;
-
-      beforeEach(() => {
-        errorMessage = 'error';
-        error = new DaffCartResolutionError(errorMessage);
-        const response = cold(
-          '#',
-          {},
-          error,
-        );
-        cartResolverSpy.getCartOrFail.and.returnValue(response);
-      });
+      const errorMessage = 'error';
 
       describe('and a daffodil error is thrown', () => {
+        it('should indicate failed cart resolution while preserving the original error', () => {
+          testScheduler.run(helpers => {
+            actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
+            const error: DaffError = new DaffProductOutOfStockError(errorMessage);
+            const response = helpers.cold<any>(
+              '#',
+              {},
+              error,
+            );
+            cartResolverSpy.getCartOrFail.and.returnValue(response);
 
-        beforeEach(() => {
-          error = new DaffProductOutOfStockError(errorMessage);
-          const response = cold(
+            const resolveCartFailureAction = new DaffResolveCartFailure([
+              daffTransformErrorToStateError(error),
+            ]);
+            helpers.expectObservable(effects.onResolveCart()).toBe('--b', {
+              b: resolveCartFailureAction,
+            });
+          });
+        });
+      });
+
+      it('should indicate failed cart resolution', () => {
+        testScheduler.run(helpers => {
+          actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
+          const error: DaffError = new DaffCartResolutionError(errorMessage);
+          const response = helpers.cold<any>(
             '#',
             {},
             error,
           );
           cartResolverSpy.getCartOrFail.and.returnValue(response);
-        });
 
-        it('should indicate failed cart resolution while preserving the original error', () => {
           const resolveCartFailureAction = new DaffResolveCartFailure([
             daffTransformErrorToStateError(error),
           ]);
-          const expected = cold('--b', {
+          helpers.expectObservable(effects.onResolveCart()).toBe('--b', {
             b: resolveCartFailureAction,
           });
-
-          expect(effects.onResolveCart()).toBeObservable(expected);
         });
-      });
-
-      it('should indicate failed cart resolution', () => {
-        const resolveCartFailureAction = new DaffResolveCartFailure([
-          daffTransformErrorToStateError(error),
-        ]);
-        const expected = cold('--b', {
-          b: resolveCartFailureAction,
-        });
-
-        expect(effects.onResolveCart()).toBeObservable(expected);
       });
     });
 
@@ -230,12 +222,13 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should indicate that a cart has resolved successfully', () => {
-        const resolveCartSuccessAction = new DaffResolveCartSuccess(stubCart);
-        const expected = cold('--b', {
-          b: resolveCartSuccessAction,
+        testScheduler.run(helpers => {
+          actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
+          const resolveCartSuccessAction = new DaffResolveCartSuccess(stubCart);
+          helpers.expectObservable(effects.onResolveCart()).toBe('--b', {
+            b: resolveCartSuccessAction,
+          });
         });
-
-        expect(effects.onResolveCart()).toBeObservable(expected);
       });
     });
 
@@ -252,15 +245,16 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should indicate that a cart has resolved partially successfully', () => {
-        const resolveCartSuccessAction = new DaffResolveCartPartialSuccess(
-          stubCart,
-          [daffTransformErrorToStateError(oosError)],
-        );
-        const expected = cold('--b', {
-          b: resolveCartSuccessAction,
+        testScheduler.run(helpers => {
+          actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
+          const resolveCartSuccessAction = new DaffResolveCartPartialSuccess(
+            stubCart,
+            [daffTransformErrorToStateError(oosError)],
+          );
+          helpers.expectObservable(effects.onResolveCart()).toBe('--b', {
+            b: resolveCartSuccessAction,
+          });
         });
-
-        expect(effects.onResolveCart()).toBeObservable(expected);
       });
     });
   });

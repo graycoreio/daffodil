@@ -47,6 +47,7 @@ interface ActionState {
 describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartCustomerAuthEffects;
+  let testScheduler: TestScheduler;
 
   let cartFactory: DaffCartFactory;
   let stubCart: DaffCart;
@@ -88,6 +89,10 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
     getCartIdSpy = spyOn(cartStorageService, 'getCartId');
     removeCartIdSpy = spyOn(cartStorageService, 'removeCartId');
     getCartIdSpy.and.returnValue(stubCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -156,9 +161,10 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
         ];
 
         testStates.forEach((el) => {
-          const testScheduler = new TestScheduler((actual, expected) => {
+          testScheduler = new TestScheduler((actual, expected) => {
             expect(actual).toEqual(expected);
           });
+
           testScheduler.run(helpers => {
             getCartIdSpy.and.returnValue(el.whatCardIdWasFound);
             if (el.didLastDriverCallSucceed) {
@@ -167,7 +173,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
                 errors: [],
               }));
             } else {
-              driverGetSpy.and.returnValue(helpers.cold('#', {}, el.whatErrorWasThrown));
+              driverGetSpy.and.returnValue(helpers.cold<any>('#', {}, el.whatErrorWasThrown));
             }
             if (el.wasCardIdInStorage) {
               if (el.didFirstDriverCallSucceed) {
@@ -176,7 +182,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
                   errors: [],
                 }));
               } else {
-                driverMergeSpy.and.returnValue(helpers.cold('#', {}, el.whatErrorWasThrown));
+                driverMergeSpy.and.returnValue(helpers.cold<any>('#', {}, el.whatErrorWasThrown));
               }
             }
 

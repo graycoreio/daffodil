@@ -56,6 +56,7 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
   let collectionFacade: MockDaffCollectionFacade;
   let facade: MockDaffProductPageFacade;
   let driverSpy: jasmine.Spy<DaffProductReviewsServiceInterface['list']>;
+  let testScheduler: TestScheduler;
 
   let reviewsFactory: DaffProductReviewsFactory;
   let productFactory: DaffProductFactory;
@@ -66,9 +67,6 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
   const testDriverSuccess = (cb: () => Action) => {
     describe('throttling the request', () => {
       it('should call immediately, but throttle subsequent events within a specified timeframe, firing off the last event after throttle', () => {
-        const testScheduler = new TestScheduler((actual, expected) => {
-          expect(actual).toEqual(expected);
-        });
         const request = daffCollectionBuildRequestFromMetadata(mockReviews.metadata);
 
         driverSpy.and.returnValue(of(mockReviews));
@@ -94,9 +92,6 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
 
     describe('and the driver call succeeds', () => {
       it('should call the driver with filter requests merged with state', () => {
-        const testScheduler = new TestScheduler((actual, expected) => {
-          expect(actual).toEqual(expected);
-        });
         const request = daffCollectionBuildRequestFromMetadata(mockReviews.metadata);
 
         driverSpy.and.returnValue(of(mockReviews));
@@ -124,9 +119,6 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
   const testDriverFailure = (cb: () => Action) => {
     describe('and the driver call fails', () => {
       it('should emit DaffCategoryPageLoadFailure with the transformed error', () => {
-        const testScheduler = new TestScheduler((actual, expected) => {
-          expect(actual).toEqual(expected);
-        });
         const request = daffCollectionBuildRequestFromMetadata(mockReviews.metadata);
 
         collectionFacade.metadata$.next(mockReviews.metadata);
@@ -179,6 +171,10 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
     mockReviews = reviewsFactory.create();
     mockProduct = productFactory.create();
     facade.product$.next(mockProduct);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {

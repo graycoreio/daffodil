@@ -10,8 +10,8 @@ import {
 import { By } from '@angular/platform-browser';
 import { EffectsModule } from '@ngrx/effects';
 import { StoreModule } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
 import { BehaviorSubject } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCountry } from '@daffodil/geography';
 import { DaffGeographyTestingDriverModule } from '@daffodil/geography/driver/testing';
@@ -51,6 +51,7 @@ describe('DemoCheckoutAddressFormComponent', () => {
   let geographyFacade: MockDaffGeographyFacade;
   let countryFactory: DaffCountryFactory;
   let mockCountry: DaffCountry;
+  let testScheduler: TestScheduler;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -63,6 +64,9 @@ describe('DemoCheckoutAddressFormComponent', () => {
       ],
     })
       .compileComponents();
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   }));
 
   beforeEach(() => {
@@ -105,7 +109,9 @@ describe('DemoCheckoutAddressFormComponent', () => {
     });
 
     it('should render a list of the subdivisions', () => {
-      expect(component.stateSelectValues$).toBeObservable(cold('a', { a: mockCountry.subdivisions }));
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(component.stateSelectValues$).toBe('a', { a: mockCountry.subdivisions });
+      });
     });
   });
 });

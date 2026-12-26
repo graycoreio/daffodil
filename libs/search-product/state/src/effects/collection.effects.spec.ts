@@ -69,6 +69,7 @@ describe('@daffodil/product/state | DaffProductCollectionEffects', () => {
   let collectionFacade: MockDaffCollectionFacade;
   let facade: MockDaffSearchFacade;
   let driverSpy: jasmine.Spy<DaffSearchProductDriverInterface['search']>;
+  let testScheduler: TestScheduler;
 
   let productCollectionMetadataFactory: DaffCollectionMetadataFactory;
   let filterFactory: DaffFilterFactory;
@@ -79,10 +80,6 @@ describe('@daffodil/product/state | DaffProductCollectionEffects', () => {
   const testDriverSuccess = (cb: () => Action) => {
     describe('throttling the request', () => {
       it('should call immediately, but throttle subsequent events within a specified timeframe, firing off the last event after throttle', () => {
-        const testScheduler = new TestScheduler((actual, expected) => {
-          expect(actual).toEqual(expected);
-        });
-
         const stubCollectionMetadata = productCollectionMetadataFactory.create({
           filters: daffFilterArrayToDict(filterFactory.createMany(3)),
         });
@@ -120,10 +117,6 @@ describe('@daffodil/product/state | DaffProductCollectionEffects', () => {
 
     describe('and the driver call succeeds', () => {
       it('should call the driver with filter requests merged with state', () => {
-        const testScheduler = new TestScheduler((actual, expected) => {
-          expect(actual).toEqual(expected);
-        });
-
         const stubCollectionMetadata = productCollectionMetadataFactory.create({
           filters: daffFilterArrayToDict(filterFactory.createMany(3)),
         });
@@ -163,10 +156,6 @@ describe('@daffodil/product/state | DaffProductCollectionEffects', () => {
   const testDriverFailure = (cb: () => Action) => {
     describe('and the driver call fails', () => {
       it('should emit DaffCategoryPageLoadFailure with the transformed error', () => {
-        const testScheduler = new TestScheduler((actual, expected) => {
-          expect(actual).toEqual(expected);
-        });
-
         const stubCollectionMetadata = productCollectionMetadataFactory.create({
           filters: daffFilterArrayToDict(filterFactory.createMany(3)),
         });
@@ -229,6 +218,10 @@ describe('@daffodil/product/state | DaffProductCollectionEffects', () => {
 
     query = 'query';
     facade.recent$.next([query]);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {

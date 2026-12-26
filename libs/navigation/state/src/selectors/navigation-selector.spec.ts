@@ -5,7 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffNavigationTree } from '@daffodil/navigation';
 import {
@@ -21,6 +21,7 @@ import { getDaffNavigationSelectors } from './navigation.selector';
 describe('DaffNavigationSelectors', () => {
 
   let store: Store<DaffNavigationStateRootSlice<DaffNavigationTree>>;
+  let testScheduler: TestScheduler;
   const navigationTreeFactory: DaffNavigationTreeFactory = new DaffNavigationTreeFactory();
   let mockNavigation: DaffNavigationTree;
   const {
@@ -42,6 +43,10 @@ describe('DaffNavigationSelectors', () => {
     store = TestBed.inject(Store);
 
     store.dispatch(new DaffNavigationLoadSuccess(mockNavigation));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectNavigationState', () => {
@@ -50,8 +55,9 @@ describe('DaffNavigationSelectors', () => {
 
       it('selects the navigation state', () => {
         const selector = store.pipe(select(selectNavigationTree));
-        const expected = cold('a', { a: mockNavigation });
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: mockNavigation });
+        });
       });
     });
 
@@ -59,8 +65,9 @@ describe('DaffNavigationSelectors', () => {
 
       it('selects the loading state of the navigation', () => {
         const selector = store.pipe(select(selectNavigationLoading));
-        const expected = cold('a', { a: false });
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: false });
+        });
       });
     });
 
@@ -68,8 +75,9 @@ describe('DaffNavigationSelectors', () => {
 
       it('returns the selected navigation id', () => {
         const selector = store.pipe(select(selectNavigationErrors));
-        const expected = cold('a', { a: []});
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: []});
+        });
       });
     });
   });

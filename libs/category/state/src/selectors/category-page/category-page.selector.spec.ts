@@ -5,7 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -36,6 +36,7 @@ describe('@daffodil/category/state | DaffCategoryPageSelectors', () => {
   let categoryFilterFactory: DaffFilterFactory;
   let categoryFilterEqualFactory: DaffFilterEqualFactory;
   let categoryFilterEqualOptionFactory: DaffFilterEqualOptionFactory;
+  let testScheduler: TestScheduler;
 
   let categoryPageMetadataFactory: DaffCategoryPageMetadataFactory;
   let stubCategory: DaffCategory;
@@ -62,16 +63,21 @@ describe('@daffodil/category/state | DaffCategoryPageSelectors', () => {
 
     store = TestBed.inject(Store);
     store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryPageMetadata, products: null }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCategoryState', () => {
 
     it('selects CategoryReducerState for category', () => {
       const selector = store.pipe(select(categorySelectors.selectCategoryState));
-      const expected = cold('a', { a: jasmine.objectContaining({
-        id: stubCategory.id,
-      }) });
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: jasmine.objectContaining({
+          id: stubCategory.id,
+        }) });
+      });
     });
   });
 
@@ -79,8 +85,9 @@ describe('@daffodil/category/state | DaffCategoryPageSelectors', () => {
 
     it('selects the product_ids of the current category page', () => {
       const selector = store.pipe(select(categorySelectors.selectCategoryPageProductIds));
-      const expected = cold('a', { a: stubCategoryPageMetadata.ids });
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: stubCategoryPageMetadata.ids });
+      });
     });
   });
 
@@ -88,8 +95,9 @@ describe('@daffodil/category/state | DaffCategoryPageSelectors', () => {
 
     it('selects whether the current category page is empty of products', () => {
       const selector = store.pipe(select(categorySelectors.selectIsCategoryPageEmpty));
-      const expected = cold('a', { a: !stubCategoryPageMetadata.ids.length });
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: !stubCategoryPageMetadata.ids.length });
+      });
     });
   });
 
@@ -97,8 +105,9 @@ describe('@daffodil/category/state | DaffCategoryPageSelectors', () => {
 
     it('selects the id of the current category', () => {
       const selector = store.pipe(select(categorySelectors.selectCurrentCategoryId));
-      const expected = cold('a', { a: stubCategory.id });
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: stubCategory.id });
+      });
     });
   });
 });

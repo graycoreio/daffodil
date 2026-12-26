@@ -6,7 +6,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffCartReducers,
@@ -29,6 +29,7 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
   let service: DaffCheckoutPlacedOrderGuard;
   let store: Store<any>;
   let router: Router;
+  let testScheduler: TestScheduler;
 
   let orderFactory: DaffOrderFactory;
   let mockOrder: DaffOrder;
@@ -57,6 +58,10 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
 
     orderFactory = TestBed.inject(DaffOrderFactory);
     mockOrder = orderFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -71,9 +76,9 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
       });
 
       it('should allow activation when there is a placed order', () => {
-        const expected = cold('a', { a: true });
-
-        expect(service.canActivate()).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(service.canActivate()).toBe('a', { a: true });
+        });
       });
     });
 
@@ -83,9 +88,9 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
       });
 
       it('should not allow activation', () => {
-        const expected = cold('a', { a: false });
-
-        expect(service.canActivate()).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(service.canActivate()).toBe('a', { a: false });
+        });
       });
 
       it('should redirect to the given DaffCheckoutPlacedOrderGuardRedirectUrl', () => {

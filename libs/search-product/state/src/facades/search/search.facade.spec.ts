@@ -5,7 +5,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DAFF_PRODUCT_STORE_FEATURE_KEY,
@@ -44,6 +44,7 @@ describe('@daffodil/search-product/state | DaffSearchProductFacade', () => {
   let store: Store<DaffSearchProductStateRootSlice>;
   let facade: TestFacade;
   let searchResultFactory: DaffSearchProductResultFactory;
+  let testScheduler: TestScheduler;
 
   let mockSearchResult: DaffSearchProductResult;
   let mockSearchResultResponse: DaffSearchDriverResponse;
@@ -72,6 +73,10 @@ describe('@daffodil/search-product/state | DaffSearchProductFacade', () => {
       collection: daffSearchTransformResultsToCollection([mockSearchResult]),
       metadata: {},
     };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -89,15 +94,17 @@ describe('@daffodil/search-product/state | DaffSearchProductFacade', () => {
 
   describe('productResults$', () => {
     it('should initially be an empty array', () => {
-      const expected = cold('a', { a: []});
-      expect(facade.productResults$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(facade.productResults$).toBe('a', { a: []});
+      });
     });
 
     it('should be the productResults upon a successful load', () => {
-      const expected = cold('a', { a: [mockSearchResult]});
       store.dispatch(new DaffSearchLoadSuccess(mockSearchResultResponse));
       store.dispatch(new DaffProductGridLoadSuccess([mockSearchResult]));
-      expect(facade.productResults$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(facade.productResults$).toBe('a', { a: [mockSearchResult]});
+      });
     });
   });
 });

@@ -56,13 +56,14 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
       ],
     });
 
-    testScheduler = new TestScheduler((a, b) => {
-      expect(a).toEqual(b);
-    });
     service = TestBed.inject(DaffQueuedApollo);
     apollo = TestBed.inject(Apollo);
 
     apolloMutateSpy = spyOn(apollo, 'mutate');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('mutate | queueing mutate requests', () => {

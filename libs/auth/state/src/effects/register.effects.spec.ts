@@ -49,6 +49,7 @@ interface RegisterTestStates {
 describe('@daffodil/auth/state | DaffAuthRegisterEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthRegisterEffects;
+  let testScheduler: TestScheduler;
 
   let daffRegisterDriver: jasmine.SpyObj<DaffRegisterServiceInterface>;
   let daffAuthStorageService: DaffAuthStorageService;
@@ -90,6 +91,10 @@ describe('@daffodil/auth/state | DaffAuthRegisterEffects', () => {
     email = mockRegistration.email;
     password = mockRegistration.password;
     mockLoginInfo = { email, password };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -154,7 +159,7 @@ describe('@daffodil/auth/state | DaffAuthRegisterEffects', () => {
       ];
 
       testStates.forEach((el) => {
-        const testScheduler = new TestScheduler((actual, expected) => {
+        testScheduler = new TestScheduler((actual, expected) => {
           expect(actual).toEqual(expected);
         });
 
@@ -175,9 +180,9 @@ describe('@daffodil/auth/state | DaffAuthRegisterEffects', () => {
             }
           } else {
             if (el.isAutoLoginTrue) {
-              daffRegisterDriver.register.and.returnValue(helpers.cold('#', {}, el.whatErrorWasThrown));
+              daffRegisterDriver.register.and.returnValue(helpers.cold<any>('#', {}, el.whatErrorWasThrown));
             } else {
-              daffRegisterDriver.registerOnly.and.returnValue(helpers.cold('#', {}, el.whatErrorWasThrown));
+              daffRegisterDriver.registerOnly.and.returnValue(helpers.cold<any>('#', {}, el.whatErrorWasThrown));
             }
           }
 

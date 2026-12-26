@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCartWithStoreCreditFactory } from '@daffodil/cart-store-credit/testing';
 
@@ -8,6 +8,7 @@ import { DaffCartStoreCreditTestingDriver } from './store-credit.service';
 describe('@daffodil/cart-store-credit/driver/testing | DaffCartStoreCreditTestingDriver', () => {
   let service: DaffCartStoreCreditTestingDriver;
   let storeCreditFactory: DaffCartWithStoreCreditFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -18,6 +19,10 @@ describe('@daffodil/cart-store-credit/driver/testing | DaffCartStoreCreditTestin
 
     service = TestBed.inject(DaffCartStoreCreditTestingDriver);
     storeCreditFactory = TestBed.inject(DaffCartWithStoreCreditFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -26,15 +31,17 @@ describe('@daffodil/cart-store-credit/driver/testing | DaffCartStoreCreditTestin
 
   describe('apply', () => {
     it('should return a DaffCartWithStoreCredit', () => {
-      const expected = cold('(a|)', { a: jasmine.anything() });
-      expect(service.apply()).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(service.apply()).toBe('(a|)', { a: jasmine.anything() });
+      });
     });
   });
 
   describe('remove', () => {
     it('should return a DaffCartWithStoreCredit', () => {
-      const expected = cold('(a|)', { a: jasmine.anything() });
-      expect(service.remove()).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(service.remove()).toBe('(a|)', { a: jasmine.anything() });
+      });
     });
   });
 });

@@ -1,13 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import {
-  hot,
-  cold,
-} from 'jasmine-marbles';
-import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffNavigationTree } from '@daffodil/navigation';
 import {
@@ -29,6 +26,7 @@ describe('DaffNavigationEffects', () => {
   let effects: DaffNavigationEffects<DaffNavigationTree>;
   let mockNavigation: DaffNavigationTree;
   let daffNavigationDriver: DaffNavigationServiceInterface<DaffNavigationTree>;
+  let testScheduler: TestScheduler;
 
   let navigationTreeFactory: DaffNavigationTreeFactory;
   let navigationId: DaffNavigationTree['id'];
@@ -51,6 +49,10 @@ describe('DaffNavigationEffects', () => {
 
     mockNavigation = navigationTreeFactory.create();
     navigationId = mockNavigation.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -58,7 +60,6 @@ describe('DaffNavigationEffects', () => {
   });
 
   describe('when NavigationLoadAction is triggered without a payload', () => {
-    let expected;
     let navigationLoadAction: DaffNavigationLoad;
 
     beforeEach(() => {
@@ -66,36 +67,33 @@ describe('DaffNavigationEffects', () => {
     });
 
     describe('and the call to NavigationService is successful', () => {
-      beforeEach(() => {
+      it('should dispatch a NavigationLoadSuccess action', () => {
         spyOn(daffNavigationDriver, 'getTree').and.returnValue(of(mockNavigation));
         const navigationLoadSuccessAction = new DaffNavigationLoadSuccess(mockNavigation);
-        actions$ = hot('--a', { a: navigationLoadAction });
-        expected = cold('--b', { b: navigationLoadSuccessAction });
-      });
 
-      it('should dispatch a NavigationLoadSuccess action', () => {
-        expect(effects.loadNavigation$).toBeObservable(expected);
+        testScheduler.run(({ hot, expectObservable }) => {
+          actions$ = hot('--a', { a: navigationLoadAction });
+          expectObservable(effects.loadNavigation$).toBe('--b', { b: navigationLoadSuccessAction });
+        });
       });
     });
 
     describe('and the call to NavigationService fails', () => {
-      beforeEach(() => {
-        const error = { code: 'code', recoverable: false, message: 'error message' };
-        const response = cold('#', {}, error);
-        spyOn(daffNavigationDriver, 'getTree').and.returnValue(response);
-        const navigationLoadFailureAction = new DaffNavigationLoadFailure(error);
-        actions$ = hot('--a', { a: navigationLoadAction });
-        expected = cold('--b', { b: navigationLoadFailureAction });
-      });
-
       it('should dispatch a NavigationLoadFailure action', () => {
-        expect(effects.loadNavigation$).toBeObservable(expected);
+        const error = { code: 'code', recoverable: false, message: 'error message' };
+        const navigationLoadFailureAction = new DaffNavigationLoadFailure(error);
+
+        testScheduler.run(({ hot, cold, expectObservable }) => {
+          const response = cold<any>('#', {}, error);
+          spyOn(daffNavigationDriver, 'getTree').and.returnValue(response);
+          actions$ = hot('--a', { a: navigationLoadAction });
+          expectObservable(effects.loadNavigation$).toBe('--b', { b: navigationLoadFailureAction });
+        });
       });
     });
   });
 
   describe('when NavigationLoadAction is triggered with a payload', () => {
-    let expected;
     let navigationLoadAction: DaffNavigationLoad;
 
     beforeEach(() => {
@@ -103,30 +101,28 @@ describe('DaffNavigationEffects', () => {
     });
 
     describe('and the call to NavigationService is successful', () => {
-      beforeEach(() => {
+      it('should dispatch a NavigationLoadSuccess action', () => {
         spyOn(daffNavigationDriver, 'get').and.returnValue(of(mockNavigation));
         const navigationLoadSuccessAction = new DaffNavigationLoadSuccess(mockNavigation);
-        actions$ = hot('--a', { a: navigationLoadAction });
-        expected = cold('--b', { b: navigationLoadSuccessAction });
-      });
 
-      it('should dispatch a NavigationLoadSuccess action', () => {
-        expect(effects.loadNavigation$).toBeObservable(expected);
+        testScheduler.run(({ hot, expectObservable }) => {
+          actions$ = hot('--a', { a: navigationLoadAction });
+          expectObservable(effects.loadNavigation$).toBe('--b', { b: navigationLoadSuccessAction });
+        });
       });
     });
 
     describe('and the call to NavigationService fails', () => {
-      beforeEach(() => {
-        const error = { code: 'code', recoverable: false, message: 'error message' };
-        const response = cold('#', {}, error);
-        spyOn(daffNavigationDriver, 'get').and.returnValue(response);
-        const navigationLoadFailureAction = new DaffNavigationLoadFailure(error);
-        actions$ = hot('--a', { a: navigationLoadAction });
-        expected = cold('--b', { b: navigationLoadFailureAction });
-      });
-
       it('should dispatch a NavigationLoadFailure action', () => {
-        expect(effects.loadNavigation$).toBeObservable(expected);
+        const error = { code: 'code', recoverable: false, message: 'error message' };
+        const navigationLoadFailureAction = new DaffNavigationLoadFailure(error);
+
+        testScheduler.run(({ hot, cold, expectObservable }) => {
+          const response = cold<any>('#', {}, error);
+          spyOn(daffNavigationDriver, 'get').and.returnValue(response);
+          actions$ = hot('--a', { a: navigationLoadAction });
+          expectObservable(effects.loadNavigation$).toBe('--b', { b: navigationLoadFailureAction });
+        });
       });
     });
   });

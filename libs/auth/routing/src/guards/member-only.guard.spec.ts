@@ -5,14 +5,8 @@ import {
   MockStore,
   provideMockStore,
 } from '@ngrx/store/testing';
-import {
-  hot,
-  cold,
-} from 'jasmine-marbles';
-import {
-  Observable,
-  of,
-} from 'rxjs';
+import { of } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffAuthStorageService } from '@daffodil/auth';
 import {
@@ -32,6 +26,7 @@ describe('@daffodil/auth/routing | MemberOnlyGuard', () => {
   let guard: MemberOnlyGuard;
   let mockStore: MockStore;
   let router: Router;
+  let testScheduler: TestScheduler;
 
   let redirectUrl: string;
 
@@ -69,69 +64,66 @@ describe('@daffodil/auth/routing | MemberOnlyGuard', () => {
 
     spyOn(router, 'navigateByUrl');
     spyOn(mockStore, 'dispatch');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('canActivate | checking if the route can be activated', () => {
-    let expected;
-    let result: Observable<boolean>;
-
-    beforeEach(() => {
-      result = guard.canActivate();
-    });
-
     describe('when the check succeeds', () => {
-      beforeEach(() => {
-        daffAuthCheckService.check.and.returnValue(hot('--a', { a: undefined }));
-        result = guard.canActivate();
-        expected = cold('--b', { b: true });
-      });
-
       it('should return true', () => {
-        expect(result).toBeObservable(expected);
+        testScheduler.run(helpers => {
+          daffAuthCheckService.check.and.returnValue(helpers.hot('--a', { a: undefined }));
+          const result = guard.canActivate();
+          helpers.expectObservable(result).toBe('--b', { b: true });
+        });
       });
     });
 
     describe('when the check fails', () => {
-      beforeEach(() => {
-        daffAuthCheckService.check.and.returnValue(hot('--#', {}, new DaffAuthInvalidAPIResponseError('error')));
-        result = guard.canActivate();
-        expected = cold('--(b|)', { b: false });
-      });
-
       it('should return false', () => {
-        expect(result).toBeObservable(expected);
+        testScheduler.run(helpers => {
+          daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffAuthInvalidAPIResponseError('error')));
+          const result = guard.canActivate();
+          helpers.expectObservable(result).toBe('--(b|)', { b: false });
+        });
       });
 
       describe('from an unauthorized error', () => {
-        beforeEach(() => {
-          daffAuthCheckService.check.and.returnValue(hot('--#', {}, new DaffUnauthorizedError('error')));
-          result = guard.canActivate();
-          expected = cold('--(b|)', { b: false });
-        });
-
         it('should return false', () => {
-          expect(result).toBeObservable(expected);
+          testScheduler.run(helpers => {
+            daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffUnauthorizedError('error')));
+            const result = guard.canActivate();
+            helpers.expectObservable(result).toBe('--(b|)', { b: false });
+          });
         });
 
         it('should dispatch guard logout', () => {
-          expect(result).toBeObservable(expected);
+          testScheduler.run(helpers => {
+            daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffUnauthorizedError('error')));
+            const result = guard.canActivate();
+            helpers.expectObservable(result).toBe('--(b|)', { b: false });
+          });
           expect(mockStore.dispatch).toHaveBeenCalledWith(jasmine.any(DaffAuthGuardLogout));
         });
       });
 
       describe('from an unauthenticated error', () => {
-        beforeEach(() => {
-          daffAuthCheckService.check.and.returnValue(hot('--#', {}, new DaffAuthenticationFailedError('error')));
-          result = guard.canActivate();
-          expected = cold('--(b|)', { b: false });
-        });
-
         it('should return false', () => {
-          expect(result).toBeObservable(expected);
+          testScheduler.run(helpers => {
+            daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffAuthenticationFailedError('error')));
+            const result = guard.canActivate();
+            helpers.expectObservable(result).toBe('--(b|)', { b: false });
+          });
         });
 
         it('should dispatch guard logout', () => {
-          expect(result).toBeObservable(expected);
+          testScheduler.run(helpers => {
+            daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffAuthenticationFailedError('error')));
+            const result = guard.canActivate();
+            helpers.expectObservable(result).toBe('--(b|)', { b: false });
+          });
           expect(mockStore.dispatch).toHaveBeenCalledWith(jasmine.any(DaffAuthGuardLogout));
         });
       });

@@ -5,6 +5,7 @@ import { DaffTestingContactService } from './contact.service';
 
 describe('@daffodil/contact/driver/testing | DaffTestingContactService', () => {
   let service: DaffTestingContactService;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -13,6 +14,9 @@ describe('@daffodil/contact/driver/testing | DaffTestingContactService', () => {
       ],
     });
     service = TestBed.inject<DaffTestingContactService>(DaffTestingContactService);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created',() =>{
@@ -21,10 +25,6 @@ describe('@daffodil/contact/driver/testing | DaffTestingContactService', () => {
 
   describe('when sending', () => {
     it('should return an observable of DaffContactResponse', () => {
-
-      const testScheduler = new TestScheduler((actual, expectation) => {
-        expect(actual).toEqual(expectation);
-      });
 
       const payload = { email: 'email@email.edu' };
       const expected = { a: { message: 'success' }};

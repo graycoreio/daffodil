@@ -6,7 +6,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import { DaffCartPaymentMethodGuardRedirectUrl } from '@daffodil/cart/routing';
@@ -35,6 +35,7 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
   let service: DaffPaymentMethodGuard;
   let store: Store<any>;
   let router: Router;
+  let testScheduler: TestScheduler;
   const stubUrl = 'url';
 
   beforeEach(() => {
@@ -59,6 +60,9 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
     service = TestBed.inject(DaffPaymentMethodGuard);
     router = TestBed.inject(Router);
     store = TestBed.inject(Store);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -71,9 +75,10 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
         payment: new DaffCartPaymentFactory().create(),
       });
       store.dispatch(new DaffCartLoadSuccess(cart));
-      const expected = cold('(a|)', { a: true });
 
-      expect(service.canActivate()).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(service.canActivate()).toBe('(a|)', { a: true });
+      });
     });
 
     describe('when there is no payment method', () => {
@@ -87,9 +92,9 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
       });
 
       it('should not allow activation', () => {
-        const expected = cold('(a|)', { a: false });
-
-        expect(service.canActivate()).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(service.canActivate()).toBe('(a|)', { a: false });
+        });
       });
 
       it('should redirect to the given DaffCartPaymentMethodGuardRedirectUrl', () => {

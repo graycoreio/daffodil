@@ -21,7 +21,6 @@ describe('@daffodil/core/external-script | DaffExternalScriptService', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({});
     service = new DaffExternalScriptService(FAKE_DOCUMENT);
-
     testScheduler = new TestScheduler((actual, expected) => {
       expect(actual).toEqual(expected);
     });

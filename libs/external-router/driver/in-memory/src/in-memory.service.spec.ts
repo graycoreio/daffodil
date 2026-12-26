@@ -13,7 +13,13 @@ import { DaffExternalRouterInMemoryDriver } from './in-memory.service';
 
 describe('@daffodil/external-router/driver/in-memory | DaffExternalRouterInMemoryDriver', () => {
   let service: DaffExternalRouterInMemoryDriver;
-  let scheduler: TestScheduler;
+  let testScheduler: TestScheduler;
+
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
 
   const setupTest = (
     configuration?: DaffExternalRouterDriverInMemoryConfig,
@@ -26,9 +32,6 @@ describe('@daffodil/external-router/driver/in-memory | DaffExternalRouterInMemor
 
     service = TestBed.inject(DaffExternalRouterInMemoryDriver);
 
-    scheduler = new TestScheduler((actual, expected) => {
-      expect(actual).toEqual(expected);
-    });
   };
 
   it('should be created', () => {
@@ -48,7 +51,7 @@ describe('@daffodil/external-router/driver/in-memory | DaffExternalRouterInMemor
         } : DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION,
     });
 
-    scheduler.run(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '(a|)';
 
@@ -70,7 +73,7 @@ describe('@daffodil/external-router/driver/in-memory | DaffExternalRouterInMemor
         } : DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION,
     });
 
-    scheduler.run(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '#';
 

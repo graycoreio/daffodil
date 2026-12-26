@@ -4,8 +4,8 @@ import {
   ApolloTestingController,
 } from 'apollo-angular/testing';
 import { GraphQLError } from 'graphql';
-import { cold } from 'jasmine-marbles';
 import { catchError } from 'rxjs/operators';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffAuthToken,
@@ -27,6 +27,7 @@ import { DaffMagentoAuthService } from './auth.service';
 describe('@daffodil/auth/driver/magento | AuthService', () => {
   let controller: ApolloTestingController;
   let service: DaffMagentoAuthService;
+  let testScheduler: TestScheduler;
 
   let registrationFactory: DaffAccountRegistrationFactory;
   const authTokenFactory: DaffAuthTokenFactory = new DaffAuthTokenFactory();
@@ -59,6 +60,10 @@ describe('@daffodil/auth/driver/magento | AuthService', () => {
     email = mockRegistration.email;
     password = mockRegistration.password;
     mockLoginInfo = { email, password };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -88,9 +93,9 @@ describe('@daffodil/auth/driver/magento | AuthService', () => {
         });
 
         it('should return void and not throw an error', () => {
-          const expected = cold('-', {});
-
-          expect(service.check()).toBeObservable(expected);
+          testScheduler.run(({ expectObservable }) => {
+            expectObservable(service.check()).toBe('-', {});
+          });
 
           const op = controller.expectOne(checkTokenQuery);
 

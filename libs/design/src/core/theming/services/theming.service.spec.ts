@@ -13,6 +13,12 @@ import { DaffTheme } from '../types/theme';
 describe('@daffodil/design | DaffThemingService', () => {
   let testScheduler: TestScheduler;
 
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
+
   const constructThemingService = (
     themePreference: Observable<any>,
     themeStorageObs: Observable<any>): { service: DaffThemingService; osTheme: DaffOsThemeService; themeStorage: DaffThemeStorageService } => {
@@ -28,12 +34,6 @@ describe('@daffodil/design | DaffThemingService', () => {
 
     return { service: new DaffThemingService(osTheme, themeStorage), osTheme, themeStorage };
   };
-
-  beforeEach(() => {
-    testScheduler = new TestScheduler((actual, expected) => {
-      expect(actual).toEqual(expected);
-    });
-  });
 
   it('should be created', () => {
     expect(constructThemingService(

@@ -4,7 +4,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomerStoreCredit } from '@daffodil/customer-store-credit';
 import {
@@ -22,6 +22,7 @@ describe('@daffodil/customer-store-credit/state | DaffCustomerStoreCreditPageFac
   let store: Store<DaffCustomerStoreCreditStateRootSlice>;
   let facade: DaffCustomerStoreCreditPageFacade;
   let storeCreditFactory: DaffCustomerStoreCreditFactory;
+  let testScheduler: TestScheduler;
 
   let mockStoreCredit: DaffCustomerStoreCredit;
 
@@ -46,6 +47,10 @@ describe('@daffodil/customer-store-credit/state | DaffCustomerStoreCreditPageFac
     mockStoreCredit = storeCreditFactory.create();
 
     store.dispatch(new DaffCustomerStoreCreditLoadSuccess(mockStoreCredit));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -63,8 +68,9 @@ describe('@daffodil/customer-store-credit/state | DaffCustomerStoreCreditPageFac
 
   describe('storeCredit$', () => {
     it('should contain the loaded credit', () => {
-      const expected = cold('a', { a: mockStoreCredit });
-      expect(facade.storeCredit$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(facade.storeCredit$).toBe('a', { a: mockStoreCredit });
+      });
     });
   });
 });

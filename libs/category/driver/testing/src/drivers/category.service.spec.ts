@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -20,6 +20,7 @@ import { DaffTestingCategoryService } from './category.service';
 
 describe('@daffodil/category/driver/testing | DaffTestingCategoryService', () => {
   let categoryService: DaffTestingCategoryService;
+  let testScheduler: TestScheduler;
 
   let categoryFactory: DaffCategoryFactory;
   let productFactory: DaffProductFactory;
@@ -52,6 +53,10 @@ describe('@daffodil/category/driver/testing | DaffTestingCategoryService', () =>
     spyOn(categoryPageMetadataFactory, 'create').and.returnValue(categoryPageMetadata);
     spyOn(categoryFactory, 'create').and.returnValue(category);
     spyOn(productFactory, 'createMany').and.returnValue(products);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -61,22 +66,24 @@ describe('@daffodil/category/driver/testing | DaffTestingCategoryService', () =>
   describe('get', () => {
 
     it('should return a DaffGetCategoryResponse', () => {
-      const expected = cold('(a|)', { a: { category, categoryPageMetadata, products }});
-      expect(categoryService.get({
-        kind: DaffCategoryRequestKind.ID,
-        id: 'id',
-      })).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(categoryService.get({
+          kind: DaffCategoryRequestKind.ID,
+          id: 'id',
+        })).toBe('(a|)', { a: { category, categoryPageMetadata, products }});
+      });
     });
   });
 
   describe('getByUrl', () => {
 
     it('should return a DaffGetCategoryResponse', () => {
-      const expected = cold('(a|)', { a: { category, categoryPageMetadata, products }});
-      expect(categoryService.getByUrl({
-        kind: DaffCategoryRequestKind.URL,
-        url: 'url',
-      })).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(categoryService.getByUrl({
+          kind: DaffCategoryRequestKind.URL,
+          url: 'url',
+        })).toBe('(a|)', { a: { category, categoryPageMetadata, products }});
+      });
     });
   });
 });

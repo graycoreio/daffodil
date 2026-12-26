@@ -5,7 +5,7 @@ import {
   select,
   combineReducers,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffProductGridLoadSuccess,
@@ -32,6 +32,7 @@ import { daffSearchProductCreateSelectors } from './search.selector';
 
 describe('@daffodil/search-product/state | daffSearchProductCreateSelectors', () => {
   let store: Store<DaffSearchProductStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let searchResultFactory: DaffSearchProductResultFactory;
 
@@ -58,14 +59,19 @@ describe('@daffodil/search-product/state | daffSearchProductCreateSelectors', ()
     searchResultFactory = TestBed.inject(DaffSearchProductResultFactory);
 
     mockSearchResults = searchResultFactory.createMany();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectProductResultIds', () => {
     it('should initially be an empty array', () => {
       const selector = store.pipe(select(selectProductResultIds));
-      const expected = cold('a', { a: []});
 
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: []});
+      });
     });
 
     describe('when search results have been loaded', () => {
@@ -78,9 +84,10 @@ describe('@daffodil/search-product/state | daffSearchProductCreateSelectors', ()
 
       it('should select the product search result IDs', () => {
         const selector = store.pipe(select(selectProductResultIds));
-        const expected = cold('a', { a: mockSearchResults.map(({ id }) => id) });
 
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: mockSearchResults.map(({ id }) => id) });
+        });
       });
     });
   });
@@ -88,9 +95,10 @@ describe('@daffodil/search-product/state | daffSearchProductCreateSelectors', ()
   describe('selectProductResults', () => {
     it('should initially be an empty array', () => {
       const selector = store.pipe(select(selectProductResults));
-      const expected = cold('a', { a: []});
 
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: []});
+      });
     });
 
     describe('when search results have been loaded', () => {
@@ -104,9 +112,10 @@ describe('@daffodil/search-product/state | daffSearchProductCreateSelectors', ()
 
       it('should select the product search results', () => {
         const selector = store.pipe(select(selectProductResults));
-        const expected = cold('a', { a: mockSearchResults });
 
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: mockSearchResults });
+        });
       });
     });
   });

@@ -9,7 +9,13 @@ import { DaffExternalRouterTestingDriver } from './testing.service';
 
 describe('@daffodil/external-router/driver/testing | DaffExternalRouterTestingDriver', () => {
   let service: DaffExternalRouterTestingDriver;
-  let scheduler: TestScheduler;
+  let testScheduler: TestScheduler;
+
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
 
   const setupTest = (
     configuration: DaffExternalRouterDriverTestingConfig = {},
@@ -19,9 +25,6 @@ describe('@daffodil/external-router/driver/testing | DaffExternalRouterTestingDr
     });
     service = TestBed.inject(DaffExternalRouterTestingDriver);
 
-    scheduler = new TestScheduler((actual, expected) => {
-      expect(actual).toEqual(expected);
-    });
   };
 
   it('should be created', () => {
@@ -35,7 +38,7 @@ describe('@daffodil/external-router/driver/testing | DaffExternalRouterTestingDr
       [url]: 'PRODUCT',
     });
 
-    scheduler.run(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '(a|)';
 
@@ -47,7 +50,7 @@ describe('@daffodil/external-router/driver/testing | DaffExternalRouterTestingDr
 
   it('should throw a not found error if the route lookup fails', () => {
     setupTest();
-    scheduler.run(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '#';
 

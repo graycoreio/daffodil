@@ -11,7 +11,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import {
@@ -48,6 +48,7 @@ import { ProductAddedComponent } from '../product-added/product-added.component'
 
 describe('AddToCartNotificationComponent', () => {
   let fixture: ComponentFixture<AddToCartNotificationComponent>;
+  let testScheduler: TestScheduler;
   let store: Store<{
     demoAddToCartNotification: fromAddToCartNotification.State;
     cart: DaffCartReducersState;
@@ -87,6 +88,9 @@ describe('AddToCartNotificationComponent', () => {
       ],
     })
       .compileComponents();
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   }));
 
   beforeEach(() => {
@@ -135,40 +139,45 @@ describe('AddToCartNotificationComponent', () => {
   });
 
   describe('ngOnInit', () => {
+
     beforeEach(() => {
       addToCartNotification.ngOnInit();
     });
 
     it('should initialize open$', () => {
-      const expected = cold('a', { a: false });
-
-      expect(addToCartNotification.open$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(addToCartNotification.open$).toBe('a', { a: false });
+      });
     });
 
     it('should initialize loading$', () => {
-      const expected = cold('a', { a: false });
-
-      expect(addToCartNotification.loading$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(addToCartNotification.loading$).toBe('a', { a: false });
+      });
     });
 
     it('should initialize productQty$', () => {
-      const expected = cold('a', { a: 0 });
-      expect(addToCartNotification.productQty$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(addToCartNotification.productQty$).toBe('a', { a: 0 });
+      });
     });
 
     it('should initialize productId$', () => {
-      const expected = cold('a', { a: null });
-      expect(addToCartNotification.productId$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(addToCartNotification.productId$).toBe('a', { a: null });
+      });
     });
 
     it('should initialize product$', () => {
-      const expected = cold('a', { a: undefined });
-      expect(addToCartNotification.product$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(addToCartNotification.product$).toBe('a', { a: undefined });
+      });
     });
 
     it('should return cartItemCount$', () => {
-      const expected = cold('a', { a: 0 });
-      expect(addToCartNotification.cartItemCount$).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(addToCartNotification.cartItemCount$).toBe('a', { a: 0 });
+      });
     });
   });
 

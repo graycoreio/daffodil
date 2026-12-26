@@ -5,7 +5,7 @@ import {
   select,
   combineReducers,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffOrderCollection } from '@daffodil/order';
 import {
@@ -20,6 +20,7 @@ import { getOrderSelectors } from './order.selector';
 
 describe('Order | Selector | Order', () => {
   let store: Store<DaffOrderStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let orderCollectionFactory: DaffOrderCollectionFactory;
 
@@ -44,14 +45,18 @@ describe('Order | Selector | Order', () => {
     mockOrderCollection = orderCollectionFactory.create();
 
     store.dispatch(new DaffOrderListSuccess(mockOrderCollection));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectOrders', () => {
     it('should select the orders from the collection', () => {
-      const selector = store.pipe(select(selectOrders));
-      const expected = cold('a', { a: jasmine.arrayContaining(Object.values(mockOrderCollection.data)) });
-
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        const selector = store.pipe(select(selectOrders));
+        expectObservable(selector).toBe('a', { a: jasmine.arrayContaining(Object.values(mockOrderCollection.data)) });
+      });
     });
   });
 });
