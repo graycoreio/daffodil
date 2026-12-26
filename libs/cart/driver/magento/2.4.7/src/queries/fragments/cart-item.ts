@@ -43,6 +43,8 @@ export const cartItemFragment = gql`
 		}
 		...on ConfigurableCartItem {
 			configurable_options {
+				configurable_product_option_uid
+				configurable_product_option_value_uid
 				option_label
 				value_label
 			}

@@ -16,6 +16,9 @@ export const MagentoResolveCategoryUrl = gql<MagentoCategoryUrlResolverResponse,
 			... on CategoryInterface {
 				uid
 			}
+			... on ProductInterface {
+				uid
+			}
 		}
 	}
 `;

@@ -14,6 +14,7 @@ export const getProductReviews = gql`
       }
     }) {
       items {
+        uid
         sku
         reviews(pageSize: $pageSize, currentPage: $currentPage) {
           items {

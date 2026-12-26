@@ -57,6 +57,7 @@ describe('@daffodil/reviews/driver/magento | DaffReviewsMagentoService', () => {
     mockGetProductReviewsResponse = {
       products: {
         items: [{
+          uid: 'uid',
           sku: productId,
           reviews: mockMagentoReviews,
         }],

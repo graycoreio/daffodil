@@ -8,7 +8,9 @@ import {
 
 export const magentoConfigurableProductFragment = (extraVariantFragments: Array<DocumentNode> = []) => gql`
   fragment magentoConfigurableProduct on ConfigurableProduct {
+		uid
 		configurable_options {
+			uid
 			attribute_code
 			label
 			position
@@ -24,6 +26,7 @@ export const magentoConfigurableProductFragment = (extraVariantFragments: Array<
 				value_index
 			}
 			product {
+				uid
 				sku
 				price_range {
 					maximum_price {

@@ -5,6 +5,7 @@ export interface MagentoGetSelectedShippingMethodResponse {
     __typename: string;
     shipping_addresses: {
       __typename: string;
+      street: string[];
       selected_shipping_method: MagentoCartShippingMethod;
     }[];
   };

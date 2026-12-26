@@ -19,6 +19,9 @@ export const getProductByUrl = (extraProductFragments: DocumentNode[] = []) => g
         ...magentoProductPage
         ${daffBuildFragmentNameSpread(...extraProductFragments)}
       }
+      ... on CategoryInterface {
+        uid
+      }
     }
   }
   ${magentoProductPageFragment}
