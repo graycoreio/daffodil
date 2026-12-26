@@ -3,6 +3,7 @@ import { gql } from 'apollo-angular';
 import { magentoCustomerPaymentAuthorizenetAddressFragment } from './customer-address';
 
 export const magentoTokenBaseCardFragment = gql`
+  # eslint-disable-next-line daff-packages/graphql-known-fields -- ParadoxLabs Authorize.net CIM
   fragment magentoTokenBaseCard on TokenBaseCard {
     hash
     address {

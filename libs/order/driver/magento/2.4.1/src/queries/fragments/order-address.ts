@@ -13,6 +13,7 @@ export const orderAddressFragment = gql`
     postcode
     prefix
     region_id
+    # eslint-disable-next-line daff-packages/graphql-known-fields -- graycore/magento2-guest-orders-graphql
     region_code
     street
     suffix

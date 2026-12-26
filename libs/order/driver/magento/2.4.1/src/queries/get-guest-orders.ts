@@ -10,6 +10,7 @@ import { orderFragment } from './fragments/public_api';
 
 export const getGuestOrders = (extraOrderFragments: DocumentNode[] = []) => gql`
   query MagentoGetGuestOrders($cartId: String!) {
+    # eslint-disable-next-line daff-packages/graphql-known-fields -- graycore/magento2-guest-orders-graphql
     graycoreGuestOrders(cartId: $cartId) {
       items {
         ...order

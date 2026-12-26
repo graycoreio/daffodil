@@ -7,6 +7,7 @@ export const MAGENTO_GET_CUSTOMER_STORE_CREDIT_QUERY_NAME = 'MagentoGetCustomerS
 export const getCustomerStoreCredit = gql`
   query ${MAGENTO_GET_CUSTOMER_STORE_CREDIT_QUERY_NAME} {
     customer {
+      # eslint-disable-next-line daff-packages/graphql-known-fields -- Adobe Commerce store credit
       store_credit {
         ...magentoCustomerStoreCredit
       }

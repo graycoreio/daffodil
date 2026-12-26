@@ -9,6 +9,7 @@ import {
 
 export const magentoRemoveStoreCredit = (extraCartFragments: DocumentNode[] = []) => gql`
   mutation MagentoRemoveStoreCredit($id: String!) {
+    # eslint-disable-next-line daff-packages/graphql-known-fields -- Adobe Commerce store credit
     removeStoreCreditFromCart(input: {cart_id: $id}) {
       cart {
         ...cart

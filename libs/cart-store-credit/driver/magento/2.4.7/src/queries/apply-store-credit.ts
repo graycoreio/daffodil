@@ -9,6 +9,7 @@ import {
 
 export const magentoApplyStoreCredit = (extraCartFragments: DocumentNode[] = []) => gql`
   mutation MagentoApplyStoreCredit($id: String!) {
+    # eslint-disable-next-line daff-packages/graphql-known-fields -- Adobe Commerce store credit
     applyStoreCreditToCart(input: {cart_id: $id}) {
       cart {
         ...cart

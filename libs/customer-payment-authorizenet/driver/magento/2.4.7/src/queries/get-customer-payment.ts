@@ -6,6 +6,7 @@ export const MAGENTO_GET_CUSTOMER_PAYMENT_QUERY_NAME = 'MagentoGetCustomerPaymen
 
 export const getCustomerPayment = gql`
   query ${MAGENTO_GET_CUSTOMER_PAYMENT_QUERY_NAME}($id: String!) {
+    # eslint-disable-next-line daff-packages/graphql-known-fields -- ParadoxLabs Authorize.net CIM
     tokenBaseCards(hash: $id) {
       ...magentoTokenBaseCard
     }
