@@ -2,6 +2,7 @@ import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import {
+  EMPTY,
   Observable,
   of,
   throwError,
@@ -260,7 +261,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
 });
 
 describe('@daffodil/cart/state | DaffCartResolverEffects | on the server', () => {
-  let actions$: Observable<any>;
+  const actions$: Observable<any> = EMPTY;
   let effects: DaffCartResolverEffects;
 
   let cartFactory: DaffCartFactory;

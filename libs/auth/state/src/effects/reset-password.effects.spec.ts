@@ -55,7 +55,6 @@ interface SendResetEmailTestState {
 describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthResetPasswordEffects;
-  let testScheduler: TestScheduler;
 
   let daffResetPasswordDriver: jasmine.SpyObj<DaffResetPasswordServiceInterface>;
   let daffAuthStorageService: DaffAuthStorageService;
@@ -92,10 +91,7 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
     token = 'token';
     email = mockRegistration.email;
     password = mockRegistration.password;
-
-    testScheduler = new TestScheduler((actual, expected) => {
-      expect(actual).toEqual(expected);
-    });
+    mockResetInfo = { email, token, password };
   });
 
   it('should be created', () => {
@@ -159,10 +155,9 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
       ];
 
       testStates.forEach((el) => {
-        testScheduler = new TestScheduler((actual, expected) => {
+        const testScheduler = new TestScheduler((actual, expected) => {
           expect(actual).toEqual(expected);
         });
-
         testScheduler.run(helpers => {
           const mockAuthResetPasswordAction = new DaffResetPassword(mockResetInfo, el.isAutoLoginTrue);
           actions$ = helpers.hot('--a', { a: mockAuthResetPasswordAction });
@@ -179,9 +174,9 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
             }
           } else {
             if (el.isAutoLoginTrue) {
-              daffResetPasswordDriver.resetPassword.and.returnValue(helpers.cold<any>('#', {}, el.whatErrorWasThrown));
+              daffResetPasswordDriver.resetPassword.and.returnValue(helpers.cold('#', {}, el.whatErrorWasThrown));
             } else {
-              daffResetPasswordDriver.resetPasswordOnly.and.returnValue(helpers.cold<any>('#', {}, el.whatErrorWasThrown));
+              daffResetPasswordDriver.resetPasswordOnly.and.returnValue(helpers.cold('#', {}, el.whatErrorWasThrown));
             }
           }
           if (el.didPasswordResetSucceed && el.whatErrorWasThrown){
@@ -212,16 +207,15 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
       ];
 
       testStates.forEach((el) => {
-        testScheduler = new TestScheduler((actual, expected) => {
+        const testScheduler = new TestScheduler((actual, expected) => {
           expect(actual).toEqual(expected);
         });
-
         testScheduler.run(helpers => {
           const mockAuthSendResetEmailAction = new DaffSendResetEmail(email);
           actions$ = helpers.hot('--a', { a: mockAuthSendResetEmailAction });
 
           if(el.whatErrorWasThrown) {
-            daffResetPasswordDriver.sendResetEmail.and.returnValue(helpers.cold<any>('#', {}, el.whatErrorWasThrown));
+            daffResetPasswordDriver.sendResetEmail.and.returnValue(helpers.cold('#', {}, el.whatErrorWasThrown));
           } else {
             daffResetPasswordDriver.sendResetEmail.and.returnValue(of(undefined));
           }

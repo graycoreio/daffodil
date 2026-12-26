@@ -1,6 +1,7 @@
 import {
   Component,
   input,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import {
   ComponentFixture,
@@ -15,7 +16,10 @@ import { BehaviorSubject } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
 import { DaffDocFactory } from '@daffodil/docs/testing';
-import { DaffDoc } from '@daffodil/docs-utils';
+import {
+  DaffArticleDoc,
+  DaffDocType,
+} from '@daffodil/docs-compiler/contract';
 
 import { DaffioDocsPageComponent } from './docs-page.component';
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
@@ -23,17 +27,18 @@ import { DaffioDocsDynamicContent } from '../../dynamic-content/dynamic-content.
 
 @Component({
   selector: 'daffio-mock-content',
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '',
 })
-class MockContentComponent implements DaffioDocsDynamicContent {
-  doc = input<DaffDoc>();
+class MockContentComponent implements DaffioDocsDynamicContent<DaffArticleDoc> {
+  doc = input.required<DaffArticleDoc>();
 }
 
 describe('DaffioDocsPageComponent', () => {
   let component: DaffioDocsPageComponent;
   let fixture: ComponentFixture<DaffioDocsPageComponent>;
   let docFactory: DaffDocFactory;
-  let doc: DaffDoc;
+  let doc: DaffArticleDoc;
   let testScheduler: TestScheduler;
   const stubActivatedRoute = {
     data: new BehaviorSubject({}),
@@ -75,7 +80,7 @@ describe('DaffioDocsPageComponent', () => {
 
     docFactory = TestBed.inject(DaffDocFactory);
 
-    doc = docFactory.create();
+    doc = { ...docFactory.create(), type: DaffDocType.ARTICLE };
 
     componentServiceSpy.getComponent.and.returnValue(MockContentComponent);
     fixture = TestBed.createComponent(DaffioDocsPageComponent);

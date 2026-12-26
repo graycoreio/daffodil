@@ -5,7 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCheckoutStateRootSlice,
@@ -23,6 +23,7 @@ describe('@daffodil/checkout/state | daffCheckoutOrderSelectorsFactory', () => {
 
   let orderId: string;
   let loading: boolean;
+  let testScheduler: TestScheduler;
   const {
     selectCheckoutOrderState,
     selectCheckoutOrderValue,
@@ -49,6 +50,10 @@ describe('@daffodil/checkout/state | daffCheckoutOrderSelectorsFactory', () => {
       orderId,
       cartId: 'cart.id',
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCheckoutOrderState', () => {
@@ -62,29 +67,33 @@ describe('@daffodil/checkout/state | daffCheckoutOrderSelectorsFactory', () => {
         daffErrors: [],
       };
       const selector = store.pipe(select(selectCheckoutOrderState));
-      const expected = cold('a', { a: expectedOrderState });
 
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: expectedOrderState });
+      });
     });
   });
 
   describe('selectCheckoutOrderValue', () => {
     it('selects the order object', () => {
       const selector = store.pipe(select(selectCheckoutOrderValue));
-      const expected = cold('a', { a: jasmine.objectContaining({
-        orderId,
-        cartId: 'cart.id',
-      }) });
 
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: jasmine.objectContaining({
+          orderId,
+          cartId: 'cart.id',
+        }) });
+      });
     });
   });
 
   describe('selectHasOrderResult', () => {
     it('selects the order object', () => {
       const selector = store.pipe(select(selectHasOrderResult));
-      const expected = cold('a', { a: true });
-      expect(selector).toBeObservable(expected);
+
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: true });
+      });
     });
   });
 });

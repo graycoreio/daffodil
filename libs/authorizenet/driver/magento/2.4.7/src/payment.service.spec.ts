@@ -12,7 +12,7 @@ import {
   DaffAuthorizeNetConfigToken,
   DaffAuthorizeNetPastCCExpirationError,
 } from '@daffodil/authorizenet/driver';
-import { MagentoAuthorizeNetPayment } from '@daffodil/authorizenet/driver/magento';
+import { MagentoAuthorizeNetPayment } from '@daffodil/authorizenet/driver/magento/2.4.7';
 
 import { DaffMagentoAuthorizeNetService } from './authorize-net.service';
 

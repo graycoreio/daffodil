@@ -7,15 +7,15 @@ import {
 } from 'rxjs';
 import { TestScheduler } from 'rxjs/testing';
 
-import { DaffDocsNavList } from '@daffodil/docs-utils';
+import { DaffDocsNavList } from '@daffodil/docs-compiler/contract';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { useDaffioNavList } from './nav-index';
 
 describe('useDaffioNavList', () => {
+  let scheduler: TestScheduler;
   let dataSpy: BehaviorSubject<any>;
   let list: Observable<DaffDocsNavList>;
-  let testScheduler: TestScheduler;
 
   const stubNavList: DaffDocsNavList = {
     id: 'root',
@@ -24,6 +24,9 @@ describe('useDaffioNavList', () => {
   };
 
   beforeEach(() => {
+    scheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
     dataSpy = new BehaviorSubject({});
 
     TestBed.configureTestingModule({
@@ -40,15 +43,11 @@ describe('useDaffioNavList', () => {
     });
 
     list = TestBed.runInInjectionContext(() => useDaffioNavList().list);
-
-    testScheduler = new TestScheduler((actual, expected) => {
-      expect(actual).toEqual(expected);
-    });
   });
 
   describe('when the merged router data contains an index resolved on an ancestor route', () => {
     it('should emit that index', () => {
-      testScheduler.run(({ expectObservable }) => {
+      scheduler.run(({ expectObservable }) => {
         dataSpy.next({ index: stubNavList });
         expectObservable(list).toBe('a', { a: stubNavList });
       });
@@ -57,7 +56,7 @@ describe('useDaffioNavList', () => {
 
   describe('when the merged router data has no index', () => {
     it('should not emit', () => {
-      testScheduler.run(({ expectObservable }) => {
+      scheduler.run(({ expectObservable }) => {
         dataSpy.next({});
         expectObservable(list).toBe('');
       });
@@ -66,7 +65,7 @@ describe('useDaffioNavList', () => {
 
   describe('when the router data emits a falsy value', () => {
     it('should not emit', () => {
-      testScheduler.run(({ expectObservable }) => {
+      scheduler.run(({ expectObservable }) => {
         dataSpy.next(null);
         expectObservable(list).toBe('');
       });
@@ -81,7 +80,7 @@ describe('useDaffioNavList', () => {
     };
 
     it('should re-emit with the updated index', () => {
-      testScheduler.run(({ expectObservable }) => {
+      scheduler.run(({ expectObservable }) => {
         dataSpy.next({ index: stubNavList });
         dataSpy.next({ index: secondNavList });
         expectObservable(list).toBe('a', { a: secondNavList });
