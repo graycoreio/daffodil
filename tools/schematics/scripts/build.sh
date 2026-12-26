@@ -16,4 +16,4 @@ cp ../../node_modules/@angular/build/src/builders/extract-i18n/schema.json "$DIS
 cp -r ng-add/files "$DIST/ng-add/"
 cp README.md "$DIST/"
 
-node scripts/copy-package-json.js
+cp package.json "$DIST/"

@@ -3,6 +3,14 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "tools/schematics",
   "projectType": "library",
+  "implicitDependencies": [
+    "@daffodil/core",
+    "@daffodil/dev-tools",
+    "@daffodil/driver",
+    "@daffodil/external-router",
+    "@daffodil/navigation",
+    "@daffodil/product"
+  ],
   "targets": {
     "build": {
       "executor": "nx:run-commands",

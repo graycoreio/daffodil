@@ -28,7 +28,7 @@ Computes the CI matrix for [`build-commerce-schematic.yml`](../../workflows/buil
 
 Path configuration is **derived at runtime** from:
 
-- `tools/schematics/package.json` `devDependencies` (which `@daffodil/*` packages the schematic depends on)
+- `tools/schematics/project.json` `implicitDependencies` (which `@daffodil/*` packages the schematic depends on)
 - `tools/schematics/ng-add/schema.json` `driver` enum (canonical driver names)
 - Filesystem scanning for driver subdirectories under each dependency
 

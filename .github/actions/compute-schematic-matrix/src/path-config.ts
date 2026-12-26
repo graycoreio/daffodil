@@ -1,4 +1,4 @@
-// Derives path patterns from the schematic's package.json devDependencies
+// Derives path patterns from the implicitDependencies of the schematic's project.json
 // and the filesystem layout of each dependency.
 
 import {
@@ -11,6 +11,7 @@ import { join } from 'path';
 export const SCHEMATIC_DIR = 'tools/schematics';
 export const DAFFODIL_SCOPE = '@daffodil/';
 export const DEMO_DRIVER = 'demo';
+export const TOOLS_PREFIX = 'tools-';
 
 /**
  * Path patterns derived from the schematic's dependencies and filesystem layout.
@@ -75,13 +76,13 @@ const findDriverSubpaths = (libRoot: string, repoRoot: string, knownDrivers: Set
 };
 
 /**
- * Derives path patterns from the schematic's package.json devDependencies
+ * Derives path patterns from the implicitDependencies of the schematic's project.json
  * and the filesystem layout of each dependency.
  */
 export const derivePathConfig = (repoRoot: string): PackagePathConfig => {
-  const pkgJsonPath = join(repoRoot, SCHEMATIC_DIR, 'package.json');
-  const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf-8'));
-  const devDeps = Object.keys(pkgJson.devDependencies || {})
+  const projectJsonPath = join(repoRoot, SCHEMATIC_DIR, 'project.json');
+  const projectJson = JSON.parse(readFileSync(projectJsonPath, 'utf-8'));
+  const dependencies = (<string[]>(projectJson.implicitDependencies || []))
     .filter((dep) => dep.startsWith(DAFFODIL_SCOPE));
 
   // Get canonical driver names from the schematic's schema.json, excluding "demo"
@@ -94,8 +95,15 @@ export const derivePathConfig = (repoRoot: string): PackagePathConfig => {
   const drivers: Record<string, string[]> = {};
   const demoOnly: string[] = [];
 
-  for (const dep of devDeps) {
+  for (const dep of dependencies) {
     const pkgName = dep.slice(DAFFODIL_SCOPE.length);
+
+    // A tool, such as @daffodil/tools-versions in tools/versions, has no drivers.
+    if (pkgName.startsWith(TOOLS_PREFIX)) {
+      shared.push(`tools/${pkgName.slice(TOOLS_PREFIX.length)}/`);
+      continue;
+    }
+
     const libRoot = `libs/${pkgName}`;
     const driverPaths = findDriverSubpaths(libRoot, repoRoot, knownDrivers);
 

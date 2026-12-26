@@ -34,6 +34,7 @@ var import_path = require("path");
 var SCHEMATIC_DIR = "tools/schematics";
 var DAFFODIL_SCOPE = "@daffodil/";
 var DEMO_DRIVER = "demo";
+var TOOLS_PREFIX = "tools-";
 var readDriverNames = (repoRoot2) => {
   const schemaPath = (0, import_path.join)(repoRoot2, SCHEMATIC_DIR, "ng-add", "schema.json");
   const schema = JSON.parse((0, import_fs.readFileSync)(schemaPath, "utf-8"));
@@ -60,17 +61,21 @@ var findDriverSubpaths = (libRoot, repoRoot2, knownDrivers) => {
   return found;
 };
 var derivePathConfig = (repoRoot2) => {
-  const pkgJsonPath = (0, import_path.join)(repoRoot2, SCHEMATIC_DIR, "package.json");
-  const pkgJson = JSON.parse((0, import_fs.readFileSync)(pkgJsonPath, "utf-8"));
-  const devDeps = Object.keys(pkgJson.devDependencies || {}).filter((dep) => dep.startsWith(DAFFODIL_SCOPE));
+  const projectJsonPath = (0, import_path.join)(repoRoot2, SCHEMATIC_DIR, "project.json");
+  const projectJson = JSON.parse((0, import_fs.readFileSync)(projectJsonPath, "utf-8"));
+  const dependencies = (projectJson.implicitDependencies || []).filter((dep) => dep.startsWith(DAFFODIL_SCOPE));
   const knownDrivers = new Set(
     readDriverNames(repoRoot2).filter((d) => d !== DEMO_DRIVER)
   );
   const shared = [`${SCHEMATIC_DIR}/`];
   const drivers = {};
   const demoOnly = [];
-  for (const dep of devDeps) {
+  for (const dep of dependencies) {
     const pkgName = dep.slice(DAFFODIL_SCOPE.length);
+    if (pkgName.startsWith(TOOLS_PREFIX)) {
+      shared.push(`tools/${pkgName.slice(TOOLS_PREFIX.length)}/`);
+      continue;
+    }
     const libRoot = `libs/${pkgName}`;
     const driverPaths = findDriverSubpaths(libRoot, repoRoot2, knownDrivers);
     if (driverPaths.size === 0) {
