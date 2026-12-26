@@ -1,4 +1,4 @@
-import { MagentoVersion } from './type';
+import type { MagentoVersion } from './type.ts';
 
 const KEYS: Array<keyof MagentoVersion> = [
   'major',

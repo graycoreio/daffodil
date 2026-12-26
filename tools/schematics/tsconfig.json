@@ -2,11 +2,12 @@
   "extends": "../tsconfig.tools.json",
   "references": [
     {
-      "path": "./tsconfig.spec.json"
+      "path": "../versions"
     }
   ],
   "compilerOptions": {
     "emitDeclarationOnly": true,
+    "outDir": "../../dist/commerce",
     "module": "preserve",
     "moduleResolution": "bundler",
 		"allowImportingTsExtensions": true,

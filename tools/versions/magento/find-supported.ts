@@ -1,7 +1,7 @@
-import { magentoCompareVersions } from './compare';
-import { parseMagentoVersion } from './parse';
-import { stringifyMagentoVersion } from './stringify';
-import { MagentoVersionString } from './type';
+import { magentoCompareVersions } from './compare.ts';
+import { parseMagentoVersion } from './parse.ts';
+import { stringifyMagentoVersion } from './stringify.ts';
+import type { MagentoVersionString } from './type.ts';
 
 /**
  * Finds the version of magento that supports the specified target version.

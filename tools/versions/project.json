@@ -1,0 +1,39 @@
+{
+  "name": "@daffodil/tools-versions",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/versions",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/versions"
+      ],
+      "options": {
+        "command": "tsc -b tsconfig.json",
+        "cwd": "tools/versions"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json",
+        "cwd": "tools/versions"
+      }
+    },
+    "lint": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint",
+        "cwd": "tools/versions"
+      }
+    },
+    "lint:fix": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "eslint --fix",
+        "cwd": "tools/versions"
+      }
+    }
+  }
+}

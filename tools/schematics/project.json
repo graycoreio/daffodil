@@ -9,7 +9,8 @@
     "@daffodil/driver",
     "@daffodil/external-router",
     "@daffodil/navigation",
-    "@daffodil/product"
+    "@daffodil/product",
+    "@daffodil/tools-versions"
   ],
   "targets": {
     "build:bundle": {
@@ -40,8 +41,8 @@
           "cjs"
         ],
         "thirdParty": false,
-        "declaration": true,
-        "declarationRootDir": "tools/schematics",
+        "skipTypeCheck": true,
+        "declaration": false,
         "assets": [
           "tools/schematics/README.md",
           "tools/schematics/package.json",
@@ -121,7 +122,11 @@
     "test": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "NODE_OPTIONS=\"--no-experimental-strip-types\" ts-node --compiler-options '{\"module\":\"commonjs\"}' -P tsconfig.spec.json -r tsconfig-paths/register ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json",
+        "commands": [
+          "tsc -p tsconfig.spec.json",
+          "tsx --tsconfig tsconfig.spec.json ../../node_modules/jasmine/bin/jasmine.js --config=jasmine.json"
+        ],
+        "parallel": false,
         "cwd": "tools/schematics"
       }
     }

@@ -1,5 +1,5 @@
-import { magentoCompareVersions } from './compare';
-import { MagentoVersion } from './type';
+import { magentoCompareVersions } from './compare.ts';
+import type { MagentoVersion } from './type.ts';
 
 describe('magentoCompareVersions', () => {
   const v = (major: number, minor: number, fakePatch: number, patch?: number): MagentoVersion =>

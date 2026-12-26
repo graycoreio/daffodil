@@ -1,5 +1,5 @@
-import { parseMagentoVersion } from './parse';
-import { MagentoVersionString } from './type';
+import { parseMagentoVersion } from './parse.ts';
+import type { MagentoVersionString } from './type.ts';
 
 describe('parseMagentoVersion', () => {
   it('should parse a version without a patch', () => {
@@ -30,18 +30,18 @@ describe('parseMagentoVersion', () => {
   });
 
   it('should return null for a non-version string', () => {
-    expect(parseMagentoVersion('not-a-version' as MagentoVersionString)).toBeNull();
+    expect(parseMagentoVersion(<MagentoVersionString>'not-a-version')).toBeNull();
   });
 
   it('should return null for a missing patch number', () => {
-    expect(parseMagentoVersion('2.4.7-p' as MagentoVersionString)).toBeNull();
+    expect(parseMagentoVersion(<MagentoVersionString>'2.4.7-p')).toBeNull();
   });
 
   it('should return null for a malformed suffix', () => {
-    expect(parseMagentoVersion('2.4.7-' as MagentoVersionString)).toBeNull();
+    expect(parseMagentoVersion(<MagentoVersionString>'2.4.7-')).toBeNull();
   });
 
   it('should return null for a malformed patch value', () => {
-    expect(parseMagentoVersion('2.4.7-ptaco' as MagentoVersionString)).toBeNull();
+    expect(parseMagentoVersion(<MagentoVersionString>'2.4.7-ptaco')).toBeNull();
   });
 });

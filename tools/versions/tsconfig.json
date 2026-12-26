@@ -1,0 +1,20 @@
+{
+  "extends": "../tsconfig.tools.json",
+  "compilerOptions": {
+    "composite": true,
+    "declaration": true,
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "ignoreDeprecations": "6.0",
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true,
+    "rootDir": ".",
+    "outDir": "../../dist/versions"
+  },
+  "include": [
+    "magento/*.ts"
+  ],
+  "exclude": [
+    "**/*.spec.ts"
+  ]
+}

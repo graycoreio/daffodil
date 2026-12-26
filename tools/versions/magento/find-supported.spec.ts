@@ -1,5 +1,5 @@
-import { magentoFindSupportedVersion } from './find-supported';
-import { MagentoVersionString } from './type';
+import { magentoFindSupportedVersion } from './find-supported.ts';
+import type { MagentoVersionString } from './type.ts';
 
 describe('magentoFindSupportedVersion', () => {
   const supported: Array<MagentoVersionString> = ['2.4.5', '2.4.6', '2.4.7'];
@@ -54,7 +54,7 @@ describe('magentoFindSupportedVersion', () => {
 
   describe('when the target cannot be parsed', () => {
     it('should return null', () => {
-      expect(magentoFindSupportedVersion(supported, 'not-a-version' as MagentoVersionString)).toBeNull();
+      expect(magentoFindSupportedVersion(supported, <MagentoVersionString>'not-a-version')).toBeNull();
     });
   });
 });

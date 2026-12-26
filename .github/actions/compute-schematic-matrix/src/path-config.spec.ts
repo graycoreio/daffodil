@@ -18,6 +18,10 @@ describe('derivePathConfig', () => {
     expect(config.shared).toContain('tools/schematics/');
   });
 
+  it('includes tools/versions/ in shared paths', () => {
+    expect(config.shared).toContain('tools/versions/');
+  });
+
   it('includes libs/core/ in shared paths', () => {
     expect(config.shared).toContain('libs/core/');
   });

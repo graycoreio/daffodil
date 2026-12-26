@@ -1,5 +1,5 @@
-import { parseMagentoVersion } from './parse';
-import { stringifyMagentoVersion } from './stringify';
+import { parseMagentoVersion } from './parse.ts';
+import { stringifyMagentoVersion } from './stringify.ts';
 
 describe('stringifyMagentoVersion', () => {
   it('should stringify a version without a patch', () => {
@@ -12,6 +12,6 @@ describe('stringifyMagentoVersion', () => {
 
   it('should round-trip with parseMagentoVersion', () => {
     const original = '2.4.6-p2';
-    expect(stringifyMagentoVersion(parseMagentoVersion(original)!)).toBe(original);
+    expect(stringifyMagentoVersion(parseMagentoVersion(original))).toBe(original);
   });
 });

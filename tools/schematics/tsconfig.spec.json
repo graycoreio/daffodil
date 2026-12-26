@@ -1,9 +1,13 @@
 {
   "extends": "../../tsconfig.json",
+  "references": [
+    {
+      "path": "../versions"
+    }
+  ],
   "compilerOptions": {
-    "composite": true,
-    "outDir": "../../out-tsc/spec",
-    "rootDir": ".",
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
 		"module": "commonjs",
 		"moduleResolution": "node10",
 		"ignoreDeprecations": "6.0",

@@ -1,7 +1,7 @@
-import {
+import type {
   MagentoVersion,
   MagentoVersionString,
-} from './type';
+} from './type.ts';
 
 /**
  * Parses a {@link MagentoVersionString} into a {@link MagentoVersion}.

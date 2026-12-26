@@ -1,8 +1,8 @@
 import { DaffPackagePlatformVersions } from './packages.type';
 import { DAFF_VERSIONING_PLATFORMS } from './platforms.const';
 import { DaffVersioningProject } from './project.type';
-import { magentoFindSupportedVersion } from './public_api';
 import { daffVersioningIsSupportedPlatform } from './validate-platform';
+import { magentoFindSupportedVersion } from '../../versions/magento/find-supported.ts';
 
 /**
  * Based on the available drivers, compiles a list of build conditions that will satisfy the requested driver versions.
