@@ -32,6 +32,13 @@
         "parallel": false,
         "cwd": "tools/eslint/config"
       }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run",
+        "cwd": "tools/eslint/config"
+      }
     }
   }
 }
