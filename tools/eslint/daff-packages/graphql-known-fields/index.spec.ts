@@ -70,6 +70,29 @@ describe('graphql-known-fields', () => {
         `,
       },
       {
+        name: 'a field and a type that no version has, each after a comment that disables the rule for the next line',
+        filename: driverFile('product-fragment.ts'),
+        options: [{ packages }],
+        code: `
+          import { gql } from 'apollo-angular';
+
+          export const productFragment = gql\`
+            fragment product on ProductInterface {
+              sku
+              # eslint-disable-next-line daff-packages/graphql-known-fields -- my-org/module-product-labels
+              labels
+            }
+          \`;
+
+          export const labelFragment = gql\`
+            # eslint-disable-next-line daff-packages/graphql-known-fields -- my-org/module-product-labels
+            fragment label on ProductLabel {
+              text
+            }
+          \`;
+        `,
+      },
+      {
         name: 'a file that has no document',
         filename: driverFile('transform.ts'),
         options: [{ packages }],
@@ -191,6 +214,28 @@ export const productFragment = gql\`
             line: 7,
             column: 12,
           },
+        ],
+      },
+      {
+        name: 'a field that no version has, two lines after a comment that disables the rule for the next line, and one after a comment that has no reason',
+        filename: driverFile('product-fragment.ts'),
+        options: [{ packages }],
+        code: `
+          import { gql } from 'apollo-angular';
+
+          export const productFragment = gql\`
+            fragment product on ProductInterface {
+              # eslint-disable-next-line daff-packages/graphql-known-fields -- my-org/module-product-labels
+              labels
+              badges
+              # eslint-disable-next-line daff-packages/graphql-known-fields
+              ribbons
+            }
+          \`;
+        `,
+        errors: [
+          { message: '`ProductInterface.badges` is not a field of magento 2.4.7, 2.4.8.' },
+          { message: '`ProductInterface.ribbons` is not a field of magento 2.4.7, 2.4.8.' },
         ],
       },
       {

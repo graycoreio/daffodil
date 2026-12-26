@@ -118,6 +118,20 @@ Turn the rule off for a driver that the rule can't check, such as a driver of an
 },
 ```
 
+Skip one field or type that a module of the platform adds, such as a Magento module that a driver requires. Put a comment that disables the rule for the next line above it, inside the document, with the module as the reason:
+
+```ts
+export const cartAddressFragment = gql`
+  fragment cartAddress on CartAddressInterface {
+    # eslint-disable-next-line daff-packages/graphql-known-fields -- graycore/magento2-quote-graphql-aux
+    customer_address_id
+    city
+  }
+`;
+```
+
+ESLint doesn't read a comment inside a template, so the rule reads this one itself. It is a GraphQL comment, so it starts with `#`, and it needs a reason after `--`. It covers only the next line. The rest of the document is still checked. What a skipped field or a fragment on a skipped type selects is not checked, because the types don't have it.
+
 Turn the rule off for one document, when the rest of the file can be checked:
 
 ```ts

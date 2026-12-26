@@ -21,7 +21,15 @@ import {
  * - An extension point of a document, such as `daffBuildFragmentNameSpread`, is read as empty.
  * - A document that cannot be read without running it is not checked.
  * - Arguments and variables are not checked.
+ * - A field or a type on the line after a `# eslint-disable-next-line daff-packages/graphql-known-fields -- <reason>` comment in the document is not reported.
+ *   ESLint does not read a comment inside a template, so the rule does. The reason names the module of the platform that adds the field or the type.
  */
+/**
+ * A GraphQL comment that keeps the rule from reporting the field or the type on the next line.
+ * It needs a reason, which names the module of the platform that adds the field or the type.
+ */
+const DISABLE_NEXT_LINE = /^\s*#\s*eslint-disable-next-line\s+daff-packages\/graphql-known-fields\s+--\s+\S/;
+
 export const rule: Rule.RuleModule = {
   meta: {
     type: 'problem',
@@ -75,6 +83,9 @@ export const rule: Rule.RuleModule = {
 
         unknown.forEach(({ offset, name, kind, versions: found }) => {
           const { line, column } = document.position(offset);
+          if (DISABLE_NEXT_LINE.test(context.sourceCode.lines[line - 2] || '')) {
+            return;
+          }
           context.report({
             loc: { line, column: column - 1 },
             messageId: kind,
