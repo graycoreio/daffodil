@@ -5,6 +5,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffCollectionBuildRequestFromMetadata,
@@ -14,7 +15,6 @@ import {
 } from '@daffodil/core';
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
 import { MockDaffCollectionFacade } from '@daffodil/core/state/testing';
-import { createTestScheduler } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductStateTestingModule,
@@ -56,6 +56,7 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
   let collectionFacade: MockDaffCollectionFacade;
   let facade: MockDaffProductPageFacade;
   let driverSpy: jasmine.Spy<DaffProductReviewsServiceInterface['list']>;
+  let testScheduler: TestScheduler;
 
   let reviewsFactory: DaffProductReviewsFactory;
   let productFactory: DaffProductFactory;
@@ -66,7 +67,6 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
   const testDriverSuccess = (cb: () => Action) => {
     describe('throttling the request', () => {
       it('should call immediately, but throttle subsequent events within a specified timeframe, firing off the last event after throttle', () => {
-        const testScheduler = createTestScheduler();
         const request = daffCollectionBuildRequestFromMetadata(mockReviews.metadata);
 
         driverSpy.and.returnValue(of(mockReviews));
@@ -92,7 +92,6 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
 
     describe('and the driver call succeeds', () => {
       it('should call the driver with filter requests merged with state', () => {
-        const testScheduler = createTestScheduler();
         const request = daffCollectionBuildRequestFromMetadata(mockReviews.metadata);
 
         driverSpy.and.returnValue(of(mockReviews));
@@ -120,7 +119,6 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
   const testDriverFailure = (cb: () => Action) => {
     describe('and the driver call fails', () => {
       it('should emit DaffCategoryPageLoadFailure with the transformed error', () => {
-        const testScheduler = createTestScheduler();
         const request = daffCollectionBuildRequestFromMetadata(mockReviews.metadata);
 
         collectionFacade.metadata$.next(mockReviews.metadata);
@@ -173,6 +171,10 @@ describe('@daffodil/reviews/state | DaffProductReviewCollectionEffects', () => {
     mockReviews = reviewsFactory.create();
     mockProduct = productFactory.create();
     facade.product$.next(mockProduct);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {

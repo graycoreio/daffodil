@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffUriTruncateLeadingSlash } from '@daffodil/core/routing';
 import { DaffExternalRouterNotFoundError } from '@daffodil/external-router';
@@ -7,12 +8,18 @@ import {
   DaffExternalRouterDriverInMemoryConfig,
   provideDaffExternalRouterInMemoryDriver,
 } from '@daffodil/external-router/driver/in-memory';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffExternalRouterInMemoryDriver } from './in-memory.service';
 
 describe('@daffodil/external-router/driver/in-memory | DaffExternalRouterInMemoryDriver', () => {
   let service: DaffExternalRouterInMemoryDriver;
+  let testScheduler: TestScheduler;
+
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
 
   const setupTest = (
     configuration?: DaffExternalRouterDriverInMemoryConfig,
@@ -44,7 +51,7 @@ describe('@daffodil/external-router/driver/in-memory | DaffExternalRouterInMemor
         } : DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION,
     });
 
-    runMarbles(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '(a|)';
 
@@ -66,7 +73,7 @@ describe('@daffodil/external-router/driver/in-memory | DaffExternalRouterInMemor
         } : DAFF_EXTERNAL_ROUTER_NOT_FOUND_RESOLUTION,
     });
 
-    runMarbles(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '#';
 

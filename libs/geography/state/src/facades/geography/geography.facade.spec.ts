@@ -4,6 +4,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffStateError } from '@daffodil/core/state';
 import { DaffCountry } from '@daffodil/geography';
@@ -20,7 +21,6 @@ import {
   DaffCountryFactory,
   DaffSubdivisionFactory,
 } from '@daffodil/geography/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffGeographyFacade } from './geography.facade';
 
@@ -29,6 +29,7 @@ describe('DaffGeographyFacade', () => {
   let facade: DaffGeographyFacade;
   let countryFactory: DaffCountryFactory;
   let subdivisionFactory: DaffSubdivisionFactory;
+  let testScheduler: TestScheduler;
 
   let mockCountry: DaffCountry;
   let countryId: DaffCountry['id'];
@@ -55,6 +56,10 @@ describe('DaffGeographyFacade', () => {
     mockCountry.subdivisions = subdivisionFactory.createMany(3);
     countryId = mockCountry.id;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -72,14 +77,14 @@ describe('DaffGeographyFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the country is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the country is loading', () => {
       store.dispatch(new DaffCountryLoad(countryId));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -87,7 +92,7 @@ describe('DaffGeographyFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: errors });
       });
     });
@@ -95,7 +100,7 @@ describe('DaffGeographyFacade', () => {
     it('should contain an error upon a failed load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       store.dispatch(new DaffCountryLoadFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
     });
@@ -103,14 +108,14 @@ describe('DaffGeographyFacade', () => {
 
   describe('countries$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countries$).toBe('a', { a: []});
       });
     });
 
     it('should be the countries upon a successful load', () => {
       store.dispatch(new DaffCountryLoadSuccess(mockCountry));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countries$).toBe('a', { a: [jasmine.objectContaining(mockCountry)]});
       });
     });
@@ -118,14 +123,14 @@ describe('DaffGeographyFacade', () => {
 
   describe('countryIds$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countryIds$).toBe('a', { a: []});
       });
     });
 
     it('should contain the country id upon a successful country load', () => {
       store.dispatch(new DaffCountryLoadSuccess(mockCountry));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countryIds$).toBe('a', { a: [countryId]});
       });
     });
@@ -133,14 +138,14 @@ describe('DaffGeographyFacade', () => {
 
   describe('countryCount$', () => {
     it('should initially be zero', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countryCount$).toBe('a', { a: 0 });
       });
     });
 
     it('should be one upon a successful country load', () => {
       store.dispatch(new DaffCountryLoadSuccess(mockCountry));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countryCount$).toBe('a', { a: 1 });
       });
     });
@@ -148,14 +153,14 @@ describe('DaffGeographyFacade', () => {
 
   describe('countryEntities$', () => {
     it('should initially be an empty object', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countryEntities$).toBe('a', { a: {}});
       });
     });
 
     it('should contain the country upon a successful country load', () => {
       store.dispatch(new DaffCountryLoadSuccess(mockCountry));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.countryEntities$).toBe('a', { a: { [countryId]: jasmine.objectContaining(mockCountry) }});
       });
     });
@@ -163,14 +168,14 @@ describe('DaffGeographyFacade', () => {
 
   describe('getCountry | getting a specific country by ID', () => {
     it('should initially be undefined', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getCountry(countryId)).toBe('a', { a: undefined });
       });
     });
 
     it('should be the country upon a successful country load', () => {
       store.dispatch(new DaffCountryLoadSuccess(mockCountry));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getCountry(countryId)).toBe('a', { a: jasmine.objectContaining(mockCountry) });
       });
     });
@@ -178,14 +183,14 @@ describe('DaffGeographyFacade', () => {
 
   describe('getCountrySubdivisions | getting a specific country\'s subdivisions by country ID', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getCountrySubdivisions(countryId)).toBe('a', { a: []});
       });
     });
 
     it('should be the country\'s subdivisions upon a successful country load', () => {
       store.dispatch(new DaffCountryLoadSuccess(mockCountry));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getCountrySubdivisions(countryId)).toBe('a', { a: mockCountry.subdivisions });
       });
     });
@@ -197,7 +202,7 @@ describe('DaffGeographyFacade', () => {
     });
 
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isCountryFullyLoaded(countryId)).toBe('a', { a: false });
       });
     });
@@ -208,7 +213,7 @@ describe('DaffGeographyFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.isCountryFullyLoaded(countryId)).toBe('a', { a: true });
         });
       });

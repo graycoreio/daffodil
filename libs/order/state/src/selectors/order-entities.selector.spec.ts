@@ -5,13 +5,13 @@ import {
   select,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffCartReducers,
   DAFF_CART_STORE_FEATURE_KEY,
 } from '@daffodil/cart/state';
 import { daffIdentifiableArrayToDict } from '@daffodil/core';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffOrder,
   DaffOrderCollection,
@@ -36,6 +36,7 @@ import { getDaffOrderEntitySelectors } from './order-entities.selector';
 
 describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
   let store: Store<DaffOrderStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let orderFactory: DaffOrderFactory;
   let orderItemFactory: DaffOrderItemFactory;
@@ -99,11 +100,15 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       data: daffIdentifiableArrayToDict([mockOrder]),
     });
     orderId = mockOrder.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectAllOrders', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectAllOrders));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -115,7 +120,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select all of the orders', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectAllOrders));
           expectObservable(selector).toBe('a', { a: [mockOrder]});
         });
@@ -125,7 +130,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderEntities', () => {
     it('should initially be an empty object', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderEntities));
         expectObservable(selector).toBe('a', { a: {}});
       });
@@ -137,7 +142,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select all of the orders', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderEntities));
           expectObservable(selector).toBe('a', { a: { [orderId]: mockOrder }});
         });
@@ -147,7 +152,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderIds', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderIds));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -159,7 +164,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select all of the order IDs', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderIds));
           expectObservable(selector).toBe('a', { a: [orderId]});
         });
@@ -169,7 +174,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderTotal', () => {
     it('should initially be 0', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderTotal));
         expectObservable(selector).toBe('a', { a: 0 });
       });
@@ -181,7 +186,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the total number of orders', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderTotal));
           expectObservable(selector).toBe('a', { a: 1 });
         });
@@ -191,7 +196,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderTotals', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderTotals(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -203,7 +208,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s totals', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderTotals(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.totals });
         });
@@ -213,7 +218,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderAppliedCodes', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderAppliedCodes(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -225,7 +230,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s applied codes', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderAppliedCodes(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.applied_codes });
         });
@@ -235,7 +240,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderItems', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderItems(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -247,7 +252,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s items', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderItems(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.items });
         });
@@ -257,7 +262,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderBillingAddresses', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderBillingAddresses(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -269,7 +274,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s addresses', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderBillingAddresses(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.billing_addresses });
         });
@@ -279,7 +284,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderShippingTotalAddresses', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderShippingTotalAddresses(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -291,7 +296,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s addresses', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderShippingTotalAddresses(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.shipping_addresses });
         });
@@ -301,7 +306,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderShipments', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderShipments(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -313,7 +318,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s shipments', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderShipments(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.shipments });
         });
@@ -323,7 +328,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderPayment', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderPayment(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: null });
       });
@@ -335,7 +340,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s payment', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderPayment(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.payment });
         });
@@ -345,7 +350,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderInvoices', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderInvoices(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -357,7 +362,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s invoices', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderInvoices(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.invoices });
         });
@@ -367,7 +372,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderCredits', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderCredits(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: []});
       });
@@ -379,7 +384,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order\'s credits', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderCredits(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrder.credits });
         });
@@ -389,7 +394,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderItem', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderItem(mockOrder.id, mockOrderItem.id)));
         expectObservable(selector).toBe('a', { a: null });
       });
@@ -401,7 +406,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the order item', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderItem(mockOrder.id, mockOrderItem.id)));
           expectObservable(selector).toBe('a', { a: mockOrderItem });
         });
@@ -411,7 +416,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderGrandTotal', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderGrandTotal(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: null });
       });
@@ -424,7 +429,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the grand total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderGrandTotal(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrderTotal });
         });
@@ -434,7 +439,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderSubtotal', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderSubtotal(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: null });
       });
@@ -447,7 +452,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the subtotal', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderSubtotal(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrderTotal });
         });
@@ -457,7 +462,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderShippingTotal', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderShippingTotal(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: null });
       });
@@ -470,7 +475,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the shipping total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderShippingTotal(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrderTotal });
         });
@@ -480,7 +485,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderDiscountTotal', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderDiscountTotal(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: null });
       });
@@ -493,7 +498,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the discount total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderDiscountTotal(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrderTotal });
         });
@@ -503,7 +508,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderHasDiscount', () => {
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderHasDiscount(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: false });
       });
@@ -516,7 +521,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderHasDiscount(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: true });
         });
@@ -530,7 +535,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderHasDiscount(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: false });
         });
@@ -540,7 +545,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
 
   describe('selectOrderTaxTotal', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectOrderTaxTotal(mockOrder.id)));
         expectObservable(selector).toBe('a', { a: null });
       });
@@ -553,7 +558,7 @@ describe('@daffodil/order/state | getDaffOrderEntitySelectors', () => {
       });
 
       it('should select the tax total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectOrderTaxTotal(mockOrder.id)));
           expectObservable(selector).toBe('a', { a: mockOrderTotal });
         });

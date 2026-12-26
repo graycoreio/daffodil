@@ -4,6 +4,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomerPayment } from '@daffodil/customer-payment';
 import {
@@ -15,7 +16,6 @@ import {
   DAFF_CUSTOMER_PAYMENT_STORE_FEATURE_KEY,
 } from '@daffodil/customer-payment/state';
 import { DaffCustomerPaymentFactory } from '@daffodil/customer-payment/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerPaymentPageFacade } from './facade';
 
@@ -23,6 +23,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentPageFacade', () 
   let store: Store<DaffCustomerPaymentStateRootSlice>;
   let facade: DaffCustomerPaymentPageFacade;
   let paymentFactory: DaffCustomerPaymentFactory;
+  let testScheduler: TestScheduler;
 
   let mockPayment: DaffCustomerPayment;
 
@@ -48,6 +49,10 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentPageFacade', () 
     mockPayment = paymentFactory.create();
 
     store.dispatch(new DaffCustomerPaymentLoadSuccess(mockPayment));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -65,7 +70,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentPageFacade', () 
 
   describe('payments$', () => {
     it('should contain the loaded payment', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.payments$).toBe('a', { a: jasmine.arrayContaining([jasmine.objectContaining(mockPayment)]) });
       });
     });
@@ -73,7 +78,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentPageFacade', () 
 
   describe('getPayment$', () => {
     it('should return the requested payment', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getPayment(mockPayment.id)).toBe('a', { a: jasmine.objectContaining(mockPayment) });
       });
     });

@@ -4,6 +4,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCartOrderResult,
@@ -74,7 +75,6 @@ import {
   daffIdentityReducer,
   DaffStateError,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartFacade } from './cart.facade';
 
@@ -88,6 +88,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   let cartAddressFactory: DaffCartAddressFactory;
   let paymentFactory: DaffCartPaymentFactory;
   let shippingMethodFactory: DaffCartShippingRateFactory;
+  let testScheduler: TestScheduler;
 
   let loading: DaffCartLoading;
   let errors: DaffCartErrors;
@@ -156,6 +157,10 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       orderId: 'orderId',
       cartId: 'cartId',
     };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -174,7 +179,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('resolved$', () => {
     it('should be the resolved state', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.resolved$).toBe('a', { a: DaffCartResolveState.Default });
       });
     });
@@ -182,7 +187,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('cart$', () => {
     it('should initially be cart with no defined properties', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.cart$).toBe('a', { a: daffCartReducerInitialState.cart });
       });
     });
@@ -190,7 +195,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should be the cart upon a successful load', () => {
       const cart = cartFactory.create();
       facade.dispatch(new DaffCartLoadSuccess(cart));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.cart$).toBe('a', { a: cart });
       });
     });
@@ -198,7 +203,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty errors object', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: errors });
       });
     });
@@ -206,7 +211,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('loadingObject$', () => {
     it('returns cart loading object state', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loadingObject$).toBe('a', { a: loading });
       });
     });
@@ -215,7 +220,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('featureLoading$', () => {
     describe('when all the cart operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.featureLoading$).toBe('a', { a: false });
         });
       });
@@ -225,7 +230,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('featureResolving$', () => {
     describe('when all the cart operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.featureResolving$).toBe('a', { a: false });
         });
       });
@@ -235,7 +240,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('featureMutating$', () => {
     describe('when all the cart operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.featureMutating$).toBe('a', { a: false });
         });
       });
@@ -245,7 +250,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('loading$', () => {
     describe('when the cart operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.loading$).toBe('a', { a: false });
         });
       });
@@ -257,7 +262,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.loading$).toBe('a', { a: true });
         });
       });
@@ -267,7 +272,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('resolving$', () => {
     describe('when the cart operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.resolving$).toBe('a', { a: false });
         });
       });
@@ -279,7 +284,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.resolving$).toBe('a', { a: true });
         });
       });
@@ -289,7 +294,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('mutating$', () => {
     describe('when the cart operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.mutating$).toBe('a', { a: false });
         });
       });
@@ -301,7 +306,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.mutating$).toBe('a', { a: true });
         });
       });
@@ -311,7 +316,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('itemLoading$', () => {
     describe('when the cart item operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemLoading$).toBe('a', { a: false });
         });
       });
@@ -323,7 +328,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemLoading$).toBe('a', { a: true });
         });
       });
@@ -333,7 +338,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('itemAdding$', () => {
     describe('when the cart item add operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemAdding$).toBe('a', { a: false });
         });
       });
@@ -349,7 +354,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemAdding$).toBe('a', { a: true });
         });
       });
@@ -359,7 +364,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('itemResolving$', () => {
     describe('when the cart item operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemResolving$).toBe('a', { a: false });
         });
       });
@@ -371,7 +376,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemResolving$).toBe('a', { a: true });
         });
       });
@@ -381,7 +386,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('itemMutating$', () => {
     describe('when the cart item operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemMutating$).toBe('a', { a: false });
         });
       });
@@ -395,7 +400,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.itemMutating$).toBe('a', { a: true });
         });
       });
@@ -405,7 +410,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('billingAddressLoading$', () => {
     describe('when the cart billing operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.billingAddressLoading$).toBe('a', { a: false });
         });
       });
@@ -417,7 +422,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.billingAddressLoading$).toBe('a', { a: true });
         });
       });
@@ -427,7 +432,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('billingAddressResolving$', () => {
     describe('when the cart billing operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.billingAddressResolving$).toBe('a', { a: false });
         });
       });
@@ -439,7 +444,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.billingAddressResolving$).toBe('a', { a: true });
         });
       });
@@ -449,7 +454,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('billingAddressMutating$', () => {
     describe('when the cart billing operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.billingAddressMutating$).toBe('a', { a: false });
         });
       });
@@ -461,7 +466,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.billingAddressMutating$).toBe('a', { a: true });
         });
       });
@@ -471,7 +476,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingAddressLoading$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingAddressLoading$).toBe('a', { a: false });
         });
       });
@@ -483,7 +488,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingAddressLoading$).toBe('a', { a: true });
         });
       });
@@ -493,7 +498,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingAddressResolving$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingAddressResolving$).toBe('a', { a: false });
         });
       });
@@ -505,7 +510,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingAddressResolving$).toBe('a', { a: true });
         });
       });
@@ -515,7 +520,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingAddressMutating$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingAddressMutating$).toBe('a', { a: false });
         });
       });
@@ -527,7 +532,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingAddressMutating$).toBe('a', { a: true });
         });
       });
@@ -537,7 +542,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingInformationLoading$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingInformationLoading$).toBe('a', { a: false });
         });
       });
@@ -549,7 +554,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingInformationLoading$).toBe('a', { a: true });
         });
       });
@@ -559,7 +564,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingInformationResolving$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingInformationResolving$).toBe('a', { a: false });
         });
       });
@@ -571,7 +576,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingInformationResolving$).toBe('a', { a: true });
         });
       });
@@ -581,7 +586,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingInformationMutating$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingInformationMutating$).toBe('a', { a: false });
         });
       });
@@ -593,7 +598,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingInformationMutating$).toBe('a', { a: true });
         });
       });
@@ -603,7 +608,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingMethodsLoading$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingMethodsLoading$).toBe('a', { a: false });
         });
       });
@@ -615,7 +620,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingMethodsLoading$).toBe('a', { a: true });
         });
       });
@@ -625,7 +630,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('shippingMethodsResolving$', () => {
     describe('when the cart shipping operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingMethodsResolving$).toBe('a', { a: false });
         });
       });
@@ -637,7 +642,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.shippingMethodsResolving$).toBe('a', { a: true });
         });
       });
@@ -647,7 +652,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('paymentLoading$', () => {
     describe('when the cart payment operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentLoading$).toBe('a', { a: false });
         });
       });
@@ -659,7 +664,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentLoading$).toBe('a', { a: true });
         });
       });
@@ -669,7 +674,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('paymentResolving$', () => {
     describe('when the cart payment operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentResolving$).toBe('a', { a: false });
         });
       });
@@ -681,7 +686,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentResolving$).toBe('a', { a: true });
         });
       });
@@ -691,7 +696,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('paymentMutating$', () => {
     describe('when the cart payment operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentMutating$).toBe('a', { a: false });
         });
       });
@@ -703,7 +708,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentMutating$).toBe('a', { a: true });
         });
       });
@@ -713,7 +718,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('paymentMethodsLoading$', () => {
     describe('when the cart payment operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentMethodsLoading$).toBe('a', { a: false });
         });
       });
@@ -725,7 +730,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentMethodsLoading$).toBe('a', { a: true });
         });
       });
@@ -735,7 +740,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('paymentMethodsResolving$', () => {
     describe('when the cart payment operations have completed', () => {
       it('should return false state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentMethodsResolving$).toBe('a', { a: false });
         });
       });
@@ -747,7 +752,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true state', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentMethodsResolving$).toBe('a', { a: true });
         });
       });
@@ -757,7 +762,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('couponLoading$', () => {
     describe('when the cart coupon operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.couponLoading$).toBe('a', { a: false });
         });
       });
@@ -769,7 +774,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.couponLoading$).toBe('a', { a: true });
         });
       });
@@ -779,7 +784,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('couponResolving$', () => {
     describe('when the cart coupon operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.couponResolving$).toBe('a', { a: false });
         });
       });
@@ -791,7 +796,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.couponResolving$).toBe('a', { a: true });
         });
       });
@@ -801,7 +806,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('couponMutating$', () => {
     describe('when the cart coupon operations have completed', () => {
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.couponMutating$).toBe('a', { a: false });
         });
       });
@@ -813,7 +818,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.couponMutating$).toBe('a', { a: true });
         });
       });
@@ -822,7 +827,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('cartErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.cartErrors$).toBe('a', { a: []});
       });
     });
@@ -830,7 +835,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed cart load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartLoadFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.cartErrors$).toBe('a', { a: [error]});
       });
     });
@@ -838,7 +843,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('itemErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.itemErrors$).toBe('a', { a: []});
       });
     });
@@ -846,7 +851,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed item load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartItemLoadFailure([error], 'itemId'));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.itemErrors$).toBe('a', { a: [error]});
       });
     });
@@ -854,7 +859,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('billingAddressErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.billingAddressErrors$).toBe('a', { a: []});
       });
     });
@@ -862,7 +867,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed billing address load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartBillingAddressLoadFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.billingAddressErrors$).toBe('a', { a: [error]});
       });
     });
@@ -870,7 +875,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('shippingAddressErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.shippingAddressErrors$).toBe('a', { a: []});
       });
     });
@@ -878,7 +883,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed shipping address load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartShippingAddressLoadFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.shippingAddressErrors$).toBe('a', { a: [error]});
       });
     });
@@ -886,7 +891,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('shippingInformationErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.shippingInformationErrors$).toBe('a', { a: []});
       });
     });
@@ -894,7 +899,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed shipping information load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartShippingInformationLoadFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.shippingInformationErrors$).toBe('a', { a: [error]});
       });
     });
@@ -902,7 +907,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('shippingMethodsErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.shippingMethodsErrors$).toBe('a', { a: []});
       });
     });
@@ -910,7 +915,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed shipping methods load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartShippingMethodsLoadFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.shippingMethodsErrors$).toBe('a', { a: [error]});
       });
     });
@@ -918,7 +923,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('paymentErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.paymentErrors$).toBe('a', { a: []});
       });
     });
@@ -926,7 +931,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed payment load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartPaymentLoadFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.paymentErrors$).toBe('a', { a: [error]});
       });
     });
@@ -934,7 +939,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('paymentMethodsErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.paymentMethodsErrors$).toBe('a', { a: []});
       });
     });
@@ -942,7 +947,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed payment methods load', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartPaymentMethodsLoadFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.paymentMethodsErrors$).toBe('a', { a: [error]});
       });
     });
@@ -950,7 +955,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('couponErrors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.couponErrors$).toBe('a', { a: []});
       });
     });
@@ -958,7 +963,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should contain an error upon a failed coupon list', () => {
       const error: DaffStateError = { code: 'error code', message: 'error message' };
       facade.dispatch(new DaffCartCouponListFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.couponErrors$).toBe('a', { a: [error]});
       });
     });
@@ -966,7 +971,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('itemEntities$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.itemEntities$).toBe('a', { a: []});
       });
     });
@@ -974,7 +979,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should be the cart items upon a successful cart item list', () => {
       const statefulCartItems = statefulCartItemFactory.createMany(2, { daffState: <any>jasmine.anything() });
       facade.dispatch(new DaffCartItemListSuccess(statefulCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.itemEntities$).toBe('a', { a: statefulCartItems });
       });
     });
@@ -982,7 +987,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('totalItems$', () => {
     it('should initially be zero', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.totalItems$).toBe('a', { a: 0 });
       });
     });
@@ -990,7 +995,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should be the total number of cart items upon a successful cart item list', () => {
       const statefulCartItems = statefulCartItemFactory.createMany(2, { daffState: <any>jasmine.anything() });
       facade.dispatch(new DaffCartItemListSuccess(statefulCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.totalItems$).toBe('a', { a: statefulCartItems.reduce((acc, item) => acc + item.qty, 0) });
       });
     });
@@ -1001,7 +1006,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should return whether or not the cart has out of stock items', () => {
       const statefulCartItems = statefulCartItemFactory.createMany(2, { daffState: <any>jasmine.anything() });
       facade.dispatch(new DaffCartItemListSuccess(statefulCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasOutOfStockItems$).toBe('a', { a: false });
       });
     });
@@ -1014,7 +1019,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
         daffState: <any>jasmine.anything(),
       });
       facade.dispatch(new DaffCartItemListSuccess(statefulCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.outOfStockItems$).toBe('a', { a: statefulCartItems });
       });
     });
@@ -1027,7 +1032,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
         daffState: <any>jasmine.anything(),
       });
       facade.dispatch(new DaffCartItemListSuccess(statefulCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.inStockItems$).toBe('a', { a: statefulCartItems });
       });
     });
@@ -1035,7 +1040,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('itemDictionary$', () => {
     it('should initially be an empty object', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.itemDictionary$).toBe('a', { a: {}});
       });
     });
@@ -1043,7 +1048,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
     it('should be the cart items upon a successful cart item list', () => {
       const statefulCartItems = statefulCartItemFactory.createMany(2, { daffState: <any>jasmine.anything() });
       facade.dispatch(new DaffCartItemListSuccess(statefulCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.itemDictionary$).toBe('a', {
           a:
             statefulCartItems.reduce((acc, item) => ({
@@ -1073,7 +1078,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return null', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentId$).toBe('a', { a: null });
         });
       });
@@ -1091,7 +1096,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return null', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentId$).toBe('a', { a: null });
         });
       });
@@ -1109,7 +1114,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return undefined', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentId$).toBe('a', { a: undefined });
         });
       });
@@ -1127,7 +1132,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return the platform agnostic payment ID', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.paymentId$).toBe('a', { a: paymentId });
         });
       });
@@ -1137,7 +1142,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
   describe('isCartEmpty$', () => {
     it('should return whether the cart is empty', () => {
       const cart = cartFactory.create();
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isCartEmpty$).toBe('a', { a: cart.items.length === 0 });
       });
     });
@@ -1161,7 +1166,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
         });
 
         it('should return true', () => {
-          runMarbles(({ expectObservable }) => {
+          testScheduler.run(({ expectObservable }) => {
             expectObservable(facade.isBillingSameAsShipping$).toBe('a', { a: true });
           });
         });
@@ -1174,7 +1179,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
         });
 
         it('should return false', () => {
-          runMarbles(({ expectObservable }) => {
+          testScheduler.run(({ expectObservable }) => {
             expectObservable(facade.isBillingSameAsShipping$).toBe('a', { a: false });
           });
         });
@@ -1188,7 +1193,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.isBillingSameAsShipping$).toBe('a', { a: false });
         });
       });
@@ -1201,7 +1206,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.isBillingSameAsShipping$).toBe('a', { a: false });
         });
       });
@@ -1210,7 +1215,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('orderResultLoading$', () => {
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderResultLoading$).toBe('a', { a: false });
       });
     });
@@ -1221,7 +1226,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.orderResultLoading$).toBe('a', { a: true });
         });
       });
@@ -1230,7 +1235,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('orderResultErrors$', () => {
     it('should initially be empty', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderResultErrors$).toBe('a', { a: []});
       });
     });
@@ -1244,7 +1249,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should contain the error', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.orderResultErrors$).toBe('a', { a: [error]});
         });
       });
@@ -1253,7 +1258,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('orderResult$', () => {
     it('should initially be a cart order result object with a null ID', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderResult$).toBe('a', { a: jasmine.objectContaining({ orderId: null, cartId: null }) });
       });
     });
@@ -1264,7 +1269,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be the cart order result object', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.orderResult$).toBe('a', { a: mockCartOrderResult });
         });
       });
@@ -1273,7 +1278,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('orderResultId$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderResultId$).toBe('a', { a: null });
       });
     });
@@ -1284,7 +1289,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be the cart order result ID', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.orderResultId$).toBe('a', { a: mockCartOrderResult.orderId });
         });
       });
@@ -1293,7 +1298,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('orderResultCartId$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderResultCartId$).toBe('a', { a: null });
       });
     });
@@ -1304,7 +1309,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be the cart ID', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.orderResultCartId$).toBe('a', { a: mockCartOrderResult.cartId });
         });
       });
@@ -1313,7 +1318,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
 
   describe('hasOrderResult$', () => {
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasOrderResult$).toBe('a', { a: false });
       });
     });
@@ -1324,7 +1329,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.hasOrderResult$).toBe('a', { a: true });
         });
       });
@@ -1339,7 +1344,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
         items: cartItems,
       });
       facade.dispatch(new DaffCartLoadSuccess(cart));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getConfiguredCartItemAttributes(cart.items[0].id)).toBe('a', { a: cartItems[0].attributes });
       });
     });
@@ -1353,7 +1358,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
         items: cartItems,
       });
       facade.dispatch(new DaffCartLoadSuccess(cart));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getCompositeCartItemOptions(cart.items[0].id)).toBe('a', { a: cartItems[0].options });
       });
     });
@@ -1366,7 +1371,7 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
         items: statefulCartItemFactory.createMany(2, { daffState: <any>jasmine.anything() }),
       });
       facade.dispatch(new DaffCartLoadSuccess(cart));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isCartItemOutOfStock(cart.items[0].id)).toBe('a', { a: !cart.items[0].in_stock });
       });
     });
@@ -1382,14 +1387,14 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.hasBillingAddress$).toBe('a', { a: true });
         });
       });
     });
 
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasBillingAddress$).toBe('a', { a: false });
       });
     });
@@ -1405,14 +1410,14 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.hasShippingAddress$).toBe('a', { a: true });
         });
       });
     });
 
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasShippingAddress$).toBe('a', { a: false });
       });
     });
@@ -1428,14 +1433,14 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.hasShippingMethod$).toBe('a', { a: true });
         });
       });
     });
 
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasShippingMethod$).toBe('a', { a: false });
       });
     });
@@ -1451,14 +1456,14 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.hasPaymentMethod$).toBe('a', { a: true });
         });
       });
     });
 
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasPaymentMethod$).toBe('a', { a: false });
       });
     });
@@ -1478,14 +1483,14 @@ describe('@daffodil/cart/state | DaffCartFacade', () => {
       });
 
       it('should be true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.canPlaceOrder$).toBe('a', { a: true });
         });
       });
     });
 
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.canPlaceOrder$).toBe('a', { a: false });
       });
     });

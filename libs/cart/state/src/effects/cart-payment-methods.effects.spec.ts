@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -25,13 +26,13 @@ import {
   DaffCartPaymentFactory,
 } from '@daffodil/cart/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartPaymentMethodsEffects } from './cart-payment-methods.effects';
 
 describe('@daffodil/cart/state | DaffCartPaymentMethodsEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartPaymentMethodsEffects<DaffCartPaymentMethod>;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartPaymentMethod: DaffCartPaymentMethod;
@@ -70,6 +71,10 @@ describe('@daffodil/cart/state | DaffCartPaymentMethodsEffects', () => {
     driverListSpy = spyOn(paymentMethodsDriver, 'list');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -81,7 +86,7 @@ describe('@daffodil/cart/state | DaffCartPaymentMethodsEffects', () => {
 
     describe('and the call to CartService is successful', () => {
       it('should dispatch a CartPaymentMethodsLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverListSpy.and.returnValue(of([mockCartPaymentMethod]));
           const cartCreateSuccessAction = new DaffCartPaymentMethodsLoadSuccess([mockCartPaymentMethod]);
           actions$ = helpers.hot('--a', { a: cartCreateAction });
@@ -92,7 +97,7 @@ describe('@daffodil/cart/state | DaffCartPaymentMethodsEffects', () => {
 
     describe('and the call to CartService fails', () => {
       it('should dispatch a CartPaymentMethodsLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to list cart payment methods' };
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);

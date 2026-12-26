@@ -5,6 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -35,7 +36,6 @@ import {
   daffComposeReducers,
   daffIdentityReducer,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { getDaffCartItemEntitiesSelectors } from './cart-item-entities.selectors';
 
@@ -49,6 +49,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
   let mockCartItems: DaffOperationEntity<DaffCartItem>[];
   let mockStatefulConfigurableCartItems: DaffOperationEntity<DaffConfigurableCartItem>[];
   let mockStatefulCompositeCartItems: DaffOperationEntity<DaffCompositeCartItem>[];
+  let testScheduler: TestScheduler;
   const {
     selectCartItemIds,
     selectCartItemEntities,
@@ -98,6 +99,10 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     });
 
     store.dispatch(new DaffCartItemListSuccess(mockCartItems));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('CartItemEntitiesState', () => {
@@ -106,7 +111,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
 
       it('selects cart item ids', () => {
         const selector = store.pipe(select(selectCartItemIds));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: [mockCartItems[0].id, mockCartItems[1].id]});
         });
       });
@@ -121,7 +126,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
         }), {});
 
         const selector = store.pipe(select(selectCartItemEntities));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: expectedDictionary });
         });
       });
@@ -131,7 +136,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
 
       it('selects all products as an array', () => {
         const selector = store.pipe(select(selectAllCartItems));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: mockCartItems });
         });
       });
@@ -141,7 +146,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
 
       it('selects the total number of products', () => {
         const selector = store.pipe(select(selectCartItemTotal));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: mockCartItems.length });
         });
       });
@@ -152,7 +157,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
 
     it('should select the product of the given id', () => {
       const selector = store.pipe(select(selectCartItem(mockCartItems[0].id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: jasmine.objectContaining({ id: mockCartItems[0].id }) });
       });
     });
@@ -173,7 +178,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
 
     it('should select total number of cart items that takes into account the quantity of each cart item', () => {
       const selector = store.pipe(select(selectTotalNumberOfCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockCartItems.reduce((acc, item) => acc + item.qty, 0) });
       });
     });
@@ -183,7 +188,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
 
     it('should return null when the given cart item is not configurable', () => {
       const selector = store.pipe(select(selectCartItemConfiguredAttributes(mockCartItems[0].id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: null });
       });
     });
@@ -191,7 +196,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     it('should return the configured attributes of a configurable cart item', () => {
       store.dispatch(new DaffCartItemListSuccess(mockStatefulConfigurableCartItems));
       const selector = store.pipe(select(selectCartItemConfiguredAttributes(mockStatefulConfigurableCartItems[0].id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockStatefulConfigurableCartItems[0].attributes });
       });
     });
@@ -212,7 +217,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
 
     it('should return null when the given cart item is not composite', () => {
       const selector = store.pipe(select(selectCartItemCompositeOptions(mockCartItems[0].id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: null });
       });
     });
@@ -220,7 +225,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     it('should return the item options of a composite cart item', () => {
       store.dispatch(new DaffCartItemListSuccess(mockStatefulCompositeCartItems));
       const selector = store.pipe(select(selectCartItemCompositeOptions(mockStatefulCompositeCartItems[0].id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockStatefulCompositeCartItems[0].options });
       });
     });
@@ -242,14 +247,14 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     it('should return whether the given cart item is out of stock', () => {
       store.dispatch(new DaffCartItemListSuccess(mockCartItems));
       const selector = store.pipe(select(selectIsCartItemOutOfStock(mockCartItems[0].id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: !mockCartItems[0].in_stock });
       });
     });
 
     it('should return null if the cart item is not in state', () => {
       const selector = store.pipe(select(selectIsCartItemOutOfStock(mockCartItems[0].id + 'notId')));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: null });
       });
     });
@@ -284,7 +289,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     it('should return the out of stock cart item', () => {
       store.dispatch(new DaffCartItemListSuccess([inStockItem, outOfStockItem]));
       const selector = store.pipe(select(selectOutOfStockCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [outOfStockItem]});
       });
     });
@@ -292,7 +297,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     it('should return an empty array if there are not out of stock cart items', () => {
       store.dispatch(new DaffCartItemListSuccess([inStockItem]));
       const selector = store.pipe(select(selectOutOfStockCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: []});
       });
     });
@@ -327,7 +332,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     it('should return the in stock cart item', () => {
       store.dispatch(new DaffCartItemListSuccess([inStockItem, outOfStockItem]));
       const selector = store.pipe(select(selectInStockCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [inStockItem]});
       });
     });
@@ -335,7 +340,7 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
     it('should return an empty array if there are not in stock cart items', () => {
       store.dispatch(new DaffCartItemListSuccess([outOfStockItem]));
       const selector = store.pipe(select(selectInStockCartItems));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: []});
       });
     });
@@ -358,14 +363,14 @@ describe('@daffodil/cart/state | getDaffCartItemEntitiesSelectors', () => {
       store.dispatch(new DaffCartItemListSuccess(mockCartItems));
       store.dispatch(new DaffCartItemUpdate(mockCartItems[0].id, { qty: 2 }));
       const selector = store.pipe(select(selectCartItemMutating));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: true });
       });
     });
 
     it('should return false when there are no cart items mutating', () => {
       const selector = store.pipe(select(selectCartItemMutating));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: false });
       });
     });

@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffTestingContactService } from './contact.service';
 
 describe('@daffodil/contact/driver/testing | DaffTestingContactService', () => {
   let service: DaffTestingContactService;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -14,6 +14,9 @@ describe('@daffodil/contact/driver/testing | DaffTestingContactService', () => {
       ],
     });
     service = TestBed.inject<DaffTestingContactService>(DaffTestingContactService);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created',() =>{
@@ -28,7 +31,7 @@ describe('@daffodil/contact/driver/testing | DaffTestingContactService', () => {
 
       const send = service.send(payload);
 
-      runMarbles((helpers) => {
+      testScheduler.run((helpers) => {
         const { expectObservable } = helpers;
 
         expectObservable(send).toBe('----------(a|)', expected);

@@ -4,13 +4,13 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffCartReducers,
   DAFF_CART_STORE_FEATURE_KEY,
 } from '@daffodil/cart/state';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffOrder,
   DaffOrderCollection,
@@ -34,6 +34,7 @@ describe('DaffOrderFacade', () => {
   let store: Store<DaffOrderStateRootSlice>;
   let facade: DaffOrderFacade;
   let orderCollectionFactory: DaffOrderCollectionFactory;
+  let testScheduler: TestScheduler;
 
   let mockOrderCollection: DaffOrderCollection;
   let mockOrder: DaffOrder;
@@ -63,6 +64,10 @@ describe('DaffOrderFacade', () => {
     mockOrderTotal = mockOrder.totals[0];
     orderId = mockOrder.id;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -80,13 +85,13 @@ describe('DaffOrderFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the order is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the order is loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffOrderLoad(orderId));
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
@@ -95,14 +100,14 @@ describe('DaffOrderFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: errors });
       });
     });
 
     it('should contain an error upon a failed load', () => {
       const error: DaffStateError = { code: 'code', recoverable: false, message: 'message' };
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffOrderLoadFailure(error));
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
@@ -111,13 +116,13 @@ describe('DaffOrderFacade', () => {
 
   describe('orders$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orders$).toBe('a', { a: []});
       });
     });
 
     it('should be the orders upon a successful load', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffOrderListSuccess(mockOrderCollection));
         expectObservable(facade.orders$).toBe('a', { a: jasmine.arrayContaining(Object.values(mockOrderCollection.data)) });
       });
@@ -126,13 +131,13 @@ describe('DaffOrderFacade', () => {
 
   describe('orderIds$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderIds$).toBe('a', { a: []});
       });
     });
 
     it('should contain the order id upon a successful order load', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffOrderLoadSuccess(mockOrder));
         expectObservable(facade.orderIds$).toBe('a', { a: [orderId]});
       });
@@ -141,13 +146,13 @@ describe('DaffOrderFacade', () => {
 
   describe('orderCount$', () => {
     it('should initially be zero', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderCount$).toBe('a', { a: 0 });
       });
     });
 
     it('should be one upon a successful order load', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffOrderLoadSuccess(mockOrder));
         expectObservable(facade.orderCount$).toBe('a', { a: 1 });
       });
@@ -156,13 +161,13 @@ describe('DaffOrderFacade', () => {
 
   describe('orderEntities$', () => {
     it('should initially be an empty object', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.orderEntities$).toBe('a', { a: {}});
       });
     });
 
     it('should contain the order upon a successful order load', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffOrderLoadSuccess(mockOrder));
         expectObservable(facade.orderEntities$).toBe('a', { a: { [orderId]: mockOrder }});
       });
@@ -171,7 +176,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getOrder$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getOrder$(orderId)).toBe('a', { a: null });
       });
     });
@@ -182,7 +187,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getOrder$(orderId)).toBe('a', { a: mockOrder });
         });
       });
@@ -191,7 +196,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getTotals$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getTotals$(orderId)).toBe('a', { a: []});
       });
     });
@@ -202,7 +207,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s totals', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getTotals$(orderId)).toBe('a', { a: mockOrder.totals });
         });
       });
@@ -211,7 +216,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getAppliedCodes$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getAppliedCodes$(orderId)).toBe('a', { a: []});
       });
     });
@@ -222,7 +227,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s applied codes', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getAppliedCodes$(orderId)).toBe('a', { a: mockOrder.applied_codes });
         });
       });
@@ -231,7 +236,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getItems$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getItems$(orderId)).toBe('a', { a: []});
       });
     });
@@ -242,7 +247,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s items', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getItems$(orderId)).toBe('a', { a: mockOrder.items });
         });
       });
@@ -251,7 +256,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getBillingAddresses$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getBillingAddresses$(orderId)).toBe('a', { a: []});
       });
     });
@@ -262,7 +267,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s addresses', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getBillingAddresses$(orderId)).toBe('a', { a: mockOrder.billing_addresses });
         });
       });
@@ -271,7 +276,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getShippingAddresses$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getShippingAddresses$(orderId)).toBe('a', { a: []});
       });
     });
@@ -282,7 +287,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s addresses', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getShippingAddresses$(orderId)).toBe('a', { a: mockOrder.shipping_addresses });
         });
       });
@@ -291,7 +296,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getShipments$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getShipments$(orderId)).toBe('a', { a: []});
       });
     });
@@ -302,7 +307,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s shipments', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getShipments$(orderId)).toBe('a', { a: mockOrder.shipments });
         });
       });
@@ -311,7 +316,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getPayment$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getPayment$(orderId)).toBe('a', { a: null });
       });
     });
@@ -322,7 +327,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s payment', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getPayment$(orderId)).toBe('a', { a: mockOrder.payment });
         });
       });
@@ -331,7 +336,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getInvoices$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getInvoices$(orderId)).toBe('a', { a: []});
       });
     });
@@ -342,7 +347,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s invoices', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getInvoices$(orderId)).toBe('a', { a: mockOrder.invoices });
         });
       });
@@ -351,7 +356,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getCredits$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getCredits$(orderId)).toBe('a', { a: []});
       });
     });
@@ -362,7 +367,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the order\'s credits', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getCredits$(orderId)).toBe('a', { a: mockOrder.credits });
         });
       });
@@ -371,7 +376,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getGrandTotal$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getGrandTotal$(mockOrder.id)).toBe('a', { a: null });
       });
     });
@@ -383,7 +388,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the grand total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getGrandTotal$(mockOrder.id)).toBe('a', { a: mockOrderTotal });
         });
       });
@@ -392,7 +397,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getSubtotal$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getSubtotal$(mockOrder.id)).toBe('a', { a: null });
       });
     });
@@ -404,7 +409,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the subtotal', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getSubtotal$(mockOrder.id)).toBe('a', { a: mockOrderTotal });
         });
       });
@@ -413,7 +418,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getShippingTotal$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getShippingTotal$(mockOrder.id)).toBe('a', { a: null });
       });
     });
@@ -425,7 +430,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the shipping total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getShippingTotal$(mockOrder.id)).toBe('a', { a: mockOrderTotal });
         });
       });
@@ -434,7 +439,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getDiscountTotal$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getDiscountTotal$(mockOrder.id)).toBe('a', { a: null });
       });
     });
@@ -446,7 +451,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the discount total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getDiscountTotal$(mockOrder.id)).toBe('a', { a: mockOrderTotal });
         });
       });
@@ -461,7 +466,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.hasDiscount$(mockOrder.id)).toBe('a', { a: true });
         });
       });
@@ -475,7 +480,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.hasDiscount$(mockOrder.id)).toBe('a', { a: false });
         });
       });
@@ -484,7 +489,7 @@ describe('DaffOrderFacade', () => {
 
   describe('getTaxTotal$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getTaxTotal$(mockOrder.id)).toBe('a', { a: null });
       });
     });
@@ -496,7 +501,7 @@ describe('DaffOrderFacade', () => {
       });
 
       it('should select the tax total', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(facade.getTaxTotal$(mockOrder.id)).toBe('a', { a: mockOrderTotal });
         });
       });

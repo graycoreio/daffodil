@@ -6,6 +6,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import { DaffCartPaymentMethodGuardRedirectUrl } from '@daffodil/cart/routing';
@@ -26,7 +27,6 @@ import {
   daffComposeReducers,
   daffIdentityReducer,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffPaymentMethodGuard } from './payment-method.guard';
 
@@ -35,6 +35,7 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
   let service: DaffPaymentMethodGuard;
   let store: Store<any>;
   let router: Router;
+  let testScheduler: TestScheduler;
   const stubUrl = 'url';
 
   beforeEach(() => {
@@ -59,6 +60,9 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
     service = TestBed.inject(DaffPaymentMethodGuard);
     router = TestBed.inject(Router);
     store = TestBed.inject(Store);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -72,7 +76,7 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
       });
       store.dispatch(new DaffCartLoadSuccess(cart));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.canActivate()).toBe('(a|)', { a: true });
       });
     });
@@ -88,7 +92,7 @@ describe('@daffodil/cart/routing | DaffPaymentMethodGuard', () => {
       });
 
       it('should not allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: false });
         });
       });

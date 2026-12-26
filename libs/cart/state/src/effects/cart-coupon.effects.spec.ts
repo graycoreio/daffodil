@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -39,13 +40,13 @@ import {
   DaffStateError,
   daffTransformErrorToStateError,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartCouponEffects } from './cart-coupon.effects';
 
 describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartCouponEffects<DaffCart>;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCoupon: DaffCartCoupon;
@@ -93,6 +94,10 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
     driverRemoveAllSpy = spyOn(daffDriver, 'removeAll');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -104,7 +109,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the call to CartCouponService is successful', () => {
       it('should dispatch a CartCouponApplySuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverApplySpy.and.returnValue(of(mockCart));
           const cartCouponApplySuccessAction = new DaffCartCouponApplySuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartCouponApplyAction });
@@ -115,7 +120,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the call to CartCouponService fails', () => {
       it('should dispatch a CartCouponApplyFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to apply coupon to cart' };
           const response = helpers.cold<any>('#', {}, error);
           driverApplySpy.and.returnValue(response);
@@ -132,7 +137,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartCouponApplyAction });
           helpers.expectObservable(effects.apply$).toBe('--b', { b: cartStorageFailureAction });
         });
@@ -145,7 +150,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the call to CartCouponService is successful', () => {
       it('should dispatch a CartCouponListSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverListSpy.and.returnValue(of([mockCoupon]));
           const cartCouponListSuccessAction = new DaffCartCouponListSuccess([mockCoupon]);
           actions$ = helpers.hot('--a', { a: cartCouponListAction });
@@ -156,7 +161,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the call to CartCouponService fails', () => {
       it('should dispatch a CartCouponListFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to list coupons' };
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);
@@ -173,7 +178,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartCouponListAction });
           helpers.expectObservable(effects.list$).toBe('--b', { b: cartStorageFailureAction });
         });
@@ -186,7 +191,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the call to CartCouponService is successful', () => {
       it('should dispatch a CartCouponApplySuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverRemoveSpy.and.returnValue(of(mockCart));
           const cartCouponRemoveSuccessAction = new DaffCartCouponRemoveSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartCouponRemoveAction });
@@ -197,7 +202,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the call to CartCouponService fails', () => {
       it('should dispatch a CartCouponApplyFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to remove a coupon from the cart' };
           const response = helpers.cold<any>('#', {}, error);
           driverRemoveSpy.and.returnValue(response);
@@ -214,7 +219,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartCouponRemoveAction });
           helpers.expectObservable(effects.remove$).toBe('--b', { b: cartStorageFailureAction });
         });
@@ -227,7 +232,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the clear call to driver is successful', () => {
       it('should return a DaffCartCouponRemoveAllSucess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverRemoveAllSpy.and.returnValue(of(mockCart));
           const cartCouponRemoveAllSuccessAction = new DaffCartCouponRemoveAllSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartCouponRemoveAllAction });
@@ -238,7 +243,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
 
     describe('and the call to CartCouponService fails', () => {
       it('should return a DaffCartCouponRemoveAllFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to remove all coupons from the cart' };
           const response = helpers.cold<any>('#', {}, error);
           driverRemoveAllSpy.and.returnValue(response);
@@ -255,7 +260,7 @@ describe('@daffodil/cart/state | DaffCartCouponEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartCouponRemoveAllAction });
           helpers.expectObservable(effects.removeAll$).toBe('--b', { b: cartStorageFailureAction });
         });

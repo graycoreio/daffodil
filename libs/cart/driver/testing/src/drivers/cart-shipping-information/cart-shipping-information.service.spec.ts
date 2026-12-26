@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -8,7 +9,6 @@ import {
   DaffCartFactory,
   DaffCartShippingRateFactory,
 } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingCartShippingInformationService } from './cart-shipping-information.service';
 
@@ -16,6 +16,7 @@ describe('Driver | Testing | Cart | CartShippingInformationService', () => {
   let service: DaffTestingCartShippingInformationService;
   let cartFactory: DaffCartFactory;
   let cartShippingRateFactory: DaffCartShippingRateFactory;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartShippingInfo: DaffCartShippingRate;
@@ -37,6 +38,10 @@ describe('Driver | Testing | Cart | CartShippingInformationService', () => {
     mockCartShippingInfo = cartShippingRateFactory.create();
     mockCart.shipping_information = mockCartShippingInfo;
     cartId = mockCart.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -45,7 +50,7 @@ describe('Driver | Testing | Cart | CartShippingInformationService', () => {
 
   describe('get | getting a cart\'s shipping info', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.get(cartId)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -56,7 +61,7 @@ describe('Driver | Testing | Cart | CartShippingInformationService', () => {
     const info: Partial<DaffCartShippingRate> = { price: newPrice };
 
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.update(cartId, info)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -64,7 +69,7 @@ describe('Driver | Testing | Cart | CartShippingInformationService', () => {
 
   describe('delete | deleting the selected shipping method', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.delete(cartId)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });

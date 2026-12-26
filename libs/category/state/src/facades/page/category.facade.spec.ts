@@ -4,6 +4,7 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -28,7 +29,6 @@ import {
   DaffStateError,
 } from '@daffodil/core/state';
 import { DaffFilterFactory } from '@daffodil/core/testing';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductGridLoadSuccess,
@@ -49,6 +49,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
   let stubCategory: DaffCategory;
   let stubCategoryMetadata: DaffCategoryPageMetadata;
   let stubProduct: DaffProduct;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -78,6 +79,10 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
 
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffCategoryFacade);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -95,14 +100,14 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
 
   describe('category$', () => {
     it('should be undefined initially', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.category$).toBe('a', { a: undefined });
       });
     });
 
     it('should be a category after a category is loaded successfully', () => {
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: [stubProduct]}));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.category$).toBe('a', { a: stubCategory });
       });
     });
@@ -112,7 +117,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
 
     it('should return an observable of the daffState', () => {
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: [stubProduct]}));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loadingState$).toBe('a', { a: DaffState.Stable });
       });
     });
@@ -120,7 +125,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
 
   describe('products$', () => {
     it('should be undefined initially', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.products$).toBe('a', { a: []});
       });
     });
@@ -128,7 +133,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
     it('should return an observable of the selectCategoryProducts state', () => {
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: [stubProduct]}));
       store.dispatch(new DaffProductGridLoadSuccess([stubProduct]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.products$).toBe('a', { a: [stubProduct]});
       });
     });
@@ -136,7 +141,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
 
   describe('errors$', () => {
     it('should be an empty array initially', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: []});
       });
     });
@@ -148,7 +153,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
       };
       store.dispatch(new DaffCategoryPageLoad({ id: 'id', kind: DaffCategoryRequestKind.ID }));
       store.dispatch(new DaffCategoryPageLoadFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
     });
@@ -159,7 +164,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
     it('should be an observable of a category that matches the provided id', () => {
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: [stubProduct]}));
       store.dispatch(new DaffProductGridLoadSuccess([stubProduct]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getCategoryById(stubCategory.id)).toBe('a', { a: stubCategory });
       });
     });
@@ -169,7 +174,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
     it('should be an observable of an array of products that are filtered by the provided category id', () => {
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: [stubProduct]}));
       store.dispatch(new DaffProductGridLoadSuccess([stubProduct]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getProductsByCategory(stubCategory.id)).toBe('a', { a: [stubProduct]});
       });
     });
@@ -180,7 +185,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
     it('should be an observable of the number of products that are filtered by the provided category id', () => {
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: [stubProduct]}));
       store.dispatch(new DaffProductGridLoadSuccess([stubProduct]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getTotalProductsByCategory(stubCategory.id)).toBe('a', { a: 1 });
       });
     });
@@ -190,7 +195,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
 
     it('should return false when the category has products', () => {
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: [stubProduct]}));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isCategoryEmpty$).toBe('a', { a: false });
       });
     });
@@ -199,7 +204,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
       stubCategoryMetadata.ids = [];
       stubCategoryMetadata.count = 0;
       store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubCategoryMetadata, products: []}));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isCategoryEmpty$).toBe('a', { a: true });
       });
     });
@@ -208,7 +213,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
   describe('mutating$', () => {
 
     it('should return whether the category page is mutating', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.mutating$).toBe('a', { a: false });
       });
     });
@@ -217,7 +222,7 @@ describe('@daffodil/category/state | DaffCategoryFacade', () => {
   describe('resolving$', () => {
 
     it('should return whether the category page is resolving', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.resolving$).toBe('a', { a: false });
       });
     });

@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { Actions } from '@ngrx/effects';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { of } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffContactDriver } from '@daffodil/contact/driver';
 import { DaffContactTestingDriverModule } from '@daffodil/contact/driver/testing';
@@ -12,13 +13,13 @@ import {
   DaffContactRetry,
   DaffContactCancel,
 } from '@daffodil/contact/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffContactEffects } from './contact.effects';
 
 describe('@daffodil/contact/state | DaffContactEffects', () => {
   let actions$: Actions;
   let effects: DaffContactEffects;
+  let testScheduler: TestScheduler;
   const mockForm = { firstName: 'John', lastName: 'Doe' };
   let daffContactDriver;
 
@@ -29,6 +30,9 @@ describe('@daffodil/contact/state | DaffContactEffects', () => {
     });
     effects = TestBed.inject(DaffContactEffects);
     daffContactDriver = TestBed.inject(DaffContactDriver);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -42,7 +46,7 @@ describe('@daffodil/contact/state | DaffContactEffects', () => {
       const successAction = new DaffContactSubmitSuccess();
       spyOn(daffContactDriver, 'send').and.returnValue(of('mystring'));
 
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: forumSubmit });
         helpers.expectObservable(effects.trySubmission$).toBe('--b', { b: successAction });
       });
@@ -52,7 +56,7 @@ describe('@daffodil/contact/state | DaffContactEffects', () => {
       const error = [{ code: 'code', recoverable: false, message: 'Failed to submit' }];
       const failedAction = new DaffContactSubmitFailure(error);
 
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         const response = helpers.cold<any>('#', {}, error[0]);
         spyOn(daffContactDriver, 'send').and.returnValue(response);
         actions$ = helpers.hot('--a', { a: forumSubmit });
@@ -68,7 +72,7 @@ describe('@daffodil/contact/state | DaffContactEffects', () => {
       const successAction = new DaffContactSubmitSuccess();
       spyOn(daffContactDriver, 'send').and.returnValue(of('mystring'));
 
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: forumSubmit });
         helpers.expectObservable(effects.trySubmission$).toBe('--b', { b: successAction });
       });
@@ -78,7 +82,7 @@ describe('@daffodil/contact/state | DaffContactEffects', () => {
       const error = [{ code: 'code', recoverable: false, message: 'Failed to submit' }];
       const failedAction = new DaffContactSubmitFailure(error);
 
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         const response = helpers.cold<any>('#', {}, error[0]);
         spyOn(daffContactDriver, 'send').and.returnValue(response);
         actions$ = helpers.hot('--a', { a: forumSubmit });
@@ -92,7 +96,7 @@ describe('@daffodil/contact/state | DaffContactEffects', () => {
     const forumCancel = new DaffContactCancel();
 
     it('it should return an empty observable', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('---d-----', {
           d: forumCancel,
         });
@@ -101,7 +105,7 @@ describe('@daffodil/contact/state | DaffContactEffects', () => {
     });
 
     it('it should cancel a ContactSubmit action', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--(ad)----', {
           a: forumSubmit,
           d: forumCancel,

@@ -4,6 +4,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCartPlaceOrderSuccess,
@@ -11,7 +12,6 @@ import {
   DAFF_CART_STORE_FEATURE_KEY,
 } from '@daffodil/cart/state';
 import { DaffCheckoutStateRootSlice } from '@daffodil/checkout/state';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffOrder } from '@daffodil/order';
 import {
   DaffOrderLoadSuccess,
@@ -26,6 +26,7 @@ describe('@daffodil/checkout/state | DaffCheckoutPlacedOrderFacade', () => {
   let store: Store<DaffCheckoutStateRootSlice>;
   let facade: DaffCheckoutPlacedOrderFacade;
   let orderFactory: DaffOrderFactory;
+  let testScheduler: TestScheduler;
 
   let mockOrder: DaffOrder;
 
@@ -47,6 +48,10 @@ describe('@daffodil/checkout/state | DaffCheckoutPlacedOrderFacade', () => {
     orderFactory = TestBed.inject(DaffOrderFactory);
 
     mockOrder = orderFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -64,7 +69,7 @@ describe('@daffodil/checkout/state | DaffCheckoutPlacedOrderFacade', () => {
 
   describe('placedOrder$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.placedOrder$).toBe('a', { a: null });
       });
     });
@@ -72,7 +77,7 @@ describe('@daffodil/checkout/state | DaffCheckoutPlacedOrderFacade', () => {
     it('should contain the order upon a successful place order and order load', () => {
       store.dispatch(new DaffCartPlaceOrderSuccess({ orderId: mockOrder.id, cartId: 'cartId' }));
       store.dispatch(new DaffOrderLoadSuccess(mockOrder));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.placedOrder$).toBe('a', { a: mockOrder });
       });
     });
@@ -80,7 +85,7 @@ describe('@daffodil/checkout/state | DaffCheckoutPlacedOrderFacade', () => {
 
   describe('hasPlacedOrder$', () => {
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasPlacedOrder$).toBe('a', { a: false });
       });
     });
@@ -88,7 +93,7 @@ describe('@daffodil/checkout/state | DaffCheckoutPlacedOrderFacade', () => {
     it('should be true upon a successful place order and order load', () => {
       store.dispatch(new DaffCartPlaceOrderSuccess({ orderId: mockOrder.id, cartId: 'cartId' }));
       store.dispatch(new DaffOrderLoadSuccess(mockOrder));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasPlacedOrder$).toBe('a', { a: true });
       });
     });

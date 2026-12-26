@@ -5,8 +5,8 @@ import {
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProductPageLoadSuccess } from '@daffodil/product/state';
 import {
   DaffCompositeProduct,
@@ -30,6 +30,7 @@ describe('@daffodil/product-composite/routing | DaffProductCompositePageEffects'
   let actions$: Observable<any>;
   let effects: DaffProductCompositePageEffects;
   let compositeProductFactory: DaffCompositeProductFactory;
+  let testScheduler: TestScheduler;
 
   let selection: DaffProductCompositeSelectionPayload;
   let queryParam: string;
@@ -63,6 +64,10 @@ describe('@daffodil/product-composite/routing | DaffProductCompositePageEffects'
       [product.items[0].id]: [product.items[0].options[0].id, product.items[0].options[1].id],
       [product.items[1].id]: [product.items[1].options[0].id],
     };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -84,7 +89,7 @@ describe('@daffodil/product-composite/routing | DaffProductCompositePageEffects'
       });
 
       it('should apply the composite product options specified', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: productLoadSuccessAction });
           helpers.expectObservable(effects.preselectCompositeOptions$).toBe('--(abc)', {
             a: new DaffCompositeProductApplyOption(product.id, product.items[0].id, product.items[0].options[0].id, product.items[0].options[0].quantity),
@@ -108,7 +113,7 @@ describe('@daffodil/product-composite/routing | DaffProductCompositePageEffects'
       });
 
       it('should not apply any composite product options', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: productLoadSuccessAction });
           helpers.expectObservable(effects.preselectCompositeOptions$).toBe('---');
         });
@@ -128,7 +133,7 @@ describe('@daffodil/product-composite/routing | DaffProductCompositePageEffects'
       });
 
       it('should not error or apply any composite product options', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: productLoadSuccessAction });
           helpers.expectObservable(effects.preselectCompositeOptions$).toBe('---');
         });
@@ -149,7 +154,7 @@ describe('@daffodil/product-composite/routing | DaffProductCompositePageEffects'
       });
 
       it('should not error or apply any composite product options', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: productLoadSuccessAction });
           helpers.expectObservable(effects.preselectCompositeOptions$).toBe('---');
         });
@@ -172,7 +177,7 @@ describe('@daffodil/product-composite/routing | DaffProductCompositePageEffects'
       });
 
       it('should not error or apply any composite product options', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: productLoadSuccessAction });
           helpers.expectObservable(effects.preselectCompositeOptions$).toBe('---');
         });

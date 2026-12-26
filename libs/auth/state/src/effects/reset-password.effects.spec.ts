@@ -5,6 +5,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffAuthResetPasswordInfo,
@@ -33,7 +34,6 @@ import {
   DaffStorageServiceError,
 } from '@daffodil/core';
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthResetPasswordEffects } from './reset-password.effects';
 
@@ -55,6 +55,7 @@ interface SendResetEmailTestState {
 describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthResetPasswordEffects;
+  let testScheduler: TestScheduler;
 
   let daffResetPasswordDriver: jasmine.SpyObj<DaffResetPasswordServiceInterface>;
   let daffAuthStorageService: DaffAuthStorageService;
@@ -91,7 +92,10 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
     token = 'token';
     email = mockRegistration.email;
     password = mockRegistration.password;
-    mockResetInfo = { email, token, password };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -155,7 +159,11 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
       ];
 
       testStates.forEach((el) => {
-        runMarbles(helpers => {
+        testScheduler = new TestScheduler((actual, expected) => {
+          expect(actual).toEqual(expected);
+        });
+
+        testScheduler.run(helpers => {
           const mockAuthResetPasswordAction = new DaffResetPassword(mockResetInfo, el.isAutoLoginTrue);
           actions$ = helpers.hot('--a', { a: mockAuthResetPasswordAction });
           if (el.didPasswordResetSucceed) {
@@ -204,7 +212,11 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordEffects', () => {
       ];
 
       testStates.forEach((el) => {
-        runMarbles(helpers => {
+        testScheduler = new TestScheduler((actual, expected) => {
+          expect(actual).toEqual(expected);
+        });
+
+        testScheduler.run(helpers => {
           const mockAuthSendResetEmailAction = new DaffSendResetEmail(email);
           actions$ = helpers.hot('--a', { a: mockAuthSendResetEmailAction });
 

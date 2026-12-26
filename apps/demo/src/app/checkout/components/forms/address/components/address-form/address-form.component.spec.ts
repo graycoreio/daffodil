@@ -11,6 +11,7 @@ import { By } from '@angular/platform-browser';
 import { EffectsModule } from '@ngrx/effects';
 import { StoreModule } from '@ngrx/store';
 import { BehaviorSubject } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCountry } from '@daffodil/geography';
 import { DaffGeographyTestingDriverModule } from '@daffodil/geography/driver/testing';
@@ -23,7 +24,6 @@ import {
   MockDaffGeographyFacade,
 } from '@daffodil/geography/state/testing';
 import { DaffCountryFactory } from '@daffodil/geography/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DemoCheckoutAddressFormComponent } from './address-form.component';
 import { DemoCheckoutAddressFormFactory } from '../../factories/address-form.factory';
@@ -51,6 +51,7 @@ describe('DemoCheckoutAddressFormComponent', () => {
   let geographyFacade: MockDaffGeographyFacade;
   let countryFactory: DaffCountryFactory;
   let mockCountry: DaffCountry;
+  let testScheduler: TestScheduler;
 
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
@@ -63,6 +64,9 @@ describe('DemoCheckoutAddressFormComponent', () => {
       ],
     })
       .compileComponents();
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   }));
 
   beforeEach(() => {
@@ -105,7 +109,7 @@ describe('DemoCheckoutAddressFormComponent', () => {
     });
 
     it('should render a list of the subdivisions', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(component.stateSelectValues$).toBe('a', { a: mockCountry.subdivisions });
       });
     });

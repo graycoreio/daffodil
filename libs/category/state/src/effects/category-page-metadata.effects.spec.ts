@@ -5,6 +5,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -49,7 +50,6 @@ import {
   DaffFilterRequestFactory,
   DaffFilterToggleRequestFactory,
 } from '@daffodil/core/testing';
-import { createTestScheduler } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import { DaffProductGridLoadSuccess } from '@daffodil/product/state';
 import { DaffProductFactory } from '@daffodil/product/testing';
@@ -69,6 +69,7 @@ describe('@daffodil/category/state | DaffCategoryPageMetadataEffects', () => {
   let effects: DaffCategoryPageMetadataEffects<DaffCategory, DaffProduct>;
   let daffCategoryDriver: DaffCategoryServiceInterface;
   let facade: MockDaffCollectionFacade;
+  let testScheduler: TestScheduler;
 
   let categoryFactory: DaffCategoryFactory;
   let categoryPageMetadataFactory: DaffCategoryPageMetadataFactory;
@@ -80,8 +81,6 @@ describe('@daffodil/category/state | DaffCategoryPageMetadataEffects', () => {
   const testDriverSuccess = (cb: () => Action) => {
     describe('throttling the request', () => {
       it('should call immediately, but throttle subsequent events within a specified timeframe, firing off the last event after throttle', () => {
-        const testScheduler = createTestScheduler();
-
         const stubCategoryPageMetadata = categoryPageMetadataFactory.create({
           filters: daffFilterArrayToDict(filterFactory.createMany(3)),
         });
@@ -128,8 +127,6 @@ describe('@daffodil/category/state | DaffCategoryPageMetadataEffects', () => {
 
     describe('and the driver call succeeds', () => {
       it('should call get category with filter requests merged with state', () => {
-        const testScheduler = createTestScheduler();
-
         const stubCategoryPageMetadata = categoryPageMetadataFactory.create({
           filters: daffFilterArrayToDict(filterFactory.createMany(3)),
         });
@@ -178,8 +175,6 @@ describe('@daffodil/category/state | DaffCategoryPageMetadataEffects', () => {
   const testDriverFailure = (cb: () => Action) => {
     describe('and the driver call fails', () => {
       it('should emit DaffCategoryPageLoadFailure with the transformed error', () => {
-        const testScheduler = createTestScheduler();
-
         const stubCategoryPageMetadata = categoryPageMetadataFactory.create({
           filters: daffFilterArrayToDict(filterFactory.createMany(3)),
         });
@@ -238,6 +233,10 @@ describe('@daffodil/category/state | DaffCategoryPageMetadataEffects', () => {
     filterFactory = TestBed.inject(DaffFilterFactory);
     filterRequestFactory = TestBed.inject(DaffFilterRequestFactory);
     filterToggleRequestFactory = TestBed.inject(DaffFilterToggleRequestFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {

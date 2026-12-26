@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCartStorageService } from '@daffodil/cart';
 import { DaffCartWithStoreCredit } from '@daffodil/cart-store-credit';
@@ -23,13 +24,13 @@ import {
 } from '@daffodil/cart-store-credit/state';
 import { DaffCartWithStoreCreditFactory } from '@daffodil/cart-store-credit/testing';
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartStoreCreditEffects } from './store-credit.effects';
 
 describe('@daffodil/cart-store-credit/state | DaffCartStoreCreditEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartStoreCreditEffects;
+  let testScheduler: TestScheduler;
 
   let mockCartWithStoreCredit: DaffCartWithStoreCredit;
 
@@ -66,6 +67,10 @@ describe('@daffodil/cart-store-credit/state | DaffCartStoreCreditEffects', () =>
     driverApplySpy = spyOn(daffDriver, 'apply');
     driverRemoveSpy = spyOn(daffDriver, 'remove');
     cartIdStorageSpy.getCartId.and.returnValue(mockCartWithStoreCredit.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -81,7 +86,7 @@ describe('@daffodil/cart-store-credit/state | DaffCartStoreCreditEffects', () =>
 
     describe('and the call to the driver is successful', () => {
       it('should dispatch a DaffCartStoreCreditApplySuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverApplySpy.and.returnValue(of(mockCartWithStoreCredit));
           const applySuccessAction = new DaffCartStoreCreditApplySuccess(mockCartWithStoreCredit);
           actions$ = helpers.hot('--a', { a: applyAction });
@@ -92,7 +97,7 @@ describe('@daffodil/cart-store-credit/state | DaffCartStoreCreditEffects', () =>
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCartStoreCreditApplyFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCartStoreCreditInvalidAPIResponseError('Failed to apply cart store credit');
           driverApplySpy.and.returnValue(helpers.cold<any>('#', {}, error));
           const applyFailureAction = new DaffCartStoreCreditApplyFailure([daffTransformErrorToStateError(error)]);
@@ -112,7 +117,7 @@ describe('@daffodil/cart-store-credit/state | DaffCartStoreCreditEffects', () =>
 
     describe('and the call to the driver is successful', () => {
       it('should dispatch a DaffCartStoreCreditRemoveSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverRemoveSpy.and.returnValue(of(mockCartWithStoreCredit));
           const removeSuccessAction = new DaffCartStoreCreditRemoveSuccess(mockCartWithStoreCredit);
           actions$ = helpers.hot('--a', { a: removeAction });
@@ -123,7 +128,7 @@ describe('@daffodil/cart-store-credit/state | DaffCartStoreCreditEffects', () =>
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCartStoreCreditRemoveFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCartStoreCreditInvalidAPIResponseError('Failed to remove cart store credit');
           driverRemoveSpy.and.returnValue(helpers.cold<any>('#', {}, error));
           const removeFailureAction = new DaffCartStoreCreditRemoveFailure([daffTransformErrorToStateError(error)]);

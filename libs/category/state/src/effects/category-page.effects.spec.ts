@@ -9,6 +9,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -35,7 +36,6 @@ import {
   DaffCategoryPageMetadataFactory,
 } from '@daffodil/category/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductGridLoadSuccess,
@@ -56,6 +56,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
   let store: Store<any>;
   let driverGetSpy: jasmine.Spy;
   let driverGetByUrlSpy: jasmine.Spy;
+  let testScheduler: TestScheduler;
 
   let categoryFactory: DaffCategoryFactory;
   let categoryPageMetadataFactory: DaffCategoryPageMetadataFactory;
@@ -108,6 +109,10 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
     productGridLoadSuccessAction = new DaffProductGridLoadSuccess(stubProducts);
     store.dispatch(categoryLoadSuccessAction);
     store.dispatch(productGridLoadSuccessAction);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -125,7 +130,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
     describe('when the call to CategoryService is successful', () => {
 
       it('should dispatch a DaffCategoryPageLoadSuccess and a DaffProductGridLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryLoadAction });
           driverGetSpy.and.returnValue(of({
             category: stubCategory,
@@ -141,7 +146,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
     describe('when the call to CategoryService fails', () => {
 
       it('should dispatch a CategoryPageLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryLoadAction });
           const error: DaffStateError = {
             code: 'error code',
@@ -174,7 +179,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
 
     describe('when the call to CategoryService is successful', () => {
       it('should dispatch a DaffCategoryPageLoadSuccess and a DaffProductGridLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryPageLoadAction });
           driverGetSpy.and.returnValue(of({
             category: stubCategory,
@@ -190,7 +195,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
     describe('when the call to CategoryService fails', () => {
 
       it('should dispatch a CategoryPageLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryPageLoadAction });
           const error: DaffStateError = {
             code: 'error code',
@@ -206,7 +211,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
     });
 
     it('should call get category with the category request from the action payload', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: categoryPageLoadAction });
         driverGetSpy.and.returnValue(of({
           category: stubCategory,
@@ -238,7 +243,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
 
     describe('when the call to CategoryService is successful', () => {
       it('should dispatch a DaffCategoryPageLoadSuccess and a DaffProductGridLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryPageLoadAction });
           driverGetByUrlSpy.and.returnValue(of({
             category: stubCategory,
@@ -254,7 +259,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
     describe('when the call to CategoryService fails', () => {
 
       it('should dispatch a CategoryPageLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryPageLoadAction });
           const error: DaffStateError = {
             code: 'error code',
@@ -270,7 +275,7 @@ describe('@daffodil/category/state | DaffCategoryPageEffects', () => {
     });
 
     it('should call get category with the category request from the action payload', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: categoryPageLoadAction });
         driverGetByUrlSpy.and.returnValue(of({
           category: stubCategory,

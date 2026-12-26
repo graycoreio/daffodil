@@ -5,6 +5,7 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffAdd,
@@ -12,7 +13,6 @@ import {
   daffMultiply,
   daffSubtract,
 } from '@daffodil/core';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductLoadSuccess,
   daffProductReducers,
@@ -37,6 +37,7 @@ describe('DaffCompositeProductFacade', () => {
   let facade: DaffCompositeProductFacade;
   let stubCompositeProduct: DaffCompositeProduct;
   let compositeProductFactory: DaffCompositeProductFactory;
+  let testScheduler: TestScheduler;
   const stubPrice00 = 10;
   const stubDiscountAmount00 = 2;
   const stubPrice01 = 20;
@@ -86,6 +87,10 @@ describe('DaffCompositeProductFacade', () => {
       id: stubCompositeProduct.id,
       products: [stubCompositeProduct],
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -110,7 +115,7 @@ describe('DaffCompositeProductFacade', () => {
           qty: 1,
         },
       };
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getRequiredItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -138,7 +143,7 @@ describe('DaffCompositeProductFacade', () => {
   describe('getOptionalItemPricesForConfiguration', () => {
 
     it('should return the broadest price range for a composite product including optional items', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getOptionalItemPricesForConfiguration(stubCompositeProduct.id)).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -173,7 +178,7 @@ describe('DaffCompositeProductFacade', () => {
 				stubCompositeProduct.items[0].options[1].id,
 				1,
       ));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getPricesAsCurrentlyConfigured(stubCompositeProduct.id)).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -201,7 +206,7 @@ describe('DaffCompositeProductFacade', () => {
   describe('getAppliedOptions', () => {
 
     it('should return the applied option for a composite product', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getAppliedOptions(stubCompositeProduct.id)).toBe('a', { a: {
           [stubCompositeProduct.items[0].id]: stubCompositeProduct.items[0].options[0],
           [stubCompositeProduct.items[1].id]: null,
@@ -240,7 +245,7 @@ describe('DaffCompositeProductFacade', () => {
 
       const expectedDiscountAmount = daffAdd(stubCompositeProduct.discount.amount, stubCompositeProduct.items[0].options[0].discount.amount);
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getDiscountAmount(stubCompositeProduct.id)).toBe('a', { a: expectedDiscountAmount });
       });
     });
@@ -280,7 +285,7 @@ describe('DaffCompositeProductFacade', () => {
       const totalDiscountedPrice = daffAdd(primaryProductDiscountedPrice, selectedOptionDiscountedPrice);
       const expectedDiscountPercent = daffMultiply(daffDivide(daffSubtract(totalOriginalPrice, totalDiscountedPrice), totalOriginalPrice), 100);
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getDiscountPercent(stubCompositeProduct.id)).toBe('a', { a: expectedDiscountPercent });
       });
     });
@@ -289,7 +294,7 @@ describe('DaffCompositeProductFacade', () => {
   describe('isItemRequired', () => {
 
     it('should return whether the composite product item is required', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isItemRequired(stubCompositeProduct.id, stubCompositeProduct.items[0].id)).toBe('a', { a: stubCompositeProduct.items[0].required });
       });
     });

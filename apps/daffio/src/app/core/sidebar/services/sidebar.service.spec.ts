@@ -4,12 +4,12 @@ import {
 } from '@angular/cdk/layout';
 import { TestBed } from '@angular/core/testing';
 import { BehaviorSubject } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffSidebarModeEnum,
   DaffSidebarRegistration,
 } from '@daffodil/design/sidebar';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioSidebarService } from './sidebar.service';
@@ -20,6 +20,7 @@ describe('DaffioSidebarService', () => {
   let service: DaffioSidebarService;
   let dataSpy: BehaviorSubject<DaffioRoute['data']>;
   let breakpointSpy: BehaviorSubject<BreakpointState>;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     dataSpy = new BehaviorSubject({});
@@ -42,6 +43,10 @@ describe('DaffioSidebarService', () => {
     });
 
     service = TestBed.inject(DaffioSidebarService);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('when the viewport is big tablet or bigger', () => {
@@ -53,14 +58,14 @@ describe('DaffioSidebarService', () => {
       dataSpy.next({
         sidebarMode: DaffSidebarModeEnum.Side,
       });
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.mode$).toBe('a', { a: DaffSidebarModeEnum.Side });
       });
     });
 
     it('should default the mode to side-fixed', () => {
       dataSpy.next({});
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.mode$).toBe('a', { a: DaffSidebarModeEnum.SideFixed });
       });
     });
@@ -69,7 +74,7 @@ describe('DaffioSidebarService', () => {
   it('should have a mode of under when the viewport is smaller than big tablet', () => {
     breakpointSpy.next({ matches: false, breakpoints: {}});
 
-    runMarbles(({ expectObservable }) => {
+    testScheduler.run(({ expectObservable }) => {
       expectObservable(service.mode$).toBe('(ab)', { a: DaffSidebarModeEnum.SideFixed, b: DaffSidebarModeEnum.Under });
     });
   });
@@ -89,13 +94,13 @@ describe('DaffioSidebarService', () => {
     });
 
     it('should default to the nav links registration', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.activeRegistration$).toBe('a', { a: testRegistration });
       });
     });
 
     it('should only emit an activeRegistration when the sidebar actually changes', () => {
-      runMarbles(({ expectObservable, cold: coldMarble }) => {
+      testScheduler.run(({ expectObservable, cold: coldMarble }) => {
         coldMarble('-a').subscribe(() => {
           dataSpy.next({
             daffioSidebars: {
@@ -113,7 +118,7 @@ describe('DaffioSidebarService', () => {
       });
 
       it('should not return a registration', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.activeRegistration$).toBe('a', { a: undefined });
         });
       });
@@ -133,7 +138,7 @@ describe('DaffioSidebarService', () => {
       });
 
       it('should return the registration', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.activeRegistration$).toBe('a', { a: testRegistration });
         });
       });

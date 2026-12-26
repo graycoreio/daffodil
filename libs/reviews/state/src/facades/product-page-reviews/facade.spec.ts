@@ -4,8 +4,8 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffReviewsProductList,
   DaffReviewsProductListSuccess,
@@ -21,6 +21,7 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsFacade', () => {
   let store: Store<DaffReviewsStateRootSlice>;
   let facade: DaffProductPageReviewsFacade;
   let reviewsFactory: DaffProductReviewsFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -37,6 +38,10 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsFacade', () => {
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffProductPageReviewsFacade);
     reviewsFactory = TestBed.inject(DaffProductReviewsFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -54,14 +59,14 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the state is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the state is loading', () => {
       store.dispatch(new DaffReviewsProductList('1'));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -69,7 +74,7 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsFacade', () => {
 
   describe('productReviews$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.productReviews$).toBe('a', { a: []});
       });
     });
@@ -77,7 +82,7 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsFacade', () => {
     it('should be an observable of the currently selected product', () => {
       const reviews = reviewsFactory.create();
       store.dispatch(new DaffReviewsProductListSuccess(reviews));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.productReviews$).toBe('a', { a: jasmine.arrayContaining(Object.values(reviews.data)) });
       });
     });

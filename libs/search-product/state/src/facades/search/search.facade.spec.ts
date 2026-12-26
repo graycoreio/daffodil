@@ -5,8 +5,8 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DAFF_PRODUCT_STORE_FEATURE_KEY,
   daffProductReducers,
@@ -44,6 +44,7 @@ describe('@daffodil/search-product/state | DaffSearchProductFacade', () => {
   let store: Store<DaffSearchProductStateRootSlice>;
   let facade: TestFacade;
   let searchResultFactory: DaffSearchProductResultFactory;
+  let testScheduler: TestScheduler;
 
   let mockSearchResult: DaffSearchProductResult;
   let mockSearchResultResponse: DaffSearchDriverResponse;
@@ -72,6 +73,10 @@ describe('@daffodil/search-product/state | DaffSearchProductFacade', () => {
       collection: daffSearchTransformResultsToCollection([mockSearchResult]),
       metadata: {},
     };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -89,7 +94,7 @@ describe('@daffodil/search-product/state | DaffSearchProductFacade', () => {
 
   describe('productResults$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.productResults$).toBe('a', { a: []});
       });
     });
@@ -97,7 +102,7 @@ describe('@daffodil/search-product/state | DaffSearchProductFacade', () => {
     it('should be the productResults upon a successful load', () => {
       store.dispatch(new DaffSearchLoadSuccess(mockSearchResultResponse));
       store.dispatch(new DaffProductGridLoadSuccess([mockSearchResult]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.productResults$).toBe('a', { a: [mockSearchResult]});
       });
     });

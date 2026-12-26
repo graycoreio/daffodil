@@ -14,8 +14,8 @@ import {
 } from '@ngrx/router-store';
 import { Action } from '@ngrx/store';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffSeoRestoreableServiceInterface } from '@daffodil/seo';
 import { DaffSeoUpdateActionPair } from '@daffodil/seo/state';
 
@@ -56,6 +56,7 @@ class TestEffects extends DaffSeoPageHookEffects<TestService, DaffSeoUpdateActio
 describe('@daffodil/seo/state | DaffSeoPageHookEffects', () => {
   let actions$: Observable<any>;
   let effects: TestEffects;
+  let testScheduler: TestScheduler;
 
   let service: TestService;
   let restoreSpy: jasmine.Spy;
@@ -102,6 +103,10 @@ describe('@daffodil/seo/state | DaffSeoPageHookEffects', () => {
     emptySpy = spyOn(service, 'emptyRestoreCache');
 
     url = 'url';
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -122,7 +127,7 @@ describe('@daffodil/seo/state | DaffSeoPageHookEffects', () => {
     });
 
     it('should upsert all of the truthy info', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: providedAction });
         helpers.expectObservable(effects.getData$).toBe('---');
       });
@@ -141,7 +146,7 @@ describe('@daffodil/seo/state | DaffSeoPageHookEffects', () => {
     });
 
     it('should remove the info', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: navigationStartAction });
         helpers.expectObservable(effects.remove$).toBe('---');
       });
@@ -159,7 +164,7 @@ describe('@daffodil/seo/state | DaffSeoPageHookEffects', () => {
     });
 
     it('should restore the info', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: navigationCancelAction });
         helpers.expectObservable(effects.restore$).toBe('---');
       });
@@ -177,7 +182,7 @@ describe('@daffodil/seo/state | DaffSeoPageHookEffects', () => {
     });
 
     it('should restore the info', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: navigationCancelAction });
         helpers.expectObservable(effects.restore$).toBe('---');
       });
@@ -195,7 +200,7 @@ describe('@daffodil/seo/state | DaffSeoPageHookEffects', () => {
     });
 
     it('should empty the restore cache', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: navigationStartAction });
         helpers.expectObservable(effects.emptyRestoreCache$).toBe('---');
       });

@@ -6,6 +6,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -29,7 +30,6 @@ import {
   daffComposeReducers,
   daffIdentityReducer,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartItemsGuard } from './cart-items.guard';
 
@@ -37,6 +37,7 @@ describe('@daffodil/cart/routing | DaffCartItemsGuard', () => {
   let service: DaffCartItemsGuard;
   let store: Store<any>;
   let router: Router;
+  let testScheduler: TestScheduler;
 
   let cartFactory: DaffCartFactory;
   let cartItemFactory: DaffCartItemFactory;
@@ -75,6 +76,10 @@ describe('@daffodil/cart/routing | DaffCartItemsGuard', () => {
 
     cart = cartFactory.create();
     cartItems = cartItemFactory.createMany(1);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -91,7 +96,7 @@ describe('@daffodil/cart/routing | DaffCartItemsGuard', () => {
       });
 
       it('should allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: true });
         });
       });
@@ -108,7 +113,7 @@ describe('@daffodil/cart/routing | DaffCartItemsGuard', () => {
       });
 
       it('should not allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: false });
         });
       });

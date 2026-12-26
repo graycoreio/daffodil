@@ -6,6 +6,7 @@ import {
   provideMockStore,
 } from '@ngrx/store/testing';
 import { of } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffAuthStorageService } from '@daffodil/auth';
 import {
@@ -15,7 +16,6 @@ import {
   DaffUnauthorizedError,
 } from '@daffodil/auth/driver';
 import { DaffAuthGuardLogout } from '@daffodil/auth/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthGuestOnlyGuardRedirectUrl } from './guest-only-guard-redirect.token';
 import { GuestOnlyGuard } from './guest-only.guard';
@@ -26,6 +26,7 @@ describe('@daffodil/auth/routing | GuestOnlyGuard', () => {
   let guard: GuestOnlyGuard;
   let mockStore: MockStore;
   let router: Router;
+  let testScheduler: TestScheduler;
 
   let redirectUrl: string;
 
@@ -63,12 +64,16 @@ describe('@daffodil/auth/routing | GuestOnlyGuard', () => {
 
     spyOn(router, 'navigateByUrl');
     spyOn(mockStore, 'dispatch');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('canActivate | checking if the route can be activated', () => {
     describe('when the check succeeds', () => {
       it('should return false', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           daffAuthCheckService.check.and.returnValue(helpers.hot('--a', { a: undefined }));
           const result = guard.canActivate();
           helpers.expectObservable(result).toBe('--b', { b: false });
@@ -78,7 +83,7 @@ describe('@daffodil/auth/routing | GuestOnlyGuard', () => {
 
     describe('when the check fails', () => {
       it('should return true', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffAuthInvalidAPIResponseError('error')));
           const result = guard.canActivate();
           helpers.expectObservable(result).toBe('--(b|)', { b: true });
@@ -87,7 +92,7 @@ describe('@daffodil/auth/routing | GuestOnlyGuard', () => {
 
       describe('from an unauthorized error', () => {
         it('should return true', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffUnauthorizedError('error')));
             const result = guard.canActivate();
             helpers.expectObservable(result).toBe('--(b|)', { b: true });
@@ -95,7 +100,7 @@ describe('@daffodil/auth/routing | GuestOnlyGuard', () => {
         });
 
         it('should dispatch guard logout', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffUnauthorizedError('error')));
             const result = guard.canActivate();
             helpers.expectObservable(result).toBe('--(b|)', { b: true });
@@ -106,7 +111,7 @@ describe('@daffodil/auth/routing | GuestOnlyGuard', () => {
 
       describe('from an unauthenticated error', () => {
         it('should return true', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffAuthenticationFailedError('error')));
             const result = guard.canActivate();
             helpers.expectObservable(result).toBe('--(b|)', { b: true });
@@ -114,7 +119,7 @@ describe('@daffodil/auth/routing | GuestOnlyGuard', () => {
         });
 
         it('should dispatch guard logout', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             daffAuthCheckService.check.and.returnValue(helpers.hot('--#', {}, new DaffAuthenticationFailedError('error')));
             const result = guard.canActivate();
             helpers.expectObservable(result).toBe('--(b|)', { b: true });

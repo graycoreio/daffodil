@@ -5,9 +5,9 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffDocsNavList } from '@daffodil/docs-utils';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { useDaffioNavList } from './nav-index';
@@ -15,6 +15,7 @@ import { useDaffioNavList } from './nav-index';
 describe('useDaffioNavList', () => {
   let dataSpy: BehaviorSubject<any>;
   let list: Observable<DaffDocsNavList>;
+  let testScheduler: TestScheduler;
 
   const stubNavList: DaffDocsNavList = {
     id: 'root',
@@ -39,11 +40,15 @@ describe('useDaffioNavList', () => {
     });
 
     list = TestBed.runInInjectionContext(() => useDaffioNavList().list);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('when the merged router data contains an index resolved on an ancestor route', () => {
     it('should emit that index', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         dataSpy.next({ index: stubNavList });
         expectObservable(list).toBe('a', { a: stubNavList });
       });
@@ -52,7 +57,7 @@ describe('useDaffioNavList', () => {
 
   describe('when the merged router data has no index', () => {
     it('should not emit', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         dataSpy.next({});
         expectObservable(list).toBe('');
       });
@@ -61,7 +66,7 @@ describe('useDaffioNavList', () => {
 
   describe('when the router data emits a falsy value', () => {
     it('should not emit', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         dataSpy.next(null);
         expectObservable(list).toBe('');
       });
@@ -76,7 +81,7 @@ describe('useDaffioNavList', () => {
     };
 
     it('should re-emit with the updated index', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         dataSpy.next({ index: stubNavList });
         dataSpy.next({ index: secondNavList });
         expectObservable(list).toBe('a', { a: secondNavList });

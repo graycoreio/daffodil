@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -36,13 +37,13 @@ import {
   DaffCartAddressFactory,
 } from '@daffodil/cart/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartPaymentEffects } from './cart-payment.effects';
 
 describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartPaymentEffects;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartPayment: DaffCartPaymentMethod;
@@ -89,6 +90,10 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
     driverRemoveSpy = spyOn(daffPaymentDriver, 'remove');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -100,7 +105,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the call to CartPaymentService is successful', () => {
       it('should dispatch a CartPaymentLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockCartPayment));
           const cartPaymentLoadSuccessAction = new DaffCartPaymentLoadSuccess(mockCartPayment);
           actions$ = helpers.hot('--a', { a: cartPaymentLoadAction });
@@ -111,7 +116,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the call to CartPaymentService fails', () => {
       it('should dispatch a CartPaymentLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to load cart payment' };
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -134,7 +139,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the call to CartPaymentService is successful', () => {
       it('should dispatch a CartPaymentUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of(mockCart));
           const cartPaymentUpdateSuccessAction = new DaffCartPaymentUpdateSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartPaymentUpdateAction });
@@ -145,7 +150,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the call to CartPaymentService fails', () => {
       it('should dispatch a CartPaymentUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to update cart payment' };
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);
@@ -168,7 +173,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the call to CartPaymentService is successful', () => {
       it('should dispatch a CartPaymentUpdateWithBillingSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of(mockCart));
           const cartPaymentUpdateSuccessAction = new DaffCartPaymentUpdateWithBillingSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartPaymentUpdateAction });
@@ -179,7 +184,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the call to CartPaymentService fails', () => {
       it('should dispatch a CartPaymentUpdateWithBillingFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to update cart payment and billing address' };
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);
@@ -196,7 +201,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the clear call to driver is successful', () => {
       it('should return a DaffCartPaymentRemoveSucess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverRemoveSpy.and.returnValue(of(undefined));
           const cartPaymentRemoveSuccessAction = new DaffCartPaymentRemoveSuccess();
           actions$ = helpers.hot('--a', { a: cartPaymentRemoveAction });
@@ -207,7 +212,7 @@ describe('@daffodil/cart/state | DaffCartPaymentEffects', () => {
 
     describe('and the call to CartPaymentService fails', () => {
       it('should return a DaffCartPaymentRemoveFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to remove the cart payment' };
           const response = helpers.cold<any>('#', {}, error);
           driverRemoveSpy.and.returnValue(response);

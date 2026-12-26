@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffAuthStorageService } from '@daffodil/auth';
 import {
@@ -30,7 +31,6 @@ import {
   DAFF_DRIVER_HTTP_CLIENT_CACHE_SERVICE,
   DaffDriverHttpClientCacheServiceInterface,
 } from '@daffodil/driver';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthEffects } from './auth.effects';
 import { DAFF_AUTH_UNAUTHENTICATED_HOOK } from '../injection-tokens/unauthenticated/hook.token';
@@ -38,6 +38,7 @@ import { DAFF_AUTH_UNAUTHENTICATED_HOOK } from '../injection-tokens/unauthentica
 describe('@daffodil/auth/state | DaffAuthEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthEffects;
+  let testScheduler: TestScheduler;
 
   let daffAuthStorageService: DaffAuthStorageService;
   let daffAuthDriver: jasmine.SpyObj<DaffAuthServiceInterface>;
@@ -90,6 +91,10 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
     unauthenticatedHook.and.returnValue(of(null));
     removeTokenSpy = spyOn(daffAuthStorageService, 'removeAuthToken');
     getTokenSpy = spyOn(daffAuthStorageService, 'getAuthToken');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -99,7 +104,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
   describe('authCheckInterval$', () => {
     describe('when there is a token in storage', () => {
       it('should dispatch DaffAuthCheck every 100 ms', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const mockAuthCheckAction = new DaffAuthCheck();
           getTokenSpy.and.returnValue('token');
 
@@ -113,7 +118,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
   describe('check$ | when the user checks if their auth token is valid', () => {
     describe('and the check is successful', () => {
       it('should notify state that the check succeeded', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const mockAuthCheckAction = new DaffAuthCheck();
           actions$ = helpers.hot('--a', { a: mockAuthCheckAction });
           getTokenSpy.and.returnValue('token');
@@ -128,7 +133,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
 
     describe('and the check fails', () => {
       it('should notify state that the check failed', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const mockAuthCheckAction = new DaffAuthCheck();
           actions$ = helpers.hot('--a', { a: mockAuthCheckAction });
           getTokenSpy.and.returnValue('token');
@@ -147,7 +152,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
   describe('resetToUnauthenticated$', () => {
     describe('when DaffAuthCheckFailure is dispatched for an unauthorized error', () => {
       it('should dispatch DaffAuthResetToUnauthenticated', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const revokeAction = new DaffAuthCheckFailure(new DaffUnauthorizedError('error'));
           actions$ = helpers.hot('--a', { a: revokeAction });
           helpers.expectObservable(effects.resetToUnauthenticated$).toBe('--a', { a: new DaffAuthResetToUnauthenticated(revokeAction.type) });
@@ -157,7 +162,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
 
     describe('when DaffAuthCheckFailure is dispatched for an authentication failed error', () => {
       it('should dispatch DaffAuthResetToUnauthenticated', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const revokeAction = new DaffAuthCheckFailure(new DaffAuthenticationFailedError('error'));
           actions$ = helpers.hot('--a', { a: revokeAction });
           helpers.expectObservable(effects.resetToUnauthenticated$).toBe('--a', { a: new DaffAuthResetToUnauthenticated(revokeAction.type) });
@@ -167,7 +172,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
 
     describe('when DaffAuthCheckFailure is dispatched for some random reason', () => {
       it('should not dispatch DaffAuthResetToUnauthenticated', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const revokeAction = new DaffAuthCheckFailure(new DaffAuthInvalidAPIResponseError(''));
           actions$ = helpers.hot('---');
           helpers.expectObservable(effects.resetToUnauthenticated$).toBe('---');
@@ -177,7 +182,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
 
     describe('when AuthGuardLogout is dispatched', () => {
       it('should dispatch DaffAuthResetToUnauthenticated', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const authLogoutSuccessAction = new DaffAuthGuardLogout({ code: 'code', message: 'message' });
           actions$ = helpers.hot('--a', { a: authLogoutSuccessAction });
           helpers.expectObservable(effects.resetToUnauthenticated$).toBe('--a', { a: new DaffAuthResetToUnauthenticated(authLogoutSuccessAction.type) });
@@ -187,7 +192,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
 
     describe('when LogoutSuccess is dispatched', () => {
       it('should dispatch DaffAuthResetToUnauthenticated', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const authLogoutSuccessAction = new DaffAuthLogoutSuccess();
           actions$ = helpers.hot('--a', { a: authLogoutSuccessAction });
           helpers.expectObservable(effects.resetToUnauthenticated$).toBe('--a', { a: new DaffAuthResetToUnauthenticated(authLogoutSuccessAction.type) });
@@ -199,7 +204,7 @@ describe('@daffodil/auth/state | DaffAuthEffects', () => {
   describe('clearClientCache$', () => {
     describe('when DaffAuthResetToUnauthenticated is dispatched', () => {
       it('should reset the client cache after a delay', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const revokeAction = new DaffAuthResetToUnauthenticated('trigger');
           actions$ = helpers.hot('--a', { a: revokeAction });
           helpers.expectObservable(effects.clearClientCache$).toBe('---');

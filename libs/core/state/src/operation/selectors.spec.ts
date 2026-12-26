@@ -6,6 +6,7 @@ import {
   StoreModule,
 } from '@ngrx/store';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffCompleteOperation,
@@ -17,7 +18,6 @@ import {
   DaffState,
   DaffStateError,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { daffOperationStateSelectorFactory } from './selectors';
 
@@ -38,6 +38,7 @@ const {
 describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
   let store: Store;
   let error: DaffStateError;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -67,6 +68,10 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
 
     store = TestBed.inject(Store);
     error = { code: 'code', message: 'message' };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectLoadingState', () => {
@@ -77,7 +82,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
     });
 
     it('should return the loading state', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(result).toBe('a', { a: DaffState.Stable });
       });
     });
@@ -93,7 +98,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: false });
         });
       });
@@ -106,7 +111,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: true });
         });
       });
@@ -123,7 +128,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: false });
         });
       });
@@ -136,7 +141,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: true });
         });
       });
@@ -153,7 +158,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: false });
         });
       });
@@ -166,7 +171,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: true });
         });
       });
@@ -183,7 +188,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return an empty array', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: []});
         });
       });
@@ -196,7 +201,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return those errors', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: [error]});
         });
       });
@@ -213,7 +218,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return false', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: false });
         });
       });
@@ -226,7 +231,7 @@ describe('@daffodil/core/state | daffOperationStateSelectorFactory', () => {
       });
 
       it('should return true', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(result).toBe('a', { a: true });
         });
       });

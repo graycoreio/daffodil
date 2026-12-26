@@ -4,8 +4,8 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   daffProductReducers,
   DaffProductStateRootSlice,
@@ -23,6 +23,7 @@ describe('DaffProductPageFacade', () => {
   let store: Store<DaffProductStateRootSlice>;
   let facade: DaffProductPageFacade;
   let productFactory: DaffProductFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -39,6 +40,10 @@ describe('DaffProductPageFacade', () => {
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffProductPageFacade);
     productFactory = TestBed.inject(DaffProductFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -56,14 +61,14 @@ describe('DaffProductPageFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the product state is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the product state is loading', () => {
       store.dispatch(new DaffProductPageLoad('1'));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -71,7 +76,7 @@ describe('DaffProductPageFacade', () => {
 
   describe('product$', () => {
     it('should initially be undefined', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.product$).toBe('a', { a: undefined });
       });
     });
@@ -83,7 +88,7 @@ describe('DaffProductPageFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.product$).toBe('a', { a: product });
       });
     });

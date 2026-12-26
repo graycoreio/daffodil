@@ -6,6 +6,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import { DaffCartShippingMethodGuardRedirectUrl } from '@daffodil/cart/routing';
@@ -23,7 +24,6 @@ import {
   daffComposeReducers,
   daffIdentityReducer,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffShippingMethodGuard } from './shipping-method.guard';
 
@@ -32,6 +32,7 @@ describe('@daffodil/cart/routing | DaffShippingMethodGuard', () => {
   let service: DaffShippingMethodGuard;
   let store: Store<any>;
   let router: Router;
+  let testScheduler: TestScheduler;
   const stubUrl = 'url';
 
   beforeEach(() => {
@@ -56,6 +57,9 @@ describe('@daffodil/cart/routing | DaffShippingMethodGuard', () => {
     service = TestBed.inject(DaffShippingMethodGuard);
     store = TestBed.inject(Store);
     router = TestBed.inject(Router);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -67,7 +71,7 @@ describe('@daffodil/cart/routing | DaffShippingMethodGuard', () => {
       const cart: DaffCart = TestBed.inject(DaffCartFactory).create();
       store.dispatch(new DaffCartLoadSuccess(cart));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.canActivate()).toBe('(a|)', { a: true });
       });
     });
@@ -83,7 +87,7 @@ describe('@daffodil/cart/routing | DaffShippingMethodGuard', () => {
       });
 
       it('should not allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: false });
         });
       });

@@ -4,8 +4,8 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   daffPaymentReducerFactory,
   DaffPaymentReducersState,
@@ -18,6 +18,7 @@ import { DaffPaymentPageFacade } from './facade';
 describe('@daffodil/payment/state | DaffPaymentPageFacade', () => {
   let store: Store<DaffPaymentStateRootSlice>;
   let facade: DaffPaymentPageFacade;
+  let testScheduler: TestScheduler;
 
   let errors: string[];
 
@@ -39,6 +40,10 @@ describe('@daffodil/payment/state | DaffPaymentPageFacade', () => {
     facade = TestBed.inject(DaffPaymentPageFacade);
 
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -56,7 +61,7 @@ describe('@daffodil/payment/state | DaffPaymentPageFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the payment is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
@@ -64,7 +69,7 @@ describe('@daffodil/payment/state | DaffPaymentPageFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: errors });
       });
     });

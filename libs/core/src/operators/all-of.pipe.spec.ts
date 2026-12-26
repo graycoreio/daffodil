@@ -1,11 +1,18 @@
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { allOf } from './all-of.pipe';
 
 describe('@daffodil/core | allOf', () => {
+  let testScheduler: TestScheduler;
+
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
+
   it('should return true when all of the input streams emit a truthy value', () => {
-    runMarbles(helpers => {
+    testScheduler.run(helpers => {
       helpers.expectObservable(allOf([
         helpers.hot('ab', { a: true, b: true }),
         helpers.hot('ab', { a: false, b: true }),
@@ -14,7 +21,7 @@ describe('@daffodil/core | allOf', () => {
   });
 
   it('should return false when any of the input streams emit a falsy value', () => {
-    runMarbles(helpers => {
+    testScheduler.run(helpers => {
       helpers.expectObservable(allOf([
         helpers.hot('ab', { a: true, b: false }),
         helpers.hot('ab', { a: false, b: false }),

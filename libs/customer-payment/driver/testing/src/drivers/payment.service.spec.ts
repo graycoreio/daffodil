@@ -1,13 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomerPaymentFactory } from '@daffodil/customer-payment/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerPaymentTestingDriver } from './payment.service';
 
 describe('@daffodil/customer-payment/driver/testing | DaffCustomerPaymentTestingDriver', () => {
   let service: DaffCustomerPaymentTestingDriver;
   let paymentFactory: DaffCustomerPaymentFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -18,6 +19,10 @@ describe('@daffodil/customer-payment/driver/testing | DaffCustomerPaymentTesting
 
     service = TestBed.inject(DaffCustomerPaymentTestingDriver);
     paymentFactory = TestBed.inject(DaffCustomerPaymentFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -26,7 +31,7 @@ describe('@daffodil/customer-payment/driver/testing | DaffCustomerPaymentTesting
 
   describe('list', () => {
     it('should return a DaffCustomerPayment', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.list()).toBe('(a|)', { a: jasmine.anything() });
       });
     });
@@ -34,7 +39,7 @@ describe('@daffodil/customer-payment/driver/testing | DaffCustomerPaymentTesting
 
   describe('get', () => {
     it('should return a DaffCustomerPayment', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.get('id')).toBe('(a|)', { a: jasmine.anything() });
       });
     });
@@ -42,7 +47,7 @@ describe('@daffodil/customer-payment/driver/testing | DaffCustomerPaymentTesting
 
   describe('update', () => {
     it('should return a DaffCustomerPayment', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.update(paymentFactory.create())).toBe('(a|)', { a: jasmine.anything() });
       });
     });
@@ -50,7 +55,7 @@ describe('@daffodil/customer-payment/driver/testing | DaffCustomerPaymentTesting
 
   describe('add', () => {
     it('should return', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.add({ kind: 'kind' })).toBe('(a|)', { a: jasmine.anything() });
       });
     });
@@ -58,7 +63,7 @@ describe('@daffodil/customer-payment/driver/testing | DaffCustomerPaymentTesting
 
   describe('delete', () => {
     it('should return a DaffCustomerPayment', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.delete('id')).toBe('(a|)', { a: jasmine.anything() });
       });
     });

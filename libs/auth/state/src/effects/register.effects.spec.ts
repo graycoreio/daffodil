@@ -5,6 +5,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffLoginInfo,
@@ -33,7 +34,6 @@ import {
   DaffStorageServiceError,
 } from '@daffodil/core';
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthRegisterEffects } from './register.effects';
 
@@ -49,6 +49,7 @@ interface RegisterTestStates {
 describe('@daffodil/auth/state | DaffAuthRegisterEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthRegisterEffects;
+  let testScheduler: TestScheduler;
 
   let daffRegisterDriver: jasmine.SpyObj<DaffRegisterServiceInterface>;
   let daffAuthStorageService: DaffAuthStorageService;
@@ -90,6 +91,10 @@ describe('@daffodil/auth/state | DaffAuthRegisterEffects', () => {
     email = mockRegistration.email;
     password = mockRegistration.password;
     mockLoginInfo = { email, password };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -154,7 +159,11 @@ describe('@daffodil/auth/state | DaffAuthRegisterEffects', () => {
       ];
 
       testStates.forEach((el) => {
-        runMarbles(helpers => {
+        testScheduler = new TestScheduler((actual, expected) => {
+          expect(actual).toEqual(expected);
+        });
+
+        testScheduler.run(helpers => {
           const mockAuthRegisterAction = new DaffAuthRegister(mockRegistration, el.isAutoLoginTrue);
           actions$ = helpers.hot('--a', { a: mockAuthRegisterAction });
 

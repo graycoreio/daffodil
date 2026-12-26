@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   AuthorizeNetResponse,
@@ -13,7 +14,6 @@ import {
   DaffAuthorizeNetUnconfiguredError,
 } from '@daffodil/authorizenet/driver';
 import { MagentoAuthorizeNetPayment } from '@daffodil/authorizenet/driver/magento';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffMagentoAuthorizeNetService } from './authorize-net.service';
 
@@ -37,6 +37,7 @@ describe('@daffodil/authorizenet/driver/magento | DaffMagentoAuthorizeNetService
 
 describe('@daffodil/authorizenet/driver/magento | DaffMagentoAuthorizeNetService', () => {
   let service: DaffMagentoAuthorizeNetService;
+  let testScheduler: TestScheduler;
 
   let acceptSpy: jasmine.Spy;
   let getAcceptSpy: jasmine.Spy;
@@ -113,6 +114,10 @@ describe('@daffodil/authorizenet/driver/magento | DaffMagentoAuthorizeNetService
     acceptSpy = jasmine.createSpy();
     getAcceptSpy = spyOn(acceptJsLoaderService, 'getAccept');
     getAcceptSpy.and.returnValue({ dispatchData: acceptSpy });
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -126,7 +131,7 @@ describe('@daffodil/authorizenet/driver/magento | DaffMagentoAuthorizeNetService
       });
 
       it('should return the payment info', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.generateToken(request)).toBe('a', { a: authorizeNetPayment });
         });
       });
@@ -156,7 +161,7 @@ describe('@daffodil/authorizenet/driver/magento | DaffMagentoAuthorizeNetService
 
       it('should throw a past CC expiration error', () => {
         const error = new DaffAuthorizeNetPastCCExpirationError(`${errorCode}: ${errorMessage}`);
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.generateToken(request)).toBe('#', {}, error);
         });
       });

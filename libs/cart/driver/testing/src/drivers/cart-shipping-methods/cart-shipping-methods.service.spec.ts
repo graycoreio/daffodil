@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -8,7 +9,6 @@ import {
   DaffCartFactory,
   DaffCartShippingRateFactory,
 } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingCartShippingMethodsService } from './cart-shipping-methods.service';
 
@@ -16,6 +16,7 @@ describe('Driver | Testing | Cart | CartShippingMethodsService', () => {
   let service: DaffTestingCartShippingMethodsService;
   let cartFactory: DaffCartFactory;
   let shippingRateFactory: DaffCartShippingRateFactory;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartShippingMethods: DaffCartShippingRate[];
@@ -36,6 +37,10 @@ describe('Driver | Testing | Cart | CartShippingMethodsService', () => {
     mockCart = cartFactory.create();
     mockCartShippingMethods = shippingRateFactory.createMany(3);
     cartId = mockCart.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -44,7 +49,7 @@ describe('Driver | Testing | Cart | CartShippingMethodsService', () => {
 
   describe('list | list a cart\'s payment methods', () => {
     it('should return an array and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.list(cartId)).toBe('(a|)', { a: jasmine.any(Array) });
       });
     });

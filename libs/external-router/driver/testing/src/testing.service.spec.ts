@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffExternalRouterNotFoundError } from '@daffodil/external-router';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffExternalRouterDriverTestingConfig } from './config';
 import { DaffExternalRouterDriverTestingModule } from './testing.module';
@@ -9,6 +9,13 @@ import { DaffExternalRouterTestingDriver } from './testing.service';
 
 describe('@daffodil/external-router/driver/testing | DaffExternalRouterTestingDriver', () => {
   let service: DaffExternalRouterTestingDriver;
+  let testScheduler: TestScheduler;
+
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
 
   const setupTest = (
     configuration: DaffExternalRouterDriverTestingConfig = {},
@@ -31,7 +38,7 @@ describe('@daffodil/external-router/driver/testing | DaffExternalRouterTestingDr
       [url]: 'PRODUCT',
     });
 
-    runMarbles(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '(a|)';
 
@@ -43,7 +50,7 @@ describe('@daffodil/external-router/driver/testing | DaffExternalRouterTestingDr
 
   it('should throw a not found error if the route lookup fails', () => {
     setupTest();
-    runMarbles(helpers => {
+    testScheduler.run(helpers => {
       const { expectObservable } = helpers;
       const expected = '#';
 

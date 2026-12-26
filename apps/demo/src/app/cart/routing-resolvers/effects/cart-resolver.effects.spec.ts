@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import {
@@ -16,7 +17,6 @@ import {
   MockDaffCartFacade,
 } from '@daffodil/cart/state/testing';
 import { DaffCartFactory } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { CartResolverEffects } from './cart-resolver.effects';
 import {
@@ -32,6 +32,7 @@ describe('CartResolverEffects', () => {
   let stubCart: DaffCart;
   let driver: DaffCartServiceInterface<DaffCart>;
   let cartFacade: MockDaffCartFacade;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -51,6 +52,10 @@ describe('CartResolverEffects', () => {
     driver = TestBed.inject(DaffCartDriver);
 
     stubCart = cartFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -67,7 +72,7 @@ describe('CartResolverEffects', () => {
 
       it('should dispatch a ResolveCartSuccess action', () => {
         const resolveCartSuccessAction = new ResolveCartSuccess(stubCart);
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: resolveCartAction });
           helpers.expectObservable(effects.onResolveCart$).toBe('--b', { b: resolveCartSuccessAction });
         });
@@ -89,7 +94,7 @@ describe('CartResolverEffects', () => {
 
         it('should dispatch a ResolveCartSuccess action', () => {
           const resolveCartSuccessAction = new ResolveCartSuccess(stubCart);
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             actions$ = helpers.hot('--a', { a: resolveCartAction });
             helpers.expectObservable(effects.onResolveCart$).toBe('--b', { b: resolveCartSuccessAction });
           });
@@ -99,7 +104,7 @@ describe('CartResolverEffects', () => {
       describe('and service call to cartService.get fails', () => {
         it('should dispatch a ResolveCartSuccessFailure action', () => {
           const resolveCartFailureAction = new ResolveCartFailure(null);
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             spyOn(driver, 'get').and.returnValue(helpers.cold<any>('#', {}));
             actions$ = helpers.hot('--a', { a: resolveCartAction });
             helpers.expectObservable(effects.onResolveCart$).toBe('--b', { b: resolveCartFailureAction });

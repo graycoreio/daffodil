@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCountry,
@@ -8,12 +9,12 @@ import {
   DaffCountryFactory,
   DaffSubdivisionFactory,
 } from '@daffodil/geography/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingGeographyService } from './geography.service';
 
 describe('Driver | Testing | Geography | GeographyService', () => {
   let service: DaffTestingGeographyService;
+  let testScheduler: TestScheduler;
 
   let countryCreateSpy: jasmine.Spy;
   let countryCreateManySpy: jasmine.Spy;
@@ -55,6 +56,10 @@ describe('Driver | Testing | Geography | GeographyService', () => {
     countryCreateManySpy.and.returnValue([mockCountry]);
     subdivisionCreateSpy.and.returnValue(mockSubdivision);
     subdivisionCreateManySpy.and.returnValue([mockSubdivision]);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -63,7 +68,7 @@ describe('Driver | Testing | Geography | GeographyService', () => {
 
   describe('get', () => {
     it('should return a DaffCountry', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.get(countryId)).toBe('(a|)', { a: mockCountry });
       });
     });
@@ -71,7 +76,7 @@ describe('Driver | Testing | Geography | GeographyService', () => {
 
   describe('list', () => {
     it('should return a list of DaffCountries', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.list()).toBe('(a|)', { a: [mockCountry]});
       });
     });

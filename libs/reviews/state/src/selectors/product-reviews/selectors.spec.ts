@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProductReviews } from '@daffodil/reviews';
 import {
   DaffReviewsStateRootSlice,
@@ -23,6 +23,7 @@ describe('selectReviewsState', () => {
   let store: Store<DaffReviewsStateRootSlice>;
   let reviewsFactory: DaffProductReviewsFactory;
   let mockProductReviews: DaffProductReviews;
+  let testScheduler: TestScheduler;
 
   const {
     selectProductPageReviewsLoading,
@@ -46,6 +47,10 @@ describe('selectReviewsState', () => {
     mockProductReviews = reviewsFactory.create();
 
     store.dispatch(new DaffReviewsProductListSuccess(mockProductReviews));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectProductPageReviewsState', () => {
@@ -61,7 +66,7 @@ describe('selectReviewsState', () => {
     it('returns the state for the current product page reviews', () => {
       const selector = store.pipe(select(selectProductPageReviewsState));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: expectedState });
       });
     });
@@ -72,7 +77,7 @@ describe('selectReviewsState', () => {
     it('selects the loading state of the current product page reviews', () => {
       const selector = store.pipe(select(selectProductPageReviewsLoading));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: false });
       });
     });
@@ -83,7 +88,7 @@ describe('selectReviewsState', () => {
     it('returns the current product page reviews errors', () => {
       const selector = store.pipe(select(selectProductPageReviewsErrors));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: []});
       });
     });
@@ -93,7 +98,7 @@ describe('selectReviewsState', () => {
     it('selects the product reviews', () => {
       const selector = store.pipe(select(selectProductPageReviews));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: jasmine.arrayContaining(Object.values(mockProductReviews.data)) });
       });
     });

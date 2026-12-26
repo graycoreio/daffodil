@@ -4,6 +4,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffAccountRegistration,
@@ -20,7 +21,6 @@ import {
   DaffAccountRegistrationFactory,
 } from '@daffodil/auth/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthRegisterFacade } from './facade';
 
@@ -29,6 +29,7 @@ describe('@daffodil/auth/state | DaffAuthRegisterFacade', () => {
   let facade: DaffAuthRegisterFacade;
   let authFactory: DaffAuthTokenFactory;
   let accountRegistrationFactory: DaffAccountRegistrationFactory;
+  let testScheduler: TestScheduler;
 
   let mockRegistration: DaffAccountRegistration;
   let mockAuthToken: DaffAuthToken;
@@ -56,6 +57,10 @@ describe('@daffodil/auth/state | DaffAuthRegisterFacade', () => {
     mockRegistration = accountRegistrationFactory.create();
     errors = [];
     loading = false;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -73,14 +78,14 @@ describe('@daffodil/auth/state | DaffAuthRegisterFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the auth check is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the auth check is loading', () => {
       store.dispatch(new DaffAuthRegister(mockRegistration));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -88,7 +93,7 @@ describe('@daffodil/auth/state | DaffAuthRegisterFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: []});
       });
     });
@@ -99,7 +104,7 @@ describe('@daffodil/auth/state | DaffAuthRegisterFacade', () => {
         message: 'error message',
       };
       store.dispatch(new DaffAuthRegisterFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
     });

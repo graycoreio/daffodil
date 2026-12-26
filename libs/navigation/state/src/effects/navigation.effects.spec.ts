@@ -4,8 +4,8 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffNavigationTree } from '@daffodil/navigation';
 import {
   DaffNavigationDriver,
@@ -26,6 +26,7 @@ describe('DaffNavigationEffects', () => {
   let effects: DaffNavigationEffects<DaffNavigationTree>;
   let mockNavigation: DaffNavigationTree;
   let daffNavigationDriver: DaffNavigationServiceInterface<DaffNavigationTree>;
+  let testScheduler: TestScheduler;
 
   let navigationTreeFactory: DaffNavigationTreeFactory;
   let navigationId: DaffNavigationTree['id'];
@@ -48,6 +49,10 @@ describe('DaffNavigationEffects', () => {
 
     mockNavigation = navigationTreeFactory.create();
     navigationId = mockNavigation.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -66,7 +71,7 @@ describe('DaffNavigationEffects', () => {
         spyOn(daffNavigationDriver, 'getTree').and.returnValue(of(mockNavigation));
         const navigationLoadSuccessAction = new DaffNavigationLoadSuccess(mockNavigation);
 
-        runMarbles(({ hot, expectObservable }) => {
+        testScheduler.run(({ hot, expectObservable }) => {
           actions$ = hot('--a', { a: navigationLoadAction });
           expectObservable(effects.loadNavigation$).toBe('--b', { b: navigationLoadSuccessAction });
         });
@@ -78,7 +83,7 @@ describe('DaffNavigationEffects', () => {
         const error = { code: 'code', recoverable: false, message: 'error message' };
         const navigationLoadFailureAction = new DaffNavigationLoadFailure(error);
 
-        runMarbles(({ hot, cold, expectObservable }) => {
+        testScheduler.run(({ hot, cold, expectObservable }) => {
           const response = cold<any>('#', {}, error);
           spyOn(daffNavigationDriver, 'getTree').and.returnValue(response);
           actions$ = hot('--a', { a: navigationLoadAction });
@@ -100,7 +105,7 @@ describe('DaffNavigationEffects', () => {
         spyOn(daffNavigationDriver, 'get').and.returnValue(of(mockNavigation));
         const navigationLoadSuccessAction = new DaffNavigationLoadSuccess(mockNavigation);
 
-        runMarbles(({ hot, expectObservable }) => {
+        testScheduler.run(({ hot, expectObservable }) => {
           actions$ = hot('--a', { a: navigationLoadAction });
           expectObservable(effects.loadNavigation$).toBe('--b', { b: navigationLoadSuccessAction });
         });
@@ -112,7 +117,7 @@ describe('DaffNavigationEffects', () => {
         const error = { code: 'code', recoverable: false, message: 'error message' };
         const navigationLoadFailureAction = new DaffNavigationLoadFailure(error);
 
-        runMarbles(({ hot, cold, expectObservable }) => {
+        testScheduler.run(({ hot, cold, expectObservable }) => {
           const response = cold<any>('#', {}, error);
           spyOn(daffNavigationDriver, 'get').and.returnValue(response);
           actions$ = hot('--a', { a: navigationLoadAction });

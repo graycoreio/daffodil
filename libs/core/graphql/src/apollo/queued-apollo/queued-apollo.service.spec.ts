@@ -10,8 +10,7 @@ import {
   switchMap,
   take,
 } from 'rxjs/operators';
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffQueuedApollo } from './queued-apollo.service';
 
@@ -19,6 +18,7 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
   let service: DaffQueuedApollo;
   let apollo: Apollo;
   let apolloMutateSpy: jasmine.Spy;
+  let testScheduler: TestScheduler;
 
   const req0 = gql`
     mutation TestRequest0 {
@@ -60,6 +60,10 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
     apollo = TestBed.inject(Apollo);
 
     apolloMutateSpy = spyOn(apollo, 'mutate');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('mutate | queueing mutate requests', () => {
@@ -68,7 +72,7 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
 
     describe('canceling multiple queued mutate requests', () => {
       it('should not cancel other operations', () => {
-        runMarbles(({ cold, expectObservable }) => {
+        testScheduler.run(({ cold, expectObservable }) => {
           apolloMutateSpy.withArgs(jasmine.objectContaining({
             mutation: req0,
           })).and.returnValue(cold('--a', { a: data0 }));
@@ -106,7 +110,7 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
     describe('when multiple requests are made', () => {
       describe('and the first one completes successfully', () => {
         it('should make the second request after the first one completes', () => {
-          runMarbles(({ cold, expectObservable }) => {
+          testScheduler.run(({ cold, expectObservable }) => {
             apolloMutateSpy.withArgs(jasmine.objectContaining({
               mutation: req0,
             })).and.returnValue(cold('--a', { a: data0 }));
@@ -129,7 +133,7 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
 
       describe('and the first one throws an error', () => {
         it('should make the second request after the first one throws an error', () => {
-          runMarbles(({ cold, expectObservable }) => {
+          testScheduler.run(({ cold, expectObservable }) => {
             apolloMutateSpy.withArgs(jasmine.objectContaining({
               mutation: req0,
             })).and.returnValue(cold('--#', {}, 'error'));
@@ -153,7 +157,7 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
 
     describe('when the apollo request observable completes', () => {
       it('should complete the returned observable', () => {
-        runMarbles(({ cold, expectObservable }) => {
+        testScheduler.run(({ cold, expectObservable }) => {
           apolloMutateSpy.withArgs(jasmine.objectContaining({
             mutation: req0,
           })).and.returnValue(cold('--|'));
@@ -168,7 +172,7 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
     });
 
     it('should unsubscribe from the apollo request observable after it emits once', () => {
-      runMarbles(({ cold, expectObservable }) => {
+      testScheduler.run(({ cold, expectObservable }) => {
         apolloMutateSpy.withArgs(jasmine.objectContaining({
           mutation: req0,
         })).and.returnValue(cold('--a--a', { a: data0 }));
@@ -184,7 +188,7 @@ describe('@daffodil/core/graphql | DaffQueuedApollo', () => {
     describe('when apollo throws an error', () => {
       it('should pass that error to the returned observable', () => {
         const error = new Error('error');
-        runMarbles(({ cold, expectObservable }) => {
+        testScheduler.run(({ cold, expectObservable }) => {
           apolloMutateSpy.withArgs(jasmine.objectContaining({
             mutation: req0,
           })).and.returnValue(cold('--#', {}, error));

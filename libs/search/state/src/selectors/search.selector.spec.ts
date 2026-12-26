@@ -6,8 +6,8 @@ import {
   combineReducers,
   createSelector,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffSearchResult,
   daffSearchTransformResultsToCollection,
@@ -32,6 +32,7 @@ const selectSearchState = createSelector(
 
 describe('@daffodil/search/state | daffSearchCreateSearchSelectors', () => {
   let store: Store<DaffSearchStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let searchResultFactory: DaffSearchResultFactory;
 
@@ -61,13 +62,17 @@ describe('@daffodil/search/state | daffSearchCreateSearchSelectors', () => {
     mockSearchResults = searchResultFactory.createMany();
     loading = false;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectSearchLoading', () => {
     it('should select the loading property of the search state', () => {
       const selector = store.pipe(select(selectSearchLoading));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: loading });
       });
     });
@@ -77,7 +82,7 @@ describe('@daffodil/search/state | daffSearchCreateSearchSelectors', () => {
     it('should select the error property of the search state', () => {
       const selector = store.pipe(select(selectSearchErrors));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: errors });
       });
     });
@@ -87,7 +92,7 @@ describe('@daffodil/search/state | daffSearchCreateSearchSelectors', () => {
     it('should initially be an empty dictionary', () => {
       const selector = store.pipe(select(selectSearchResultIds));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {}});
       });
     });
@@ -103,7 +108,7 @@ describe('@daffodil/search/state | daffSearchCreateSearchSelectors', () => {
       it('should select the specified search result collection', () => {
         const selector = store.pipe(select(selectSearchResultIds));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: {
             [mockSearchResults[0].kind]: [mockSearchResults[0].id],
           }});
@@ -117,7 +122,7 @@ describe('@daffodil/search/state | daffSearchCreateSearchSelectors', () => {
       it('should be an empty array', () => {
         const selector = store.pipe(select(selectRecent));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: []});
         });
       });
@@ -134,7 +139,7 @@ describe('@daffodil/search/state | daffSearchCreateSearchSelectors', () => {
       it('should contain the recent search queries', () => {
         const selector = store.pipe(select(selectRecent));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: jasmine.arrayContaining([query]) });
         });
       });

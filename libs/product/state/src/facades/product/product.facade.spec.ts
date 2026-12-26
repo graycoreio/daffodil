@@ -4,9 +4,9 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffSubtract } from '@daffodil/core';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductLoad,
   DaffProductLoadSuccess,
@@ -22,6 +22,7 @@ describe('DaffProductFacade', () => {
   let store: Store<DaffProductStateRootSlice>;
   let facade: DaffProductFacade;
   let productFactory: DaffProductFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -38,6 +39,10 @@ describe('DaffProductFacade', () => {
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffProductFacade);
     productFactory = TestBed.inject(DaffProductFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -61,7 +66,7 @@ describe('DaffProductFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getProduct(product.id)).toBe('a', { a: product });
       });
     });
@@ -75,7 +80,7 @@ describe('DaffProductFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getPrice(product.id)).toBe('a', { a: product.price });
       });
     });
@@ -91,7 +96,7 @@ describe('DaffProductFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.hasDiscount(product.id)).toBe('a', { a: true });
       });
     });
@@ -107,7 +112,7 @@ describe('DaffProductFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getDiscountAmount(product.id)).toBe('a', { a: 20 });
       });
     });
@@ -121,7 +126,7 @@ describe('DaffProductFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getDiscountedPrice(product.id)).toBe('a', { a: daffSubtract(product.price, product.discount.amount) });
       });
     });
@@ -137,7 +142,7 @@ describe('DaffProductFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getDiscountPercent(product.id)).toBe('a', { a: 10 });
       });
     });
@@ -154,7 +159,7 @@ describe('DaffProductFacade', () => {
         id: product.id,
         products: [product],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isOutOfStock(product.id)).toBe('a', { a: true });
       });
     });

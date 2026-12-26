@@ -9,6 +9,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -33,7 +34,6 @@ import {
   DaffCategoryPageMetadataFactory,
 } from '@daffodil/category/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductGridLoadSuccess,
@@ -55,6 +55,7 @@ describe('DaffCategoryEffects', () => {
   let daffCategoryDriver: DaffCategoryServiceInterface;
   let store: Store<any>;
   let driverGetSpy: jasmine.Spy<DaffCategoryServiceInterface['get']>;
+  let testScheduler: TestScheduler;
 
   let categoryFactory: DaffCategoryFactory;
   let categoryPageMetadataFactory: DaffCategoryPageMetadataFactory;
@@ -108,6 +109,10 @@ describe('DaffCategoryEffects', () => {
       categoryPageMetadata: stubCategoryPageMetadata,
       products: stubProducts,
     });
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -118,7 +123,7 @@ describe('DaffCategoryEffects', () => {
 
     describe('when the call to CategoryService is successful', () => {
       it('should dispatch a DaffCategoryLoadSuccess and a DaffProductGridLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryLoadAction });
           driverGetSpy.and.returnValue(of({
             category: stubCategory,
@@ -134,7 +139,7 @@ describe('DaffCategoryEffects', () => {
     describe('when the call to CategoryService fails', () => {
 
       it('should dispatch a CategoryLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: categoryLoadAction });
           const error: DaffStateError = {
             code: 'error code',
@@ -150,7 +155,7 @@ describe('DaffCategoryEffects', () => {
     });
 
     it('should call get category with the category request from the action payload', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: categoryLoadAction });
         driverGetSpy.and.returnValue(of({
           category: stubCategory,
@@ -174,7 +179,7 @@ describe('DaffCategoryEffects', () => {
       });
 
       it('should call get category with the category request from the action payload twice', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--(ab)', { a: categoryLoadAction, b: otherCategoryLoadAction });
           const resp = {
             category: null,

@@ -4,9 +4,9 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductDriver,
@@ -27,6 +27,7 @@ describe('DaffProductEffects', () => {
   let effects: DaffProductEffects<DaffProduct>;
   let mockProduct: DaffProduct;
   let daffProductDriver: DaffProductServiceInterface;
+  let testScheduler: TestScheduler;
 
   let productFactory: DaffProductFactory;
   let productId;
@@ -50,6 +51,10 @@ describe('DaffProductEffects', () => {
     daffProductDriver = TestBed.inject(DaffProductDriver);
 
     mockProduct = productFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -63,7 +68,7 @@ describe('DaffProductEffects', () => {
     describe('and the call to ProductService is successful', () => {
 
       it('should dispatch a ProductLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           spyOn(daffProductDriver, 'get').and.returnValue(of({
             id: mockProduct.id,
             products: [mockProduct],
@@ -81,7 +86,7 @@ describe('DaffProductEffects', () => {
     describe('and the call to ProductService fails', () => {
 
       it('should dispatch a ProductLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to load product' };
           const response = helpers.cold<any>('#', {}, error);
           spyOn(daffProductDriver, 'get').and.returnValue(response);

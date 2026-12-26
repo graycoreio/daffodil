@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductPageLoadSuccess,
   daffProductReducers,
@@ -32,6 +32,7 @@ describe('selectUpsellProductsState', () => {
   let productFactory: DaffProductFactory;
   let upsellProductFactory: DaffUpsellProductFactory;
   let mockProduct: DaffUpsellProduct;
+  let testScheduler: TestScheduler;
   const {
     selectUpsellProductIds,
     selectUpsellProducts,
@@ -60,6 +61,10 @@ describe('selectUpsellProductsState', () => {
       id: mockProduct.id,
       products: [mockProduct, ...mockProduct.upsell],
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectUpsellProductIds', () => {
@@ -67,7 +72,7 @@ describe('selectUpsellProductsState', () => {
     it('returns the upsell product IDs', () => {
       const selector = store.pipe(select(selectUpsellProductIds));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockProduct.upsell.map(({ id }) => id) });
       });
     });
@@ -78,7 +83,7 @@ describe('selectUpsellProductsState', () => {
     it('returns the upsell products', () => {
       const selector = store.pipe(select(selectUpsellProducts));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockProduct.upsell });
       });
     });

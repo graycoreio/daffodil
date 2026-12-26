@@ -5,6 +5,7 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomer } from '@daffodil/customer';
 import {
@@ -17,13 +18,13 @@ import {
   daffCustomerAddressEntitiesReducer,
 } from '@daffodil/customer/state';
 import { DaffCustomerFactory } from '@daffodil/customer/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { daffCustomerGetSelectors } from './selector';
 
 describe('@daffodil/customer/state | daffCustomerGetSelectors', () => {
   let store: Store<DaffCustomerStateRootSlice>;
   let customerFactory: DaffCustomerFactory;
+  let testScheduler: TestScheduler;
 
   let mockCustomer: DaffCustomer;
   let loading: boolean;
@@ -52,12 +53,16 @@ describe('@daffodil/customer/state | daffCustomerGetSelectors', () => {
     mockCustomer = customerFactory.create();
     loading = false;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCustomer', () => {
     describe('before the customer is loaded', () => {
       it('should return null', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectCustomer));
           expectObservable(selector).toBe('a', { a: null });
         });
@@ -70,7 +75,7 @@ describe('@daffodil/customer/state | daffCustomerGetSelectors', () => {
       });
 
       it('should select the customer', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           const selector = store.pipe(select(selectCustomer));
           expectObservable(selector).toBe('a', { a: mockCustomer });
         });

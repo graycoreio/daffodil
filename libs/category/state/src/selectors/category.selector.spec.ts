@@ -5,6 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -22,7 +23,6 @@ import {
   DaffCategoryPageMetadataFactory,
 } from '@daffodil/category/testing';
 import { DaffFilterType } from '@daffodil/core';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductGridLoadSuccess,
@@ -36,6 +36,7 @@ import { getDaffCategorySelectors } from './category.selector';
 describe('@daffodil/category/state | DaffCategorySelectors', () => {
 
   let store: Store<DaffCategoryStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let categoryFactory: DaffCategoryFactory;
   let metadataFactory: DaffCategoryPageMetadataFactory;
@@ -99,13 +100,17 @@ describe('@daffodil/category/state | DaffCategorySelectors', () => {
 
     store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubMetadata, products: null }));
     store.dispatch(new DaffProductGridLoadSuccess([product]));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCurrentCategory', () => {
 
     it('selects the current category', () => {
       const selector = store.pipe(select(categorySelectors.selectCurrentCategory));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: stubCategory });
       });
     });
@@ -114,7 +119,7 @@ describe('@daffodil/category/state | DaffCategorySelectors', () => {
   describe('selectCategoryPageProducts', () => {
     it('selects the products of the current category', () => {
       const selector = store.pipe(select(categorySelectors.selectCategoryPageProducts));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [product]});
       });
     });
@@ -143,7 +148,7 @@ describe('@daffodil/category/state | DaffCategorySelectors', () => {
       ]);
       store.dispatch(loadAProducts);
       store.dispatch(loadA);
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [productA, productB]});
       });
 
@@ -166,7 +171,11 @@ describe('@daffodil/category/state | DaffCategorySelectors', () => {
 
       store.dispatch(loadBProducts);
       store.dispatch(loadB);
-      runMarbles(({ expectObservable }) => {
+
+      testScheduler = new TestScheduler((actual, expected) => {
+        expect(actual).toEqual(expected);
+      });
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('b', { b: [productB, productA]});
       });
     });
@@ -176,7 +185,7 @@ describe('@daffodil/category/state | DaffCategorySelectors', () => {
 
     it('selects the category by id', () => {
       const selector = store.pipe(select(categorySelectors.selectCategory(stubCategory.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: stubCategory });
       });
     });
@@ -197,7 +206,7 @@ describe('@daffodil/category/state | DaffCategorySelectors', () => {
 
     it('selects products by category', () => {
       const selector = store.pipe(select(categorySelectors.selectProductsByCategory(stubCategory.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [product]});
       });
     });
@@ -218,7 +227,7 @@ describe('@daffodil/category/state | DaffCategorySelectors', () => {
 
     it('selects products by category', () => {
       const selector = store.pipe(select(categorySelectors.selectTotalProductsByCategory(stubCategory.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 1 });
       });
     });

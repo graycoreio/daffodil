@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -10,7 +11,6 @@ import {
   DaffCartFactory,
   DaffCartItemFactory,
 } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingCartItemService } from './cart-item.service';
 
@@ -18,6 +18,7 @@ describe('Driver | Testing | Cart | CartItemService', () => {
   let service: DaffTestingCartItemService;
   let cartFactory: DaffCartFactory;
   let cartItemFactory: DaffCartItemFactory;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartItem: DaffCartItem;
@@ -41,6 +42,10 @@ describe('Driver | Testing | Cart | CartItemService', () => {
     mockCart.items = [mockCartItem];
     cartId = mockCart.id;
     itemId = mockCartItem.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -49,7 +54,7 @@ describe('Driver | Testing | Cart | CartItemService', () => {
 
   describe('list | getting all the cart items', () => {
     it('should return an array and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.list(cartId)).toBe('(a|)', { a: jasmine.any(Array) });
       });
     });
@@ -57,7 +62,7 @@ describe('Driver | Testing | Cart | CartItemService', () => {
 
   describe('get | getting a cart item', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.get(cartId, itemId)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -81,7 +86,7 @@ describe('Driver | Testing | Cart | CartItemService', () => {
     });
 
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.add(cartId, cartItemInput)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -97,7 +102,7 @@ describe('Driver | Testing | Cart | CartItemService', () => {
     });
 
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.update(cartId, itemId, newCartItem)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -105,7 +110,7 @@ describe('Driver | Testing | Cart | CartItemService', () => {
 
   describe('delete | removing an item from the cart', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.delete(cartId, itemId)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });

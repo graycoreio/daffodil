@@ -3,8 +3,8 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffNewsletterSubmission } from '@daffodil/newsletter';
 import {
   DaffNewsletterSubscribe,
@@ -21,6 +21,7 @@ describe('DaffNewsletterFacade', () => {
 
   let store: Store<DaffNewsletterStateRootSlice>;
   let facade: DaffNewsletterFacade;
+  let testScheduler: TestScheduler;
 
   beforeEach(() =>{
     TestBed.configureTestingModule({
@@ -35,6 +36,9 @@ describe('DaffNewsletterFacade', () => {
     });
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffNewsletterFacade);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -52,14 +56,14 @@ describe('DaffNewsletterFacade', () => {
 
   describe('success$', () => {
     it('should intially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.success$).toBe('a', { a: false });
       });
     });
 
     it('should return true after a successful subscription', () => {
       store.dispatch(new DaffNewsletterSubscribeSuccess());
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.success$).toBe('a', { a: true });
       });
     });
@@ -67,7 +71,7 @@ describe('DaffNewsletterFacade', () => {
 
   describe('error$', () => {
     it('should intially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.error$).toBe('a', { a: []});
       });
     });
@@ -75,7 +79,7 @@ describe('DaffNewsletterFacade', () => {
     it('should return an error message when it fails to subscribe', () => {
       const error = { code: 'code', message: 'Failed to subscribe to newsletter' };
       store.dispatch(new DaffNewsletterSubscribeFailure([error]));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.error$).toBe('a', { a: [error]});
       });
     });
@@ -83,7 +87,7 @@ describe('DaffNewsletterFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the newsletter is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
@@ -91,7 +95,7 @@ describe('DaffNewsletterFacade', () => {
     it('it should be true if the newsletter is loading', () => {
       const payload: DaffNewsletterSubmission = 'yes@gmail.com';
       store.dispatch(new DaffNewsletterSubscribe(payload));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });

@@ -36,7 +36,6 @@ import {
   DaffStorageServiceError,
 } from '@daffodil/core';
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { createTestScheduler } from '@daffodil/jasmine';
 
 import { DaffAuthLoginEffects } from './login.effects';
 
@@ -45,6 +44,7 @@ import { DaffAuthLoginEffects } from './login.effects';
 describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthLoginEffects;
+  let testScheduler: TestScheduler;
 
   let daffLoginDriver: jasmine.SpyObj<DaffLoginServiceInterface>;
   let daffAuthStorageService: DaffAuthStorageService;
@@ -88,6 +88,10 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
     email = mockRegistration.email;
     password = mockRegistration.password;
     mockLoginInfo = { email, password };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   afterEach(() => {
@@ -98,7 +102,6 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
   });
 
   const setupLoginDriver = (
-    testScheduler: TestScheduler,
     shouldSucceed: boolean,
     errorToThrow?: any,
   ) => {
@@ -112,7 +115,6 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
   };
 
   const setupLogoutDriver = (
-    testScheduler: TestScheduler,
     shouldSucceed: boolean,
     errorToThrow?: any,
   ) => {
@@ -135,7 +137,6 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
     effect$: Observable<any>,
     action: any,
     expectedAction: any,
-    testScheduler: TestScheduler,
   ) => {
     testScheduler.run(helpers => {
       actions$ = helpers.hot('--a', { a: action });
@@ -153,13 +154,11 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
 
     describe('when login succeeds and token storage succeeds', () => {
       it('should return DaffAuthLoginSuccess and store the token', () => {
-        const testScheduler = createTestScheduler();
-
-        setupLoginDriver(testScheduler, true);
+        setupLoginDriver(true);
         setupStorageService(true);
 
         const expectedAction = new DaffAuthLoginSuccess(mockAuth);
-        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction, testScheduler);
+        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction);
 
         expect(setAuthTokenSpy).toHaveBeenCalledWith(mockAuth.token);
       });
@@ -167,10 +166,8 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
 
     describe('when login succeeds but token storage fails with DaffStorageServiceError', () => {
       it('should return DaffAuthLoginFailure with storage failure error', () => {
-        const testScheduler = createTestScheduler();
-
         const storageError = new DaffStorageServiceError('Storage of auth token has failed.');
-        setupLoginDriver(testScheduler, true);
+        setupLoginDriver(true);
         setupStorageService(false, storageError);
 
         const expectedAction = new DaffAuthLoginFailure({
@@ -179,38 +176,34 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
           message: 'Storage of auth token has failed.',
         });
 
-        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction, testScheduler);
+        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction);
       });
     });
 
     describe('when login succeeds but token storage fails with DaffServerSideStorageError', () => {
       it('should return DaffAuthServerSide action', () => {
-        const testScheduler = createTestScheduler();
-
         const serverSideError = new DaffServerSideStorageError('Server side');
-        setupLoginDriver(testScheduler, true);
+        setupLoginDriver(true);
         setupStorageService(false, serverSideError);
 
         const expectedAction = new DaffAuthServerSide(
           daffTransformErrorToStateError(serverSideError),
         );
 
-        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction, testScheduler);
+        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction);
       });
     });
 
     describe('when login fails with authentication error', () => {
       it('should return DaffAuthLoginFailure with authentication error', () => {
-        const testScheduler = createTestScheduler();
-
         const authError = new DaffAuthenticationFailedError('Failed to log in');
-        setupLoginDriver(testScheduler, false, authError);
+        setupLoginDriver(false, authError);
 
         const expectedAction = new DaffAuthLoginFailure(
           daffTransformErrorToStateError(authError),
         );
 
-        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction, testScheduler);
+        testEffectWithMarbles(effects.login$, mockAuthLoginAction, expectedAction);
       });
     });
   });
@@ -220,27 +213,23 @@ describe('@daffodil/auth/state | DaffAuthLoginEffects', () => {
 
     describe('when logout succeeds', () => {
       it('should return DaffAuthLogoutSuccess', () => {
-        const testScheduler = createTestScheduler();
-
-        setupLogoutDriver(testScheduler, true);
+        setupLogoutDriver(true);
 
         const expectedAction = new DaffAuthLogoutSuccess();
-        testEffectWithMarbles(effects.logout$, mockAuthLogoutAction, expectedAction, testScheduler);
+        testEffectWithMarbles(effects.logout$, mockAuthLogoutAction, expectedAction);
       });
     });
 
     describe('when logout fails with API response error', () => {
       it('should return DaffAuthLogoutFailure with the error', () => {
-        const testScheduler = createTestScheduler();
-
         const apiError = new DaffAuthInvalidAPIResponseError('Failed to log out');
-        setupLogoutDriver(testScheduler, false, apiError);
+        setupLogoutDriver(false, apiError);
 
         const expectedAction = new DaffAuthLogoutFailure(
           daffTransformErrorToStateError(apiError),
         );
 
-        testEffectWithMarbles(effects.logout$, mockAuthLogoutAction, expectedAction, testScheduler);
+        testEffectWithMarbles(effects.logout$, mockAuthLogoutAction, expectedAction);
       });
     });
   });

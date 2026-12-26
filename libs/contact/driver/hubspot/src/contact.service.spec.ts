@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import { HubspotResponse } from '@daffodil/driver/hubspot';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffContactHubspotService } from './contact.service';
 import { DAFF_CONTACT_HUBSPOT_FORMS_TOKEN } from './token/hubspot-forms.token';
@@ -11,6 +11,7 @@ const stubHubspotResponse: HubspotResponse = { inlineMessage: '123', errors: []}
 describe('@daffodil/contact/driver/hubspot | DaffContactHubspotService', () => {
   let service: DaffContactHubspotService;
   let hubspotFormsServiceSpy: jasmine.SpyObj<{ submit: (payload: any) => any }>;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     hubspotFormsServiceSpy = jasmine.createSpyObj('DaffHubspotFormsService', ['submit']);
@@ -25,6 +26,10 @@ describe('@daffodil/contact/driver/hubspot | DaffContactHubspotService', () => {
     });
 
     service = TestBed.inject(DaffContactHubspotService);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -35,7 +40,7 @@ describe('@daffodil/contact/driver/hubspot | DaffContactHubspotService', () => {
     it('should return an observable of DaffContactResponse', () => {
       const payload = { email: 'email@email.edu' };
 
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         hubspotFormsServiceSpy.submit.and.returnValue(helpers.hot('--a', { a: stubHubspotResponse }));
         helpers.expectObservable(service.send(payload)).toBe('--b', { b: { message: '123' }});
       });

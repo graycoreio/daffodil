@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -35,13 +36,13 @@ import {
   DaffStateError,
   daffTransformErrorToStateError,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartOrderEffects } from './cart-order.effects';
 
 describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartOrderEffects;
+  let testScheduler: TestScheduler;
 
   let mockDaffCartPayment: DaffCartPaymentMethod;
   let mockCart: DaffCart;
@@ -97,6 +98,10 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
       errors: [],
       response: mockCart,
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -108,7 +113,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
     describe('when the call to CartOrderService is successful', () => {
       it('should dispatch a CartPlaceOrderSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const response: DaffCartOrderResult = {
             orderId,
             cartId: mockCart.id,
@@ -124,7 +129,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
     describe('and the call to CartOrderService fails', () => {
       it('should dispatch a CartPlaceOrderFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to place order' };
           const response = helpers.cold<any>('#', {}, error);
           const cartPlaceOrderFailureAction = new DaffCartPlaceOrderFailure([error]);
@@ -138,7 +143,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
     describe('and the call to CartOrderService fails due to a product out of stock error', () => {
       it('should try to resolve the cart', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = daffTransformErrorToStateError(new DaffProductOutOfStockError('Product out of stock'));
           const response = helpers.cold<any>('#', {}, error);
 
@@ -152,7 +157,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
       describe('when the resolve cart is successful', () => {
         it('should dispatch a DaffCartPlaceOrderFailureFromOutOfStockProduct action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const error = daffTransformErrorToStateError(new DaffProductOutOfStockError('Product out of stock'));
             const response = helpers.cold<any>('#', {}, error);
             driverPlaceOrderSpy.and.returnValue(response);
@@ -171,7 +176,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
       describe('and the resolve cart driver call has errors', () => {
         it('should dispatch a CartPlaceOrderFailure action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const error = daffTransformErrorToStateError(new DaffProductOutOfStockError('Product out of stock'));
             const response = helpers.cold<any>('#', {}, error);
             driverPlaceOrderSpy.and.returnValue(response);
@@ -191,7 +196,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
       describe('and the resolve cart fails', () => {
         it('should dispatch a CartPlaceOrderFailure action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const error = daffTransformErrorToStateError(new DaffProductOutOfStockError('Product out of stock'));
             const response = helpers.cold<any>('#', {}, error);
             driverPlaceOrderSpy.and.returnValue(response);
@@ -210,7 +215,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
     describe('and the storage service throws an error', () => {
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const cartResolveError = new DaffStorageServiceError('An error occurred during storage.');
           const response = helpers.cold<any>('#', {}, cartResolveError);
           getCartSpy.getCartIdOrFail.and.returnValue(response);
@@ -224,7 +229,7 @@ describe('@daffodil/cart/state | DaffCartOrderEffects', () => {
 
   describe('resetCart$ | resetting the cart after a successful order', () => {
     it('should create a new cart', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         const cartCreateAction = new DaffCartCreate();
         const response: DaffCartOrderResult = {
           orderId: 'orderId',

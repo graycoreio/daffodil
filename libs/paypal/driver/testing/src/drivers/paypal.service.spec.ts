@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffPaypalExpressTokenRequest,
   DaffPaypalExpressTokenResponse,
@@ -16,6 +16,7 @@ import { DaffTestingPaypalService } from './paypal.service';
 describe('@daffodil/paypal/driver/testing | DaffTestingPaypalService', () => {
   let paypalService: DaffPaypalExpressServiceInterface<DaffPaypalExpressTokenRequest, DaffPaypalExpressTokenResponse>;
   let paypalTokenRequestFactory: DaffPaypalExpressTokenRequestFactory;
+  let testScheduler: TestScheduler;
   const paypalTokenResponseFactory: DaffPaypalExpressTokenResponseFactory = new DaffPaypalExpressTokenResponseFactory();
   const paypalTokenResponse = paypalTokenResponseFactory.create();
   let paypalRequest: DaffPaypalExpressTokenRequest;
@@ -34,6 +35,10 @@ describe('@daffodil/paypal/driver/testing | DaffTestingPaypalService', () => {
     paypalTokenRequestFactory = TestBed.inject(DaffPaypalExpressTokenRequestFactory);
 
     paypalRequest = paypalTokenRequestFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -43,7 +48,7 @@ describe('@daffodil/paypal/driver/testing | DaffTestingPaypalService', () => {
   describe('generateToken', () => {
 
     it('should return a paypal token response', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(paypalService.generateToken('cartId', paypalRequest)).toBe('(a|)', { a: paypalTokenResponse });
       });
     });

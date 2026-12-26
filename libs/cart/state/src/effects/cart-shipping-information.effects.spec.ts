@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -31,13 +32,13 @@ import {
   DaffCartShippingRateFactory,
 } from '@daffodil/cart/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartShippingInformationEffects } from './cart-shipping-information.effects';
 
 describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartShippingInformationEffects;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartShippingInformation: DaffCartShippingRate;
@@ -80,6 +81,10 @@ describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
     driverDeleteSpy = spyOn(daffShippingInformationDriver, 'delete');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -91,7 +96,7 @@ describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
 
     describe('and the call to CartShippingInformationService is successful', () => {
       it('should dispatch a CartShippingInformationLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockCartShippingInformation));
           const cartShippingInformationLoadSuccessAction = new DaffCartShippingInformationLoadSuccess(mockCartShippingInformation);
           actions$ = helpers.hot('--a', { a: cartShippingInformationLoadAction });
@@ -102,7 +107,7 @@ describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
 
     describe('and the call to CartShippingInformationService fails', () => {
       it('should dispatch a CartShippingInformationLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to load cart shipping information' };
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -125,7 +130,7 @@ describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
 
     describe('and the call to CartShippingInformationService is successful', () => {
       it('should dispatch a CartShippingInformationUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of(mockCart));
           const cartCreateSuccessAction = new DaffCartShippingInformationUpdateSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartCreateAction });
@@ -136,7 +141,7 @@ describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
 
     describe('and the call to CartShippingInformationService fails', () => {
       it('should dispatch a CartShippingInformationUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to update cart shipping information' };
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);
@@ -153,7 +158,7 @@ describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
 
     describe('and the clear call to driver is successful', () => {
       it('should return a DaffCartShippingInformationDeleteSucess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           mockCart.shipping_information = null;
           driverDeleteSpy.and.returnValue(of(mockCart));
           const cartShippingInformationDeleteSuccessAction = new DaffCartShippingInformationDeleteSuccess(mockCart);
@@ -165,7 +170,7 @@ describe('@daffodil/cart/state | DaffCartShippingInformationEffects', () => {
 
     describe('and the call to CartShippingInformationService fails', () => {
       it('should return a DaffCartShippingInformationDeleteFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to delete the cart shipping information' };
           const response = helpers.cold<any>('#', {}, error);
           driverDeleteSpy.and.returnValue(response);

@@ -5,6 +5,7 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomerStoreCredit } from '@daffodil/customer-store-credit';
 import {
@@ -16,13 +17,13 @@ import {
   daffCustomerStoreCreditInitialState,
 } from '@daffodil/customer-store-credit/state';
 import { DaffCustomerStoreCreditFactory } from '@daffodil/customer-store-credit/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { daffCustomerStoreCreditGetSelectors } from './selector';
 
 describe('@daffodil/customer-store-credit/state | daffCustomerStoreCreditGetSelectors', () => {
   let store: Store<DaffCustomerStoreCreditStateRootSlice>;
   let storeCreditFactory: DaffCustomerStoreCreditFactory;
+  let testScheduler: TestScheduler;
 
   let mockStoreCredit: DaffCustomerStoreCredit;
   let loading: boolean;
@@ -49,6 +50,10 @@ describe('@daffodil/customer-store-credit/state | daffCustomerStoreCreditGetSele
     mockStoreCredit = storeCreditFactory.create();
     loading = false;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectStoreCredit', () => {
@@ -56,7 +61,7 @@ describe('@daffodil/customer-store-credit/state | daffCustomerStoreCreditGetSele
       it('should return the initial state', () => {
         const selector = store.pipe(select(selectStoreCredit));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: daffCustomerStoreCreditInitialState.storeCredit });
         });
       });
@@ -70,7 +75,7 @@ describe('@daffodil/customer-store-credit/state | daffCustomerStoreCreditGetSele
       it('should select the store credit', () => {
         const selector = store.pipe(select(selectStoreCredit));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: mockStoreCredit });
         });
       });

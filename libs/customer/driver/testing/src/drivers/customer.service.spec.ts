@@ -1,13 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomerFactory } from '@daffodil/customer/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerTestingDriver } from './customer.service';
 
 describe('@daffodil/customer/driver/testing | DaffCustomerTestingDriver', () => {
   let service: DaffCustomerTestingDriver;
   let customerFactory: DaffCustomerFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -18,6 +19,10 @@ describe('@daffodil/customer/driver/testing | DaffCustomerTestingDriver', () => 
 
     service = TestBed.inject(DaffCustomerTestingDriver);
     customerFactory = TestBed.inject(DaffCustomerFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -26,7 +31,7 @@ describe('@daffodil/customer/driver/testing | DaffCustomerTestingDriver', () => 
 
   describe('get', () => {
     it('should return a DaffCustomer', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.get()).toBe('(a|)', { a: jasmine.objectContaining({ id: jasmine.anything(), email: jasmine.anything() }) });
       });
     });
@@ -34,7 +39,7 @@ describe('@daffodil/customer/driver/testing | DaffCustomerTestingDriver', () => 
 
   describe('update', () => {
     it('should return a DaffCustomer', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.update(customerFactory.create())).toBe('(a|)', { a: jasmine.objectContaining({ id: jasmine.anything(), email: jasmine.anything() }) });
       });
     });
@@ -42,7 +47,7 @@ describe('@daffodil/customer/driver/testing | DaffCustomerTestingDriver', () => 
 
   describe('changePassword', () => {
     it('should return', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.changePassword('old', 'new')).toBe('(a|)', { a: undefined });
       });
     });
@@ -50,7 +55,7 @@ describe('@daffodil/customer/driver/testing | DaffCustomerTestingDriver', () => 
 
   describe('changeEmail', () => {
     it('should return a DaffCustomer', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.changeEmail('email', 'password')).toBe('(a|)', { a: jasmine.objectContaining({ id: jasmine.anything(), email: jasmine.anything() }) });
       });
     });

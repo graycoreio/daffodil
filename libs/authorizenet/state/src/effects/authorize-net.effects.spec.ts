@@ -9,6 +9,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffAcceptJsLoadingService,
@@ -47,7 +48,6 @@ import {
   DaffError,
   DaffInheritableError,
 } from '@daffodil/core';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthorizeNetEffects } from './authorize-net.effects';
 
@@ -62,6 +62,7 @@ class MockError extends DaffInheritableError implements DaffError {
 describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthorizeNetEffects;
+  let testScheduler: TestScheduler;
   const paymentTokenRequest: DaffAuthorizeNetTokenRequest = {
     creditCard: {
       cardnumber: '1234123412341234',
@@ -100,6 +101,10 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
     store = TestBed.inject(Store);
 
     stubAddress = TestBed.inject(DaffCartAddressFactory).create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -120,7 +125,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
           method: MAGENTO_AUTHORIZE_NET_PAYMENT_ID,
           payment_info: 'token',
         }, stubAddress);
-        runMarbles(({ hot, expectObservable }) => {
+        testScheduler.run(({ hot, expectObservable }) => {
           actions$ = hot('--a', { a: authorizeNetUpdatePayment });
           expectObservable(effects.updatePayment$).toBe('--a', { a: cartPaymentUpdateWithBillingAction });
         });
@@ -137,7 +142,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
           recoverable: false,
           message: error.message,
         });
-        runMarbles(({ hot, cold, expectObservable }) => {
+        testScheduler.run(({ hot, cold, expectObservable }) => {
           const response = cold<any>('#', {}, error);
           spyOn(authorizeNetPaymentService, 'generateToken').and.returnValue(response);
           actions$ = hot('--a', { a: authorizeNetUpdatePayment });
@@ -155,7 +160,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
       const cartPaymentUpdateWithBillingSuccess = new DaffCartPaymentUpdateWithBillingSuccess(stubCart);
       const authorizeNetPaymentUpdateSuccess = new DaffAuthorizeNetUpdatePaymentSuccess();
 
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--a--b', { a: authorizeNetUpdatePayment, b: cartPaymentUpdateWithBillingSuccess });
         expectObservable(effects.updatePaymentSuccessSubstream$).toBe('-----c', { c: authorizeNetPaymentUpdateSuccess });
       });
@@ -174,7 +179,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
         recoverable: false,
         message: mockErrorMessage,
       });
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--ab', { a: authorizeNetUpdatePayment, b: cartPaymentUpdateWithBillingFailure });
         expectObservable(effects.updatePaymentFailureSubstream$).toBe('---c', { c: authorizeNetPaymentUpdateFailure });
       });
@@ -186,7 +191,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
     it('should load the acceptJs library', () => {
       const loadAcceptJsAction = new DaffLoadAcceptJs();
 
-      runMarbles(({ hot }) => {
+      testScheduler.run(({ hot }) => {
         actions$ = hot('--a', { a: loadAcceptJsAction });
         effects.loadAcceptJs$().subscribe();
       });
@@ -201,7 +206,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
       acceptJsLoadingServiceSpy.getAccept.and.returnValue(true);
       const loadAcceptJsAction = new DaffLoadAcceptJs();
 
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--a', { a: loadAcceptJsAction });
         expectObservable(effects.loadAcceptJs$()).toBe('--b', { b: new DaffLoadAcceptJsSuccess() });
       });
@@ -212,7 +217,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
       acceptJsLoadingServiceSpy.getAccept.and.throwError(mockError);
       const loadAcceptJsAction = new DaffLoadAcceptJs();
 
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--a', { a: loadAcceptJsAction });
         expectObservable(effects.loadAcceptJs$(0, 0)).toBe('--b', { b: new DaffLoadAcceptJsFailure({
           code: mockError.code,
@@ -226,7 +231,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetEffects', () => {
       acceptJsLoadingServiceSpy.getAccept.and.returnValue(null);
       const loadAcceptJsAction = new DaffLoadAcceptJs();
 
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--a', { a: loadAcceptJsAction });
         expectObservable(effects.loadAcceptJs$(0, 0)).toBe('--b', { b: new DaffLoadAcceptJsFailure(<any>jasmine.any(DaffAuthorizeNetAcceptjsMissingError)) });
       });

@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
 import { DaffCountry } from '@daffodil/geography';
@@ -22,13 +23,13 @@ import {
   DaffCountryListFailure,
 } from '@daffodil/geography/state';
 import { DaffCountryFactory } from '@daffodil/geography/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffGeographyEffects } from './geography.effects';
 
 describe('Daffodil | Geography | GeographyEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffGeographyEffects<DaffCountry>;
+  let testScheduler: TestScheduler;
 
   let mockCountry: DaffCountry;
   let countryId: DaffCountry['id'];
@@ -59,6 +60,10 @@ describe('Daffodil | Geography | GeographyEffects', () => {
 
     driverGetSpy = spyOn(daffDriver, 'get');
     driverListSpy = spyOn(daffDriver, 'list');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -70,7 +75,7 @@ describe('Daffodil | Geography | GeographyEffects', () => {
 
     describe('and the call to GeographyService is successful', () => {
       it('should dispatch a DaffCountryLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockCountry));
           const countryLoadSuccessAction = new DaffCountryLoadSuccess(mockCountry);
           actions$ = helpers.hot('--a', { a: countryLoadAction });
@@ -81,7 +86,7 @@ describe('Daffodil | Geography | GeographyEffects', () => {
 
     describe('and the call to GeographyService fails', () => {
       it('should dispatch a DaffCountryLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCountryNotFoundError('Failed to load country');
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -98,7 +103,7 @@ describe('Daffodil | Geography | GeographyEffects', () => {
 
     describe('and the call to GeographyService is successful', () => {
       it('should return a DaffCountryListSucess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverListSpy.and.returnValue(of([mockCountry]));
           const countryListSuccessAction = new DaffCountryListSuccess([mockCountry]);
           actions$ = helpers.hot('--a', { a: countryListAction });
@@ -109,7 +114,7 @@ describe('Daffodil | Geography | GeographyEffects', () => {
 
     describe('and the call to GeographyService fails', () => {
       it('should return a DaffCountryListFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCountryNotFoundError('Failed to list the countries');
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);

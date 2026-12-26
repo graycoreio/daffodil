@@ -5,9 +5,9 @@ import {
   of,
   tap,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { createTestScheduler } from '@daffodil/jasmine';
 import {
   DaffSearchResult,
   DaffSearchResultCollection,
@@ -34,6 +34,7 @@ import { DaffSearchIncrementalEffects } from './incremental.effects';
 describe('@daffodil/search/state | DaffSearchIncrementalEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffSearchIncrementalEffects<DaffSearchResult>;
+  let testScheduler: TestScheduler;
 
   let mockSearchResults: DaffSearchResult[];
   let mockCollection: DaffSearchResultCollection;
@@ -80,6 +81,10 @@ describe('@daffodil/search/state | DaffSearchIncrementalEffects', () => {
 
     driverIncrementalSpy = spyOn(daffDriver, 'incremental');
     driverIncrementalSpy.and.returnValue(of(mockCollection));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -96,8 +101,6 @@ describe('@daffodil/search/state | DaffSearchIncrementalEffects', () => {
 
     describe('debouncing the request', () => {
       it('should call the driver', () => {
-        const testScheduler = createTestScheduler();
-
         const searchResultIncrementalSuccessAction = new DaffSearchIncrementalSuccess(mockCollection);
 
         testScheduler.run(({ hot, expectObservable }) => {
@@ -116,8 +119,6 @@ describe('@daffodil/search/state | DaffSearchIncrementalEffects', () => {
     });
 
     it('should call the driver with the query and the limit', done => {
-      const testScheduler = createTestScheduler();
-
       const searchResultIncrementalSuccessAction = new DaffSearchIncrementalSuccess(mockCollection);
 
       testScheduler.run(({ hot, expectObservable }) => {
@@ -144,8 +145,6 @@ describe('@daffodil/search/state | DaffSearchIncrementalEffects', () => {
 
     describe('and the call to SearchDriver is successful', () => {
       it('should return a DaffSearchIncrementalSucess action', () => {
-        const testScheduler = createTestScheduler();
-
         const searchResultIncrementalSuccessAction = new DaffSearchIncrementalSuccess(mockCollection);
 
         testScheduler.run(({ hot, expectObservable }) => {
@@ -167,8 +166,6 @@ describe('@daffodil/search/state | DaffSearchIncrementalEffects', () => {
       let searchResultIncrementalFailureAction: DaffSearchIncrementalFailure;
 
       it('should return a DaffSearchIncrementalFailure action', () => {
-        const testScheduler = createTestScheduler();
-
         testScheduler.run(({ hot, expectObservable, cold }) => {
           const error = new DaffSearchInvalidAPIResponseError('Failed to search');
           const response = cold<DaffSearchResultCollection>('#', {}, error);

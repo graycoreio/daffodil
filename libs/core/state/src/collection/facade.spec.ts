@@ -8,6 +8,7 @@ import {
   MockStore,
   provideMockStore,
 } from '@ngrx/store/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCollectionMetadata,
@@ -18,7 +19,6 @@ import {
   daffCollectionSelectorFactory,
 } from '@daffodil/core/state';
 import { DaffCollectionMetadataFactory } from '@daffodil/core/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCollectionFacade } from './facade';
 
@@ -43,6 +43,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
   let facade: DaffCollectionFacade<State>;
   let collectionMetadataFactory: DaffCollectionMetadataFactory;
   let collectionMetadata: DaffCollectionMetadata;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -66,6 +67,10 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
     store.setState({
       test: collectionMetadata,
     });
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -83,7 +88,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('currentPage$', () => {
     it('should return an observable of the current page', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.currentPage$).toBe('a', { a: collectionMetadata.currentPage });
       });
     });
@@ -91,7 +96,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('metadata$', () => {
     it('should return an observable of the collection metadata', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.metadata$).toBe('a', { a: collectionMetadata });
       });
     });
@@ -99,7 +104,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('request$', () => {
     it('should return an observable of the collection request', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.request$).toBe('a', { a: {
           appliedSortOption: collectionMetadata.appliedSortOption,
           appliedSortDirection: collectionMetadata.appliedSortDirection,
@@ -112,7 +117,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('totalPages$', () => {
     it('should return an observable of the total number of pages', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.totalPages$).toBe('a', { a: collectionMetadata.totalPages });
       });
     });
@@ -120,7 +125,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('count$', () => {
     it('should return an observable of the total number of entities', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.count$).toBe('a', { a: collectionMetadata.count });
       });
     });
@@ -128,7 +133,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('pageSize$', () => {
     it('should return an observable of the page size', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.pageSize$).toBe('a', { a: collectionMetadata.pageSize });
       });
     });
@@ -136,7 +141,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('sortOptions$', () => {
     it('should return an observable of the sort options', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.sortOptions$).toBe('a', { a: collectionMetadata.sortOptions.options });
       });
     });
@@ -144,7 +149,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('appliedSortOption$', () => {
     it('should return an observable of the applied sort option', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.appliedSortOption$).toBe('a', { a: collectionMetadata.appliedSortOption });
       });
     });
@@ -152,7 +157,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('appliedSortDirection$', () => {
     it('should return an observable of the applied sort direction', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.appliedSortDirection$).toBe('a', { a: collectionMetadata.appliedSortDirection });
       });
     });
@@ -160,7 +165,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
 
   describe('filters$', () => {
     it('should return an observable of the filters', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.filters$).toBe('a', { a: collectionMetadata.filters });
       });
     });
@@ -170,7 +175,7 @@ describe('@daffodil/core/state | DaffCollectionFacade', () => {
     it('should return an observable of the applied filters', () => {
       const expectedFilters: DaffFilters = {};
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.appliedFilters$).toBe('a', { a: expectedFilters });
       });
     });

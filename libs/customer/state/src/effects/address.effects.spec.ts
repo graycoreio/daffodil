@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
 import { DaffCustomerAddress } from '@daffodil/customer';
@@ -31,13 +32,13 @@ import {
   DaffCustomerAddressListSuccess,
 } from '@daffodil/customer/state';
 import { DaffCustomerAddressFactory } from '@daffodil/customer/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerAddressEffects } from './address.effects';
 
 describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCustomerAddressEffects;
+  let testScheduler: TestScheduler;
 
   let mockAddress: DaffCustomerAddress;
 
@@ -72,6 +73,10 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
     driverUpdateSpy = spyOn(daffDriver, 'update');
     driverDeleteSpy = spyOn(daffDriver, 'delete');
     driverAddSpy = spyOn(daffDriver, 'add');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -87,7 +92,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver is successful', () => {
       it('should dispatch a DaffCustomerAddressListSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverListSpy.and.returnValue(of([mockAddress]));
           const listSuccessAction = new DaffCustomerAddressListSuccess([mockAddress]);
           actions$ = helpers.hot('--a', { a: listAction });
@@ -98,7 +103,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerAddressListFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to list customer address');
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);
@@ -119,7 +124,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver is successful', () => {
       it('should dispatch a DaffCustomerAddressLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockAddress));
           const loadSuccessAction = new DaffCustomerAddressLoadSuccess(mockAddress);
           actions$ = helpers.hot('--a', { a: loadAction });
@@ -130,7 +135,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerAddressLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer address');
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -151,7 +156,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver is successful', () => {
       it('should dispatch a DaffCustomerAddressUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of([mockAddress]));
           const updateSuccessAction = new DaffCustomerAddressUpdateSuccess([mockAddress]);
           actions$ = helpers.hot('--a', { a: updateAction });
@@ -162,7 +167,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerAddressUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer address');
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);
@@ -183,7 +188,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver is successful', () => {
       it('should dispatch a DaffCustomerAddressDeleteSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverDeleteSpy.and.returnValue(of([]));
           const deleteSuccessAction = new DaffCustomerAddressDeleteSuccess([]);
           actions$ = helpers.hot('--a', { a: deleteAction });
@@ -194,7 +199,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerAddressDeleteFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer address');
           const response = helpers.cold<any>('#', {}, error);
           driverDeleteSpy.and.returnValue(response);
@@ -211,7 +216,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver is successful', () => {
       it('should dispatch a DaffCustomerAddressAddSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverAddSpy.and.returnValue(of([mockAddress]));
           const customerAddSuccessAction = new DaffCustomerAddressAddSuccess([mockAddress]);
           actions$ = helpers.hot('--a', { a: customerAddAction });
@@ -222,7 +227,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressEffects', () => {
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerAddressAddFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer address');
           const response = helpers.cold<any>('#', {}, error);
           driverAddSpy.and.returnValue(response);

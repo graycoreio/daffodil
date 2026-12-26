@@ -4,6 +4,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffCustomerAddressEntitiesReducer,
@@ -13,13 +14,13 @@ import {
   DaffCustomerStateRootSlice,
   DAFF_CUSTOMER_STORE_FEATURE_KEY,
 } from '@daffodil/customer/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerPageFacade } from './facade';
 
 describe('@daffodil/customer/state | DaffCustomerPageFacade', () => {
   let store: Store<DaffCustomerStateRootSlice>;
   let facade: DaffCustomerPageFacade;
+  let testScheduler: TestScheduler;
 
   let errors: string[];
 
@@ -43,6 +44,10 @@ describe('@daffodil/customer/state | DaffCustomerPageFacade', () => {
     facade = TestBed.inject(DaffCustomerPageFacade);
 
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -60,7 +65,7 @@ describe('@daffodil/customer/state | DaffCustomerPageFacade', () => {
 
   describe('customer$', () => {
     it('should be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.customer$).toBe('a', { a: null });
       });
     });
@@ -68,7 +73,7 @@ describe('@daffodil/customer/state | DaffCustomerPageFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the customer is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
@@ -76,7 +81,7 @@ describe('@daffodil/customer/state | DaffCustomerPageFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: errors });
       });
     });

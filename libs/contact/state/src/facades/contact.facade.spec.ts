@@ -3,6 +3,7 @@ import {
   StoreModule,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffContactStateReducer,
@@ -12,13 +13,13 @@ import {
   DaffContactStateRootSlice,
   DAFF_CONTACT_STORE_FEATURE_KEY,
 } from '@daffodil/contact/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffContactFacade } from './contact.facade';
 
 describe('@daffodil/contact/state | DaffContactFacade', () => {
   let store: Store<DaffContactStateRootSlice>;
   let facade: DaffContactFacade;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -31,6 +32,9 @@ describe('@daffodil/contact/state | DaffContactFacade', () => {
     });
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffContactFacade);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -48,14 +52,14 @@ describe('@daffodil/contact/state | DaffContactFacade', () => {
 
   describe('success$ observable', () => {
     it('should intially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.success$).toBe('a', { a: false });
       });
     });
 
     it('should return true after a successful submission', () => {
       store.dispatch(new DaffContactSubmitSuccess());
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.success$).toBe('a', { a: true });
       });
     });
@@ -63,7 +67,7 @@ describe('@daffodil/contact/state | DaffContactFacade', () => {
 
   describe('loading$ observable', () => {
     it('should intially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
@@ -71,7 +75,7 @@ describe('@daffodil/contact/state | DaffContactFacade', () => {
     it('should be true if a submit action is sent', () => {
       const payload = { email: 'email@email.com' };
       store.dispatch(new DaffContactSubmit(payload));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -79,7 +83,7 @@ describe('@daffodil/contact/state | DaffContactFacade', () => {
 
   describe('error$ observable', () => {
     it('should intially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.error$).toBe('a', { a: []});
       });
     });
@@ -87,7 +91,7 @@ describe('@daffodil/contact/state | DaffContactFacade', () => {
     it('should return an error when it fails', () => {
       const error = [{ code: 'code', message: 'Failed to submit' }];
       store.dispatch(new DaffContactSubmitFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.error$).toBe('a', { a: error });
       });
     });

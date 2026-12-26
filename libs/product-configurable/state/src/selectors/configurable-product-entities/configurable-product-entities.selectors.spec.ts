@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductGridLoadSuccess,
   DaffProductStateRootSlice,
@@ -29,6 +29,7 @@ describe('selectConfigurableProductEntitiesState', () => {
   let store: Store<DaffProductStateRootSlice>;
   let configurableProductFactory: DaffConfigurableProductFactory;
   let stubConfigurableProduct: DaffConfigurableProduct;
+  let testScheduler: TestScheduler;
   const {
     selectConfigurableProductIds,
     selectConfigurableProductAppliedAttributesEntities,
@@ -58,13 +59,17 @@ describe('selectConfigurableProductEntitiesState', () => {
       stubConfigurableProduct.configurableAttributes[0].code,
       stubConfigurableProduct.configurableAttributes[0].values[0].value,
     ));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectConfigurableProductIds', () => {
 
     it('selects product ids', () => {
       const selector = store.pipe(select(selectConfigurableProductIds));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [stubConfigurableProduct.id]});
       });
     });
@@ -86,7 +91,7 @@ describe('selectConfigurableProductEntitiesState', () => {
       };
 
       const selector = store.pipe(select(selectConfigurableProductAppliedAttributesEntities));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: expectedDictionary });
       });
     });
@@ -96,7 +101,7 @@ describe('selectConfigurableProductEntitiesState', () => {
 
     it('selects the total number of configurable products', () => {
       const selector = store.pipe(select(selectConfigurableProductTotal));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 1 });
       });
     });
@@ -106,7 +111,7 @@ describe('selectConfigurableProductEntitiesState', () => {
 
     it('selects the configurable product attributes of the given id', () => {
       const selector = store.pipe(select(selectConfigurableProductAppliedAttributes(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', {
           a: [{
             code: stubConfigurableProduct.configurableAttributes[0].code,
@@ -132,7 +137,7 @@ describe('selectConfigurableProductEntitiesState', () => {
 
     it('selects the configurable product attributes of the given id as a dictionary', () => {
       const selector = store.pipe(select(selectConfigurableProductAppliedAttributesAsDictionary(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', {
           a: {
             [stubConfigurableProduct.configurableAttributes[0].code]: stubConfigurableProduct.configurableAttributes[0].values[0].value,

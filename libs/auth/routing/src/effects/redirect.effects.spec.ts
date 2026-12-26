@@ -7,6 +7,7 @@ import {
 import { RouterTestingModule } from '@angular/router/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { provideDaffAuthRoutingConfig } from '@daffodil/auth/routing';
 import {
@@ -14,13 +15,13 @@ import {
   DaffAuthRegisterSuccess,
   DaffResetPasswordSuccess,
 } from '@daffodil/auth/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthRedirectEffects } from './redirect.effects';
 
 describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffAuthRedirectEffects;
+  let testScheduler: TestScheduler;
 
   let router: Router;
 
@@ -66,6 +67,10 @@ describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
     router = TestBed.inject(Router);
 
     routerNavigateSpy = spyOn(router, 'navigateByUrl');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -74,7 +79,7 @@ describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
 
   describe('when DaffAuthLoginSuccess is dispatched', () => {
     it('should navigate to the customer dashboard page', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: new DaffAuthLoginSuccess(null) });
         helpers.expectObservable(effects.redirectAfterLoginOrRegister$).toBe('---');
       });
@@ -87,7 +92,7 @@ describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
       });
 
       it('should navigate to the redirect URL', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffAuthLoginSuccess(null) });
           helpers.expectObservable(effects.redirectAfterLoginOrRegister$).toBe('---');
         });
@@ -98,7 +103,7 @@ describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
 
   describe('when DaffAuthRegisterSuccess is dispatched', () => {
     it('should navigate to the customer dashboard page', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: new DaffAuthRegisterSuccess('token') });
         helpers.expectObservable(effects.redirectAfterLoginOrRegister$).toBe('---');
       });
@@ -111,7 +116,7 @@ describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
       });
 
       it('should navigate to the redirect URL', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffAuthRegisterSuccess('token') });
           helpers.expectObservable(effects.redirectAfterLoginOrRegister$).toBe('---');
         });
@@ -122,7 +127,7 @@ describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
 
   describe('when DaffResetPasswordSuccess is dispatched', () => {
     it('should navigate to the customer dashboard page', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: new DaffResetPasswordSuccess('token') });
         helpers.expectObservable(effects.redirectAfterLoginOrRegister$).toBe('---');
       });
@@ -135,7 +140,7 @@ describe('@daffodil/auth/routing | DaffAuthRedirectEffects', () => {
       });
 
       it('should navigate to the redirect URL', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffResetPasswordSuccess('token') });
           helpers.expectObservable(effects.redirectAfterLoginOrRegister$).toBe('---');
         });

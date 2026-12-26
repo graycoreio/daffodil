@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffTestingAuthorizeNetService } from './authorize-net.service';
 
 describe('@daffodil/authorizenet/driver/testing | AuthorizeNetService', () => {
   let service: DaffTestingAuthorizeNetService;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -15,6 +15,10 @@ describe('@daffodil/authorizenet/driver/testing | AuthorizeNetService', () => {
     });
 
     service = TestBed.inject(DaffTestingAuthorizeNetService);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -23,7 +27,7 @@ describe('@daffodil/authorizenet/driver/testing | AuthorizeNetService', () => {
 
   describe('generateToken', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.generateToken({
           creditCard: {
             cardnumber: '1234123412341234',

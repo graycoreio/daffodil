@@ -5,9 +5,9 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffSubtract } from '@daffodil/core';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductGridLoadSuccess,
@@ -25,6 +25,7 @@ describe('selectProductEntitiesState', () => {
   let store: Store<DaffProductStateRootSlice>;
   let productFactory: DaffProductFactory;
   let mockProduct: DaffProduct;
+  let testScheduler: TestScheduler;
   const {
     selectProductIds,
     selectProductEntities,
@@ -54,6 +55,10 @@ describe('selectProductEntitiesState', () => {
     mockProduct = productFactory.create();
 
     store.dispatch(new DaffProductGridLoadSuccess(new Array(mockProduct)));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('ProductEntitiesState', () => {
@@ -63,7 +68,7 @@ describe('selectProductEntitiesState', () => {
       it('selects product ids', () => {
         const selector = store.pipe(select(selectProductIds));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: [mockProduct.id]});
         });
       });
@@ -77,7 +82,7 @@ describe('selectProductEntitiesState', () => {
 
         const selector = store.pipe(select(selectProductEntities));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: expectedDictionary });
         });
       });
@@ -88,7 +93,7 @@ describe('selectProductEntitiesState', () => {
       it('selects all products as an array', () => {
         const selector = store.pipe(select(selectAllProducts));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: [mockProduct]});
         });
       });
@@ -99,7 +104,7 @@ describe('selectProductEntitiesState', () => {
       it('selects the total number of products', () => {
         const selector = store.pipe(select(selectProductTotal));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: 1 });
         });
       });
@@ -111,7 +116,7 @@ describe('selectProductEntitiesState', () => {
     it('should select the product of the given id', () => {
       const selector = store.pipe(select(selectProduct(mockProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockProduct });
       });
     });
@@ -133,7 +138,7 @@ describe('selectProductEntitiesState', () => {
     it('should select the product of the given id', () => {
       const selector = store.pipe(select(selectProductPrice(mockProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockProduct.price });
       });
     });
@@ -155,7 +160,7 @@ describe('selectProductEntitiesState', () => {
     it('should select the product discount amount of the given id', () => {
       const selector = store.pipe(select(selectProductDiscountAmount(mockProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockProduct.discount.amount });
       });
     });
@@ -177,7 +182,7 @@ describe('selectProductEntitiesState', () => {
     it('should select the product of the given id', () => {
       const selector = store.pipe(select(selectProductDiscountedPrice(mockProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: daffSubtract(mockProduct.price, mockProduct.discount.amount) });
       });
     });
@@ -199,7 +204,7 @@ describe('selectProductEntitiesState', () => {
     it('should select the product discount amount of the given id', () => {
       const selector = store.pipe(select(selectProductDiscountPercent(mockProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockProduct.discount.percent });
       });
     });
@@ -221,7 +226,7 @@ describe('selectProductEntitiesState', () => {
     it('should select whether the product has a discount', () => {
       const selector = store.pipe(select(selectProductHasDiscount(mockProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: !!mockProduct.discount.amount });
       });
     });
@@ -243,7 +248,7 @@ describe('selectProductEntitiesState', () => {
     it('should select whether the product is out of stock', () => {
       const selector = store.pipe(select(selectIsProductOutOfStock(mockProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: !mockProduct.in_stock });
       });
     });
@@ -251,7 +256,7 @@ describe('selectProductEntitiesState', () => {
     it('should return null if the product is not in state', () => {
       const selector = store.pipe(select(selectIsProductOutOfStock(mockProduct + 'notId')));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: null });
       });
     });

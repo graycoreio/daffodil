@@ -12,10 +12,10 @@ import { ActivatedRoute } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { provideMockStore } from '@ngrx/store/testing';
 import { BehaviorSubject } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffDocFactory } from '@daffodil/docs/testing';
 import { DaffDoc } from '@daffodil/docs-utils';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffioDocsPageComponent } from './docs-page.component';
 import { DaffioDocsDynamicContentComponentService } from '../../dynamic-content/dynamic-content-component.service';
@@ -34,6 +34,7 @@ describe('DaffioDocsPageComponent', () => {
   let fixture: ComponentFixture<DaffioDocsPageComponent>;
   let docFactory: DaffDocFactory;
   let doc: DaffDoc;
+  let testScheduler: TestScheduler;
   const stubActivatedRoute = {
     data: new BehaviorSubject({}),
   };
@@ -81,6 +82,10 @@ describe('DaffioDocsPageComponent', () => {
     component = fixture.componentInstance;
     stubActivatedRoute.data.next({ doc });
     fixture.detectChanges();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   }));
 
   it('should create', () => {
@@ -88,7 +93,7 @@ describe('DaffioDocsPageComponent', () => {
   });
 
   it('should initialize `doc$` to the resolved doc from the activated route', () => {
-    runMarbles(({ expectObservable }) => {
+    testScheduler.run(({ expectObservable }) => {
       expectObservable(component.doc$).toBe('a', { a: doc });
     });
   });

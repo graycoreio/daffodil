@@ -5,6 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -19,7 +20,6 @@ import {
   DaffCategoryFactory,
   DaffCategoryPageMetadataFactory,
 } from '@daffodil/category/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { getDaffCategoryEntitiesSelectors } from './category-entities.selector';
 import { DaffCategoryStateRootSlice } from '../../reducers/public_api';
@@ -31,6 +31,7 @@ describe('DaffCategoryEntitiesSelectors', () => {
   let categoryPageMetadataFactory: DaffCategoryPageMetadataFactory;
   let stubCategory: DaffCategory;
   let stubMetadata: DaffCategoryPageMetadata;
+  let testScheduler: TestScheduler;
   const categorySelectors = getDaffCategoryEntitiesSelectors<DaffCategory>();
 
   beforeEach(() => {
@@ -49,13 +50,17 @@ describe('DaffCategoryEntitiesSelectors', () => {
     store = TestBed.inject(Store);
 
     store.dispatch(new DaffCategoryPageLoadSuccess({ category: stubCategory, categoryPageMetadata: stubMetadata, products: null }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCategoryIds', () => {
 
     it('returns all category ids', () => {
       const selector = store.pipe(select(categorySelectors.selectCategoryIds));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [stubCategory.id]});
       });
     });
@@ -68,7 +73,7 @@ describe('DaffCategoryEntitiesSelectors', () => {
       expectedDictionary[stubCategory.id] = stubCategory;
 
       const selector = store.pipe(select(categorySelectors.selectCategoryEntities));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: expectedDictionary });
       });
     });
@@ -78,7 +83,7 @@ describe('DaffCategoryEntitiesSelectors', () => {
 
     it('returns all categories as an array', () => {
       const selector = store.pipe(select(categorySelectors.selectAllCategories));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [stubCategory]});
       });
     });
@@ -88,7 +93,7 @@ describe('DaffCategoryEntitiesSelectors', () => {
 
     it('returns the total number of categories', () => {
       const selector = store.pipe(select(categorySelectors.selectCategoryTotal));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 1 });
       });
     });

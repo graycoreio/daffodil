@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductLoad,
@@ -25,6 +25,7 @@ describe('selectProductState', () => {
   let store: Store<DaffProductStateRootSlice>;
   let productFactory: DaffProductFactory;
   let mockProduct: DaffProduct;
+  let testScheduler: TestScheduler;
   const {
     selectProductGridState,
     selectProductGridLoadingState,
@@ -47,6 +48,10 @@ describe('selectProductState', () => {
     store.dispatch(new DaffProductGridReset());
     store.dispatch(new DaffProductGridLoadSuccess(new Array(mockProduct)));
     store.dispatch(new DaffProductLoad(mockProduct.id));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('ProductGridState', () => {
@@ -61,7 +66,7 @@ describe('selectProductState', () => {
         };
         const selector = store.pipe(select(selectProductGridState));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: expectedGridState });
         });
       });
@@ -72,7 +77,7 @@ describe('selectProductState', () => {
       it('selects product grid loading state', () => {
         const selector = store.pipe(select(selectProductGridLoadingState));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: false });
         });
       });

@@ -4,9 +4,9 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffOrder,
   DaffOrderCollection,
@@ -32,6 +32,7 @@ import { DaffOrderEffects } from './order.effects';
 describe('@daffodil/order/state | DaffOrderEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffOrderEffects<DaffOrder>;
+  let testScheduler: TestScheduler;
 
   let mockOrderCollection: DaffOrderCollection;
   let mockOrder: DaffOrder;
@@ -64,6 +65,10 @@ describe('@daffodil/order/state | DaffOrderEffects', () => {
 
     driverGetSpy = spyOn(daffDriver, 'get');
     driverListSpy = spyOn(daffDriver, 'list');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -75,7 +80,7 @@ describe('@daffodil/order/state | DaffOrderEffects', () => {
 
     describe('and the call to OrderService is successful', () => {
       it('should dispatch a DaffOrderLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockOrder));
           const orderLoadSuccessAction = new DaffOrderLoadSuccess(mockOrder);
           actions$ = helpers.hot('--a', { a: orderLoadAction });
@@ -86,7 +91,7 @@ describe('@daffodil/order/state | DaffOrderEffects', () => {
 
     describe('and the call to OrderService fails', () => {
       it('should dispatch a DaffOrderLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffOrderNotFoundError('Failed to load order');
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -103,7 +108,7 @@ describe('@daffodil/order/state | DaffOrderEffects', () => {
 
     describe('and the call to OrderService is successful', () => {
       it('should return a DaffOrderListSucess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverListSpy.and.returnValue(of(mockOrderCollection));
           const orderListSuccessAction = new DaffOrderListSuccess(mockOrderCollection);
           actions$ = helpers.hot('--a', { a: orderListAction });
@@ -114,7 +119,7 @@ describe('@daffodil/order/state | DaffOrderEffects', () => {
 
     describe('and the call to OrderService fails', () => {
       it('should return a DaffOrderListFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffOrderNotFoundError('Failed to list the orders');
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);

@@ -13,6 +13,7 @@ import { Actions } from '@ngrx/effects';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Action } from '@ngrx/store';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffSortDirectionEnum ,
@@ -40,7 +41,6 @@ import {
   DaffFilterRequestFactory,
   DaffFilterToggleRequestFactory,
 } from '@daffodil/core/testing';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProductCollection } from '@daffodil/product';
 import { DaffProductGetQueryParamsFromRequest } from '@daffodil/product/routing';
 import { DaffProductStateTestingModule } from '@daffodil/product/state/testing';
@@ -105,6 +105,7 @@ describe('@daffodil/product/routing | DaffProductRoutingCollectionEffects', () =
   let actions$: Observable<any>;
   let effects: TestEffects;
   let facade: MockDaffCollectionFacade;
+  let testScheduler: TestScheduler;
 
   let productCollectionMetadataFactory: DaffCollectionMetadataFactory;
   let filterFactory: DaffFilterFactory;
@@ -129,7 +130,7 @@ describe('@daffodil/product/routing | DaffProductRoutingCollectionEffects', () =
 
       facade.metadata$.next(stubCollectionMetadata);
 
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--a', { a: cb() });
 
         const expectedMarble = '---';
@@ -172,6 +173,10 @@ describe('@daffodil/product/routing | DaffProductRoutingCollectionEffects', () =
     filterFactory = TestBed.inject(DaffFilterFactory);
     filterRequestFactory = TestBed.inject(DaffFilterRequestFactory);
     filterToggleRequestFactory = TestBed.inject(DaffFilterToggleRequestFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {

@@ -5,8 +5,8 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffPaymentStateRootSlice } from '@daffodil/payment/state';
 
 import { daffPaymentGetSelectors } from './payment.selector';
@@ -18,6 +18,7 @@ import {
 
 describe('@daffodil/payment/state | daffPaymentGetSelectors', () => {
   let store: Store<DaffPaymentStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let loading: boolean;
   let errors: string[];
@@ -42,13 +43,17 @@ describe('@daffodil/payment/state | daffPaymentGetSelectors', () => {
 
     loading = false;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectPaymentLoading', () => {
     it('should select the loading property of the payment state', () => {
       const selector = store.pipe(select(selectPaymentLoading));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: loading });
       });
     });
@@ -58,7 +63,7 @@ describe('@daffodil/payment/state | daffPaymentGetSelectors', () => {
     it('should select the error property of the payment state', () => {
       const selector = store.pipe(select(selectPaymentErrors));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: errors });
       });
     });

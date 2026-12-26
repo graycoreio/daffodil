@@ -5,9 +5,9 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffSearchResult,
   DaffSearchResultCollection,
@@ -39,6 +39,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
   let store: Store<DaffSearchStateRootSlice>;
   let facade: TestFacade;
   let searchResultFactory: DaffSearchResultFactory;
+  let testScheduler: TestScheduler;
 
   let mockSearchResult: DaffSearchResult;
   let mockSearchResultCollection: DaffSearchResultCollection;
@@ -65,6 +66,10 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
     mockSearchResultCollection = daffSearchTransformResultsToCollection([mockSearchResult]);
     searchResultId = mockSearchResult.id;
     errors = [];
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -82,14 +87,14 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
 
   describe('loading$', () => {
     it('should be false if the search is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the search is loading', () => {
       store.dispatch(new DaffSearchLoad('query'));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -97,7 +102,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: errors });
       });
     });
@@ -105,7 +110,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
     it('should contain an error upon a failed load', () => {
       const error: DaffStateError = { code: 'code', message: 'message' };
       store.dispatch(new DaffSearchLoadFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
     });
@@ -113,7 +118,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
 
   describe('recent$', () => {
     it('should be the recent search queries', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.recent$).toBe('a', { a: []});
       });
     });
@@ -121,7 +126,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
 
   describe('searchResultIds$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.searchResultIds$).toBe('a', { a: {}});
       });
     });
@@ -131,7 +136,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
         collection: mockSearchResultCollection,
         metadata: {},
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.searchResultIds$).toBe('a', { a: { [mockSearchResult.kind]: [searchResultId]}});
       });
     });
@@ -139,7 +144,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
 
   describe('resultCount$', () => {
     it('should initially be zero', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.resultCount$).toBe('a', { a: 0 });
       });
     });
@@ -149,7 +154,7 @@ describe('@daffodil/search/state | DaffSearchFacadeBase', () => {
         collection: mockSearchResultCollection,
         metadata: {},
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.resultCount$).toBe('a', { a: 1 });
       });
     });

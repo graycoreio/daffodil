@@ -6,6 +6,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -29,7 +30,6 @@ import {
   daffComposeReducers,
   daffIdentityReducer,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartInStockItemsGuard } from './in-stock-items.guard';
 
@@ -37,6 +37,7 @@ describe('@daffodil/cart/routing | DaffCartInStockItemsGuard', () => {
   let service: DaffCartInStockItemsGuard;
   let store: Store<any>;
   let router: Router;
+  let testScheduler: TestScheduler;
 
   let cartFactory: DaffCartFactory;
   let cartItemFactory: DaffCartItemFactory;
@@ -74,6 +75,10 @@ describe('@daffodil/cart/routing | DaffCartInStockItemsGuard', () => {
     cartItemFactory = TestBed.inject(DaffCartItemFactory);
 
     cart = cartFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -93,7 +98,7 @@ describe('@daffodil/cart/routing | DaffCartInStockItemsGuard', () => {
       });
 
       it('should allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: true });
         });
       });
@@ -113,7 +118,7 @@ describe('@daffodil/cart/routing | DaffCartInStockItemsGuard', () => {
       });
 
       it('should not allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: false });
         });
       });
@@ -138,7 +143,7 @@ describe('@daffodil/cart/routing | DaffCartInStockItemsGuard', () => {
       });
 
       it('should allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivateChild()).toBe('(a|)', { a: true });
         });
       });
@@ -158,7 +163,7 @@ describe('@daffodil/cart/routing | DaffCartInStockItemsGuard', () => {
       });
 
       it('should not allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivateChild()).toBe('(a|)', { a: false });
         });
       });

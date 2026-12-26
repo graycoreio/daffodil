@@ -1,10 +1,5 @@
 /* eslint-disable @typescript-eslint/no-namespace */
-import { idempotenceMatcher } from './idempotence.js';
-
-export {
-  createTestScheduler,
-  runMarbles,
-} from './test-scheduler.js';
+import { idempotenceMatcher } from './idempotence';
 
 //jasmine
 declare global {

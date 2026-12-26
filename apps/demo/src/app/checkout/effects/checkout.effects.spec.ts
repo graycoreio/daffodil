@@ -5,6 +5,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -25,7 +26,6 @@ import {
   DaffCartShippingRateFactory,
 } from '@daffodil/cart/testing';
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { CheckoutEffects } from './checkout.effects';
 import {
@@ -53,6 +53,7 @@ describe('CheckoutEffects', () => {
   let shippingAddressUpdateSpy: jasmine.Spy<DaffCartShippingAddressServiceInterface['update']>;
   let shippingUpdateSpy: jasmine.Spy<DaffCartShippingInformationServiceInterface['update']>;
   let stepServiceSpy: jasmine.SpyObj<DemoCheckoutStepService>;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     stepServiceSpy = jasmine.createSpyObj('DemoCheckoutStepService', ['goToStep']);
@@ -83,6 +84,10 @@ describe('CheckoutEffects', () => {
     mockShipping = shippingFactory.create();
     stubCart = cartFactory.create();
     spyOn(router, 'navigateByUrl');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -103,7 +108,7 @@ describe('CheckoutEffects', () => {
 
       it('should dispatch a DemoCompleteAddressStepSuccess action', () => {
         const successAction = new DemoCompleteAddressStepSuccess(stubCart);
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: action });
           helpers.expectObservable(effects.completeAddressStep$).toBe('--b', { b: successAction });
         });
@@ -114,7 +119,7 @@ describe('CheckoutEffects', () => {
       it('should dispatch a DemoCompleteAddressStepFailure action', () => {
         const error = new DaffCartInvalidAPIResponseError('Failed to list customer address');
         const failureAction = new DemoCompleteAddressStepFailure([daffTransformErrorToStateError(error)]);
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           shippingAddressUpdateSpy.and.returnValue(helpers.cold<any>('#', {}, error));
           actions$ = helpers.hot('--a', { a: action });
           helpers.expectObservable(effects.completeAddressStep$).toBe('--b', { b: failureAction });
@@ -131,7 +136,7 @@ describe('CheckoutEffects', () => {
     });
 
     it('should go to the shipping step', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: action });
         helpers.expectObservable(effects.onCompleteAddressStep$).toBe('---');
       });
@@ -153,7 +158,7 @@ describe('CheckoutEffects', () => {
 
       it('should dispatch a DemoCompleteShippingStepSuccess action', () => {
         const successAction = new DemoCompleteShippingStepSuccess(stubCart);
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: action });
           helpers.expectObservable(effects.completeShippingStep$).toBe('--b', { b: successAction });
         });
@@ -164,7 +169,7 @@ describe('CheckoutEffects', () => {
       it('should dispatch a DemoCompleteShippingStepFailure action', () => {
         const error = new DaffCartInvalidAPIResponseError('Failed to list customer address');
         const failureAction = new DemoCompleteShippingStepFailure([daffTransformErrorToStateError(error)]);
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           shippingUpdateSpy.and.returnValue(helpers.cold<any>('#', {}, error));
           actions$ = helpers.hot('--a', { a: action });
           helpers.expectObservable(effects.completeShippingStep$).toBe('--b', { b: failureAction });
@@ -181,7 +186,7 @@ describe('CheckoutEffects', () => {
     });
 
     it('should go to the billing step', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: action });
         helpers.expectObservable(effects.onCompleteShippingStep$).toBe('---');
       });
@@ -197,7 +202,7 @@ describe('CheckoutEffects', () => {
     });
 
     it('should go to the review step', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: action });
         helpers.expectObservable(effects.onCompleteBillingStep$).toBe('---');
       });

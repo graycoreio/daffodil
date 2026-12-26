@@ -3,8 +3,7 @@ import {
   of,
   BehaviorSubject,
 } from 'rxjs';
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffOsThemeService } from './os-theme/ostheme.service';
 import { DaffThemeStorageService } from './storage/theme-storage.service';
@@ -12,6 +11,13 @@ import { DaffThemingService } from './theming.service';
 import { DaffTheme } from '../types/theme';
 
 describe('@daffodil/design | DaffThemingService', () => {
+  let testScheduler: TestScheduler;
+
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
 
   const constructThemingService = (
     themePreference: Observable<any>,
@@ -39,7 +45,7 @@ describe('@daffodil/design | DaffThemingService', () => {
    * This test also acts as an integration test for daffComputeThemeSetting
    */
   it('should compute the theme from os and storage settings', () => {
-    runMarbles(({ expectObservable, cold }) => {
+    testScheduler.run(({ expectObservable, cold }) => {
       const osThemeMarble = cold('a', { a: undefined });
       const themeStorageMarble = cold('a', { a: undefined });
 
@@ -53,7 +59,7 @@ describe('@daffodil/design | DaffThemingService', () => {
 
   it('should be able to set the theme to light', () => {
 
-    runMarbles(({ expectObservable, cold }) => {
+    testScheduler.run(({ expectObservable, cold }) => {
       const osThemeMarble = cold('a', { a: undefined });
       const themeStorageMarble = cold('a b', { a: undefined, b: DaffTheme.Light });
 
@@ -67,7 +73,7 @@ describe('@daffodil/design | DaffThemingService', () => {
 
   it('should be able to update the theme to dark', () => {
 
-    runMarbles(({ expectObservable, cold }) => {
+    testScheduler.run(({ expectObservable, cold }) => {
       const osThemeMarble = cold('a', { a: undefined });
       const themeStorageMarble = cold('a b', { a: DaffTheme.Light, b: DaffTheme.Dark });
 
@@ -115,7 +121,7 @@ describe('@daffodil/design | DaffThemingService', () => {
   });
 
   it('should expose the stored theme preference', () => {
-    runMarbles(({ expectObservable, cold }) => {
+    testScheduler.run(({ expectObservable, cold }) => {
       const osThemeMarble = cold('a', { a: undefined });
       const themeStorageMarble = cold('a b c', { a: DaffTheme.System, b: DaffTheme.Light, c: DaffTheme.Dark });
 

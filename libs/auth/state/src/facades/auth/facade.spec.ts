@@ -4,6 +4,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffLoginInfo,
@@ -22,7 +23,6 @@ import {
   DaffAccountRegistrationFactory,
 } from '@daffodil/auth/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthFacade } from './facade';
 
@@ -31,6 +31,7 @@ describe('@daffodil/auth/state | DaffAuthFacade', () => {
   let facade: DaffAuthFacade;
   let authFactory: DaffAuthTokenFactory;
   let accountRegistrationFactory: DaffAccountRegistrationFactory;
+  let testScheduler: TestScheduler;
 
   let mockLoginInfo: DaffLoginInfo;
   let mockRegistration: DaffAccountRegistration;
@@ -71,6 +72,10 @@ describe('@daffodil/auth/state | DaffAuthFacade', () => {
     loginLoading = false;
     registerErrors = [];
     registerLoading = false;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -88,14 +93,14 @@ describe('@daffodil/auth/state | DaffAuthFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the auth check is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the auth check is loading', () => {
       store.dispatch(new DaffAuthCheck());
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -103,7 +108,7 @@ describe('@daffodil/auth/state | DaffAuthFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: []});
       });
     });
@@ -114,7 +119,7 @@ describe('@daffodil/auth/state | DaffAuthFacade', () => {
         message: 'error message',
       };
       store.dispatch(new DaffAuthCheckFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
     });
@@ -122,14 +127,14 @@ describe('@daffodil/auth/state | DaffAuthFacade', () => {
 
   describe('loggedIn$', () => {
     it('should initially be false', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loggedIn$).toBe('a', { a: false });
       });
     });
 
     it('should be true upon an auth complete', () => {
       store.dispatch(new DaffAuthLoginSuccess(null));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loggedIn$).toBe('a', { a: true });
       });
     });

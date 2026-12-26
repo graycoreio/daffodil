@@ -4,6 +4,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { MAGENTO_AUTHORIZE_NET_PAYMENT_ID } from '@daffodil/authorizenet/driver/magento/2.4.7';
 import {
@@ -15,7 +16,6 @@ import {
 } from '@daffodil/authorizenet/state';
 import { DaffCartPaymentMethodAdd } from '@daffodil/cart/state';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthorizeNetFacade } from './authorize-net.facade';
 
@@ -23,6 +23,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetFacade', () => {
   let store: Store<DaffAuthorizeNetStateRootSlice>;
   let facade: DaffAuthorizeNetFacade;
   let mockError: DaffStateError;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -43,6 +44,10 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetFacade', () => {
       code: 'code',
       message: 'error',
     };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -62,7 +67,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetFacade', () => {
   describe('isAcceptJsLoaded$', () => {
 
     it('should return false by default', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.isAcceptJsLoaded$).toBe('a', { a: false });
       });
     });
@@ -75,7 +80,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetFacade', () => {
         method: MAGENTO_AUTHORIZE_NET_PAYMENT_ID,
         payment_info: null,
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
@@ -85,7 +90,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetFacade', () => {
 
     it('should return the current error message', () => {
       store.dispatch(new DaffAuthorizeNetUpdatePaymentFailure(mockError));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.paymentError$).toBe('a', { a: mockError });
       });
     });
@@ -95,7 +100,7 @@ describe('@daffodil/authorizenet/state | DaffAuthorizeNetFacade', () => {
 
     it('should return the acceptJsLoad error message', () => {
       store.dispatch(new DaffLoadAcceptJsFailure(mockError));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.acceptJsLoadError$).toBe('a', { a: mockError });
       });
     });

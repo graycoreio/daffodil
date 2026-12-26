@@ -5,6 +5,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffAuthLoginSuccess,
@@ -27,7 +28,6 @@ import {
 import { DaffCartFactory } from '@daffodil/cart/testing';
 import { DaffStorageServiceError } from '@daffodil/core';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartCustomerAuthEffects } from './auth.effects';
 
@@ -47,6 +47,7 @@ interface ActionState {
 describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartCustomerAuthEffects;
+  let testScheduler: TestScheduler;
 
   let cartFactory: DaffCartFactory;
   let stubCart: DaffCart;
@@ -88,6 +89,10 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
     getCartIdSpy = spyOn(cartStorageService, 'getCartId');
     removeCartIdSpy = spyOn(cartStorageService, 'removeCartId');
     getCartIdSpy.and.returnValue(stubCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -156,7 +161,11 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerAuthEffects', () => {
         ];
 
         testStates.forEach((el) => {
-          runMarbles(helpers => {
+          testScheduler = new TestScheduler((actual, expected) => {
+            expect(actual).toEqual(expected);
+          });
+
+          testScheduler.run(helpers => {
             getCartIdSpy.and.returnValue(el.whatCardIdWasFound);
             if (el.didLastDriverCallSucceed) {
               driverGetSpy.and.returnValue(of({

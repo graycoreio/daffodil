@@ -5,6 +5,7 @@ import {
   select,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCountry } from '@daffodil/geography';
 import {
@@ -16,12 +17,12 @@ import {
   DaffGeographyStateRootSlice,
 } from '@daffodil/geography/state';
 import { DaffCountryFactory } from '@daffodil/geography/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { getDaffCountryEntitySelectors } from './country-entities.selector';
 
 describe('Geography | Selector | CountryEntities', () => {
   let store: Store<DaffGeographyStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let countryFactory: DaffCountryFactory;
 
@@ -54,13 +55,17 @@ describe('Geography | Selector | CountryEntities', () => {
     countryId = mockCountry.id;
 
     store.dispatch(new DaffCountryListSuccess([mockCountry]));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectAllCountries', () => {
     it('should select all of the countries', () => {
       const selector = store.pipe(select(selectAllCountries));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [jasmine.objectContaining(mockCountry)]});
       });
     });
@@ -70,7 +75,7 @@ describe('Geography | Selector | CountryEntities', () => {
     it('should select all of the countries', () => {
       const selector = store.pipe(select(selectCountryEntities));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: { [countryId]: jasmine.objectContaining(mockCountry) }});
       });
     });
@@ -80,7 +85,7 @@ describe('Geography | Selector | CountryEntities', () => {
     it('should select all of the country IDs', () => {
       const selector = store.pipe(select(selectCountryIds));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [countryId]});
       });
     });
@@ -90,7 +95,7 @@ describe('Geography | Selector | CountryEntities', () => {
     it('should select the total number of countries', () => {
       const selector = store.pipe(select(selectCountryTotal));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 1 });
       });
     });
@@ -100,7 +105,7 @@ describe('Geography | Selector | CountryEntities', () => {
     it('should select a specific country by ID', () => {
       const selector = store.pipe(select(selectCountry(mockCountry.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: jasmine.objectContaining(mockCountry) });
       });
     });
@@ -121,7 +126,7 @@ describe('Geography | Selector | CountryEntities', () => {
     it('should select a specific country\'s subdivisions by ID', () => {
       const selector = store.pipe(select(selectCountrySubdivisions(mockCountry.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockCountry.subdivisions });
       });
     });
@@ -142,7 +147,7 @@ describe('Geography | Selector | CountryEntities', () => {
     it('should initially be false', () => {
       const selector = store.pipe(select(selectIsCountryFullyLoaded(mockCountry.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: false });
       });
     });
@@ -166,7 +171,7 @@ describe('Geography | Selector | CountryEntities', () => {
       it('should be true', () => {
         const selector = store.pipe(select(selectIsCountryFullyLoaded(mockCountry.id)));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: true });
         });
       });

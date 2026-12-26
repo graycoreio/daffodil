@@ -9,11 +9,11 @@ import {
 } from '@angular/router';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffAuthToken } from '@daffodil/auth';
 import { DaffAuthLoginSuccess } from '@daffodil/auth/state';
 import { DaffAuthTokenFactory } from '@daffodil/auth/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DemoAuthEffects } from './auth.effects';
 
@@ -22,6 +22,7 @@ describe('DemoAuthEffects', () => {
   let effects: DemoAuthEffects;
   let router: Router;
   let location: Location;
+  let testScheduler: TestScheduler;
 
   const authFactory: DaffAuthTokenFactory = new DaffAuthTokenFactory();
 
@@ -45,6 +46,10 @@ describe('DemoAuthEffects', () => {
     mockAuthToken = authFactory.create();
 
     router.initialNavigation();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   }));
 
   it('should be created', () => {
@@ -62,7 +67,7 @@ describe('DemoAuthEffects', () => {
       });
 
       it('should navigate to the homepage', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: mockAuthLoginSuccessAction });
           helpers.expectObservable(effects.authSuccess$).toBe('---');
         });

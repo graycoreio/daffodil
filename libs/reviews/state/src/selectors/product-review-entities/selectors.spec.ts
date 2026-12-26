@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductReview,
   DaffProductReviews,
@@ -26,6 +26,7 @@ describe('selectProductEntitiesState', () => {
   let store: Store<DaffReviewsStateRootSlice>;
   let reviewsFactory: DaffProductReviewsFactory;
   let mockProductReviews: DaffProductReviews;
+  let testScheduler: TestScheduler;
 
   const {
     selectProductReview,
@@ -46,6 +47,10 @@ describe('selectProductEntitiesState', () => {
     mockProductReviews = reviewsFactory.create();
 
     store.dispatch(new DaffReviewsProductListSuccess(mockProductReviews));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectProductReview', () => {
@@ -58,7 +63,7 @@ describe('selectProductEntitiesState', () => {
     it('should select the product of the given id', () => {
       const selector = store.pipe(select(selectProductReview(mockReview.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockReview });
       });
     });

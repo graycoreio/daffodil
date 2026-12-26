@@ -1,15 +1,16 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffAuthorizeNetPaymentId } from '@daffodil/authorizenet/driver';
 import { DaffCustomerPaymentAuthorizeNetApplyRequest } from '@daffodil/customer-payment-authorizenet';
 import { DaffCustomerPaymentAuthorizeNetApplyRequestFactory } from '@daffodil/customer-payment-authorizenet/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerPaymentAuthorizeNetMagentoPaymentService } from './payment.service';
 
 
 describe('@daffodil/customer-payment-authorizenet/driver/magento | DaffCustomerPaymentAuthorizeNetMagentoPaymentService', () => {
   let service: DaffCustomerPaymentAuthorizeNetMagentoPaymentService;
+  let testScheduler: TestScheduler;
 
   let requestFactory: DaffCustomerPaymentAuthorizeNetApplyRequestFactory;
 
@@ -33,6 +34,10 @@ describe('@daffodil/customer-payment-authorizenet/driver/magento | DaffCustomerP
     requestFactory = TestBed.inject(DaffCustomerPaymentAuthorizeNetApplyRequestFactory);
 
     mockRequest = requestFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -41,7 +46,7 @@ describe('@daffodil/customer-payment-authorizenet/driver/magento | DaffCustomerP
 
   describe('generateToken', () => {
     it('should return the formatted response', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.generateToken(mockRequest)).toBe('(a|)', { a: {
           method: paymentId,
           data: {

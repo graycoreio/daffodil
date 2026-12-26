@@ -1,12 +1,19 @@
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { observe } from './observe';
 
 describe('@daffodil/core | observe', () => {
+  let testScheduler: TestScheduler;
+
+  beforeEach(() => {
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
+  });
+
   describe('when the passed value is an observable', () => {
     it('should return an equivalent observable', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         const val = 5;
         helpers.expectObservable(observe(helpers.hot('--a', { a: val }))).toBe('--a', { a: val });
       });

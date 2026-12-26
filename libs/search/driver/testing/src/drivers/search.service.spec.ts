@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffTestingSearchDriver } from './search.service';
 
 describe('@daffodil/driver/testing | DaffTestingSearchDriver', () => {
   let service: DaffTestingSearchDriver;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -15,6 +15,10 @@ describe('@daffodil/driver/testing | DaffTestingSearchDriver', () => {
     });
 
     service = TestBed.inject(DaffTestingSearchDriver);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -23,7 +27,7 @@ describe('@daffodil/driver/testing | DaffTestingSearchDriver', () => {
 
   describe('search', () => {
     it('should return a DaffSearchResultCollection', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.search('query')).toBe('(a|)', { a: jasmine.notEmpty() });
       });
     });
@@ -31,7 +35,7 @@ describe('@daffodil/driver/testing | DaffTestingSearchDriver', () => {
 
   describe('incremental', () => {
     it('should return a DaffSearchResultCollection', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.incremental('query')).toBe('(a|)', { a: jasmine.notEmpty() });
       });
     });

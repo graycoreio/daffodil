@@ -9,10 +9,10 @@ import {
   Observable,
   throwError,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffDocFactory } from '@daffodil/docs/testing';
 import { DaffDoc } from '@daffodil/docs-utils';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DocsResolver } from './docs-resolver.service';
 import { DaffioDocsServiceInterface } from '../services/docs-service.interface';
@@ -24,6 +24,7 @@ describe('DocsResolver', () => {
   let router: Router;
   let docFactory: DaffDocFactory;
   let doc: DaffDoc;
+  let testScheduler: TestScheduler;
 
   const stubDocService: DaffioDocsServiceInterface = {
     get: <T>(path: string): Observable<T> => of(<T>doc),
@@ -45,6 +46,10 @@ describe('DocsResolver', () => {
     docFactory = TestBed.inject(DaffDocFactory);
 
     doc = docFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -52,7 +57,7 @@ describe('DocsResolver', () => {
   });
 
   it('should complete with a doc', () => {
-    runMarbles(({ expectObservable }) => {
+    testScheduler.run(({ expectObservable }) => {
       expectObservable(resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' })).toBe('(a|)', { a: doc });
     });
   });
@@ -64,7 +69,7 @@ describe('DocsResolver', () => {
     });
 
     it('should resolve with an empty observable', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(resolver.resolve(null, <RouterStateSnapshot>{ url: 'my/path' })).toBe('(|)');
       });
     });

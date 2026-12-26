@@ -6,6 +6,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffAdd,
@@ -13,7 +14,6 @@ import {
   daffMultiply,
   daffSubtract,
 } from '@daffodil/core';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductLoadSuccess,
@@ -42,6 +42,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
   let productFactory: DaffProductFactory;
   let stubCompositeProduct: DaffCompositeProduct;
   let stubProduct: DaffProduct;
+  let testScheduler: TestScheduler;
   const {
     selectCompositeProductRequiredItemPricesForConfiguration,
     selectCompositeProductOptionalItemPricesForConfiguration,
@@ -108,13 +109,17 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
       id: stubCompositeProduct.id,
       products: [stubCompositeProduct, stubProduct],
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCompositeProductRequiredItemPricesForConfiguration', () => {
 
     it('should return undefined when the product is not a composite product', () => {
       const selector = store.pipe(select(selectCompositeProductRequiredItemPricesForConfiguration(stubProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: undefined });
       });
     });
@@ -132,7 +137,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
 
     it('should return the broadest price range when no configuration is provided', () => {
       const selector = store.pipe(select(selectCompositeProductRequiredItemPricesForConfiguration(stubCompositeProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price + stubPrice00 - stubCompositeProduct.discount.amount - stubDiscountAmount00,
@@ -162,7 +167,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductRequiredItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -200,7 +205,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductRequiredItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -236,7 +241,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductRequiredItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -272,7 +277,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductRequiredItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -301,7 +306,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
 
     it('should return undefined when the product is not a composite product', () => {
       const selector = store.pipe(select(selectCompositeProductOptionalItemPricesForConfiguration(stubProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: undefined });
       });
     });
@@ -320,7 +325,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
     it(`should return the broadest price range for a composite product including optional items
 				when no configuration is provided`, () => {
       const selector = store.pipe(select(selectCompositeProductOptionalItemPricesForConfiguration(stubCompositeProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price + stubPrice00 - stubCompositeProduct.discount.amount - stubDiscountAmount00,
@@ -352,7 +357,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductOptionalItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount + (stubPrice00 - stubDiscountAmount00) * stubQty0,
@@ -387,7 +392,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductOptionalItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -423,7 +428,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductOptionalItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -459,7 +464,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         },
       };
       const selector = store.pipe(select(selectCompositeProductOptionalItemPricesForConfiguration(stubCompositeProduct.id, stubConfiguration)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -488,7 +493,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
 
     it('should return undefined when the product is not a composite product', () => {
       const selector = store.pipe(select(selectCompositeProductPricesAsCurrentlyConfigured(stubProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: undefined });
       });
     });
@@ -519,7 +524,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
       ));
 
       const selector = store.pipe(select(selectCompositeProductPricesAsCurrentlyConfigured(stubCompositeProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -568,7 +573,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
       }));
 
       const selector = store.pipe(select(selectCompositeProductPricesAsCurrentlyConfigured(stubCompositeProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: {
           minPrice: {
             discountedPrice: stubCompositeProduct.price - stubCompositeProduct.discount.amount +
@@ -597,7 +602,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
 
     it('should return undefined when the product is not a composite product', () => {
       const selector = store.pipe(select(selectCompositeProductDiscountAmount(stubProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: undefined });
       });
     });
@@ -639,7 +644,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         products: [product],
       }));
       const selector = store.pipe(select(selectCompositeProductDiscountAmount(stubCompositeProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: stubCompositeProduct.discount.amount });
       });
     });
@@ -670,7 +675,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         products: [product],
       }));
       const selector = store.pipe(select(selectCompositeProductDiscountAmount(stubCompositeProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: undefined });
       });
     });
@@ -703,7 +708,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
 
       const selector = store.pipe(select(selectCompositeProductDiscountAmount(stubCompositeProduct.id)));
       const expectedDiscountAmount = daffAdd(stubCompositeProduct.discount.amount, stubCompositeProduct.items[0].options[0].discount.amount);
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: expectedDiscountAmount });
       });
     });
@@ -713,7 +718,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
 
     it('should return undefined when the product is not a composite product', () => {
       const selector = store.pipe(select(selectCompositeProductDiscountPercent(stubProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: undefined });
       });
     });
@@ -755,7 +760,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
         products: [product],
       }));
       const selector = store.pipe(select(selectCompositeProductDiscountPercent(stubCompositeProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: undefined });
       });
     });
@@ -792,7 +797,7 @@ describe('@daffodil/product-composite/state | getDaffCompositeProductPriceSelect
       const selectedOptionDiscountedPrice = daffSubtract(stubCompositeProduct.items[0].options[0].price, stubCompositeProduct.items[0].options[0].discount.amount);
       const totalDiscountedPrice = daffAdd(primaryProductDiscountedPrice, selectedOptionDiscountedPrice);
       const expectedDiscountPercent = daffMultiply(daffDivide(daffSubtract(totalOriginalPrice, totalDiscountedPrice), totalOriginalPrice), 100);
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: expectedDiscountPercent });
       });
     });

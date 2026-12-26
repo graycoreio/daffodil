@@ -5,6 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffAuthStateRootSlice,
@@ -13,7 +14,6 @@ import {
   daffAuthReducers,
 } from '@daffodil/auth/state';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { daffAuthResetPasswordSelectorFactory } from './selector';
 import {
@@ -23,6 +23,7 @@ import {
 
 describe('@daffodil/auth/state | daffAuthResetPasswordSelectorFactory', () => {
   let store: Store<DaffAuthStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let state: DaffAuthResetPasswordReducerState;
   let loading: boolean;
@@ -52,13 +53,17 @@ describe('@daffodil/auth/state | daffAuthResetPasswordSelectorFactory', () => {
       ...daffAuthResetPasswordInitialState,
       token,
     };
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectAuthResetPasswordState', () => {
     it('selects the register state', () => {
       store.dispatch(new DaffResetPasswordLanding(token));
       const selector = store.pipe(select(selectAuthResetPasswordState));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: state });
       });
     });
@@ -68,7 +73,7 @@ describe('@daffodil/auth/state | daffAuthResetPasswordSelectorFactory', () => {
     it('returns the reset password token', () => {
       store.dispatch(new DaffResetPasswordLanding(token));
       const selector = store.pipe(select(selectAuthResetPasswordToken));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: token });
       });
     });

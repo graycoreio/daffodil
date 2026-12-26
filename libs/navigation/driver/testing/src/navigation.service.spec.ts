@@ -1,12 +1,13 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffNavigationTreeFactory } from '@daffodil/navigation/testing';
 
 import { DaffTestingNavigationService } from './navigation.service';
 
 describe('Driver | Testing | Navigation | NavigationService', () => {
   let navigationService;
+  let testScheduler: TestScheduler;
   const navigationTreeFactory: DaffNavigationTreeFactory = new DaffNavigationTreeFactory();
   const navigation = navigationTreeFactory.create();
   const mockNavigationFactory = jasmine.createSpyObj('DaffNavigationTreeFactory', ['create']);
@@ -20,6 +21,9 @@ describe('Driver | Testing | Navigation | NavigationService', () => {
       ],
     });
     navigationService = TestBed.inject(DaffTestingNavigationService);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -29,7 +33,7 @@ describe('Driver | Testing | Navigation | NavigationService', () => {
   describe('get', () => {
 
     it('should return a single navigation', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(navigationService.get('1')).toBe('(a|)', { a: navigation });
       });
     });

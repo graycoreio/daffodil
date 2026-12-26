@@ -4,8 +4,8 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffNewsletterServiceInterface,
   DaffNewsletterDriver,
@@ -25,6 +25,7 @@ import { DaffNewsletterEffects } from './newsletter.effects';
 describe('NewsletterEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffNewsletterEffects;
+  let testScheduler: TestScheduler;
   const mockNewsletter = 'test@test.com';
   let daffNewsletterDriver: DaffNewsletterServiceInterface;
 
@@ -41,6 +42,9 @@ describe('NewsletterEffects', () => {
     });
     effects = TestBed.inject(DaffNewsletterEffects);
     daffNewsletterDriver = TestBed.inject(DaffNewsletterDriver);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -55,7 +59,7 @@ describe('NewsletterEffects', () => {
         const successAction = new DaffNewsletterSubscribeSuccess();
         spyOn(daffNewsletterDriver, 'send').and.returnValue(of({ message: 'mystring' }));
 
-        runMarbles(({ hot, expectObservable }) => {
+        testScheduler.run(({ hot, expectObservable }) => {
           actions$ = hot('--a', { a: newsletterSubscribe });
           expectObservable(effects.trySubmission$).toBe('--b', { b: successAction });
         });
@@ -67,7 +71,7 @@ describe('NewsletterEffects', () => {
         const error = { code: 'code', recoverable: false, message: 'Failed to subscribe to newsletter' };
         const failedAction = new DaffNewsletterSubscribeFailure([error]);
 
-        runMarbles(({ hot, cold, expectObservable }) => {
+        testScheduler.run(({ hot, cold, expectObservable }) => {
           const response = cold<any>('#', {}, error);
           spyOn(daffNewsletterDriver, 'send').and.returnValue(response);
 
@@ -86,7 +90,7 @@ describe('NewsletterEffects', () => {
         const successAction = new DaffNewsletterSubscribeSuccess();
         spyOn(daffNewsletterDriver, 'send').and.returnValue(of({ message: 'mystring' }));
 
-        runMarbles(({ hot, expectObservable }) => {
+        testScheduler.run(({ hot, expectObservable }) => {
           actions$ = hot('--a', { a: newsletterRetry });
           expectObservable(effects.trySubmission$).toBe('--b', { b: successAction });
         });
@@ -98,7 +102,7 @@ describe('NewsletterEffects', () => {
         const error = { code: 'code', recoverable: false, message: 'Failed to subscribe to newsletter' };
         const failedAction = new DaffNewsletterSubscribeFailure([error]);
 
-        runMarbles(({ hot, cold, expectObservable }) => {
+        testScheduler.run(({ hot, cold, expectObservable }) => {
           const response = cold<any>('#', {}, error);
           spyOn(daffNewsletterDriver, 'send').and.returnValue(response);
 
@@ -114,7 +118,7 @@ describe('NewsletterEffects', () => {
     const newsletterCancel = new DaffNewsletterCancel();
 
     it('it should return an empty observable', () => {
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('---d-----', {
           a: newsletterSubscribe,
           d: newsletterCancel,
@@ -124,7 +128,7 @@ describe('NewsletterEffects', () => {
     });
 
     it('it should cancel a newsletter subscribe action', () => {
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--(ad)----', {
           a: newsletterSubscribe,
           d: newsletterCancel,

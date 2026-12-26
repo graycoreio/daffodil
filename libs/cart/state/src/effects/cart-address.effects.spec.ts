@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -30,13 +31,13 @@ import {
   DaffStateError,
   daffTransformErrorToStateError,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartAddressEffects } from './cart-address.effects';
 
 describe('@daffodil/cart/state | DaffCartAddressEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartAddressEffects;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartAddress: DaffCartAddress;
@@ -80,6 +81,10 @@ describe('@daffodil/cart/state | DaffCartAddressEffects', () => {
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     driverUpdateSpy = spyOn(daffAddressDriver, 'update');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -101,7 +106,7 @@ describe('@daffodil/cart/state | DaffCartAddressEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartAddressUpdateAction });
           helpers.expectObservable(effects.update$).toBe('--b', { b: cartStorageFailureAction });
         });
@@ -110,7 +115,7 @@ describe('@daffodil/cart/state | DaffCartAddressEffects', () => {
 
     describe('and the calls to the services are successful', () => {
       it('should dispatch a CartAddressUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of(mockCart));
           const cartAddressUpdateSuccessAction = new DaffCartAddressUpdateSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartAddressUpdateAction });
@@ -121,7 +126,7 @@ describe('@daffodil/cart/state | DaffCartAddressEffects', () => {
 
     describe('and the call to CartAddressService fails', () => {
       it('should dispatch a CartAddressUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to update cart address' };
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);

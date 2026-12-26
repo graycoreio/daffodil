@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductLoadSuccess,
   daffProductReducers,
@@ -30,6 +30,7 @@ describe('Configurable Product Selectors | unit tests', () => {
   let store: Store<DaffProductStateRootSlice>;
   let configurableProductFactory: DaffConfigurableProductFactory;
   let stubConfigurableProduct: DaffConfigurableProduct;
+  let testScheduler: TestScheduler;
   const {
     selectAllConfigurableProductVariants,
     selectConfigurableProductPrices,
@@ -61,6 +62,10 @@ describe('Configurable Product Selectors | unit tests', () => {
     store = TestBed.inject(Store);
 
     stubConfigurableProduct = configurableProductFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectAllConfigurableProductVariants', () => {
@@ -71,7 +76,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         products: [stubConfigurableProduct],
       }));
       const selector = store.pipe(select(selectAllConfigurableProductVariants(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: stubConfigurableProduct.variants });
       });
     });
@@ -107,7 +112,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductPrices(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [2, 1, 3, 4]});
       });
     });
@@ -147,7 +152,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductDiscountedPrices(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [.8, 1.998, 2.0000001, 1]});
       });
     });
@@ -184,7 +189,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductPercentDiscounts(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [1, 2, 3, 4]});
       });
     });
@@ -220,7 +225,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductHasDiscount(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: true });
       });
     });
@@ -237,7 +242,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductHasDiscount(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: false });
       });
     });
@@ -273,7 +278,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductMinimumPrice(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 1 });
       });
     });
@@ -309,7 +314,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductMaximumPrice(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 4 });
       });
     });
@@ -349,7 +354,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductMinimumDiscountedPrice(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 6 });
       });
     });
@@ -389,7 +394,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductMaximumDiscountedPrice(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 9 });
       });
     });
@@ -425,7 +430,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductMinimumPercentDiscount(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 1 });
       });
     });
@@ -461,7 +466,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectConfigurableProductMaximumPercentDiscount(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 4 });
       });
     });
@@ -500,7 +505,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(isConfigurablePriceRanged(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: true });
       });
     });
@@ -526,7 +531,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[2].code],
       ));
       const selector = store.pipe(select(isConfigurablePriceRanged(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: false });
       });
     });
@@ -561,7 +566,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectMatchingConfigurableProductVariants(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a:
 				stubConfigurableProduct.variants.slice(0, 4) });
       });
@@ -580,7 +585,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         stubConfigurableProduct.variants[0].appliedAttributes[stubConfigurableProduct.configurableAttributes[0].code],
       ));
       const selector = store.pipe(select(selectMatchingConfigurableProductVariants(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a:
 				stubConfigurableProduct.variants.slice(1, 4) });
       });
@@ -611,7 +616,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         products: [stubConfigurableProduct],
       }));
       const selector = store.pipe(select(selectSelectableConfigurableProductAttributes(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', {
           a: {
             color: ['0', '1', '2'],
@@ -635,7 +640,7 @@ describe('Configurable Product Selectors | unit tests', () => {
         products: [stubConfigurableProduct],
       }));
       const selector = store.pipe(select(selectSelectableConfigurableProductAttributes(stubConfigurableProduct.id)));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', {
           a: {
             color: ['0', '1', '2'],

@@ -4,9 +4,9 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffPaypalExpressTokenRequest,
   DaffPaypalExpressTokenResponse,
@@ -32,6 +32,7 @@ describe('DaffPaypalEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffPaypalEffects<DaffPaypalExpressTokenRequest, DaffPaypalExpressTokenResponse>;
   let daffPaypalDriver: DaffPaypalExpressServiceInterface;
+  let testScheduler: TestScheduler;
 
   let paypalTokenResponseFactory: DaffPaypalExpressTokenResponseFactory;
   let paypalTokenRequestFactory: DaffPaypalExpressTokenRequestFactory;
@@ -56,6 +57,10 @@ describe('DaffPaypalEffects', () => {
 
     paypalTokenResponse = paypalTokenResponseFactory.create();
     paypalRequest = paypalTokenRequestFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -69,7 +74,7 @@ describe('DaffPaypalEffects', () => {
     describe('and the call to PaypalService is successful', () => {
 
       it('should dispatch a PaypalLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           spyOn(daffPaypalDriver, 'generateToken').and.returnValue(of(paypalTokenResponse));
           const paypalLoadSuccessAction = new DaffGeneratePaypalExpressTokenSuccess(paypalTokenResponse);
           actions$ = helpers.hot('--a', { a: paypalLoadAction });
@@ -81,7 +86,7 @@ describe('DaffPaypalEffects', () => {
     describe('and the call to PaypalService fails', () => {
 
       it('should dispatch a PaypalLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to retrieve token' };
           const response = helpers.cold<any>('#', {}, error);
           spyOn(daffPaypalDriver, 'generateToken').and.returnValue(response);

@@ -5,6 +5,7 @@ import {
   combineReducers,
   StoreModule,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DAFF_CART_STORE_FEATURE_KEY,
@@ -12,7 +13,6 @@ import {
   DaffCartPlaceOrderSuccess,
 } from '@daffodil/cart/state';
 import { DaffCheckoutStateRootSlice } from '@daffodil/checkout/state';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffOrder,
   DaffOrderCollection,
@@ -31,6 +31,7 @@ import { getCheckoutPlacedOrderSelectors } from './selector';
 
 describe('@daffodil/checkout/state | getCheckoutPlacedOrderSelectors', () => {
   let store: Store<DaffCheckoutStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let orderFactory: DaffOrderFactory;
   let orderCollectionFactory: DaffOrderCollectionFactory;
@@ -61,13 +62,17 @@ describe('@daffodil/checkout/state | getCheckoutPlacedOrderSelectors', () => {
     mockOrder = mockOrderCollection.data[mockOrderCollection.metadata.ids[0]];
 
     store.dispatch(new DaffOrderListSuccess(mockOrderCollection));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectPlacedOrder', () => {
     it('should initially be null', () => {
       const selector = store.pipe(select(selectPlacedOrder));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: null });
       });
     });
@@ -81,7 +86,7 @@ describe('@daffodil/checkout/state | getCheckoutPlacedOrderSelectors', () => {
       it('should select the most recently placed order', () => {
         const selector = store.pipe(select(selectPlacedOrder));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: mockOrder });
         });
       });
@@ -92,7 +97,7 @@ describe('@daffodil/checkout/state | getCheckoutPlacedOrderSelectors', () => {
     it('should initially be false', () => {
       const selector = store.pipe(select(selectHasPlacedOrder));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: false });
       });
     });
@@ -106,7 +111,7 @@ describe('@daffodil/checkout/state | getCheckoutPlacedOrderSelectors', () => {
       it('should select if the most recently placed order exists', () => {
         const selector = store.pipe(select(selectHasPlacedOrder));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: true });
         });
       });

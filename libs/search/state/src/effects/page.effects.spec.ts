@@ -5,9 +5,9 @@ import {
   of,
   tap,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffSearchResult,
   DaffSearchResultCollection,
@@ -34,6 +34,7 @@ import { DaffSearchPageEffects } from './page.effects';
 describe('@daffodil/search/state | DaffSearchPageEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffSearchPageEffects<DaffSearchResult>;
+  let testScheduler: TestScheduler;
 
   let mockSearchResults: DaffSearchResult[];
   let mockCollection: DaffSearchResultCollection;
@@ -80,6 +81,10 @@ describe('@daffodil/search/state | DaffSearchPageEffects', () => {
 
     driverSearchSpy = spyOn(daffDriver, 'search');
     driverSearchSpy.and.returnValue(of(mockResponse));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -100,7 +105,7 @@ describe('@daffodil/search/state | DaffSearchPageEffects', () => {
         metadata: {},
       });
 
-      runMarbles(({ hot, expectObservable }) => {
+      testScheduler.run(({ hot, expectObservable }) => {
         actions$ = hot('--a', { a: searchLoadAction });
 
         const expectedMarble = '--a';
@@ -126,7 +131,7 @@ describe('@daffodil/search/state | DaffSearchPageEffects', () => {
           metadata: {},
         });
 
-        runMarbles(({ hot, expectObservable }) => {
+        testScheduler.run(({ hot, expectObservable }) => {
           actions$ = hot('--a', { a: searchLoadAction });
 
           const expectedMarble = '--a';
@@ -145,7 +150,7 @@ describe('@daffodil/search/state | DaffSearchPageEffects', () => {
       let searchResultLoadFailureAction: DaffSearchLoadFailure;
 
       it('should return a DaffSearchLoadFailure action', () => {
-        runMarbles(({ hot, expectObservable, cold }) => {
+        testScheduler.run(({ hot, expectObservable, cold }) => {
           const error = new DaffSearchInvalidAPIResponseError('Failed to search');
           const response = cold<DaffSearchDriverResponse>('#', {}, error);
           driverSearchSpy.and.returnValue(response);

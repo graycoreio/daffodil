@@ -4,9 +4,9 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffPaypalExpressTokenRequest,
   DaffPaypalExpressTokenResponse,
@@ -29,6 +29,7 @@ import { DaffPaypalFacade } from './paypal.facade';
 describe('DaffPaypalFacade', () => {
   let store: Store<DaffPaypalStateRootSlice>;
   let facade: DaffPaypalFacade;
+  let testScheduler: TestScheduler;
 
   let paypalTokenResponseFactory: DaffPaypalExpressTokenResponseFactory;
   let paypalTokenRequestFactory: DaffPaypalExpressTokenRequestFactory;
@@ -54,6 +55,10 @@ describe('DaffPaypalFacade', () => {
 
     stubPaypalTokenResponse = paypalTokenResponseFactory.create();
     paypalRequest = paypalTokenRequestFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -72,7 +77,7 @@ describe('DaffPaypalFacade', () => {
   describe('paypalStartUrl$', () => {
 
     it('should return the paypal start url', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffGeneratePaypalExpressTokenSuccess(stubPaypalTokenResponse));
         expectObservable(facade.paypalStartUrl$).toBe('a', { a: stubPaypalTokenResponse.urls.start });
       });
@@ -82,7 +87,7 @@ describe('DaffPaypalFacade', () => {
   describe('paypalEditUrl$', () => {
 
     it('should return the paypal edit url', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffGeneratePaypalExpressTokenSuccess(stubPaypalTokenResponse));
         expectObservable(facade.paypalEditUrl$).toBe('a', { a: stubPaypalTokenResponse.urls.edit });
       });
@@ -91,13 +96,13 @@ describe('DaffPaypalFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the paypal state is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the paypal state is loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffGeneratePaypalExpressToken(paypalRequest));
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
@@ -108,7 +113,7 @@ describe('DaffPaypalFacade', () => {
 
     it('should be an observable of an array of the current errors', () => {
       const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to retrieve token' };
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffGeneratePaypalExpressTokenFailure(error));
         expectObservable(facade.error$).toBe('a', { a: error });
       });

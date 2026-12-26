@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
 import { DaffCustomer } from '@daffodil/customer';
@@ -28,13 +29,13 @@ import {
   DaffCustomerChangePasswordSuccess,
 } from '@daffodil/customer/state';
 import { DaffCustomerFactory } from '@daffodil/customer/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerEffects } from './customer.effects';
 
 describe('@daffodil/customer/state | DaffCustomerEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCustomerEffects;
+  let testScheduler: TestScheduler;
 
   let mockCustomer: DaffCustomer;
 
@@ -67,6 +68,10 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
     driverUpdateSpy = spyOn(daffDriver, 'update');
     driverPasswordSpy = spyOn(daffDriver, 'changePassword');
     driverEmailSpy = spyOn(daffDriver, 'changeEmail');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -78,7 +83,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService is successful', () => {
       it('should dispatch a DaffCustomerLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockCustomer));
           const customerLoadSuccessAction = new DaffCustomerLoadSuccess(mockCustomer);
           actions$ = helpers.hot('--a', { a: customerLoadAction });
@@ -89,7 +94,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService fails', () => {
       it('should dispatch a DaffCustomerLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer');
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -106,7 +111,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService is successful', () => {
       it('should dispatch a DaffCustomerUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of(mockCustomer));
           const customerUpdateSuccessAction = new DaffCustomerUpdateSuccess(mockCustomer);
           actions$ = helpers.hot('--a', { a: customerUpdateAction });
@@ -117,7 +122,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService fails', () => {
       it('should dispatch a DaffCustomerUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer');
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);
@@ -134,7 +139,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService is successful', () => {
       it('should dispatch a DaffCustomerChangeEmailSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverEmailSpy.and.returnValue(of(mockCustomer));
           const customerChangeEmailSuccessAction = new DaffCustomerChangeEmailSuccess(mockCustomer);
           actions$ = helpers.hot('--a', { a: customerChangeEmailAction });
@@ -145,7 +150,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService fails', () => {
       it('should dispatch a DaffCustomerChangeEmailFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer');
           const response = helpers.cold<any>('#', {}, error);
           driverEmailSpy.and.returnValue(response);
@@ -162,7 +167,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService is successful', () => {
       it('should dispatch a DaffCustomerChangePasswordSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverPasswordSpy.and.returnValue(of(undefined));
           const customerChangePasswordSuccessAction = new DaffCustomerChangePasswordSuccess();
           actions$ = helpers.hot('--a', { a: customerChangePasswordAction });
@@ -173,7 +178,7 @@ describe('@daffodil/customer/state | DaffCustomerEffects', () => {
 
     describe('and the call to CustomerService fails', () => {
       it('should dispatch a DaffCustomerChangePasswordFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerInvalidAPIResponseError('Failed to load customer');
           const response = helpers.cold<any>('#', {}, error);
           driverPasswordSpy.and.returnValue(response);

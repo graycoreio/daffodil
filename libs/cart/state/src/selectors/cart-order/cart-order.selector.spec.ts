@@ -5,6 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import {
@@ -26,12 +27,12 @@ import {
   daffComposeReducers,
   daffIdentityReducer,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { getCartOrderSelectors } from './cart-order.selector';
 
 describe('@daffodil/cart/state | getCartOrderSelectors', () => {
   let store: Store<DaffCartStateRootSlice>;
+  let testScheduler: TestScheduler;
 
   let cartFactory: DaffCartFactory;
 
@@ -78,6 +79,10 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
       orderId,
       cartId: cart.id,
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCartOrderState', () => {
@@ -91,7 +96,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
         errors: [],
       };
       const selector = store.pipe(select(selectCartOrderState));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: expectedOrderState });
       });
     });
@@ -105,7 +110,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
 
       it('should return true', () => {
         const selector = store.pipe(select(selectCartOrderLoading));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: true });
         });
       });
@@ -114,7 +119,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
     describe('when there is not a cart order operation in progress', () => {
       it('should return false', () => {
         const selector = store.pipe(select(selectCartOrderLoading));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: false });
         });
       });
@@ -129,7 +134,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
 
       it('should return true', () => {
         const selector = store.pipe(select(selectCartOrderMutating));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: true });
         });
       });
@@ -138,7 +143,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
     describe('when there is not a place order operation in progress', () => {
       it('should return false', () => {
         const selector = store.pipe(select(selectCartOrderMutating));
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: false });
         });
       });
@@ -148,7 +153,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
   describe('selectCartOrderErrors', () => {
     it('selects the errors associated with place order', () => {
       const selector = store.pipe(select(selectCartOrderErrors));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: []});
       });
     });
@@ -158,7 +163,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
     it('selects the order object', () => {
       const selector = store.pipe(select(selectCartOrderValue));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: jasmine.objectContaining({
           orderId,
           cartId: cart.id,
@@ -170,7 +175,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
   describe('selectCartOrderId', () => {
     it('selects the ID of the order object', () => {
       const selector = store.pipe(select(selectCartOrderId));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: orderId });
       });
     });
@@ -179,7 +184,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
   describe('selectCartOrderCartId', () => {
     it('selects the cart ID of the order object', () => {
       const selector = store.pipe(select(selectCartOrderCartId));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: cart.id });
       });
     });
@@ -188,7 +193,7 @@ describe('@daffodil/cart/state | getCartOrderSelectors', () => {
   describe('selectHasOrderResult', () => {
     it('selects the order object', () => {
       const selector = store.pipe(select(selectHasOrderResult));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: true });
       });
     });

@@ -4,9 +4,9 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import { DaffProductReviews } from '@daffodil/reviews';
 import {
@@ -28,6 +28,7 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsEffects', () => {
   let effects: DaffProductPageReviewsEffects;
   let mockProductReviews: DaffProductReviews;
   let driver: DaffProductReviewsServiceInterface;
+  let testScheduler: TestScheduler;
 
   let productFactory: DaffProductReviewsFactory;
   let productId: DaffProduct['id'];
@@ -51,6 +52,10 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsEffects', () => {
     driver = TestBed.inject(DaffReviewsDriver);
 
     mockProductReviews = productFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -68,7 +73,7 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsEffects', () => {
 
       it('should dispatch a ProductLoadSuccess action', () => {
         const reviewsListSuccessAction = new DaffReviewsProductListSuccess(mockProductReviews);
-        runMarbles(({ hot, expectObservable }) => {
+        testScheduler.run(({ hot, expectObservable }) => {
           actions$ = hot('--a', { a: reviewsListAction });
           expectObservable(effects.list$).toBe('--b', { b: reviewsListSuccessAction });
         });
@@ -80,7 +85,7 @@ describe('@daffodil/reviews/state | DaffProductPageReviewsEffects', () => {
       it('should dispatch a ProductLoadFailure action', () => {
         const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to load product reviews' };
         const reviewsListFailureAction = new DaffReviewsProductListFailure(error);
-        runMarbles(({ hot, cold, expectObservable }) => {
+        testScheduler.run(({ hot, cold, expectObservable }) => {
           const response = cold<any>('#', {}, error);
           spyOn(driver, 'list').and.returnValue(response);
           actions$ = hot('--a', { a: reviewsListAction });

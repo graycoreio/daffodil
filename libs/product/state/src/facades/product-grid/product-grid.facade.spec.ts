@@ -4,8 +4,8 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductGridLoad,
   DaffProductGridLoadSuccess,
@@ -21,6 +21,7 @@ describe('DaffProductGridFacade', () => {
   let store: Store<DaffProductStateRootSlice>;
   let facade: DaffProductGridFacade;
   let productFactory: DaffProductFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -37,6 +38,10 @@ describe('DaffProductGridFacade', () => {
     productFactory = TestBed.inject(DaffProductFactory);
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffProductGridFacade);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -54,14 +59,14 @@ describe('DaffProductGridFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the product-grid state is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the product-grid state is loading', () => {
       store.dispatch(new DaffProductGridLoad());
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -69,7 +74,7 @@ describe('DaffProductGridFacade', () => {
 
   describe('products$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.products$).toBe('a', { a: []});
       });
     });
@@ -78,7 +83,7 @@ describe('DaffProductGridFacade', () => {
       const products = productFactory.createMany(1);
       store.dispatch(new DaffProductGridLoad());
       store.dispatch(new DaffProductGridLoadSuccess(products));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.products$).toBe('a', { a: products });
       });
     });

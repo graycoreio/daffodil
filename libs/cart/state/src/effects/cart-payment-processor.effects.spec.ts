@@ -8,6 +8,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -30,7 +31,6 @@ import {
 } from '@daffodil/cart/testing';
 import { DaffStateError } from '@daffodil/core/state';
 import { DaffPersonalAddress } from '@daffodil/geography';
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffPaymentRequest,
   DaffPaymentResponse,
@@ -67,6 +67,7 @@ const DRIVER_TOKEN = new InjectionToken<TestDriver>('DRIVER_TOKEN');
 describe('@daffodil/cart/state | DaffCartPaymentProcessorEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartPaymentProcessorEffects;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartPayment: DaffCartPaymentMethod;
@@ -122,6 +123,10 @@ describe('@daffodil/cart/state | DaffCartPaymentProcessorEffects', () => {
 
     driverUpdateSpy = spyOn(daffPaymentDriver, 'update');
     generateTokenSpy = spyOn(daffPaymentService, 'generateToken');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -143,7 +148,7 @@ describe('@daffodil/cart/state | DaffCartPaymentProcessorEffects', () => {
     describe('and the call to the injected payment driver is successful', () => {
       describe('and the call to CartPaymentService is successful', () => {
         it('should dispatch a CartPaymentUpdateSuccess action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             generateTokenSpy.and.returnValue(of(paymentResponse));
             driverUpdateSpy.and.returnValue(of(mockCart));
             const cartPaymentUpdateSuccessAction = new DaffCartPaymentUpdateSuccess(mockCart);
@@ -155,7 +160,7 @@ describe('@daffodil/cart/state | DaffCartPaymentProcessorEffects', () => {
 
       describe('and the call to CartPaymentService fails', () => {
         it('should dispatch a CartPaymentUpdateFailure action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             generateTokenSpy.and.returnValue(of(paymentResponse));
             actions$ = helpers.hot('--a', { a: paymentApplyAction });
 
@@ -171,7 +176,7 @@ describe('@daffodil/cart/state | DaffCartPaymentProcessorEffects', () => {
 
     describe('and the call to the injected payment driver fails', () => {
       it('should dispatch a DaffPaymentGenerateTokenFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to generate token' };
           const response = helpers.cold<any>('#', {}, error);
           generateTokenSpy.and.returnValue(response);

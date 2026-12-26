@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -35,13 +36,13 @@ import {
   DaffStateError,
   daffTransformErrorToStateError,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartEffects } from './cart.effects';
 
 describe('@daffodil/cart/state | DaffCartEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartEffects<DaffCart>;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
 
@@ -85,6 +86,10 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
     setCartIdSpy = spyOn(daffCartStorageService, 'setCartId');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -96,7 +101,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
 
     describe('and the call to CartService is successful', () => {
       it('should dispatch a CartLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of({
             response: mockCart,
             errors: [],
@@ -110,7 +115,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
 
     describe('and the call to CartService is partially successful', () => {
       it('should dispatch a DaffCartLoadPartialSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const oosError = new DaffProductOutOfStockError('Some of the cart items are out of stock');
           oosError.recoverable = true;
           driverGetSpy.and.returnValue(of({
@@ -126,7 +131,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
 
     describe('and the call to CartService fails', () => {
       it('should dispatch a CartLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to load cart' };
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -143,7 +148,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartLoadAction });
           helpers.expectObservable(effects.get$).toBe('--b', { b: cartStorageFailureAction });
         });
@@ -156,7 +161,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
 
     describe('and the call to CartService is successful', () => {
       it('should dispatch a CartCreateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverCreateSpy.and.returnValue(of({ id: mockCart.id }));
           const cartCreateSuccessAction = new DaffCartCreateSuccess({ id: mockCart.id });
           actions$ = helpers.hot('--a', { a: cartCreateAction });
@@ -167,7 +172,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
 
     describe('and the call to CartService fails', () => {
       it('should dispatch a CartCreateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to create cart' };
           const response = helpers.cold<any>('#', {}, error);
           driverCreateSpy.and.returnValue(response);
@@ -187,7 +192,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
     });
 
     it('should set the cart ID in storage', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: cartCreateSuccessAction });
         helpers.expectObservable(effects.storeId$).toBe('---');
       });
@@ -200,7 +205,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartCreateSuccessAction });
           helpers.expectObservable(effects.storeId$).toBe('--b', { b: cartStorageFailureAction });
         });
@@ -216,7 +221,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
     });
 
     it('should set the cart ID in storage', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: cartCreateSuccessAction });
         helpers.expectObservable(effects.storeId$).toBe('---');
       });
@@ -229,7 +234,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
       });
 
       it('should return a DaffCartStorageFailure', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartCreateSuccessAction });
           helpers.expectObservable(effects.storeId$).toBe('--b', { b: cartStorageFailureAction });
         });
@@ -242,7 +247,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
 
     describe('and the clear call to driver is successful', () => {
       it('should return a DaffCartClearSucess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverClearSpy.and.returnValue(of(mockCart));
           const cartClearSuccessAction = new DaffCartClearSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartClearAction });
@@ -253,7 +258,7 @@ describe('@daffodil/cart/state | DaffCartEffects', () => {
 
     describe('and the clear call to driver fails', () => {
       it('should return a DaffCartClearFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to clear the cart.' };
           const response = helpers.cold<any>('#', {}, error);
           driverClearSpy.and.returnValue(response);

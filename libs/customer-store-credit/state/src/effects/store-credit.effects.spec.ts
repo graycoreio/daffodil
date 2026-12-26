@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
 import { DaffCustomerStoreCredit } from '@daffodil/customer-store-credit';
@@ -19,13 +20,13 @@ import {
   DaffCustomerStoreCreditLoadSuccess,
 } from '@daffodil/customer-store-credit/state';
 import { DaffCustomerStoreCreditFactory } from '@daffodil/customer-store-credit/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerStoreCreditEffects } from './store-credit.effects';
 
 describe('@daffodil/customer-store-credit/state | DaffCustomerStoreCreditEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCustomerStoreCreditEffects;
+  let testScheduler: TestScheduler;
 
   let mockStoreCredit: DaffCustomerStoreCredit;
 
@@ -52,6 +53,10 @@ describe('@daffodil/customer-store-credit/state | DaffCustomerStoreCreditEffects
     mockStoreCredit = storeCreditFactory.create();
 
     driverGetSpy = spyOn(daffDriver, 'get');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -71,7 +76,7 @@ describe('@daffodil/customer-store-credit/state | DaffCustomerStoreCreditEffects
       });
 
       it('should dispatch a DaffCustomerStoreCreditLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const listSuccessAction = new DaffCustomerStoreCreditLoadSuccess(mockStoreCredit);
           actions$ = helpers.hot('--a', { a: listAction });
           helpers.expectObservable(effects.list$).toBe('--b', { b: listSuccessAction });
@@ -81,7 +86,7 @@ describe('@daffodil/customer-store-credit/state | DaffCustomerStoreCreditEffects
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerStoreCreditLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerStoreCreditInvalidAPIResponseError('Failed to list customer store credit');
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);

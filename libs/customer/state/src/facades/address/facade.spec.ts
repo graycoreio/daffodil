@@ -4,6 +4,7 @@ import {
   Store,
   StoreModule,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCustomerAddress } from '@daffodil/customer';
 import {
@@ -16,7 +17,6 @@ import {
   DAFF_CUSTOMER_STORE_FEATURE_KEY,
 } from '@daffodil/customer/state';
 import { DaffCustomerAddressFactory } from '@daffodil/customer/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerAddressPageFacade } from './facade';
 
@@ -24,6 +24,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressPageFacade', () => {
   let store: Store<DaffCustomerStateRootSlice>;
   let facade: DaffCustomerAddressPageFacade;
   let addressFactory: DaffCustomerAddressFactory;
+  let testScheduler: TestScheduler;
 
   let mockAddress: DaffCustomerAddress;
 
@@ -50,6 +51,10 @@ describe('@daffodil/customer/state | DaffCustomerAddressPageFacade', () => {
     mockAddress = addressFactory.create();
 
     store.dispatch(new DaffCustomerAddressLoadSuccess(mockAddress));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -67,7 +72,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressPageFacade', () => {
 
   describe('addresses$', () => {
     it('should contain the loaded address', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.addresses$).toBe('a', { a: jasmine.arrayContaining([jasmine.objectContaining(mockAddress)]) });
       });
     });
@@ -75,7 +80,7 @@ describe('@daffodil/customer/state | DaffCustomerAddressPageFacade', () => {
 
   describe('getAddress$', () => {
     it('should return the requested address', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.getAddress(mockAddress.id)).toBe('a', { a: jasmine.objectContaining(mockAddress) });
       });
     });

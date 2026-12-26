@@ -1,13 +1,14 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffContentPage } from '@daffodil/content';
 import { DaffContentHtmlPageFactory } from '@daffodil/content/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffContentPageTestingService } from './page.service';
 
 describe('@daffodil/content/driver/testing | DaffContentPageTestingService', () => {
   let service: DaffContentPageTestingService;
+  let testScheduler: TestScheduler;
 
   let contentCreateSpy: jasmine.Spy;
   let contentCreateManySpy: jasmine.Spy;
@@ -37,6 +38,10 @@ describe('@daffodil/content/driver/testing | DaffContentPageTestingService', () 
     contentCreateManySpy = spyOn(contentFactoryService, 'createMany');
     contentCreateSpy.and.returnValue(mockPage);
     contentCreateManySpy.and.returnValue([mockPage]);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -45,7 +50,7 @@ describe('@daffodil/content/driver/testing | DaffContentPageTestingService', () 
 
   describe('get', () => {
     it('should return a DaffContent', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.get(contentId)).toBe('(a|)', { a: mockPage });
       });
     });

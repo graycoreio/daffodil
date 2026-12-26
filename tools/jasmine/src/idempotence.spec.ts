@@ -1,4 +1,4 @@
-import { setup } from './index.js';
+import { setup } from './index';
 
 describe('@daffodil/core/testing/jasmine | idempotenceMatcher', () => {
   const anArityOneIdempotentFunction = (a: number) => a;

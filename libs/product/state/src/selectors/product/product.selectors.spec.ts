@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductGridLoadSuccess,
@@ -24,6 +24,7 @@ describe('selectProductState', () => {
   let store: Store<DaffProductStateRootSlice>;
   let productFactory: DaffProductFactory;
   let mockProduct: DaffProduct;
+  let testScheduler: TestScheduler;
   const {
     selectCurrentProductState,
     selectCurrentProductId,
@@ -49,6 +50,10 @@ describe('selectProductState', () => {
       id: mockProduct.id,
       products: [mockProduct],
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('SelectedProductState', () => {
@@ -67,7 +72,7 @@ describe('selectProductState', () => {
       it('returns the state for the current product', () => {
         const selector = store.pipe(select(selectCurrentProductState));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: jasmine.objectContaining(expectedProductState) });
         });
       });
@@ -78,7 +83,7 @@ describe('selectProductState', () => {
       it('returns the current product id', () => {
         const selector = store.pipe(select(selectCurrentProductId));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: mockProduct.id });
         });
       });
@@ -88,7 +93,7 @@ describe('selectProductState', () => {
       it('selects the selected product', () => {
         const selector = store.pipe(select(selectCurrentProduct));
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(selector).toBe('a', { a: mockProduct });
         });
       });

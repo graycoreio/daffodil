@@ -1,17 +1,20 @@
 import { TestBed } from '@angular/core/testing';
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffShopifyExternalRouterDriver } from './shopify.service';
 
 describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDriver', () => {
   let service: DaffShopifyExternalRouterDriver;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
       providers: [DaffShopifyExternalRouterDriver],
     });
     service = TestBed.inject(DaffShopifyExternalRouterDriver);
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -21,7 +24,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
   describe('resolve', () => {
     describe('when the URL matches a product pattern', () => {
       it('should return a resolved product route for /products/my-product', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -37,7 +40,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a resolved product route for products/slug (no leading slash)', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -53,7 +56,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should handle product slugs with dashes', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -69,7 +72,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should handle product slugs with underscores', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -85,7 +88,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should handle product slugs with numbers', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -101,7 +104,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should handle product slugs with file extensions and return a slug without extension', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -117,7 +120,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return successfully for URLs with query parameters (undefined behavior)', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -133,7 +136,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return successfully for URLs with hash fragments (undefined behavior)', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -149,7 +152,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should handle product slugs with special characters (undefined behavior)', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -165,7 +168,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return 404 for nested paths (regex only matches direct product slugs)', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -183,7 +186,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
 
     describe('when the URL does not match any pattern', () => {
       it('should return a 404 result for non-product URLs', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -199,7 +202,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a 404 result for homepage', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -215,7 +218,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a 404 result for empty string', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -231,7 +234,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a 404 result for /pages/about', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -247,7 +250,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a 404 result for /blogs/news', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -263,7 +266,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a 404 result for URLs that start with product but not products', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -279,7 +282,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a 404 result for /products without a slug', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 
@@ -295,7 +298,7 @@ describe('@daffodil/external-router/driver/shopify | DaffShopifyExternalRouterDr
       });
 
       it('should return a 404 result for /products/ with trailing slash but no slug', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const { expectObservable } = helpers;
           const expected = '(a|)';
 

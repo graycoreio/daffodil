@@ -4,8 +4,8 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffNavigationTree } from '@daffodil/navigation';
 import {
   DaffNavigationLoad,
@@ -22,6 +22,7 @@ import { DaffNavigationFacade } from './navigation.facade';
 describe('DaffNavigationFacade', () => {
   let store: Store<DaffNavigationStateRootSlice<DaffNavigationTree>>;
   let facade: DaffNavigationFacade<DaffNavigationTree>;
+  let testScheduler: TestScheduler;
   const navigationTreeFactory: DaffNavigationTreeFactory = new DaffNavigationTreeFactory();
   let navigation: DaffNavigationTree;
 
@@ -40,6 +41,10 @@ describe('DaffNavigationFacade', () => {
     navigation = navigationTreeFactory.create();
     store = TestBed.inject(Store);
     facade = TestBed.inject(DaffNavigationFacade);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -57,14 +62,14 @@ describe('DaffNavigationFacade', () => {
 
   describe('tree$', () => {
     it('should be null initially', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.tree$).toBe('a', { a: null });
       });
     });
 
     it('should be a navigation after a navigation is loaded successfully', () => {
       store.dispatch(new DaffNavigationLoadSuccess(navigation));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.tree$).toBe('a', { a: navigation });
       });
     });
@@ -72,14 +77,14 @@ describe('DaffNavigationFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the navigation state is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the navigation state is loading', () => {
       store.dispatch(new DaffNavigationLoad('1'));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -88,7 +93,7 @@ describe('DaffNavigationFacade', () => {
   describe('errors$', () => {
 
     it('should be an empty array initially', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: []});
       });
     });
@@ -97,7 +102,7 @@ describe('DaffNavigationFacade', () => {
       const error = { code: 'code', message: 'error message' };
       store.dispatch(new DaffNavigationLoad('1'));
       store.dispatch(new DaffNavigationLoadFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
     });

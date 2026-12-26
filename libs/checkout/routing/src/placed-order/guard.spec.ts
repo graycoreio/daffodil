@@ -6,13 +6,13 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   daffCartReducers,
   DaffCartPlaceOrderSuccess,
   DAFF_CART_STORE_FEATURE_KEY,
 } from '@daffodil/cart/state';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffOrder } from '@daffodil/order';
 import {
   DaffOrderFacade,
@@ -29,6 +29,7 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
   let service: DaffCheckoutPlacedOrderGuard;
   let store: Store<any>;
   let router: Router;
+  let testScheduler: TestScheduler;
 
   let orderFactory: DaffOrderFactory;
   let mockOrder: DaffOrder;
@@ -57,6 +58,10 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
 
     orderFactory = TestBed.inject(DaffOrderFactory);
     mockOrder = orderFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -71,7 +76,7 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
       });
 
       it('should allow activation when there is a placed order', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('a', { a: true });
         });
       });
@@ -83,7 +88,7 @@ describe('@daffodil/checkout/routing | DaffCheckoutPlacedOrderGuard', () => {
       });
 
       it('should not allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('a', { a: false });
         });
       });

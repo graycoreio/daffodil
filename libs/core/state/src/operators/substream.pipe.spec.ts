@@ -1,7 +1,6 @@
 import { Action } from '@ngrx/store';
 import { Observable } from 'rxjs';
-
-import { runMarbles } from '@daffodil/jasmine';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   ActionSequence,
@@ -13,6 +12,7 @@ describe('@daffodil/core/state | substream', () => {
   let action2: Action;
   let action3: Action;
   let action4: Action;
+  let testScheduler: TestScheduler;
 
   let sequence: ActionSequence;
 
@@ -21,6 +21,9 @@ describe('@daffodil/core/state | substream', () => {
     action2 = { type: 'type2' };
     action3 = { type: 'type3' };
     action4 = { type: 'type4' };
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('when a list of one single type with no terminators is passed', () => {
@@ -33,7 +36,7 @@ describe('@daffodil/core/state | substream', () => {
     describe('and when the actions are emitted multiple times', () => {
       describe('and when the emission order is not interrupted', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--a--a--a', { a: action1 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -48,7 +51,7 @@ describe('@daffodil/core/state | substream', () => {
     describe('and when the actions are emitted in the expected order', () => {
       describe('and when the emission order is not interrupted', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a', { a: action1 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -73,7 +76,7 @@ describe('@daffodil/core/state | substream', () => {
     describe('and when the actions are emitted in the expected order multiple times', () => {
       describe('and when the emission order is not interrupted', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--b--c--a--b--c', { a: action1, b: action2, c: action3 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -86,7 +89,7 @@ describe('@daffodil/core/state | substream', () => {
 
       describe('and when the emission order is interrupted by an unexpected action', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--d--b--c--a--d--b--c', { a: action1, b: action2, c: action3, d: action4 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -101,7 +104,7 @@ describe('@daffodil/core/state | substream', () => {
     describe('and when the actions are emitted in the expected order', () => {
       describe('and when the emission order is not interrupted', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--b--c', { a: action1, b: action2, c: action3 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -114,7 +117,7 @@ describe('@daffodil/core/state | substream', () => {
 
       describe('and when the emission order is interrupted by an unexpected action', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--d--b--c', { a: action1, b: action2, c: action3, d: action4 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -128,7 +131,7 @@ describe('@daffodil/core/state | substream', () => {
 
     describe('and when the actions are not emitted in the expected order', () => {
       it('should never emit', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const actions$: Observable<Action> = helpers.hot('--a--c--b', { a: action1, b: action2, c: action3 });
           const substream$: Observable<Action[]> = actions$.pipe(
             substream(sequence),
@@ -154,7 +157,7 @@ describe('@daffodil/core/state | substream', () => {
     describe('and when the actions are emitted in the expected order', () => {
       describe('and when the terminator never gets emitted', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--b--c', { a: action1, b: action2, c: action3 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence, terminator.type),
@@ -169,7 +172,7 @@ describe('@daffodil/core/state | substream', () => {
         // NOTE: this is the expectation that will fail without a skipWhile that always checks the predicate
         // it will re-emit the list on (d) even though it should be skipping at that point
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--b--c--d', { a: action1, b: action2, c: action3, d: terminator });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence, terminator.type),
@@ -182,7 +185,7 @@ describe('@daffodil/core/state | substream', () => {
 
       describe('and when the terminator gets emitted before the expected list', () => {
         it('should emit the expected list of actions', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--c--d--a--b--c', { a: action1, b: action2, c: action3, d: terminator });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence, terminator.type),
@@ -195,7 +198,7 @@ describe('@daffodil/core/state | substream', () => {
 
       describe('and when the terminator interrupts the expected list', () => {
         it('should never emit', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--d--b--c', { a: action1, b: action2, c: action3, d: terminator });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence, terminator.type),
@@ -222,7 +225,7 @@ describe('@daffodil/core/state | substream', () => {
     describe('and when the actions are emitted in the expected order', () => {
       describe('and when the first optional action is emitted', () => {
         it('should emit the list of actions containing the first optional action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--b', { a: action1, b: action2 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -235,7 +238,7 @@ describe('@daffodil/core/state | substream', () => {
 
       describe('and when the second optional action is emitted', () => {
         it('should emit the list of actions containing the second optional action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--c', { a: action1, c: action3 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),
@@ -248,7 +251,7 @@ describe('@daffodil/core/state | substream', () => {
 
       describe('and when neither optional action is emitted', () => {
         it('should never emit', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const actions$: Observable<Action> = helpers.hot('--a--a--d', { a: action1, d: action4 });
             const substream$: Observable<Action[]> = actions$.pipe(
               substream(sequence),

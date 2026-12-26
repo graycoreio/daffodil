@@ -2,8 +2,8 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffPaypalExpressTokenResponse } from '@daffodil/paypal';
 import { DaffGeneratePaypalExpressTokenSuccess } from '@daffodil/paypal/state';
 import { DaffPaypalExpressTokenResponseFactory } from '@daffodil/paypal/testing';
@@ -13,6 +13,7 @@ import { DaffPaypalExpressRedirectEffects } from './express-redirect.effects';
 describe('@daffodil/paypal/routing | DaffPaypalExpressRedirectEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffPaypalExpressRedirectEffects;
+  let testScheduler: TestScheduler;
 
   let paypalTokenResponseFactory: DaffPaypalExpressTokenResponseFactory;
   let paypalTokenResponse: DaffPaypalExpressTokenResponse;
@@ -39,6 +40,10 @@ describe('@daffodil/paypal/routing | DaffPaypalExpressRedirectEffects', () => {
     paypalTokenResponseFactory = TestBed.inject(DaffPaypalExpressTokenResponseFactory);
 
     paypalTokenResponse = paypalTokenResponseFactory.create();
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -55,7 +60,7 @@ describe('@daffodil/paypal/routing | DaffPaypalExpressRedirectEffects', () => {
 
     // can't mock window.location
     xit('should navigate to the start URL', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: paypalLoadAction });
         helpers.expectObservable(effects.redirectUserToStartUrl$).toBe('---');
       });

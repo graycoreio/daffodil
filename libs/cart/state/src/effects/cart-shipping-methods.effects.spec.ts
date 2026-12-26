@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -25,13 +26,13 @@ import {
   DaffCartShippingRateFactory,
 } from '@daffodil/cart/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartShippingMethodsEffects } from './cart-shipping-methods.effects';
 
 describe('@daffodil/cart/state | DaffCartShippingMethodsEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartShippingMethodsEffects<DaffCartShippingRate>;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartShippingRate: DaffCartShippingRate;
@@ -70,6 +71,10 @@ describe('@daffodil/cart/state | DaffCartShippingMethodsEffects', () => {
     driverListSpy = spyOn(shippingMethodsDriver, 'list');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -81,7 +86,7 @@ describe('@daffodil/cart/state | DaffCartShippingMethodsEffects', () => {
 
     describe('and the call to CartService is successful', () => {
       it('should dispatch a CartShippingMethodsLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverListSpy.and.returnValue(of([mockCartShippingRate]));
           const cartCreateSuccessAction = new DaffCartShippingMethodsLoadSuccess([mockCartShippingRate]);
           actions$ = helpers.hot('--a', { a: cartCreateAction });
@@ -92,7 +97,7 @@ describe('@daffodil/cart/state | DaffCartShippingMethodsEffects', () => {
 
     describe('and the call to CartService fails', () => {
       it('should dispatch a CartShippingMethodsLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to list cart shipping methods' };
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);

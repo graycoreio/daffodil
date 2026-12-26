@@ -5,9 +5,9 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffPaypalExpressTokenResponse } from '@daffodil/paypal';
 import {
   DaffPaypalStateRootSlice,
@@ -27,6 +27,7 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
   let store: Store<DaffPaypalStateRootSlice>;
   let paypalTokenResponseFactory: DaffPaypalExpressTokenResponseFactory;
   let stubPaypalTokenResponse: DaffPaypalExpressTokenResponse;
+  let testScheduler: TestScheduler;
   const {
     selectPaypalState,
     selectPaypalExpressState,
@@ -51,6 +52,10 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
     stubPaypalTokenResponse = paypalTokenResponseFactory.create();
 
     store.dispatch(new DaffGeneratePaypalExpressTokenSuccess(stubPaypalTokenResponse));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectPaypalState', () => {
@@ -60,7 +65,7 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
         loading: false,
         error: null,
       };
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectPaypalState));
         expectObservable(selector).toBe('a', { a: expectedState });
       });
@@ -73,7 +78,7 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
         startUrl: stubPaypalTokenResponse.urls.start,
         editUrl: stubPaypalTokenResponse.urls.edit,
       };
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectPaypalExpressState));
         expectObservable(selector).toBe('a', { a: expectedState });
       });
@@ -83,7 +88,7 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
   describe('selectPaypalLoading', () => {
 
     it('returns the loading state for generating a paypal token nonce', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectPaypalLoading));
         expectObservable(selector).toBe('a', { a: false });
       });
@@ -94,7 +99,7 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
 
     it('returns any current errors', () => {
       const error: DaffStateError = { code: 'code', recoverable: false, message: 'error message' };
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         store.dispatch(new DaffGeneratePaypalExpressTokenFailure(error));
         const selector = store.pipe(select(selectPaypalError));
         expectObservable(selector).toBe('a', { a: error });
@@ -105,7 +110,7 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
   describe('selectPaypalStartUrl', () => {
 
     it('returns the paypal start url', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectPaypalStartUrl));
         expectObservable(selector).toBe('a', { a: stubPaypalTokenResponse.urls.start });
       });
@@ -115,7 +120,7 @@ describe('@daffodil/paypal/state | getDaffPaypalSelectors', () => {
   describe('selectPaypalEditUrl', () => {
 
     it('returns the paypal edit url', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         const selector = store.pipe(select(selectPaypalEditUrl));
         expectObservable(selector).toBe('a', { a: stubPaypalTokenResponse.urls.edit });
       });

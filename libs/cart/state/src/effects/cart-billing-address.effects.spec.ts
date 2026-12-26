@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -28,13 +29,13 @@ import {
   DaffCartAddressFactory,
 } from '@daffodil/cart/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartBillingAddressEffects } from './cart-billing-address.effects';
 
 describe('@daffodil/cart/state | DaffCartBillingAddressEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartBillingAddressEffects;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartBillingAddress: DaffCartAddress;
@@ -75,6 +76,10 @@ describe('@daffodil/cart/state | DaffCartBillingAddressEffects', () => {
     driverUpdateSpy = spyOn(daffBillingAddressDriver, 'update');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -86,7 +91,7 @@ describe('@daffodil/cart/state | DaffCartBillingAddressEffects', () => {
 
     describe('and the call to CartBillingAddressService is successful', () => {
       it('should dispatch a CartBillingAddressLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockCartBillingAddress));
           const cartBillingAddressLoadSuccessAction = new DaffCartBillingAddressLoadSuccess(mockCartBillingAddress);
           actions$ = helpers.hot('--a', { a: cartBillingAddressLoadAction });
@@ -97,7 +102,7 @@ describe('@daffodil/cart/state | DaffCartBillingAddressEffects', () => {
 
     describe('and the call to CartBillingAddressService fails', () => {
       it('should dispatch a CartBillingAddressLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to load cart billing address' };
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -120,7 +125,7 @@ describe('@daffodil/cart/state | DaffCartBillingAddressEffects', () => {
 
     describe('and the call to CartBillingAddressService is successful', () => {
       it('should dispatch a CartBillingAddressUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of(mockCart));
           const cartCreateSuccessAction = new DaffCartBillingAddressUpdateSuccess(mockCart);
           actions$ = helpers.hot('--a', { a: cartCreateAction });
@@ -131,7 +136,7 @@ describe('@daffodil/cart/state | DaffCartBillingAddressEffects', () => {
 
     describe('and the call to CartBillingAddressService fails', () => {
       it('should dispatch a CartBillingAddressUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to update cart billing address' };
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);

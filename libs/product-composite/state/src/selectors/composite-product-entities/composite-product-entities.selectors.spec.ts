@@ -5,8 +5,8 @@ import {
   Store,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductGridLoadSuccess,
   daffProductReducers,
@@ -27,6 +27,7 @@ describe('selectCompositeProductEntitiesState', () => {
   let store: Store<DaffCompositeProductStateRootSlice>;
   let compositeProductFactory: DaffCompositeProductFactory;
   let stubCompositeProduct: DaffCompositeProduct;
+  let testScheduler: TestScheduler;
   const {
     selectCompositeProductIds,
     selectCompositeProductAppliedOptionsEntities,
@@ -51,6 +52,10 @@ describe('selectCompositeProductEntitiesState', () => {
     stubCompositeProduct = compositeProductFactory.create();
 
     store.dispatch(new DaffProductGridLoadSuccess(new Array(stubCompositeProduct)));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCompositeProductIds', () => {
@@ -58,7 +63,7 @@ describe('selectCompositeProductEntitiesState', () => {
     it('selects product ids', () => {
       const selector = store.pipe(select(selectCompositeProductIds));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: [stubCompositeProduct.id]});
       });
     });
@@ -85,7 +90,7 @@ describe('selectCompositeProductEntitiesState', () => {
 
       const selector = store.pipe(select(selectCompositeProductAppliedOptionsEntities));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: expectedDictionary });
       });
     });
@@ -96,7 +101,7 @@ describe('selectCompositeProductEntitiesState', () => {
     it('selects the total number of composite products', () => {
       const selector = store.pipe(select(selectCompositeProductTotal));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: 1 });
       });
     });
@@ -107,7 +112,7 @@ describe('selectCompositeProductEntitiesState', () => {
     it('selects the composite product applied options of the given id', () => {
       const selector = store.pipe(select(selectCompositeProductAppliedOptions(stubCompositeProduct.id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', {
           a: {
             [stubCompositeProduct.items[0].id]: stubCompositeProduct.items[0].options[0],
@@ -134,7 +139,7 @@ describe('selectCompositeProductEntitiesState', () => {
     it('selects the composite product applied options of the given id', () => {
       const selector = store.pipe(select(selectIsCompositeProductItemRequired(stubCompositeProduct.id, stubCompositeProduct.items[0].id)));
 
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', {
           a: stubCompositeProduct.items[0].required,
         });

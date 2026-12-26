@@ -4,6 +4,7 @@ import {
   combineReducers,
   Store,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffAuthResetPasswordInfo } from '@daffodil/auth';
 import {
@@ -13,7 +14,6 @@ import {
 } from '@daffodil/auth/state';
 import { DaffAuthResetPasswordInfoFactory } from '@daffodil/auth/testing';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffAuthResetPasswordFacade } from './facade';
 import {
@@ -25,6 +25,7 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordFacade', () => {
   let store: Store<any>;
   let facade: DaffAuthResetPasswordFacade;
   let resetInfoFactory: DaffAuthResetPasswordInfoFactory;
+  let testScheduler: TestScheduler;
 
   let mockResetInfo: DaffAuthResetPasswordInfo;
   let token: string;
@@ -51,6 +52,10 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordFacade', () => {
     token = 'token';
     errors = [];
     loading = false;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -68,14 +73,14 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordFacade', () => {
 
   describe('loading$', () => {
     it('should be false if the auth check is not loading', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: false });
       });
     });
 
     it('should be true if the auth check is loading', () => {
       store.dispatch(new DaffResetPassword(mockResetInfo));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.loading$).toBe('a', { a: true });
       });
     });
@@ -83,7 +88,7 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordFacade', () => {
 
   describe('errors$', () => {
     it('should initially be an empty array', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: []});
       });
     });
@@ -94,7 +99,7 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordFacade', () => {
         message: 'error message',
       };
       store.dispatch(new DaffResetPasswordFailure(error));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.errors$).toBe('a', { a: [error]});
       });
     });
@@ -102,14 +107,14 @@ describe('@daffodil/auth/state | DaffAuthResetPasswordFacade', () => {
 
   describe('token$', () => {
     it('should initially be null', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.token$).toBe('a', { a: null });
       });
     });
 
     it('should be an auth token value upon a landing', () => {
       store.dispatch(new DaffResetPasswordLanding(token));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.token$).toBe('a', { a: token });
       });
     });

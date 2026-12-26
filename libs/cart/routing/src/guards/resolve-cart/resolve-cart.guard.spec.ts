@@ -5,6 +5,7 @@ import {
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { BehaviorSubject } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -18,7 +19,6 @@ import {
 }  from '@daffodil/cart/state';
 import { DaffCartStateTestingModule } from '@daffodil/cart/state/testing';
 import { DaffCartFactory } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffResolveCartGuard } from './resolve-cart.guard';
 
@@ -26,6 +26,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
   let cartResolver: DaffResolveCartGuard;
   let cartFacade: DaffCartFacade;
   let cartFactory: DaffCartFactory;
+  let testScheduler: TestScheduler;
 
   let cartStorageSpy: jasmine.SpyObj<DaffCartStorageService>;
 
@@ -59,6 +60,10 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
 
 
     spyOn(router, 'navigateByUrl');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   }));
 
   it('should be created', () => {
@@ -74,7 +79,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
       describe('and when the resolved state is default and the cart is resolved successfully', () => {
         it('should dispatch a DaffResolveCart action', () => {
           spyOn(cartFacade, 'dispatch');
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Default, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Succeeded });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: true });
           });
@@ -82,7 +87,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
         });
 
         it('should return true when success is dispatched', () => {
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Default, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Succeeded });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: true });
           });
@@ -92,7 +97,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
       describe('and when the resolved state is default and the cart is not resolved successfully', () => {
         it('should dispatch a DaffResolveCart action', () => {
           spyOn(cartFacade, 'dispatch');
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Default, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Failed });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: router.parseUrl(stubUrl) });
           });
@@ -100,7 +105,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
         });
 
         it('should redirect when failure is dispatched', () => {
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Default, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Failed });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: router.parseUrl(stubUrl) });
           });
@@ -110,7 +115,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
       describe('and when the resolved state is resolving and the cart is resolved successfully', () => {
         it('should not dispatch a DaffResolveCart action', () => {
           spyOn(cartFacade, 'dispatch');
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('-bc', { b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Succeeded });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: true });
           });
@@ -118,7 +123,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
         });
 
         it('should return true when success is dispatched', () => {
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('-bc', { b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Succeeded });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: true });
           });
@@ -128,7 +133,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
       describe('and when the resolved state is resolving and the cart is not resolved successfully', () => {
         it('should not dispatch a DaffResolveCart action', () => {
           spyOn(cartFacade, 'dispatch');
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('-bc', { b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Failed });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: router.parseUrl(stubUrl) });
           });
@@ -136,7 +141,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
         });
 
         it('should redirect when failure is dispatched', () => {
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('-bc', { b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Failed });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: router.parseUrl(stubUrl) });
           });
@@ -167,7 +172,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
       describe('and when the resolved state is failed and the cart is resolved successfully', () => {
         it('should dispatch a DaffResolveCart action', () => {
           spyOn(cartFacade, 'dispatch');
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Failed, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Succeeded });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: true });
           });
@@ -175,7 +180,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
         });
 
         it('should return true when success is dispatched', () => {
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Failed, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Succeeded });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: true });
           });
@@ -185,7 +190,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
       describe('and when the resolved state is failed and the cart is not resolved successfully', () => {
         it('should dispatch a DaffResolveCart action', () => {
           spyOn(cartFacade, 'dispatch');
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Failed, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Failed });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: router.parseUrl(stubUrl) });
           });
@@ -193,7 +198,7 @@ describe('@daffodil/cart/routing | DaffResolveCartGuard', () => {
         });
 
         it('should redirect when failure is dispatched', () => {
-          runMarbles(({ hot, expectObservable }) => {
+          testScheduler.run(({ hot, expectObservable }) => {
             cartFacade.resolved$ = hot('abc', { a: DaffCartResolveState.Failed, b: DaffCartResolveState.Resolving, c: DaffCartResolveState.Failed });
             expectObservable(cartResolver.canActivate()).toBe('--a', { a: router.parseUrl(stubUrl) });
           });

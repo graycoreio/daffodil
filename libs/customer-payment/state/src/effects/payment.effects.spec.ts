@@ -4,6 +4,7 @@ import {
   Observable,
   of,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
 import { DaffCustomerPayment } from '@daffodil/customer-payment';
@@ -34,13 +35,13 @@ import {
   DaffCustomerPaymentFactory,
   DaffCustomerPaymentRequestFactory,
 } from '@daffodil/customer-payment/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCustomerPaymentEffects } from './payment.effects';
 
 describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCustomerPaymentEffects;
+  let testScheduler: TestScheduler;
 
   let mockPayment: DaffCustomerPayment;
 
@@ -77,6 +78,10 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
     driverUpdateSpy = spyOn(daffDriver, 'update');
     driverDeleteSpy = spyOn(daffDriver, 'delete');
     driverAddSpy = spyOn(daffDriver, 'add');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -96,7 +101,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
       });
 
       it('should dispatch a DaffCustomerPaymentListSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const listSuccessAction = new DaffCustomerPaymentListSuccess([mockPayment]);
           actions$ = helpers.hot('--a', { a: listAction });
           helpers.expectObservable(effects.list$).toBe('--b', { b: listSuccessAction });
@@ -106,7 +111,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerPaymentListFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerPaymentInvalidAPIResponseError('Failed to list customer payment');
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);
@@ -131,7 +136,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
       });
 
       it('should dispatch a DaffCustomerPaymentLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const loadSuccessAction = new DaffCustomerPaymentLoadSuccess(mockPayment);
           actions$ = helpers.hot('--a', { a: loadAction });
           helpers.expectObservable(effects.get$).toBe('--b', { b: loadSuccessAction });
@@ -141,7 +146,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerPaymentLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerPaymentInvalidAPIResponseError('Failed to load customer payment');
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -166,7 +171,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
       });
 
       it('should dispatch a DaffCustomerPaymentUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const updateSuccessAction = new DaffCustomerPaymentUpdateSuccess([mockPayment]);
           actions$ = helpers.hot('--a', { a: updateAction });
           helpers.expectObservable(effects.update$).toBe('--b', { b: updateSuccessAction });
@@ -176,7 +181,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerPaymentUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerPaymentInvalidAPIResponseError('Failed to load customer payment');
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);
@@ -201,7 +206,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
       });
 
       it('should dispatch a DaffCustomerPaymentDeleteSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const deleteSuccessAction = new DaffCustomerPaymentDeleteSuccess([]);
           actions$ = helpers.hot('--a', { a: deleteAction });
           helpers.expectObservable(effects.delete$).toBe('--b', { b: deleteSuccessAction });
@@ -211,7 +216,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerPaymentDeleteFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerPaymentInvalidAPIResponseError('Failed to load customer payment');
           const response = helpers.cold<any>('#', {}, error);
           driverDeleteSpy.and.returnValue(response);
@@ -236,7 +241,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
       });
 
       it('should dispatch a DaffCustomerPaymentAddSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const customerAddSuccessAction = new DaffCustomerPaymentAddSuccess([mockPayment]);
           actions$ = helpers.hot('--a', { a: customerAddAction });
           helpers.expectObservable(effects.add$).toBe('--b', { b: customerAddSuccessAction });
@@ -246,7 +251,7 @@ describe('@daffodil/customer-payment/state | DaffCustomerPaymentEffects', () => 
 
     describe('and the call to the driver fails', () => {
       it('should dispatch a DaffCustomerPaymentAddFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error = new DaffCustomerPaymentInvalidAPIResponseError('Failed to load customer payment');
           const response = helpers.cold<any>('#', {}, error);
           driverAddSpy.and.returnValue(response);

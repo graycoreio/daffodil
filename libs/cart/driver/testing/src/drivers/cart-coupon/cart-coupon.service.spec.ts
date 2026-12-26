@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -8,7 +9,6 @@ import {
   DaffCartFactory,
   DaffCartCouponFactory,
 } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingCartCouponService } from './cart-coupon.service';
 
@@ -16,6 +16,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartCouponService', () => {
   let service: DaffTestingCartCouponService;
   let cartFactory: DaffCartFactory;
   let cartCouponFactory: DaffCartCouponFactory;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartCoupon: DaffCartCoupon;
@@ -37,6 +38,10 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartCouponService', () => {
     mockCartCoupon = cartCouponFactory.create();
     mockCart.coupons = [mockCartCoupon];
     cartId = mockCart.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -45,7 +50,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartCouponService', () => {
 
   describe('list | getting all the cart coupons', () => {
     it('should return an array and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.list(cartId)).toBe('(a|)', { a: jasmine.any(Array) });
       });
     });
@@ -53,7 +58,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartCouponService', () => {
 
   describe('apply | applying a coupon to the cart', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.apply(cartId, mockCartCoupon)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -61,7 +66,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartCouponService', () => {
 
   describe('remove | removing a coupon from the cart', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.remove(cartId, mockCartCoupon)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -69,7 +74,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartCouponService', () => {
 
   describe('removeAll | removing all coupons from the cart', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.removeAll(cartId)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });

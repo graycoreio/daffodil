@@ -10,6 +10,7 @@ import {
   of,
   throwError,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCartItemInput,
@@ -64,7 +65,6 @@ import {
   DaffOperationEntity,
   DaffStateError,
 } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartItemEffects } from './cart-item.effects';
 
@@ -72,6 +72,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
   let actions$: Observable<any>;
   let effects: DaffCartItemEffects;
   let store: Store;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartItem: DaffOperationEntity<DaffCartItem>;
@@ -148,6 +149,10 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
     driverDeleteSpy = spyOn(daffCartItemDriver, 'delete');
     getCartIdSpy = spyOn(daffCartStorageService, 'getCartId');
     getCartIdSpy.and.returnValue(mockCart.id);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -159,7 +164,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the call to CartItemService is successful', () => {
       it('should dispatch a CartItemListSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverListSpy.and.returnValue(of([mockCartItem]));
           const cartItemListSuccessAction = new DaffCartItemListSuccess([mockCartItem]);
           actions$ = helpers.hot('--a', { a: cartItemListAction });
@@ -170,7 +175,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the call to CartItemService fails', () => {
       it('should dispatch a CartItemListFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to list cart items' };
           const response = helpers.cold<any>('#', {}, error);
           driverListSpy.and.returnValue(response);
@@ -191,7 +196,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the call to CartItemService is successful', () => {
       it('should dispatch a CartItemLoadSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverGetSpy.and.returnValue(of(mockCartItem));
           const cartItemLoadSuccessAction = new DaffCartItemLoadSuccess(mockCartItem);
           actions$ = helpers.hot('--a', { a: cartItemLoadAction });
@@ -202,7 +207,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the call to CartItemService fails', () => {
       it('should dispatch a CartItemLoadFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to load cart item' };
           const response = helpers.cold<any>('#', {}, error);
           driverGetSpy.and.returnValue(response);
@@ -229,7 +234,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
       describe('and the call to CartItemService is successful', () => {
         it('should dispatch a CartItemAddSuccess action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             mockCart.items.push(mockCartItem);
             driverAddSpy.and.returnValue(of(mockCart));
             const cartItemAddSuccessAction = new DaffCartItemAddSuccess(mockCart, mockCartItem.id);
@@ -241,7 +246,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
       describe('and the call to CartItemService fails', () => {
         it('should dispatch a CartItemAddFailure action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to add cart item' };
             const response = helpers.cold<any>('#', {}, error);
             driverAddSpy.and.returnValue(response);
@@ -255,7 +260,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the cart ID retrieval fails', () => {
       it('should not try to add the item', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to add cart item' };
           actions$ = helpers.hot('--a', { a: cartItemAddAction });
           cartResolverSpy.getCartIdOrFail.and.returnValue(throwError(() => error));
@@ -265,7 +270,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
       });
 
       it('should dispatch a CartItemAddFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to add cart item' };
           const cartItemAddFailureAction = new DaffCartItemAddFailure([error]);
           actions$ = helpers.hot('--a', { a: cartItemAddAction });
@@ -290,7 +295,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the call to CartItemService is successful', () => {
       it('should dispatch a CartItemUpdateSuccess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           driverUpdateSpy.and.returnValue(of(mockCart));
           actions$ = helpers.hot('--a', { a: cartItemUpdateAction });
           helpers.expectObservable(effects.update$).toBe('--b', { b: cartItemUpdateSuccessAction });
@@ -301,7 +306,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
     describe('and a concurrent request is made', () => {
 
       it('should not cancel the first observable', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const mockCartItem2 = new DaffCartItemFactory().create();
           driverUpdateSpy.and.returnValue(helpers.cold('--a', { a: mockCart }));
           const cartItemUpdateAction2 = new DaffCartItemUpdate(mockCartItem2.id, mockCartItem2);
@@ -314,7 +319,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the call to CartItemService fails', () => {
       it('should dispatch a CartItemUpdateFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to update cart item' };
           const response = helpers.cold<any>('#', {}, error);
           driverUpdateSpy.and.returnValue(response);
@@ -332,7 +337,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
     describe('when a DaffCartItemAddSuccess action is dispatched', () => {
 
       it('should dispatch a DaffCartItemStateReset after the specified amount of time', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const expectedMarble = '4000ms a';
           const cartItemAddSuccess = new DaffCartItemAddSuccess(mockCart, mockCartItem.id);
           const shopCartItemReset = new DaffCartItemStateReset(mockCartItem.id);
@@ -345,7 +350,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
       describe('and when DaffCartItemUpdate is dispatched before the state is reset', () => {
         it('should dispatch a DaffCartItemStateReset after the specified amount of time from the final update success', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const expectedMarble = '4000ms ----a';
             const cartItemAddSuccess = new DaffCartItemAddSuccess(mockCart, mockCartItem.id);
             const cartItemUpdateAction = new DaffCartItemUpdate(mockCartItem.id, mockCartItem);
@@ -363,7 +368,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
     describe('when a DaffCartItemUpdateSuccess action is dispatched', () => {
 
       it('should dispatch a DaffCartItemStateReset after the specified amount of time', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const expectedMarble = '4000ms a';
           const cartItemUpdateSuccess = new DaffCartItemUpdateSuccess(mockCart, mockCartItem.id);
           const shopCartItemReset = new DaffCartItemStateReset(mockCartItem.id);
@@ -387,7 +392,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the delete call to driver is successful', () => {
       it('should return a DaffCartItemDeleteSucess action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           mockCart.items = [];
           driverDeleteSpy.and.returnValue(of(mockCart));
           actions$ = helpers.hot('--a', { a: cartItemDeleteAction });
@@ -399,7 +404,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
     describe('and a concurrent request is made', () => {
 
       it('should not cancel the first observable', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const mockCartItem2 = new DaffCartItemFactory().create();
           driverDeleteSpy.and.returnValue(helpers.cold('--a', { a: mockCart }));
           const cartItemDeleteAction2 = new DaffCartItemDelete(mockCartItem2.id);
@@ -411,7 +416,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
     describe('and the call to CartItemService fails', () => {
       it('should return a DaffCartItemDeleteFailure action', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to remove the cart item' };
           const response = helpers.cold<any>('#', {}, error);
           driverDeleteSpy.and.returnValue(response);
@@ -441,7 +446,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
       });
 
       it('should dispatch success with the current cart', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartItemDeleteOutOfStockAction });
           helpers.expectObservable(effects.removeOutOfStock$).toBe('--a', { a: cartItemDeleteOutOfStockSuccessAction });
         });
@@ -457,7 +462,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
       });
 
       it('should send a delete request for each out of stock cart item', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: cartItemDeleteOutOfStockAction });
 
           effects.removeOutOfStock$.subscribe(() => {
@@ -475,7 +480,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
         });
 
         it('should return a DaffCartItemDeleteOutOfStockSucess action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             actions$ = helpers.hot('--a', { a: cartItemDeleteOutOfStockAction });
             helpers.expectObservable(effects.removeOutOfStock$).toBe('--b', { b: cartItemDeleteOutOfStockSuccessAction });
           });
@@ -484,7 +489,7 @@ describe('@daffodil/cart/state | DaffCartItemEffects', () => {
 
       describe('and the call to CartItemService fails', () => {
         it('should return a DaffCartItemDeleteOutOfStockFailure action', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             const error: DaffStateError = { code: 'code', recoverable: false, message: 'Failed to remove the cart item' };
             const response = helpers.cold<any>('#', {}, error);
             driverDeleteSpy.and.returnValue(response);

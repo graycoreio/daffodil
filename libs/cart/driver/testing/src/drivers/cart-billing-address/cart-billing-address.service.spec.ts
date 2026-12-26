@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -8,7 +9,6 @@ import {
   DaffCartFactory,
   DaffCartAddressFactory,
 } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingCartBillingAddressService } from './cart-billing-address.service';
 
@@ -16,6 +16,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartBillingAddressService',
   let service: DaffTestingCartBillingAddressService;
   let cartFactory: DaffCartFactory;
   let cartAddressFactory: DaffCartAddressFactory;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartAddress: DaffCartAddress;
@@ -36,6 +37,10 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartBillingAddressService',
     mockCartAddress = cartAddressFactory.create();
     cartId = mockCart.id;
     mockCart.billing_address = mockCartAddress;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -44,7 +49,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartBillingAddressService',
 
   describe('get | getting a cart billing address', () => {
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.get(cartId)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });
@@ -59,7 +64,7 @@ describe('@daffodil/cart/driver/testing | DaffTestingCartBillingAddressService',
     });
 
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.update(cartId, mockCartAddressUpdate)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });

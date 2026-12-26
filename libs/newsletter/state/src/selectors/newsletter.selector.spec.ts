@@ -4,8 +4,8 @@ import {
   StoreModule,
   select,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffNewsletterState,
   daffNewsletterStateReducer,
@@ -20,6 +20,7 @@ import { selectDaffNewsletterSuccess } from './newsletter.selector';
 describe('DaffNewsletterSelectors', () => {
   let store: Store<DaffNewsletterStateRootSlice>;
   let mockNewsletter: DaffNewsletterState;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -32,12 +33,16 @@ describe('DaffNewsletterSelectors', () => {
 
     mockNewsletter = daffNewsletterReducerInitialState;
     store = TestBed.inject(Store);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectDaffNewsletterSuccess', () =>{
     it('selects the success property of newsletter state', () => {
       const selector = store.pipe(select(selectDaffNewsletterSuccess));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(selector).toBe('a', { a: mockNewsletter.success });
       });
     });

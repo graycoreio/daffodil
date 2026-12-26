@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffAuthCheck } from '@daffodil/auth/state';
 import { DaffCartStorageService } from '@daffodil/cart';
@@ -28,7 +29,6 @@ import {
   DaffCartShippingInformationUpdateFailure,
 } from '@daffodil/cart/state';
 import { DaffStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartCustomerUnauthorizedEffects } from './unauthorized.effects';
 
@@ -37,6 +37,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   let effects: DaffCartCustomerUnauthorizedEffects;
   let cartStorageService: DaffCartStorageService;
   let removeCartIdSpy: jasmine.Spy<DaffCartStorageService['removeCartId']>;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -53,6 +54,10 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
     cartStorageService = TestBed.inject(DaffCartStorageService);
 
     removeCartIdSpy = spyOn(cartStorageService, 'removeCartId');
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -62,7 +67,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when ResolveCartFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffResolveCartFailure([error]);
           const cartCreateAction = new DaffCartCreate();
@@ -72,7 +77,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
       });
 
       it('should remove the cart ID from storage', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffResolveCartFailure([error]);
           const cartCreateAction = new DaffCartCreate();
@@ -85,7 +90,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffResolveCartFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -98,7 +103,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartLoadFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartLoadFailure([error]);
           const cartCreateAction = new DaffCartCreate();
@@ -108,7 +113,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
       });
 
       it('should remove the cart ID from storage', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartLoadFailure([error]);
           const cartCreateAction = new DaffCartCreate();
@@ -121,7 +126,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartLoadFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -134,7 +139,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartItemAddFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartItemAddFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -146,7 +151,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartItemAddFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -159,7 +164,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartItemDeleteFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartItemDeleteFailure([error], 'itemId');
           const checkAction = new DaffAuthCheck();
@@ -171,7 +176,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartItemDeleteFailure([error], 'itemId');
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -184,7 +189,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartItemDeleteOutOfStockFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartItemDeleteOutOfStockFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -196,7 +201,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartItemDeleteOutOfStockFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -209,7 +214,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartItemUpdateFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartItemUpdateFailure([error], 'itemId');
           const checkAction = new DaffAuthCheck();
@@ -221,7 +226,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartItemUpdateFailure([error], 'itemId');
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -234,7 +239,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartBillingAddressUpdateFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartBillingAddressUpdateFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -246,7 +251,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartBillingAddressUpdateFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -259,7 +264,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartAddressUpdateFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartAddressUpdateFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -271,7 +276,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartAddressUpdateFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -284,7 +289,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartShippingAddressUpdateFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartShippingAddressUpdateFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -296,7 +301,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartShippingAddressUpdateFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -309,7 +314,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartShippingInformationDeleteFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartShippingInformationDeleteFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -321,7 +326,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartShippingInformationDeleteFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -334,7 +339,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartShippingInformationUpdateFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartShippingInformationUpdateFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -346,7 +351,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartShippingInformationUpdateFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -359,7 +364,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartPaymentRemoveFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartPaymentRemoveFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -371,7 +376,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartPaymentRemoveFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -384,7 +389,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartPaymentUpdateFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartPaymentUpdateFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -396,7 +401,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartPaymentUpdateFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -409,7 +414,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartPaymentUpdateWithBillingFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartPaymentUpdateWithBillingFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -421,7 +426,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartPaymentUpdateWithBillingFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -434,7 +439,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartCouponApplyFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartCouponApplyFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -446,7 +451,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartCouponApplyFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -459,7 +464,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartCouponRemoveFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartCouponRemoveFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -471,7 +476,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartCouponRemoveFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -484,7 +489,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartCouponRemoveAllFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartCouponRemoveAllFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -496,7 +501,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartCouponRemoveAllFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });
@@ -509,7 +514,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
   describe('when CartPlaceOrderFailureAction is triggered', () => {
     describe('and the error is a DaffUnauthorizedForCartError', () => {
       it('should dispatch cart create', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: DaffCartDriverErrorCodes.UNAUTHORIZED_FOR_CART, recoverable: false, message: 'Unauthorized' };
           const resolveCartFailureAction = new DaffCartPlaceOrderFailure([error]);
           const checkAction = new DaffAuthCheck();
@@ -521,7 +526,7 @@ describe('@daffodil/cart-customer/state | DaffCartCustomerUnauthorizedEffects', 
 
     describe('and the error is not a DaffUnauthorizedForCartError', () => {
       it('should not dispatch anything', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           const error: DaffStateError = { code: 'code', recoverable: false, message: 'Something went wrong' };
           const resolveCartFailureAction = new DaffCartPlaceOrderFailure([error]);
           actions$ = helpers.hot('--a', { a: resolveCartFailureAction });

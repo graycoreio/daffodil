@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -8,7 +9,6 @@ import {
   DaffCartFactory,
   DaffCartAddressFactory,
 } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingCartAddressService } from './cart-address.service';
 
@@ -16,6 +16,7 @@ describe('Driver | Testing | Cart | CartAddressService', () => {
   let service: DaffTestingCartAddressService;
   let cartFactory: DaffCartFactory;
   let cartAddressFactory: DaffCartAddressFactory;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartAddress: DaffCartAddress;
@@ -37,6 +38,10 @@ describe('Driver | Testing | Cart | CartAddressService', () => {
     cartId = mockCart.id;
     mockCart.billing_address = mockCartAddress;
     mockCart.shipping_address = mockCartAddress;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -53,7 +58,7 @@ describe('Driver | Testing | Cart | CartAddressService', () => {
     });
 
     it('should return an object and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.update(cartId, mockCartAddressUpdate)).toBe('(a|)', { a: jasmine.any(Object) });
       });
     });

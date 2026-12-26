@@ -4,8 +4,8 @@ import {
   StoreModule,
   combineReducers,
 } from '@ngrx/store';
+import { TestScheduler } from 'rxjs/testing';
 
-import { runMarbles } from '@daffodil/jasmine';
 import {
   DaffProductPageLoadSuccess,
   daffProductReducers,
@@ -29,6 +29,7 @@ describe('DaffUpsellProductsFacade', () => {
   let facade: DaffUpsellProductsFacade;
   let productFactory: DaffProductFactory;
   let upsellProductFactory: DaffUpsellProductFactory;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -48,6 +49,10 @@ describe('DaffUpsellProductsFacade', () => {
     facade = TestBed.inject(DaffUpsellProductsFacade);
     productFactory = TestBed.inject(DaffProductFactory);
     upsellProductFactory = TestBed.inject(DaffUpsellProductFactory);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -72,7 +77,7 @@ describe('DaffUpsellProductsFacade', () => {
         id: mockProduct.id,
         products: [mockProduct, ...mockProduct.upsell],
       }));
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(facade.upsellProducts$).toBe('a', { a: mockProduct.upsell });
       });
     });

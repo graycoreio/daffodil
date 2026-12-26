@@ -6,6 +6,7 @@ import {
   of,
   throwError,
 } from 'rxjs';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -33,13 +34,13 @@ import {
   DaffError,
 } from '@daffodil/core';
 import { daffTransformErrorToStateError } from '@daffodil/core/state';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffCartResolverEffects } from './cart-resolver.effects';
 
 describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () => {
   let actions$: Observable<any>;
   let effects: DaffCartResolverEffects;
+  let testScheduler: TestScheduler;
 
   let cartFactory: DaffCartFactory;
   let stubCart: DaffCart;
@@ -77,6 +78,10 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       response: stubCart,
       errors: [],
     }));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -105,7 +110,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
 
   describe('onResolveCart() | when DaffResolveCartSuccess is dispatched', () => {
     it('should emit nothing', () => {
-      runMarbles(helpers => {
+      testScheduler.run(helpers => {
         actions$ = helpers.hot('--a', { a: new DaffResolveCartSuccess(stubCart) });
         helpers.expectObservable(effects.onResolveCart()).toBe('---');
       });
@@ -126,7 +131,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should emit an action indicating that server side resolution occurred', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
           const error = new DaffCartServerSideResolutionError(errorMessage);
           const resolveCartServerSide = new DaffResolveCartServerSide([daffTransformErrorToStateError(error)]);
@@ -148,7 +153,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should indicate cart resolution failure due to cart ID retrieval', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
           const error = new DaffCartStorageResolutionError(errorMessage);
           const resolveCartFailureAction = new DaffResolveCartFailure([
@@ -166,7 +171,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
 
       describe('and a daffodil error is thrown', () => {
         it('should indicate failed cart resolution while preserving the original error', () => {
-          runMarbles(helpers => {
+          testScheduler.run(helpers => {
             actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
             const error: DaffError = new DaffProductOutOfStockError(errorMessage);
             const response = helpers.cold<any>(
@@ -187,7 +192,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should indicate failed cart resolution', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
           const error: DaffError = new DaffCartResolutionError(errorMessage);
           const response = helpers.cold<any>(
@@ -216,7 +221,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should indicate that a cart has resolved successfully', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
           const resolveCartSuccessAction = new DaffResolveCartSuccess(stubCart);
           helpers.expectObservable(effects.onResolveCart()).toBe('--b', {
@@ -239,7 +244,7 @@ describe('@daffodil/cart/state | DaffCartResolverEffects | in the browser', () =
       });
 
       it('should indicate that a cart has resolved partially successfully', () => {
-        runMarbles(helpers => {
+        testScheduler.run(helpers => {
           actions$ = helpers.hot('--a', { a: new DaffResolveCart() });
           const resolveCartSuccessAction = new DaffResolveCartPartialSuccess(
             stubCart,

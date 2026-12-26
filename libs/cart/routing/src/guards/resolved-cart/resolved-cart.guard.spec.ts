@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCartResolveState,
   DaffCartFacade,
 } from '@daffodil/cart/state';
 import { DaffCartStateTestingModule } from '@daffodil/cart/state/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffResolvedCartGuard } from './resolved-cart.guard';
 import { daffCartRoutingConfigurationDefault } from '../../config/config';
@@ -17,6 +17,7 @@ describe('@daffodil/cart/routing | DaffResolvedCartGuard', () => {
   let service: DaffResolvedCartGuard;
   let facade;
   let router: Router;
+  let testScheduler: TestScheduler;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -31,6 +32,10 @@ describe('@daffodil/cart/routing | DaffResolvedCartGuard', () => {
       router,
       daffCartRoutingConfigurationDefault,
     );
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -44,7 +49,7 @@ describe('@daffodil/cart/routing | DaffResolvedCartGuard', () => {
       });
 
       it('should not emit', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('-');
         });
       });
@@ -56,7 +61,7 @@ describe('@daffodil/cart/routing | DaffResolvedCartGuard', () => {
       });
 
       it('should allow activation', () => {
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: true });
         });
       });
@@ -77,7 +82,7 @@ describe('@daffodil/cart/routing | DaffResolvedCartGuard', () => {
             },
           });
 
-          runMarbles(({ expectObservable }) => {
+          testScheduler.run(({ expectObservable }) => {
             expectObservable(service.canActivate()).toBe('(a|)', { a: false });
           });
         });
@@ -92,7 +97,7 @@ describe('@daffodil/cart/routing | DaffResolvedCartGuard', () => {
           },
         });
 
-        runMarbles(({ expectObservable }) => {
+        testScheduler.run(({ expectObservable }) => {
           expectObservable(service.canActivate()).toBe('(a|)', { a: router.parseUrl('some-path') });
         });
       });

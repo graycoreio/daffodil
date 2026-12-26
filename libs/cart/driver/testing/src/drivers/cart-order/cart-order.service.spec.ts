@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCart,
@@ -9,7 +10,6 @@ import {
   DaffCartFactory,
   DaffCartPaymentFactory,
 } from '@daffodil/cart/testing';
-import { runMarbles } from '@daffodil/jasmine';
 
 import { DaffTestingCartOrderService } from './cart-order.service';
 
@@ -17,6 +17,7 @@ describe('Driver | Testing | Cart | CartOrderService', () => {
   let service: DaffTestingCartOrderService;
   let cartFactory: DaffCartFactory;
   let cartPaymentFactory: DaffCartPaymentFactory;
+  let testScheduler: TestScheduler;
 
   let mockCart: DaffCart;
   let mockCartPayment: DaffCartPaymentMethod;
@@ -42,6 +43,10 @@ describe('Driver | Testing | Cart | CartOrderService', () => {
       cartId: 'cartId',
     };
     cartId = mockCart.id;
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -50,7 +55,7 @@ describe('Driver | Testing | Cart | CartOrderService', () => {
 
   describe('placeOrder | placing an order and getting an order result', () => {
     it('should return the order ID and not throw an error', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(service.placeOrder(cartId, mockCartPayment)).toBe('(a|)', { a: jasmine.objectContaining({
           id: jasmine.truthy(),
           orderId: jasmine.truthy(),

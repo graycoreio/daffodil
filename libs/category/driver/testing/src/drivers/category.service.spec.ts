@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TestScheduler } from 'rxjs/testing';
 
 import {
   DaffCategory,
@@ -9,7 +10,6 @@ import {
   DaffCategoryFactory,
   DaffCategoryPageMetadataFactory,
 } from '@daffodil/category/testing';
-import { runMarbles } from '@daffodil/jasmine';
 import { DaffProduct } from '@daffodil/product';
 import {
   DaffProductFactory,
@@ -20,6 +20,7 @@ import { DaffTestingCategoryService } from './category.service';
 
 describe('@daffodil/category/driver/testing | DaffTestingCategoryService', () => {
   let categoryService: DaffTestingCategoryService;
+  let testScheduler: TestScheduler;
 
   let categoryFactory: DaffCategoryFactory;
   let productFactory: DaffProductFactory;
@@ -52,6 +53,10 @@ describe('@daffodil/category/driver/testing | DaffTestingCategoryService', () =>
     spyOn(categoryPageMetadataFactory, 'create').and.returnValue(categoryPageMetadata);
     spyOn(categoryFactory, 'create').and.returnValue(category);
     spyOn(productFactory, 'createMany').and.returnValue(products);
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   it('should be created', () => {
@@ -61,7 +66,7 @@ describe('@daffodil/category/driver/testing | DaffTestingCategoryService', () =>
   describe('get', () => {
 
     it('should return a DaffGetCategoryResponse', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(categoryService.get({
           kind: DaffCategoryRequestKind.ID,
           id: 'id',
@@ -73,7 +78,7 @@ describe('@daffodil/category/driver/testing | DaffTestingCategoryService', () =>
   describe('getByUrl', () => {
 
     it('should return a DaffGetCategoryResponse', () => {
-      runMarbles(({ expectObservable }) => {
+      testScheduler.run(({ expectObservable }) => {
         expectObservable(categoryService.getByUrl({
           kind: DaffCategoryRequestKind.URL,
           url: 'url',
