@@ -13,6 +13,7 @@ import {
 import type { DaffDocType } from '@daffodil/docs-compiler/contract';
 
 import driverSupport from './docs/driver-support';
+import llms from './docs/llms';
 import daffioOgImageCard from './docs/og-card';
 import {
   DAFFIO_DOCS_DESIGN_BEHAVIORS_PATH,
@@ -154,6 +155,12 @@ const config = defineDocsConfig({
      * The color palettes of the design library, from its Sass maps documented with `@group color-palettes`.
      */
     daffDocsOutput('/sassdoc/color-palettes.json', daffDocsColorPalettes({ source: 'libs/design/scss' })),
+    /**
+     * A short description of the site for AI assistants, from a text file.
+     * The file links to docs by their source files, and the compiler resolves the links like those of the docs.
+     * The app serves it at `/llms.txt`.
+     */
+    daffDocsOutput('/llms.txt', daffDocsSource(llms, { source: 'apps/daffio/docs/llms/llms.txt', siteUrl: 'https://www.daff.io' })),
   ],
 });
 
