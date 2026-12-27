@@ -1,0 +1,24 @@
+# Daffodil
+
+> Daffodil is an open source (MIT) Angular toolkit and ecommerce starter for building storefronts. A storefront talks to its backend through drivers, so the same pages run on Magento, Adobe Commerce, Mage-OS, Shopify or in-memory demo data.
+
+## Start here
+
+- [Getting started](/docs/guides/getting-started.md): Create a storefront on your machine with `npx ng add @daffodil/commerce`.
+- [Live demo](https://demo.daff.io): The generated storefront, with a panel that switches its backend.
+
+## Drivers
+
+- [Drivers](/docs/guides/essentials/drivers.md): How a driver connects a storefront to a platform.
+- [Driver compatibility](/docs/guides/platforms/driver-compatibility.md): Which packages have drivers for which platforms.
+- [Magento](/docs/guides/platforms/magento.md): Connect a storefront to Magento Open Source or Adobe Commerce.
+- [Mage-OS](/docs/guides/platforms/mage-os.md): Connect a storefront to Mage-OS.
+- [Shopify](/docs/guides/platforms/shopify.md): Connect a storefront to Shopify's Storefront API.
+
+## Packages
+
+<!-- pages: /docs/packages -->
+
+## Reference
+
+- [Source code](https://github.com/graycoreio/daffodil)

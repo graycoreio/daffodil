@@ -42,7 +42,8 @@
         "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
         "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
         "{workspaceRoot}/dist/docs-assets/og",
-        "{workspaceRoot}/dist/docs-assets/sassdoc"
+        "{workspaceRoot}/dist/docs-assets/sassdoc",
+        "{workspaceRoot}/dist/docs-assets/llms.txt"
       ],
       "dependsOn": [
         {
@@ -114,7 +115,8 @@
         "{workspaceRoot}/dist/docs-assets/.docs-compiler.json",
         "{workspaceRoot}/dist/docs-assets/.docs-compiler-fingerprint.json",
         "{workspaceRoot}/dist/docs-assets/og",
-        "{workspaceRoot}/dist/docs-assets/sassdoc"
+        "{workspaceRoot}/dist/docs-assets/sassdoc",
+        "{workspaceRoot}/dist/docs-assets/llms.txt"
       ],
       "dependsOn": [
         "^build",
@@ -127,7 +129,7 @@
       ],
       "options": {
         "docsConfig": "apps/daffio/docs.config.ts",
-        "docsAssetsIgnore": ["docs/search-index/**"],
+        "docsAssetsIgnore": ["docs/search-index/**", "llms.txt"],
         "outputPath": "dist/apps/daffio",
         "index": "apps/daffio/src/index.html",
         "browser": "apps/daffio/src/main.ts",
@@ -144,6 +146,11 @@
           "apps/daffio/src/favicon.ico",
           "apps/daffio/src/assets",
           "apps/daffio/src/manifest.json",
+          {
+            "glob": "llms.txt",
+            "input": "dist/docs-assets",
+            "output": "/"
+          },
           {
             "glob": "**/*",
             "input": "libs/branding/src/assets/",
