@@ -4,6 +4,7 @@ import {
 } from '@angular/core';
 
 import { DaffCart } from '@daffodil/cart';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoBillingAddressTransformer } from './billing-address.service';
 import { daffMagentoCouponTransform } from './cart-coupon';
@@ -23,7 +24,6 @@ import {
   DaffCartMagentoCartItemTransform,
   DaffCartMagentoCartTransform,
 } from '../../interfaces/public_api';
-import { MagentoCart } from '../../models/responses/cart';
 
 /**
  * Transforms magento carts into an object usable by daffodil.
@@ -44,10 +44,7 @@ export class DaffMagentoCartTransformer<T extends MagentoCart = MagentoCart, V e
   private transformShippingAddress(cart: T): {shipping_address: V['shipping_address']} {
     return {
       shipping_address: cart.shipping_addresses[0]
-        ? this.shippingAddressTransformer.transform({
-          ...cart.shipping_addresses[0],
-          email: cart.email,
-        })
+        ? this.shippingAddressTransformer.transform(cart.shipping_addresses[0], cart.email)
         : null,
     };
   }
@@ -55,10 +52,7 @@ export class DaffMagentoCartTransformer<T extends MagentoCart = MagentoCart, V e
   private transformBillingAddress(cart: T): {billing_address: V['billing_address']} {
     return {
       billing_address: cart.billing_address
-        ? this.billingAddressTransformer.transform({
-          ...cart.billing_address,
-          email: cart.email,
-        })
+        ? this.billingAddressTransformer.transform(cart.billing_address, cart.email)
         : null,
     };
   }

@@ -1,66 +1,65 @@
 import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
-import {
-  MagentoCartItem,
-  MagentoCartItemTypeEnum,
-  MagentoCartItemProduct,
-} from '@daffodil/cart/driver/magento/2.4.7';
+import { Constructable } from '@daffodil/core';
 import { DaffModelFactory } from '@daffodil/core/testing';
-import {
-  MagentoMoney,
+import { MagentoDiscountFactory } from '@daffodil/driver/magento/testing';
+import type {
+  MagentoCartItemPrices,
   MagentoDiscount,
-} from '@daffodil/driver/magento';
-import {
-  MagentoMoneyFactory,
-  MagentoDiscountFactory,
-} from '@daffodil/driver/magento/testing';
-import { MagentoProductStockStatusEnum } from '@daffodil/product/driver/magento/2.4.7';
+  MagentoProductInterface,
+  MagentoSimpleCartItem,
+  MagentoSimpleProduct,
+} from '@daffodil/platform-types-magento/auto';
 
-export class MockMagentoCartItem implements MagentoCartItem {
-  __typename = MagentoCartItemTypeEnum.Simple;
+import { mockMagentoMoney } from '../money';
+
+/**
+ * Creates a mock of the product of a Magento cart item.
+ */
+export const mockMagentoCartItemProduct = (): MagentoProductInterface => <MagentoSimpleProduct>{
+  __typename: 'SimpleProduct',
+  id: faker.number.int({ min: 1, max: 1500 }),
+  uid: faker.string.uuid(),
+  name: faker.lorem.word(),
+  url_key: faker.lorem.word(),
+  url_suffix: '.html',
+  sku: faker.commerce.product(),
+  thumbnail: {
+    __typename: 'ProductImage',
+    label: faker.lorem.word(),
+    url: faker.image.url(),
+  },
+  stock_status: 'IN_STOCK',
+};
+
+/**
+ * The fields that every type of Magento cart item has.
+ * It only has the fields that the driver's queries select.
+ */
+export class MockMagentoCartItemFields {
   id = faker.string.uuid();
-  prices = {
+  uid = faker.string.uuid();
+  prices = <MagentoCartItemPrices>{
     __typename: 'CartItemPrices',
-    price: this.money(),
-    row_total: this.money(),
-    discounts: this.discounts(faker.number.int({ min: 0, max: 2 })),
+    price: mockMagentoMoney(),
+    row_total: mockMagentoMoney(),
+    discounts: <MagentoDiscount[]>(new MagentoDiscountFactory()).createMany(faker.number.int({ min: 0, max: 2 })),
   };
-  product = this.createProduct();
+  product = mockMagentoCartItemProduct();
   quantity = faker.number.int({ min: 1, max: 20 });
+}
 
-  private createProduct(): MagentoCartItemProduct {
-    return {
-      __typename: 'SimpleProduct',
-      id: faker.number.int({ min: 1, max: 1500 }),
-      name: faker.lorem.word(),
-      url_key: faker.lorem.word(),
-      url_suffix: '.html',
-      sku: faker.commerce.product(),
-      thumbnail: {
-        __typename: 'Thumbnail',
-        label: faker.lorem.word(),
-        url: faker.image.url(),
-      },
-      stock_status: MagentoProductStockStatusEnum.InStock,
-    };
-  }
-
-  private money(): MagentoMoney {
-    return (new MagentoMoneyFactory()).create();
-  }
-
-  private discounts(count = 2): MagentoDiscount[] {
-    return (new MagentoDiscountFactory()).createMany(count);
-  }
+export class MockMagentoCartItem extends MockMagentoCartItemFields implements Partial<MagentoSimpleCartItem> {
+  __typename = <const>'SimpleCartItem';
 }
 
 @Injectable({
   providedIn: 'root',
 })
-export class MagentoCartItemFactory extends DaffModelFactory<MagentoCartItem> {
+export class MagentoCartItemFactory extends DaffModelFactory<MagentoSimpleCartItem> {
 
   constructor(){
-    super(MockMagentoCartItem);
+    super(<Constructable<MagentoSimpleCartItem>>MockMagentoCartItem);
   }
 }

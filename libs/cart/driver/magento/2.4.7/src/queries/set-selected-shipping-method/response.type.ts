@@ -1,5 +1,5 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type { MagentoSetShippingMethodsOnCartOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoSetSelectedShippingMethodResponse {
-  setShippingMethodsOnCart: MagentoGetCartResponse;
+  setShippingMethodsOnCart: MagentoSetShippingMethodsOnCartOutput;
 }

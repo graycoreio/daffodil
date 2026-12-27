@@ -3,8 +3,7 @@ import {
   DaffCompositeCartItemInput,
   DaffConfigurableCartItemInput,
 } from '@daffodil/cart';
-
-import { MagentoCartItemInput } from '../../models/requests/cart-item';
+import type { MagentoCartItemInput } from '@daffodil/platform-types-magento/auto';
 
 export function transformSimpleCartItem(item: DaffCartItemInput): MagentoCartItemInput {
   return {

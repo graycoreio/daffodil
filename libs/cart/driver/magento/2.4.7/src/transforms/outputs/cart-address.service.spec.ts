@@ -48,7 +48,7 @@ describe('@daffodil/cart/driver/magento | MagentoCartAddress', () => {
       mockMagentoCartAddress.city = city;
       mockMagentoCartAddress.firstname = firstname;
 
-      transformedCartAddress = service.transform(mockMagentoCartAddress);
+      transformedCartAddress = service.transform(mockMagentoCartAddress, 'email@example.com');
     });
 
     it('should return an object with the correct values', () => {
@@ -56,6 +56,7 @@ describe('@daffodil/cart/driver/magento | MagentoCartAddress', () => {
       expect(transformedCartAddress.street2).toEqual(street2);
       expect(transformedCartAddress.city).toEqual(city);
       expect(transformedCartAddress.firstname).toEqual(firstname);
+      expect(transformedCartAddress.email).toEqual('email@example.com');
       expect(transformedCartAddress.region).toEqual(String(mockMagentoCartAddress.region.region_id));
       expect(transformedCartAddress.region_code).toEqual(mockMagentoCartAddress.region.code);
       expect(transformedCartAddress.id).toEqual(String(mockMagentoCartAddress.customer_address_id));

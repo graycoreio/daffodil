@@ -1,4 +1,4 @@
-import { MagentoCart } from '../../models/public_api';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoCreateCartResponse {
   createEmptyCart: MagentoCart['id'];

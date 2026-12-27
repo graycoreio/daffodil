@@ -1,12 +1,5 @@
-import { MagentoCartShippingMethod } from '../../models/responses/cart-shipping-method';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoGetSelectedShippingMethodResponse {
-  cart: {
-    __typename: string;
-    shipping_addresses: {
-      __typename: string;
-      street: string[];
-      selected_shipping_method: MagentoCartShippingMethod;
-    }[];
-  };
+  cart: MagentoCart;
 }

@@ -1,11 +1,11 @@
 import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
-import { MagentoCartAddressInput } from '@daffodil/cart/driver/magento/2.4.7';
 import {
   DaffModelFactory,
   enforceUnique,
 } from '@daffodil/core/testing';
+import type { MagentoCartAddressInput } from '@daffodil/platform-types-magento/auto';
 
 export class MockMagentoCartAddressInput implements MagentoCartAddressInput {
   region_id = enforceUnique(faker.number.int);

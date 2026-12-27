@@ -1,17 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DaffCartShippingRate } from '@daffodil/cart';
-import { MagentoCartShippingMethod } from '@daffodil/cart/driver/magento/2.4.7';
-import { MagentoCartShippingMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import { MagentoSelectedShippingMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import type { MagentoSelectedShippingMethod } from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartShippingRateTransformer } from './cart-shipping-rate.service';
 
 describe('@daffodil/cart/driver/magento | Transformer | MagentoCartShippingRate', () => {
   let service: DaffMagentoCartShippingRateTransformer;
 
-  let magentoShippingMethodFactory: MagentoCartShippingMethodFactory;
+  let magentoShippingMethodFactory: MagentoSelectedShippingMethodFactory;
 
-  let mockMagentoShippingMethod: MagentoCartShippingMethod;
+  let mockMagentoShippingMethod: MagentoSelectedShippingMethod;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -22,7 +22,7 @@ describe('@daffodil/cart/driver/magento | Transformer | MagentoCartShippingRate'
 
     service = TestBed.inject(DaffMagentoCartShippingRateTransformer);
 
-    magentoShippingMethodFactory = TestBed.inject(MagentoCartShippingMethodFactory);
+    magentoShippingMethodFactory = TestBed.inject(MagentoSelectedShippingMethodFactory);
 
     mockMagentoShippingMethod = magentoShippingMethodFactory.create();
   });

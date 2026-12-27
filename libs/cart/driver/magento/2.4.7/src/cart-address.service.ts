@@ -18,11 +18,11 @@ import {
 } from '@daffodil/cart';
 import { DaffCartAddressServiceInterface } from '@daffodil/cart/driver';
 import { DaffQueuedApollo } from '@daffodil/core/graphql';
+import type { MagentoCartAddressInput } from '@daffodil/platform-types-magento/auto';
 
 import { transformCartMagentoError } from './errors/transform';
 import { DAFF_MAGENTO_CART_MUTATION_QUEUE } from './injection-tokens/cart-mutation-queue.token';
 import { DAFF_CART_MAGENTO_EXTRA_CART_FRAGMENTS } from './injection-tokens/public_api';
-import { MagentoCartAddressInput } from './models/public_api';
 import {
   updateAddress,
   updateAddressWithEmail,

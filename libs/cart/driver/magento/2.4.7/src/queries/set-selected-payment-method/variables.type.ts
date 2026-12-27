@@ -1,4 +1,4 @@
-import { MagentoPaymentMethodInput } from '../../models/public_api';
+import type { MagentoPaymentMethodInput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoCartSetSelectedPaymentMethodQueryVariables {
   cartId: string;

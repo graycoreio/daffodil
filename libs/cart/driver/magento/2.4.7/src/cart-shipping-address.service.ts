@@ -60,10 +60,7 @@ export class DaffMagentoCartShippingAddressService implements DaffCartShippingAd
       fetchPolicy: 'network-only',
     }).pipe(
       map(result => result.data.cart.shipping_addresses[0]
-        ? this.shippingAddressTransformer.transform({
-          ...result.data.cart.shipping_addresses[0],
-          email: result.data.cart.email,
-        })
+        ? this.shippingAddressTransformer.transform(result.data.cart.shipping_addresses[0], result.data.cart.email)
         : null,
       ),
       catchError(error => throwError(() => transformCartMagentoError(error))),

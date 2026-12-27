@@ -1,5 +1,5 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type { MagentoSetBillingAddressOnCartOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoUpdateBillingAddressResponse {
-  setBillingAddressOnCart: MagentoGetCartResponse;
+  setBillingAddressOnCart: MagentoSetBillingAddressOnCartOutput;
 }

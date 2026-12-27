@@ -20,6 +20,7 @@ import {
   DaffCartPaymentFactory,
 } from '@daffodil/cart/testing';
 import { DaffBadInputError } from '@daffodil/driver';
+import type { MagentoPlaceOrderOutput } from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartOrderService } from './cart-order.service';
 
@@ -58,8 +59,10 @@ describe('@daffodil/cart/driver/magento | CartOrderService', () => {
     cartId = mockDaffCart.id;
     orderNumber = '28349539482';
     mockPlaceOrderResponse = {
-      placeOrder: {
+      placeOrder: <MagentoPlaceOrderOutput>{
+        __typename: 'PlaceOrderOutput',
         order: {
+          __typename: 'Order',
           order_number: orderNumber,
         },
       },

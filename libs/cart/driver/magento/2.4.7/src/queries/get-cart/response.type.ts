@@ -1,6 +1,5 @@
-import { MagentoCart } from '../../models/responses/cart';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoGetCartResponse {
-  __typename: string;
   cart: MagentoCart;
 }

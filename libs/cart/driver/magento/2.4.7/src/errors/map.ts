@@ -11,7 +11,6 @@ import { DaffBadInputError } from '@daffodil/driver';
 import { DaffProductNotFoundError } from '@daffodil/product/driver';
 
 import { MagentoCartGraphQlErrorCode } from './codes';
-import { MagentoCartUserInputErrorType } from '../models/public_api';
 
 export const DaffCartMagentoErrorMap: DaffErrorCodeMap = {
   [MagentoCartGraphQlErrorCode.CART_NOT_FOUND]: DaffCartNotFoundError,
@@ -30,8 +29,8 @@ export const DaffCartMagentoErrorMessageRegexMap = {
 };
 
 export const DaffCartMagentoUserErrorMap: DaffErrorCodeMap = {
-  [MagentoCartUserInputErrorType.PRODUCT_NOT_FOUND]: DaffProductNotFoundError,
-  [MagentoCartUserInputErrorType.INSUFFICIENT_STOCK]: DaffProductInsufficientStockError,
-  [MagentoCartUserInputErrorType.NOT_SALABLE]: DaffProductOutOfStockError,
-  [MagentoCartUserInputErrorType.UNDEFINED]: DaffCartInvalidAPIResponseError,
+  PRODUCT_NOT_FOUND: DaffProductNotFoundError,
+  INSUFFICIENT_STOCK: DaffProductInsufficientStockError,
+  NOT_SALABLE: DaffProductOutOfStockError,
+  UNDEFINED: DaffCartInvalidAPIResponseError,
 };

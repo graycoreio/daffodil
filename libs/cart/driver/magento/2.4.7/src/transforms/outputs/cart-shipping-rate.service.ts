@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
 
 import { DaffCartShippingRate } from '@daffodil/cart';
-
-import { MagentoCartShippingMethod } from '../../models/responses/cart-shipping-method';
+import type {
+  MagentoAvailableShippingMethod,
+  MagentoSelectedShippingMethod,
+} from '@daffodil/platform-types-magento/auto';
 
 /**
  * Transforms magento cart shipping methods into an object usable by daffodil.
@@ -16,7 +18,7 @@ export class DaffMagentoCartShippingRateTransformer {
    *
    * @param shippingMethod the shippingMethod from a magento cart query.
    */
-  transform(shippingMethod: MagentoCartShippingMethod): DaffCartShippingRate {
+  transform(shippingMethod: MagentoAvailableShippingMethod | MagentoSelectedShippingMethod): DaffCartShippingRate {
     return shippingMethod ? {
       carrier: shippingMethod.carrier_code,
       carrier_title: shippingMethod.carrier_title,

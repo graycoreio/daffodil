@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MagentoCartItem } from '@daffodil/cart/driver/magento/2.4.7';
+
+import type { MagentoCartItemInterface } from '@daffodil/platform-types-magento/auto';
 
 import { MagentoCartItemFactory } from './cart-item.factory';
 
@@ -20,7 +21,7 @@ describe('Cart | Testing | Factories | CartItemFactory', () => {
   });
 
   describe('create', () => {
-    let result: MagentoCartItem;
+    let result: MagentoCartItemInterface;
 
     beforeEach(() => {
       result = factory.create();

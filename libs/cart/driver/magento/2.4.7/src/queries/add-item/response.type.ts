@@ -1,10 +1,5 @@
-import { MagentoCartUserInputError } from '../../models/public_api';
-import { MagentoGetCartResponse } from '../get-cart/public_api';
-
-interface Response extends MagentoGetCartResponse {
-  user_errors: MagentoCartUserInputError[];
-}
+import type { MagentoAddProductsToCartOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoAddCartItemResponse {
-  addProductsToCart: Response;
+  addProductsToCart: MagentoAddProductsToCartOutput;
 }

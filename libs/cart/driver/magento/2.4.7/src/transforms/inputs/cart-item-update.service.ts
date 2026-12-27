@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { DaffCartItem } from '@daffodil/cart';
-
-import { MagentoCartItemUpdateInput } from '../../models/requests/cart-item-update';
+import type { MagentoCartItemUpdateInput } from '@daffodil/platform-types-magento/auto';
 
 @Injectable({
   providedIn: 'root',

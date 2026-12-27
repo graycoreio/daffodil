@@ -1,5 +1,5 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type { MagentoSetShippingAddressesOnCartOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoUpdateShippingAddressResponse {
-  setShippingAddressesOnCart: MagentoGetCartResponse;
+  setShippingAddressesOnCart: MagentoSetShippingAddressesOnCartOutput;
 }

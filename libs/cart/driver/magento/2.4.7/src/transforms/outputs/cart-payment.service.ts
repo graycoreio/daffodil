@@ -1,8 +1,10 @@
 import { Injectable } from '@angular/core';
 
 import { DaffCartPaymentMethod } from '@daffodil/cart';
-
-import { MagentoCartPaymentMethod } from '../../models/responses/cart-payment-method';
+import type {
+  MagentoAvailablePaymentMethod,
+  MagentoSelectedPaymentMethod,
+} from '@daffodil/platform-types-magento/auto';
 
 /**
  * Transforms magento carts into an object usable by daffodil.
@@ -17,7 +19,7 @@ export class DaffMagentoCartPaymentTransformer {
    *
    * @param responsePayment - the response from a magento cart query.
    */
-  transform(responsePayment: MagentoCartPaymentMethod): DaffCartPaymentMethod {
+  transform(responsePayment: MagentoAvailablePaymentMethod | MagentoSelectedPaymentMethod): DaffCartPaymentMethod {
     return responsePayment ? {
       method: responsePayment.code,
     } : null;

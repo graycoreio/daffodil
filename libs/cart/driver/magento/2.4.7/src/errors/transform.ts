@@ -12,13 +12,13 @@ import {
   daffTransformMagentoError,
   daffMagentoTransformGraphQlError,
 } from '@daffodil/driver/magento';
+import type { MagentoAddProductsToCartOutput } from '@daffodil/platform-types-magento/auto';
 
 import {
   DaffCartMagentoErrorMap,
   DaffCartMagentoErrorMessageRegexMap,
   DaffCartMagentoUserErrorMap,
 } from './map';
-import { MagentoCartUserInputError } from '../models/public_api';
 
 
 /**
@@ -58,6 +58,10 @@ export function transformCartMagentoError(error, requestPayload?: unknown) {
   }
 }
 
-export function magentoCartTransformUserError(error: MagentoCartUserInputError): DaffError {
+/**
+ * Transforms a user error of Magento's `addProductsToCart` mutation.
+ * The type of the error is read from the mutation because it is not the same in every version of Magento.
+ */
+export function magentoCartTransformUserError(error: MagentoAddProductsToCartOutput['user_errors'][number]): DaffError {
   return new (DaffCartMagentoUserErrorMap[error.code] || DaffCartInvalidAPIResponseError)(error.message);
 }

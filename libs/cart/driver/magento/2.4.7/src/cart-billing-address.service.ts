@@ -60,10 +60,7 @@ export class DaffMagentoCartBillingAddressService implements DaffCartBillingAddr
       fetchPolicy: 'network-only',
     }).pipe(
       map(result => result.data.cart.billing_address
-        ? this.billingAddressTransformer.transform({
-          ...result.data.cart.billing_address,
-          email: result.data.cart.email,
-        })
+        ? this.billingAddressTransformer.transform(result.data.cart.billing_address, result.data.cart.email)
         : null,
       ),
       catchError(error => throwError(() => transformCartMagentoError(error))),

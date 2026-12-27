@@ -1,6 +1,5 @@
 import { DaffCart } from '@daffodil/cart';
-
-import { MagentoCart } from '../models/public_api';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 /**
  * A transform for the Magento driver that can add extra fields or otherwise modify the cart driver response.

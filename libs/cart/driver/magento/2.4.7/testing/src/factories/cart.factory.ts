@@ -1,50 +1,49 @@
 import { Injectable } from '@angular/core';
 import { faker } from '@faker-js/faker/locale/en_US';
 
-import { MagentoCart } from '@daffodil/cart/driver/magento/2.4.7';
+import { Constructable } from '@daffodil/core';
 import { DaffModelFactory } from '@daffodil/core/testing';
-import { MagentoMoney } from '@daffodil/driver/magento';
-import { MagentoMoneyFactory } from '@daffodil/driver/magento/testing';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
-export class MockMagentoCart implements MagentoCart {
-  __typename = 'Cart';
+import { mockMagentoMoney } from './money';
+
+/**
+ * A mock of a Magento cart. It only has the fields that the driver's queries select.
+ */
+export class MockMagentoCart implements Partial<MagentoCart> {
+  __typename = <const>'Cart';
   id = faker.string.uuid();
-  prices = {
+  prices = <MagentoCart['prices']>{
     __typename: 'CartPrices',
-    subtotal_excluding_tax: this.money(),
-    grand_total: this.money(),
-    subtotal_including_tax: this.money(),
-    subtotal_with_discount_excluding_tax: this.money(),
+    subtotal_excluding_tax: mockMagentoMoney(),
+    grand_total: mockMagentoMoney(),
+    subtotal_including_tax: mockMagentoMoney(),
+    subtotal_with_discount_excluding_tax: mockMagentoMoney(),
     applied_taxes: [{
-      __typename: 'AppliedTax',
-      amount: this.money(),
+      __typename: 'CartTaxItem',
+      amount: mockMagentoMoney(),
       label: 'tax',
     }],
     discounts: [{
       __typename: 'Discount',
-      amount: this.money(),
+      amount: mockMagentoMoney(),
       label: 'discount',
     }],
   };
-  applied_coupons = [];
-  items = [];
-  billing_address = null;
-  shipping_addresses = [];
-  available_payment_methods = [];
-  selected_payment_method = null;
+  applied_coupons: MagentoCart['applied_coupons'] = [];
+  items: MagentoCart['items'] = [];
+  billing_address: MagentoCart['billing_address'] = null;
+  shipping_addresses: MagentoCart['shipping_addresses'] = [];
+  available_payment_methods: MagentoCart['available_payment_methods'] = [];
+  selected_payment_method: MagentoCart['selected_payment_method'] = null;
   email = faker.internet.email();
-
-  private money(): MagentoMoney {
-    return (new MagentoMoneyFactory()).create();
-  }
 };
-
 
 @Injectable({
   providedIn: 'root',
 })
 export class MagentoCartFactory extends DaffModelFactory<MagentoCart> {
   constructor() {
-    super(MockMagentoCart);
+    super(<Constructable<MagentoCart>>MockMagentoCart);
   }
 }

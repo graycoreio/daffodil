@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MagentoBundleCartItem } from '@daffodil/cart/driver/magento/2.4.7';
+
+import type { MagentoBundleCartItem } from '@daffodil/platform-types-magento/auto';
 
 import { MagentoBundleCartItemFactory } from './bundle-cart-item.factory';
 

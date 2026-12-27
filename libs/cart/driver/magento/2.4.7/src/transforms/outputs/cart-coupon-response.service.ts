@@ -4,6 +4,7 @@ import {
 } from '@angular/core';
 
 import { DaffCart } from '@daffodil/cart';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 import { daffMagentoCouponTransform } from './cart-coupon';
 import {
@@ -13,7 +14,6 @@ import {
 import { transformCartTotals } from './cart-totals-transformer';
 import { DAFF_CART_MAGENTO_CART_ITEM_TRANSFORMS } from '../../injection-tokens/public_api';
 import { DaffCartMagentoCartItemTransform } from '../../interfaces/public_api';
-import { MagentoCart } from '../../models/responses/cart';
 
 /**
  * Transforms magento carts into an object usable by daffodil.

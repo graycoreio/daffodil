@@ -15,9 +15,6 @@ import {
 } from '@daffodil/cart';
 import { DaffCartDriverErrorCodes } from '@daffodil/cart/driver';
 import {
-  MagentoCart,
-  MagentoShippingAddress,
-  MagentoShippingAddressInput,
   MagentoUpdateShippingAddressResponse,
   MagentoUpdateShippingAddressWithEmailResponse,
   MagentoGetShippingAddressResponse,
@@ -27,6 +24,7 @@ import {
   getShippingAddress,
   updateShippingAddressWithEmail,
   updateShippingAddress,
+  MagentoCartAddress,
 } from '@daffodil/cart/driver/magento/2.4.7';
 import {
   MagentoCartFactory,
@@ -39,6 +37,11 @@ import {
 } from '@daffodil/cart/testing';
 import { DaffError } from '@daffodil/core';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoCart,
+  MagentoShippingAddressInput,
+  MagentoShippingCartAddress,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartShippingAddressService } from './cart-shipping-address.service';
 
@@ -60,7 +63,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartShippingAddressService'
   let email;
   let mockDaffCart: DaffCart;
   let mockMagentoCart: MagentoCart;
-  let mockMagentoShippingAddress: MagentoShippingAddress;
+  let mockMagentoShippingAddress: MagentoCartAddress<MagentoShippingCartAddress>;
   let mockMagentoShippingAddressInput: MagentoShippingAddressInput;
   let mockDaffCartAddress: DaffCartAddress;
   let mockUpdateShippingAddressResponse: MagentoUpdateShippingAddressResponse;
@@ -117,12 +120,11 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartShippingAddressService'
     };
 
     cartId = mockDaffCart.id;
-    email = mockMagentoShippingAddress.email;
-    mockMagentoCart.email = email;
+    email = mockMagentoCart.email;
     mockDaffCartAddress.email = email;
     mockDaffCart.shipping_address = mockDaffCartAddress;
     mockGetShippingAddressResponse = {
-      cart: {
+      cart: <MagentoCart>{
         __typename: 'Cart',
         shipping_addresses: [mockMagentoShippingAddress],
         email,
@@ -130,18 +132,18 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartShippingAddressService'
     };
     mockUpdateShippingAddressResponse = {
       setShippingAddressesOnCart: {
-        __typename: 'SetShippingAddresses',
+        __typename: 'SetShippingAddressesOnCartOutput',
         cart: mockMagentoCart,
       },
     };
     mockUpdateShippingAddressWithEmailResponse = {
       setShippingAddressesOnCart: {
-        __typename: 'SetShippingAddresses',
+        __typename: 'SetShippingAddressesOnCartOutput',
         cart: mockMagentoCart,
       },
       setGuestEmailOnCart: {
-        __typename: 'Cart',
-        cart: {
+        __typename: 'SetGuestEmailOnCartOutput',
+        cart: <MagentoCart>{
           __typename: 'Cart',
           email,
         },
@@ -187,10 +189,9 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartShippingAddressService'
         // can't check for all args because available_shipping_methods and
         // selected_shipping_method are stripped out of the mock response by apollo
         expect(magentoShippingAddressTransformerSpy.transform).toHaveBeenCalledWith(jasmine.objectContaining({
-          email,
           street: mockMagentoShippingAddress.street,
           region: mockMagentoShippingAddress.region,
-        }));
+        }), email);
         done();
       });
 

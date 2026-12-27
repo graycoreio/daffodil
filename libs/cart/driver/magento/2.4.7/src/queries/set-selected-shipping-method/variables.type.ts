@@ -1,4 +1,4 @@
-import { MagentoShippingMethodInput } from '../../models/public_api';
+import type { MagentoShippingMethodInput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoCartSetSelectedShippingMethodQueryVariables {
   cartId: string;

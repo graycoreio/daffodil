@@ -1,6 +1,5 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type { MagentoRemoveItemFromCartOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoRemoveCartItemResponse {
-  removeItemFromCart: MagentoGetCartResponse;
+  removeItemFromCart: MagentoRemoveItemFromCartOutput;
 }
-

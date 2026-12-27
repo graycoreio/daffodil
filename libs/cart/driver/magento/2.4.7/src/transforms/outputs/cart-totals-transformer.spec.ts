@@ -1,19 +1,19 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DaffCartTotalTypeEnum } from '@daffodil/cart';
-import { MagentoCart } from '@daffodil/cart/driver/magento/2.4.7';
 import {
   MagentoCartFactory,
-  MagentoCartShippingMethodFactory,
+  MagentoSelectedShippingMethodFactory,
   MagentoShippingAddressFactory,
 } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { daffAdd } from '@daffodil/core';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 import { transformCartTotals } from './cart-totals-transformer';
 
 describe('@daffodil/cart/driver/magento | transformCartTotals', () => {
   let magentoShippingAddressFactory: MagentoShippingAddressFactory;
-  let magentoShippingMethodFactory: MagentoCartShippingMethodFactory;
+  let magentoShippingMethodFactory: MagentoSelectedShippingMethodFactory;
 
   let stubMagentoCart: MagentoCart;
 
@@ -21,12 +21,13 @@ describe('@daffodil/cart/driver/magento | transformCartTotals', () => {
     TestBed.configureTestingModule({});
 
     magentoShippingAddressFactory = TestBed.inject(MagentoShippingAddressFactory);
-    magentoShippingMethodFactory = TestBed.inject(MagentoCartShippingMethodFactory);
+    magentoShippingMethodFactory = TestBed.inject(MagentoSelectedShippingMethodFactory);
     stubMagentoCart = TestBed.inject(MagentoCartFactory).create({
       shipping_addresses: [
         magentoShippingAddressFactory.create({
           selected_shipping_method: magentoShippingMethodFactory.create({
             amount: {
+              __typename: 'Money',
               value: 100,
               currency: 'USD',
             },

@@ -11,21 +11,20 @@ import { catchError } from 'rxjs';
 
 import { DaffCartShippingRate } from '@daffodil/cart';
 import {
-  MagentoCartShippingMethod,
   MagentoListShippingMethodsResponse,
   DaffMagentoCartShippingRateTransformer,
   listShippingMethods,
 } from '@daffodil/cart/driver/magento/2.4.7';
-import { MagentoCartShippingMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import { MagentoAvailableShippingMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { DaffCartShippingRateFactory } from '@daffodil/cart/testing';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoAvailableShippingMethod,
+  MagentoCart,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartShippingMethodsService } from './cart-shipping-methods.service';
 
-
-interface MagentoCartAvailableShippingMethod extends MagentoCartShippingMethod {
-  __typename: string;
-}
 
 describe('@daffodil/cart/driver/magento | CartShippingMethodsService', () => {
   let service: DaffMagentoCartShippingMethodsService;
@@ -34,11 +33,11 @@ describe('@daffodil/cart/driver/magento | CartShippingMethodsService', () => {
   let magentoCartShippingTransformerSpy;
 
   let daffCartShippingRateFactory: DaffCartShippingRateFactory;
-  let magentoShippingMethodFactory: MagentoCartShippingMethodFactory;
+  let magentoShippingMethodFactory: MagentoAvailableShippingMethodFactory;
 
   let cartId;
   let mockDaffCartShippingRate: DaffCartShippingRate;
-  let mockMagentoShippingMethod: MagentoCartAvailableShippingMethod;
+  let mockMagentoShippingMethod: MagentoAvailableShippingMethod;
   let mockListCartShippingMethodsResponse: MagentoListShippingMethodsResponse;
 
   beforeEach(() => {
@@ -67,21 +66,19 @@ describe('@daffodil/cart/driver/magento | CartShippingMethodsService', () => {
     magentoCartShippingTransformerSpy = TestBed.inject(DaffMagentoCartShippingRateTransformer);
 
     daffCartShippingRateFactory = TestBed.inject(DaffCartShippingRateFactory);
-    magentoShippingMethodFactory = TestBed.inject(MagentoCartShippingMethodFactory);
+    magentoShippingMethodFactory = TestBed.inject(MagentoAvailableShippingMethodFactory);
 
     mockDaffCartShippingRate = daffCartShippingRateFactory.create();
-    mockMagentoShippingMethod = {
-      __typename: 'AvailableShippingMethod',
-      ...magentoShippingMethodFactory.create(),
-    };
+    mockMagentoShippingMethod = magentoShippingMethodFactory.create();
 
     cartId = '15';
     mockListCartShippingMethodsResponse = {
-      cart: {
+      cart: <MagentoCart>{
         __typename: 'Cart',
         id: cartId,
         shipping_addresses: [{
-          __typename: 'AvailableShippingAddresses',
+          __typename: 'ShippingCartAddress',
+          street: ['street'],
           available_shipping_methods: [mockMagentoShippingMethod],
         }],
       },

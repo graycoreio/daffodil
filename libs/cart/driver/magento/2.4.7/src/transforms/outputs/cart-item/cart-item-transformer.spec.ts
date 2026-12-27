@@ -1,14 +1,14 @@
 import { DaffCartItemInputType } from '@daffodil/cart';
 import {
-  MagentoCartItem,
-  MagentoBundleCartItem,
-  MagentoConfigurableCartItem,
-} from '@daffodil/cart/driver/magento/2.4.7';
-import {
   MagentoCartItemFactory,
   MagentoBundleCartItemFactory,
   MagentoConfigurableCartItemFactory,
 } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import type {
+  MagentoBundleCartItem,
+  MagentoCartItemInterface,
+  MagentoConfigurableCartItem,
+} from '@daffodil/platform-types-magento/auto';
 
 import {
   daffTransformMagentoCartItem,
@@ -17,7 +17,7 @@ import {
 import { DaffCartMagentoCartItemTransform } from '../../../interfaces/public_api';
 
 describe('@daffodil/cart/driver/magento | transformMagentoCartItem', () => {
-  let stubMagentoCartItems: MagentoCartItem[];
+  let stubMagentoCartItems: MagentoCartItemInterface[];
   let transform: DaffCartMagentoCartItemTransform;
   let transformName: string;
 
@@ -36,7 +36,7 @@ describe('@daffodil/cart/driver/magento | transformMagentoCartItem', () => {
 });
 
 describe('@daffodil/cart/driver/magento | daffTransformMagentoCartItem', () => {
-  let stubMagentoCartItems: MagentoCartItem[];
+  let stubMagentoCartItems: MagentoCartItemInterface[];
   let transform: DaffCartMagentoCartItemTransform;
   let transformName: string;
 

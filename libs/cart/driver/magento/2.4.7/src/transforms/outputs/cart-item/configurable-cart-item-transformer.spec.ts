@@ -1,6 +1,6 @@
 import { DaffConfigurableCartItem } from '@daffodil/cart';
-import { MagentoConfigurableCartItem } from '@daffodil/cart/driver/magento/2.4.7';
 import { MagentoConfigurableCartItemFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import type { MagentoConfigurableCartItem } from '@daffodil/platform-types-magento/auto';
 
 import { transformMagentoConfigurableCartItem } from './configurable-cart-item-transformer';
 

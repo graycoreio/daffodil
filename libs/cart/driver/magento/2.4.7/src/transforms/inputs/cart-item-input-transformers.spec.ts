@@ -6,7 +6,7 @@ import {
   DaffCompositeCartItemInput,
   DaffConfigurableCartItemInput,
 } from '@daffodil/cart';
-import { MagentoCartItemInput } from '@daffodil/cart/driver/magento/2.4.7';
+import type { MagentoCartItemInput } from '@daffodil/platform-types-magento/auto';
 
 import {
   transformCompositeCartItem,

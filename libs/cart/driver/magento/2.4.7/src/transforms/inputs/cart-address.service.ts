@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { DaffCartAddress } from '@daffodil/cart';
-
-import { MagentoCartAddressInput } from '../../models/requests/cart-address';
+import type { MagentoCartAddressInput } from '@daffodil/platform-types-magento/auto';
 
 @Injectable({
   providedIn: 'root',

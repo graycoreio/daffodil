@@ -1,8 +1,5 @@
-import { MagentoCartPaymentMethod } from '../../models/responses/cart-payment-method';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoListPaymentMethodsResponse {
-  cart: {
-    __typename: string;
-    available_payment_methods: MagentoCartPaymentMethod[];
-  };
+  cart: MagentoCart;
 }
