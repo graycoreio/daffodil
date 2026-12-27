@@ -89,7 +89,7 @@ const config = defineDocsConfig({
     daffDocsTree({
       path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.PACKAGE),
       sources: [
-        daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design', '!libs/storefront']}),
+        daffDocsPackages({ source: ['libs/*', 'tools/*', '!tools/eslint', 'tools/eslint/config', '!libs/design', '!libs/storefront']}),
       ],
     }),
     /**
