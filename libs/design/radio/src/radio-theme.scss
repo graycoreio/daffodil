@@ -1,8 +1,8 @@
 @use '../../scss/theming' as *;
 
-// stylelint-disable selector-class-pattern
 @mixin daff-radio-theme($theme) {
 	$neutral: daff-get-palette($theme, neutral);
+	$base-contrast: daff-get-base-color($theme, base-contrast);
 	$primary: daff-get-palette($theme, primary);
 	$mode: daff-get-theme-mode($theme);
 
@@ -10,11 +10,11 @@
 		$root: '.daff-radio';
 
 		#{$root}__outer-circle {
-			border: 1px solid daff-color($neutral, 90);
+			border: 1px solid $base-contrast;
 		}
 
 		#{$root}__inner-circle {
-			background-color: daff-color($neutral, 90);
+			background-color: $base-contrast;
 		}
 
 		&.daff-focused {
