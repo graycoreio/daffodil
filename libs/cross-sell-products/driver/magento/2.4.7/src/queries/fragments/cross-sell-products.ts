@@ -10,7 +10,9 @@ import { magentoProductPreviewFragment } from '@daffodil/product/driver/magento/
 export const magentoCrossSellProductsFragment = (extraProductFragments: DocumentNode[] = []) => gql`
   fragment crossSellProducts on Cart {
 		items {
+			uid
 			product {
+				uid
 				crosssell_products {
 					...magentoProductPreview
 					${daffBuildFragmentNameSpread(...extraProductFragments)}
