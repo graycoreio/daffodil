@@ -1,4 +1,4 @@
-import { DaffCartStateRootSlice } from '@daffodil/cart/types/daffodil-cart-state';
+import { DaffCartStateRootSlice } from '@daffodil/cart/state';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProduct } from '@daffodil/product';
 import { DaffProductStateRootSlice } from '@daffodil/product/state';
