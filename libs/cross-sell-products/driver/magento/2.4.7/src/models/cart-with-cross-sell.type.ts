@@ -1,7 +1,10 @@
-import { MagentoCart } from '@daffodil/cart/driver/magento/2.4.7';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 import { MagentoCartItemWithCrossSell } from './cart-item-with-cross-sell.type';
 
-export interface MagentoCartWithCrossSell extends MagentoCart {
+/**
+ * A cart whose items include a list of cross-sell products.
+ */
+export interface MagentoCartWithCrossSell extends Omit<MagentoCart, 'items'> {
   items: Array<MagentoCartItemWithCrossSell>;
 }
