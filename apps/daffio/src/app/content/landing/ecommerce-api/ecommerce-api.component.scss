@@ -1,0 +1,113 @@
+@use '@daffodil/design/scss/utilities' as daff;
+
+.daffio-api {
+	&__platforms {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+	}
+
+	&__logo {
+		width: 28%;
+		max-width: 9rem;
+		height: auto;
+	}
+
+	&__platforms-link {
+		flex: 1;
+		min-width: 1rem;
+		max-width: 4rem;
+		border-top: thin dashed var(--daffio-landing-border);
+	}
+
+	&__daffodil {
+		flex: none;
+		width: 4rem;
+
+		@include daff.breakpoint(big-tablet) {
+			width: 5.5rem;
+		}
+	}
+
+	&__switch {
+		display: inline-flex;
+		gap: 0.25rem;
+		margin-bottom: 1.5rem;
+		padding: 0.25rem;
+		border: thin solid var(--daffio-landing-border);
+		border-radius: 2rem;
+		background-color: var(--daffio-landing-control);
+	}
+
+	&__switch-button {
+		@include daff.clickable();
+		padding: 0.5rem 1.25rem;
+		border: 0;
+		border-radius: 2rem;
+		background: none;
+		color: inherit;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		line-height: 1.25rem;
+
+		&--active {
+			background-color: var(--daffio-landing-control-active);
+			color: var(--daffio-landing-control-active-text);
+		}
+	}
+
+	&__file {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		min-width: 0;
+		margin: 0;
+	}
+
+	&__caption {
+		font-size: 0.875rem;
+		line-height: 1.5;
+		color: var(--daffio-landing-muted);
+	}
+
+	&__table-wrapper {
+		overflow-x: auto;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+	}
+
+	&__cell {
+		padding: 0.75rem 1rem 0.75rem 0;
+		border-bottom: thin solid var(--daffio-landing-border);
+		font-weight: 400;
+		text-align: left;
+		white-space: nowrap;
+
+		&--head {
+			font-weight: 700;
+		}
+
+		&--no {
+			color: var(--daffio-landing-muted);
+		}
+
+		&--yes {
+			font-weight: 600;
+			color: var(--daffio-landing-yes);
+		}
+	}
+}
+
+:host-context(.daff-theme-dark) {
+	.daffio-api {
+		&__logo {
+			filter: invert(1);
+		}
+	}
+}

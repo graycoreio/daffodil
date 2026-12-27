@@ -1,0 +1,97 @@
+<section class="daffio-landing__section">
+  <daff-container size="lg">
+    <div class="daffio-landing__split">
+      <div>
+        <h1 class="daffio-landing__title">One ecommerce API for Magento and Shopify storefronts</h1>
+        <p class="daffio-landing__lead">
+          Daffodil is an open source Angular library. Your storefront calls Daffodil's TypeScript API, and a driver turns those calls into Magento GraphQL or Shopify Storefront API requests.
+        </p>
+        <daffio-landing-actions></daffio-landing-actions>
+      </div>
+      <div class="daffio-api__platforms">
+        <img class="daffio-api__logo" src="/assets/magento-monotone-logo.svg" alt="Magento" width="300" height="83" />
+        <span class="daffio-api__platforms-link" aria-hidden="true"></span>
+        <daff-branding-logo class="daffio-api__daffodil" type="icon" role="img" aria-label="Daffodil"></daff-branding-logo>
+        <span class="daffio-api__platforms-link" aria-hidden="true"></span>
+        <img class="daffio-api__logo" src="/assets/shopify-monotone-logo.svg" alt="Shopify" width="300" height="86" />
+      </div>
+    </div>
+  </daff-container>
+</section>
+
+<section class="daffio-landing__section daffio-landing__section--band">
+  <daff-container size="lg">
+    <h2 class="daffio-landing__heading">Switching from Magento to Shopify</h2>
+    <p class="daffio-landing__text">
+      The driver is set in <code>app.config.ts</code>. Choose a backend below to see that file for it. The service is the same for both.
+    </p>
+    <div class="daffio-api__switch" role="group" aria-label="Backend">
+      @for (backend of backends; track backend.id) {
+        <button type="button"
+          class="daffio-api__switch-button"
+          [class.daffio-api__switch-button--active]="selected() === backend.id"
+          [attr.aria-pressed]="selected() === backend.id"
+          (click)="selected.set(backend.id)">
+          {{ backend.label }}
+        </button>
+      }
+    </div>
+    <div class="daffio-landing__split daffio-landing__split--even daffio-landing__split--top">
+      <figure class="daffio-api__file">
+        <daffio-code-window class="daffio-landing__window" name="product-page.service.ts" [html]="storefrontCode"></daffio-code-window>
+        <figcaption class="daffio-api__caption">A service in your storefront that loads a product by URL.</figcaption>
+      </figure>
+      <figure class="daffio-api__file">
+        <daffio-code-window class="daffio-landing__window" name="app.config.ts" [html]="config()"></daffio-code-window>
+        <figcaption class="daffio-api__caption">The providers for the backend you chose.</figcaption>
+      </figure>
+    </div>
+  </daff-container>
+</section>
+
+<section class="daffio-landing__section">
+  <daff-container size="lg">
+    <div class="daffio-landing__split daffio-landing__split--top">
+      <div>
+        <h2 class="daffio-landing__heading">What works on each platform today</h2>
+        <p class="daffio-landing__text">
+          Magento has the most coverage, and its drivers also work with Adobe Commerce and Mage-OS. The Shopify drivers only cover the catalog so far. The in-memory drivers return fake data, which is handy when you don't have a backend yet.
+        </p>
+        <p class="daffio-landing__text">
+          <a routerLink="/docs/guides/platforms/driver-compatibility">See the full driver compatibility table</a>
+        </p>
+      </div>
+      <div class="daffio-api__table-wrapper">
+        <table class="daffio-api__table">
+          <thead>
+            <tr>
+              <th class="daffio-api__cell daffio-api__cell--head" scope="col">Feature</th>
+              <th class="daffio-api__cell daffio-api__cell--head" scope="col">Magento</th>
+              <th class="daffio-api__cell daffio-api__cell--head" scope="col">Shopify</th>
+              <th class="daffio-api__cell daffio-api__cell--head" scope="col">In-memory</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of coverage; track row.feature) {
+              <tr>
+                <th class="daffio-api__cell" scope="row">{{ row.feature }}</th>
+                <td class="daffio-api__cell" [class.daffio-api__cell--yes]="row.magento" [class.daffio-api__cell--no]="!row.magento">{{ row.magento ? 'Yes' : 'Not yet' }}</td>
+                <td class="daffio-api__cell" [class.daffio-api__cell--yes]="row.shopify" [class.daffio-api__cell--no]="!row.shopify">{{ row.shopify ? 'Yes' : 'Not yet' }}</td>
+                <td class="daffio-api__cell" [class.daffio-api__cell--yes]="row.inMemory" [class.daffio-api__cell--no]="!row.inMemory">{{ row.inMemory ? 'Yes' : 'Not yet' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </daff-container>
+</section>
+
+<section class="daffio-landing__section daffio-landing__section--band">
+  <daff-container size="md" class="daffio-landing__centered">
+    <h2 class="daffio-landing__heading">Try it in the demo</h2>
+    <p class="daffio-landing__text">
+      <a [href]="demoLink" target="_blank" rel="noopener noreferrer">demo.daff.io</a> has a developer tools panel where you can change the driver while the store is running. You can also point it at your own Magento or Shopify store.
+    </p>
+  </daff-container>
+</section>

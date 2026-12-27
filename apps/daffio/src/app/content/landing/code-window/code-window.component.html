@@ -1,0 +1,13 @@
+<div class="daffio-code-window__toolbar">
+  <span class="daffio-code-window__dots" aria-hidden="true">
+    <span class="daffio-code-window__dot"></span>
+    <span class="daffio-code-window__dot"></span>
+    <span class="daffio-code-window__dot"></span>
+  </span>
+  <span class="daffio-code-window__name">{{ name() }}</span>
+</div>
+@if (html(); as highlighted) {
+  <pre class="daffio-code-window__body" tabindex="0"><code [innerHTML]="highlighted"></code></pre>
+} @else {
+  <pre class="daffio-code-window__body" tabindex="0"><code>{{ code() }}</code></pre>
+}

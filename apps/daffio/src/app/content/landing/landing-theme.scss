@@ -1,0 +1,78 @@
+@use '@daffodil/design/scss/theme' as *;
+
+@mixin daffio-landing-theme($theme) {
+	$primary: daff-get-palette($theme, primary);
+	$secondary: daff-get-palette($theme, secondary);
+	$tertiary: daff-get-palette($theme, tertiary);
+	$neutral: daff-get-palette($theme, neutral);
+	$success: daff-get-palette($theme, success);
+	$warn: daff-get-palette($theme, warn);
+	$critical: daff-get-palette($theme, critical);
+	$black: daff-get-base-color($theme, 'black');
+	$white: daff-get-base-color($theme, 'white');
+	$mode: daff-get-theme-mode($theme);
+
+	.daffio-landing {
+		@include daff-light-mode($mode) {
+			--daffio-landing-band: #{daff-color($neutral, 10)};
+			--daffio-landing-border: #{daff-color($neutral, 30)};
+			--daffio-landing-muted: #{daff-color($neutral, 70)};
+			--daffio-landing-accent: #{daff-color($primary, 70)};
+			--daffio-landing-yes: #{daff-color($success, 70)};
+			--daffio-landing-control: #{$white};
+			--daffio-landing-control-active: #{daff-color($neutral, 100)};
+			--daffio-landing-control-active-text: #{$white};
+			--daffio-landing-shadow: 0 1rem 3rem -1rem #{rgba($black, 0.35)};
+		}
+
+		@include daff-dark-mode($mode) {
+			--daffio-landing-band: #{daff-color($neutral, 100)};
+			--daffio-landing-border: #{daff-color($neutral, 80)};
+			--daffio-landing-muted: #{daff-color($neutral, 40)};
+			--daffio-landing-accent: #{daff-color($primary, 40)};
+			--daffio-landing-yes: #{daff-color($success, 40)};
+			--daffio-landing-control: #{daff-color($neutral, 90)};
+			--daffio-landing-control-active: #{daff-color($primary, 50)};
+			--daffio-landing-control-active-text: #{daff-color($neutral, 100)};
+			--daffio-landing-shadow: 0 1rem 3rem -1rem #{rgba($black, 0.6)};
+		}
+	}
+
+	.daffio-code-window {
+		@include daff-light-mode($mode) {
+			background-color: $white;
+			border: thin solid daff-color($neutral, 30);
+			color: daff-color($neutral, 100);
+
+			&__toolbar {
+				border-bottom: thin solid daff-color($neutral, 20);
+				color: daff-color($neutral, 70);
+			}
+		}
+
+		@include daff-dark-mode($mode) {
+			background-color: daff-color($neutral, 100);
+			border: thin solid daff-color($neutral, 80);
+			color: daff-color($neutral, 10);
+
+			&__toolbar {
+				border-bottom: thin solid daff-color($neutral, 80);
+				color: daff-color($neutral, 40);
+			}
+		}
+
+		&__dot {
+			&:nth-child(1) {
+				background-color: daff-color($critical, 50);
+			}
+
+			&:nth-child(2) {
+				background-color: daff-color($warn, 40);
+			}
+
+			&:nth-child(3) {
+				background-color: daff-color($success, 50);
+			}
+		}
+	}
+}

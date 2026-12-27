@@ -1,0 +1,115 @@
+@use '@daffodil/design/scss/utilities' as daff;
+
+:host {
+	display: block;
+}
+
+.daffio-landing {
+	&__section {
+		padding: 3rem 1.5rem;
+
+		@include daff.breakpoint(big-tablet) {
+			padding: 5rem 1.5rem;
+		}
+
+		&--band {
+			background-color: var(--daffio-landing-band);
+			border-top: thin solid var(--daffio-landing-border);
+			border-bottom: thin solid var(--daffio-landing-border);
+		}
+	}
+
+	&__split {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
+		align-items: center;
+
+		@include daff.breakpoint(big-tablet) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			gap: 4rem;
+		}
+
+		&--top {
+			align-items: start;
+		}
+
+		&--even {
+			@include daff.breakpoint(big-tablet) {
+				grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+				gap: 1.5rem;
+			}
+		}
+	}
+
+	&__title {
+		margin: 0 0 1.25rem;
+		font-size: 2.25rem;
+		font-weight: 700;
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+
+		@include daff.breakpoint(big-tablet) {
+			font-size: 3.5rem;
+		}
+	}
+
+	&__lead {
+		max-width: 36rem;
+		margin: 0 0 2rem;
+		font-size: 1.125rem;
+		font-weight: 400;
+		line-height: 1.6;
+		color: var(--daffio-landing-muted);
+
+		@include daff.breakpoint(big-tablet) {
+			font-size: 1.25rem;
+		}
+	}
+
+	&__heading {
+		margin: 0 0 0.75rem;
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.01em;
+
+		@include daff.breakpoint(big-tablet) {
+			font-size: 2.25rem;
+		}
+	}
+
+	&__text {
+		max-width: 38rem;
+		margin: 0 0 2rem;
+		font-size: 1rem;
+		line-height: 1.6;
+		color: var(--daffio-landing-muted);
+
+		a {
+			color: inherit;
+			text-decoration: underline;
+		}
+	}
+
+	&__centered {
+		text-align: center;
+
+		.daffio-landing__lead,
+		.daffio-landing__text {
+			margin-right: auto;
+			margin-left: auto;
+		}
+	}
+
+	&__window {
+		box-shadow: var(--daffio-landing-shadow);
+	}
+
+	&__callout-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem;
+	}
+}

@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { homeRoute } from './content/home/home.route';
+import { landingRoutes } from './content/landing/landing.routes';
 import { notFoundRoute } from './content/not-found/not-found.route';
 import { supportRoute } from './content/support/support.route';
 import { DaffioMarketingFooterComponent } from './core/footer/marketing-footer/marketing-footer.component';
@@ -40,6 +41,7 @@ export const appRoutes: Routes = [
 			    homeRoute,
 			    ...notFoundRoute,
 			    ...supportRoute,
+			    { path: 'landing', children: landingRoutes },
 			  ],
 			  data: {
 			    daffNamedViews: {
