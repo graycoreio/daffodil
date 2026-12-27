@@ -6,7 +6,11 @@ import {
   daffDocsReadInput,
 } from '@daffodil/docs-compiler';
 
-import { linkLlms } from './link';
+import {
+  type DaffioLlmsPage,
+  expandLlmsLists,
+  linkLlms,
+} from './link';
 
 export interface LlmsOptions {
   /**
@@ -27,6 +31,7 @@ export interface LlmsOptions {
  * Writes `llms.txt` from a text file.
  * Its links to docs are resolved in the link stage, the way the links of the docs are,
  * so a link that no doc resolves is reported with the dead links of the docs.
+ * A list marker, such as `<!-- pages: /docs/packages -->`, becomes a line for each page directly below its path.
  */
 export const llms = (options: LlmsOptions): DaffDocsPlugin => {
   const sourcePath = `/${options.source}`;
@@ -43,7 +48,13 @@ export const llms = (options: LlmsOptions): DaffDocsPlugin => {
       if (text === undefined) {
         throw new Error(`The llms.txt source ${options.source} does not exist`);
       }
-      const result = linkLlms(text, (href) => context.resolveLink(href, from), options.siteUrl);
+      const pages = graph.records
+        .filter((record) => !!record.path && !!record.outputPath)
+        .map((record): DaffioLlmsPage => ({ title: record.title, path: <string>record.path, description: record.description }));
+      const lists = expandLlmsLists(text, pages, options.siteUrl);
+      // a list without pages is reported like a link that resolves to nothing
+      lists.empty.forEach((base) => context.deadLink(sourcePath, base));
+      const result = linkLlms(lists.text, (href) => context.resolveLink(href, from), options.siteUrl);
       result.dead.forEach((href) => context.deadLink(sourcePath, href));
       linked = result.text;
 

@@ -15,7 +15,10 @@
 - [Mage-OS](/docs/guides/platforms/mage-os.md): Connect a storefront to Mage-OS.
 - [Shopify](/docs/guides/platforms/shopify.md): Connect a storefront to Shopify's Storefront API.
 
+## Packages
+
+<!-- pages: /docs/packages -->
+
 ## Reference
 
-- [Packages](/docs/packages): Every `@daffodil/*` package.
 - [Source code](https://github.com/graycoreio/daffodil)
