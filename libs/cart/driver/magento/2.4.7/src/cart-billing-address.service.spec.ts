@@ -112,8 +112,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartBillingAddressService',
     mockDaffCartAddress = daffCartAddressFactory.create();
 
     cartId = mockDaffCart.id;
-    email = mockMagentoBillingAddress.email;
-    mockMagentoCart.email = email;
+    email = mockMagentoCart.email;
     mockMagentoCart.billing_address = mockMagentoBillingAddress;
     mockDaffCartAddress.email = email;
     mockDaffCart.billing_address = mockDaffCartAddress;
@@ -179,7 +178,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartBillingAddressService',
 
     it('should call the transformer with the correct argument', done => {
       service.get(cartId).subscribe(() => {
-        expect(magentoBillingAddressTransformerSpy.transform).toHaveBeenCalledWith(jasmine.objectContaining(mockMagentoBillingAddress));
+        expect(magentoBillingAddressTransformerSpy.transform).toHaveBeenCalledWith(jasmine.objectContaining(mockMagentoBillingAddress), email);
         done();
       });
 

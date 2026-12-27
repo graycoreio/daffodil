@@ -21,10 +21,11 @@ export class DaffMagentoBillingAddressTransformer {
    * Transforms the magento MagentoCart from the magento cart query into a DaffCartAddress.
    *
    * @param address the address from a magento cart query.
+   * @param email the email of the cart. Magento has no email on a cart address.
    */
-  transform(address: MagentoCartAddress<MagentoBillingCartAddress>): DaffCartAddress {
+  transform(address: MagentoCartAddress<MagentoBillingCartAddress>, email?: string): DaffCartAddress {
     return address
-      ? this.addressTransformer.transform(address)
+      ? this.addressTransformer.transform(address, email)
       : null;
   }
 }

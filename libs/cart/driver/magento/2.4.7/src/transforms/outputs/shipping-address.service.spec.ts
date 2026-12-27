@@ -38,7 +38,7 @@ describe('@daffodil/cart/driver/magento | Transformer | MagentoShippingAddress',
     mockDaffShippingAddress = daffCartAddressFactory.create();
     mockMagentoShippingAddress = magentoShippingAddressFactory.create();
 
-    cartAddressTransformerSpy.transform.withArgs(mockMagentoShippingAddress).and.returnValue(mockDaffShippingAddress);
+    cartAddressTransformerSpy.transform.withArgs(mockMagentoShippingAddress, 'email@example.com').and.returnValue(mockDaffShippingAddress);
   });
 
   it('should be created', () => {
@@ -49,11 +49,11 @@ describe('@daffodil/cart/driver/magento | Transformer | MagentoShippingAddress',
     let transformedShippingAddress;
 
     beforeEach(() => {
-      transformedShippingAddress = service.transform(mockMagentoShippingAddress);
+      transformedShippingAddress = service.transform(mockMagentoShippingAddress, 'email@example.com');
     });
 
-    it('should call the cart address transformer with the address', () => {
-      expect(cartAddressTransformerSpy.transform).toHaveBeenCalledWith(mockMagentoShippingAddress);
+    it('should call the cart address transformer with the address and the email', () => {
+      expect(cartAddressTransformerSpy.transform).toHaveBeenCalledWith(mockMagentoShippingAddress, 'email@example.com');
     });
 
     describe('when the argument is null', () => {

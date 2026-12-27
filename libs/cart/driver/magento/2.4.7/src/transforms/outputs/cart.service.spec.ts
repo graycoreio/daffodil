@@ -120,14 +120,8 @@ describe('@daffodil/cart/driver/magento | MagentoCart', () => {
         }),
       ],
     });
-    mockShippingAddress = {
-      ...magentoShippingAddressFactory.create(),
-      email: mockMagentoCart.email,
-    };
-    mockBillingAddress = {
-      ...magentoCartAddressFactory.create(),
-      email: mockMagentoCart.email,
-    };
+    mockShippingAddress = magentoShippingAddressFactory.create();
+    mockBillingAddress = magentoCartAddressFactory.create();
     mockCartItem = magentoCartItemFactory.create();
     mockShippingMethod = magentoShippingMethodFactory.create();
     mockAvailableShippingMethod = magentoAvailableShippingMethodFactory.create();
@@ -138,7 +132,7 @@ describe('@daffodil/cart/driver/magento | MagentoCart', () => {
     mockShippingAddress.selected_shipping_method = mockShippingMethod;
     mockShippingAddress.available_shipping_methods = [mockAvailableShippingMethod];
 
-    cartAddressTransformerSpy.transform.withArgs(mockBillingAddress).and.returnValue(mockDaffCart.billing_address);
+    cartAddressTransformerSpy.transform.withArgs(mockBillingAddress, mockMagentoCart.email).and.returnValue(mockDaffCart.billing_address);
     shippingAddressTransformerSpy.transform.and.returnValue(mockDaffCart.shipping_address);
     cartShippingRateTransformerSpy.transform.withArgs(mockShippingMethod).and.returnValue(mockDaffCart.shipping_information);
     cartShippingRateTransformerSpy.transform.withArgs(mockAvailableShippingMethod).and.returnValue(mockDaffCart.shipping_information);
@@ -205,12 +199,12 @@ describe('@daffodil/cart/driver/magento | MagentoCart', () => {
         expect(cartPaymentTransformerSpy.transform).toHaveBeenCalledWith(mockPaymentMethod);
       });
 
-      it('should call the cart address transformer with the billing address', () => {
-        expect(cartAddressTransformerSpy.transform).toHaveBeenCalledWith(mockBillingAddress);
+      it('should call the cart address transformer with the billing address and the email of the cart', () => {
+        expect(cartAddressTransformerSpy.transform).toHaveBeenCalledWith(mockBillingAddress, mockMagentoCart.email);
       });
 
-      it('should call the shipping address transformer with the shipping address', () => {
-        expect(shippingAddressTransformerSpy.transform).toHaveBeenCalledWith(mockShippingAddress);
+      it('should call the shipping address transformer with the shipping address and the email of the cart', () => {
+        expect(shippingAddressTransformerSpy.transform).toHaveBeenCalledWith(mockShippingAddress, mockMagentoCart.email);
       });
 
       it('should set the extra_attributes field', () => {

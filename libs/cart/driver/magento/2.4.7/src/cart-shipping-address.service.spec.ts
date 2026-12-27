@@ -120,8 +120,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartShippingAddressService'
     };
 
     cartId = mockDaffCart.id;
-    email = mockMagentoShippingAddress.email;
-    mockMagentoCart.email = email;
+    email = mockMagentoCart.email;
     mockDaffCartAddress.email = email;
     mockDaffCart.shipping_address = mockDaffCartAddress;
     mockGetShippingAddressResponse = {
@@ -190,10 +189,9 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartShippingAddressService'
         // can't check for all args because available_shipping_methods and
         // selected_shipping_method are stripped out of the mock response by apollo
         expect(magentoShippingAddressTransformerSpy.transform).toHaveBeenCalledWith(jasmine.objectContaining({
-          email,
           street: mockMagentoShippingAddress.street,
           region: mockMagentoShippingAddress.region,
-        }));
+        }), email);
         done();
       });
 

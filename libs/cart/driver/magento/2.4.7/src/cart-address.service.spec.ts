@@ -112,9 +112,8 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartAddressService', () => 
     };
 
     cartId = mockDaffCart.id;
-    email = mockMagentoShippingAddress.email;
-    mockMagentoCart.email = email;
-    mockMagentoCart.billing_address = TestBed.inject(MagentoCartAddressFactory).create({ email });
+    email = mockMagentoCart.email;
+    mockMagentoCart.billing_address = TestBed.inject(MagentoCartAddressFactory).create();
     mockMagentoCart.shipping_addresses = [mockMagentoShippingAddress];
     mockDaffCartAddress.email = email;
     mockDaffCart.billing_address = mockDaffCartAddress;

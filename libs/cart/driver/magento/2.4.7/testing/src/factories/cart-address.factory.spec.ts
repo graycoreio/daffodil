@@ -39,7 +39,6 @@ describe('@daffodil/cart/driver/magento/testing | MagentoCartAddressFactory', ()
       expect(result.city).toBeDefined();
       expect(result.firstname).toBeDefined();
       expect(result.lastname).toBeDefined();
-      expect(result.email).toBeDefined();
     });
   });
 });

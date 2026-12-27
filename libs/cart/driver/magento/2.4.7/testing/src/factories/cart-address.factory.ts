@@ -35,7 +35,6 @@ export class MockMagentoCartAddressFields implements Partial<MagentoCartAddress>
   city = faker.location.city();
   firstname = faker.person.firstName();
   lastname = faker.person.lastName();
-  email = faker.internet.email();
 }
 
 export class MockMagentoCartAddress extends MockMagentoCartAddressFields implements Partial<MagentoCartAddress<MagentoBillingCartAddress>> {
