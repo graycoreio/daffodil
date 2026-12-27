@@ -5,7 +5,7 @@ import {
   Store,
   select,
 } from '@ngrx/store';
-import { cold } from 'jasmine-marbles';
+import { TestScheduler } from 'rxjs/testing';
 
 import { DaffTestingCartDriverModule } from '@daffodil/cart/driver/testing';
 import {
@@ -30,6 +30,7 @@ describe('selectCrossSellProductsState', () => {
   let store: Store<DaffCrossSellProductStateRootSlice>;
   let crossSellProductFactory: DaffCartWithCrossSellProductsFactory;
   let mockCart: DaffCartWithCrossSellProducts;
+  let testScheduler: TestScheduler;
   const {
     selectCrossSellProductIds,
     selectCrossSellProducts,
@@ -56,15 +57,20 @@ describe('selectCrossSellProductsState', () => {
     mockCart = crossSellProductFactory.create();
 
     store.dispatch(new DaffResolveCartSuccess(mockCart));
+
+    testScheduler = new TestScheduler((actual, expected) => {
+      expect(actual).toEqual(expected);
+    });
   });
 
   describe('selectCrossSellProductIds', () => {
 
     it('returns the cross-sell product IDs', () => {
       const selector = store.pipe(select(selectCrossSellProductIds));
-      const expected = cold('a', { a: mockCart.crossSellIds });
 
-      expect(selector).toBeObservable(expected);
+      testScheduler.run(({ expectObservable }) => {
+        expectObservable(selector).toBe('a', { a: mockCart.crossSellIds });
+      });
     });
   });
 
@@ -73,9 +79,10 @@ describe('selectCrossSellProductsState', () => {
     it('returns the cross-sell products', (done) => {
       store.subscribe((state) => {
         const selector = store.pipe(select(selectCrossSellProducts));
-        const expected = cold('a', { a: mockCart.crossSellIds.map((id) => state[DAFF_PRODUCT_STORE_FEATURE_KEY].products.entities[id]) });
 
-        expect(selector).toBeObservable(expected);
+        testScheduler.run(({ expectObservable }) => {
+          expectObservable(selector).toBe('a', { a: mockCart.crossSellIds.map((id) => state[DAFF_PRODUCT_STORE_FEATURE_KEY].products.entities[id]) });
+        });
         done();
       });
     });
