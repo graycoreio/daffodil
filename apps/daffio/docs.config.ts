@@ -49,6 +49,10 @@ const componentsPath = DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.COMPONENT;
 const config = defineDocsConfig({
   outDir: 'dist/docs-assets',
   /**
+   * A link that doesn't resolve to a doc fails the build.
+   */
+  deadLinks: 'error',
+  /**
    * The Open Graph images of the pages, rendered by `daff-docs-compiler build` after the docs.
    * The card is daff.io's own design, in `docs/og-card.ts`.
    */
@@ -85,7 +89,7 @@ const config = defineDocsConfig({
     daffDocsTree({
       path: docsUrl(DAFFIO_DOC_KIND_PATH_SEGMENT_MAP.PACKAGE),
       sources: [
-        daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design', '!libs/storefront']}),
+        daffDocsPackages({ source: ['libs/*', 'tools/*', '!tools/eslint', 'tools/eslint/config', '!libs/design', '!libs/storefront']}),
       ],
     }),
     /**

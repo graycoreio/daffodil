@@ -9,7 +9,7 @@ Requires a GraphQL document of a platform's driver to select the key fields of e
 
 Drivers of platforms that use GraphQl can give Apollo's cache a set of type policies. The `keyFields` of a type say which fields the cache builds the identity of an object from:
 
-For example, [see the Magento type policies](/libs/driver/magento/src/apollo/type-policies.ts), specifically these contain object properties like:
+For example, [see the Magento type policies](https://github.com/graycoreio/daffodil/blob/develop/libs/driver/magento/src/apollo/type-policies.ts), specifically these contain object properties like:
 
 ```ts
 AvailablePaymentMethod: {
