@@ -1,5 +1,5 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type { MagentoSetPaymentMethodOnCartOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoSetSelectedPaymentMethodResponse {
-  setPaymentMethodOnCart: MagentoGetCartResponse;
+  setPaymentMethodOnCart: MagentoSetPaymentMethodOnCartOutput;
 }

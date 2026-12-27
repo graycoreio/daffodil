@@ -1,7 +1,5 @@
-import { MagentoCart } from '../../models/responses/cart';
+import type { MagentoApplyCouponToCartOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoApplyCouponResponse {
-  applyCouponToCart: {
-    cart: MagentoCart;
-  };
+  applyCouponToCart: MagentoApplyCouponToCartOutput;
 }

@@ -1,8 +1,7 @@
 import { DaffCartCoupon } from '@daffodil/cart';
+import type { MagentoAppliedCoupon } from '@daffodil/platform-types-magento/auto';
 
-import { MagentoCartCoupon } from '../../models/responses/public_api';
-
-export function daffMagentoCouponTransform(coupon: MagentoCartCoupon): DaffCartCoupon {
+export function daffMagentoCouponTransform(coupon: MagentoAppliedCoupon): DaffCartCoupon {
   return {
     id: coupon.code,
     code: coupon.code,

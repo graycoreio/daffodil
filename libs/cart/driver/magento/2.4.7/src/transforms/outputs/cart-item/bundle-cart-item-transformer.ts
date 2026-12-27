@@ -3,9 +3,9 @@ import {
   DaffCompositeCartItem,
   DaffCompositeCartItemOption,
 } from '@daffodil/cart';
+import type { MagentoBundleCartItem } from '@daffodil/platform-types-magento/auto';
 
 import { transformMagentoSimpleCartItem } from './simple-cart-item-transformer';
-import { MagentoBundleCartItem } from '../../../models/responses/cart-item';
 
 function transformBundleCartItemOption(option: MagentoBundleCartItem['bundle_options'][0]): DaffCompositeCartItemOption {
   return {

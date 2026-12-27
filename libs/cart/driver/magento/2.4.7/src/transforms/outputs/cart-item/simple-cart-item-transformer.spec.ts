@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { DaffCartItemInputType } from '@daffodil/cart';
 import { MagentoCartItemFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { DaffCartItemFactory } from '@daffodil/cart/testing';
-import { MagentoProductStockStatusEnum } from '@daffodil/product/driver/magento/2.4.7';
 
 import { transformMagentoSimpleCartItem } from './simple-cart-item-transformer';
 
@@ -38,7 +37,7 @@ describe('@daffodil/cart/driver/magento | Transformer | SimpleMagentoCartItem', 
       price = 3.34;
       url = 'url';
       label = 'label';
-      stock_status = MagentoProductStockStatusEnum.InStock;
+      stock_status = 'IN_STOCK';
       discount0 = price - 1;
 
       mockMagentoCartItem.product.sku = sku;

@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DaffCartAddress } from '@daffodil/cart';
-import { MagentoCartAddressInput } from '@daffodil/cart/driver/magento/2.4.7';
 import { DaffCartAddressFactory } from '@daffodil/cart/testing';
+import type { MagentoCartAddressInput } from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartAddressInputTransformer } from './cart-address.service';
 

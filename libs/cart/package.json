@@ -23,7 +23,13 @@
     "@ngrx/entity": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
+    "@daffodil/driver": "0.0.0-PLACEHOLDER",
+    "@daffodil/platform-types-magento": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@daffodil/platform-types-magento": {
+      "optional": true
+    }
   },
   "optionalDependencies": {
     "@faker-js/faker": "0.0.0-PLACEHOLDER",
@@ -37,7 +43,8 @@
     "@daffodil/payment": "0.0.0-PLACEHOLDER",
     "@daffodil/product": "0.0.0-PLACEHOLDER",
     "@daffodil/geography": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
+    "@daffodil/driver": "0.0.0-PLACEHOLDER",
+    "@daffodil/platform-types-magento": "0.0.0-PLACEHOLDER"
   },
   "exports": {
     "./driver/magento/auto": {

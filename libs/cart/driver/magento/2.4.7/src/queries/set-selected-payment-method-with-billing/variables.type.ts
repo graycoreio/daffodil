@@ -1,7 +1,7 @@
-import {
+import type {
   MagentoBillingAddressInput,
   MagentoPaymentMethodInput,
-} from '../../models/public_api';
+} from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoCartSetSelectedPaymentMethodWithBillingQueryVariables {
   cartId: string;

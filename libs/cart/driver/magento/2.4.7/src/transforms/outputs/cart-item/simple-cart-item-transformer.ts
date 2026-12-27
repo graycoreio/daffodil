@@ -2,16 +2,14 @@ import {
   DaffCartItem,
   DaffCartItemInputType,
 } from '@daffodil/cart';
-import { MagentoProductStockStatusEnum } from '@daffodil/product/driver/magento/2.4.7';
-
-import { MagentoCartItem } from '../../../models/public_api';
+import type { MagentoCartItemInterface } from '@daffodil/platform-types-magento/auto';
 
 /**
- * Transforms the magento MagentoCartItem from the magento cart query into a DaffCartItem.
+ * Transforms the magento MagentoCartItemInterface from the magento cart query into a DaffCartItem.
  *
  * @param response the response from a magento cart query.
  */
-export function transformMagentoSimpleCartItem(cartItem: MagentoCartItem): DaffCartItem {
+export function transformMagentoSimpleCartItem(cartItem: MagentoCartItemInterface): DaffCartItem {
   return {
     // base
     type: DaffCartItemInputType.Simple,
@@ -28,7 +26,7 @@ export function transformMagentoSimpleCartItem(cartItem: MagentoCartItem): DaffC
       url: cartItem.product.thumbnail.url,
       label: cartItem.product.thumbnail.label,
     },
-    in_stock: cartItem.product.stock_status === MagentoProductStockStatusEnum.InStock,
+    in_stock: cartItem.product.stock_status === 'IN_STOCK',
     discounts: cartItem.prices.discounts?.map(discount => ({
       amount: discount.amount?.value,
       label: discount.label,

@@ -1,9 +1,5 @@
-import { MagentoShippingAddress } from '../../models/responses/shipping-address';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoGetShippingAddressResponse {
-  cart: {
-    __typename: string;
-    shipping_addresses: MagentoShippingAddress[];
-    email: string;
-  };
+  cart: MagentoCart;
 }

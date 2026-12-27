@@ -2,7 +2,8 @@ import { Injectable } from '@angular/core';
 
 import { DaffCartAddress } from '@daffodil/cart';
 
-import { MagentoCartAddress } from '../../models/responses/cart-address';
+import { MagentoCartAddress } from '../../models/public_api';
+
 
 /**
  * Transforms magento addresses into an object usable by daffodil.

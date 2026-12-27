@@ -1,6 +1,6 @@
 import { DaffCompositeCartItem } from '@daffodil/cart';
-import { MagentoBundleCartItem } from '@daffodil/cart/driver/magento/2.4.7';
 import { MagentoBundleCartItemFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import type { MagentoBundleCartItem } from '@daffodil/platform-types-magento/auto';
 
 import { transformMagentoBundleCartItem } from './bundle-cart-item-transformer';
 

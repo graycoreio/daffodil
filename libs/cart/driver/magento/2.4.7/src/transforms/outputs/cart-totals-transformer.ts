@@ -3,8 +3,7 @@ import {
   DaffCartTotalTypeEnum,
 } from '@daffodil/cart';
 import { daffAdd } from '@daffodil/core';
-
-import { MagentoCart } from '../../models/responses/cart';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 function validateSelectedShippingAddress(cart: Partial<MagentoCart>): boolean {
   return !!cart.shipping_addresses?.[0]?.selected_shipping_method?.amount;

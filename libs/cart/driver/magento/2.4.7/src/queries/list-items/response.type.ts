@@ -1,8 +1,5 @@
-import { MagentoCartItem } from '../../models/responses/cart-item';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoListCartItemsResponse {
-  cart: {
-    __typename: string;
-    items: MagentoCartItem[];
-  };
+  cart: MagentoCart;
 }

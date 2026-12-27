@@ -15,7 +15,6 @@ import {
 } from '@daffodil/cart';
 import { DaffCartDriverErrorCodes } from '@daffodil/cart/driver';
 import {
-  MagentoCart,
   MagentoCartAddress,
   MagentoUpdateBillingAddressResponse,
   MagentoUpdateBillingAddressWithEmailResponse,
@@ -37,6 +36,10 @@ import {
 } from '@daffodil/cart/testing';
 import { DaffError } from '@daffodil/core';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoCart ,
+  MagentoBillingCartAddress,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartBillingAddressService } from './cart-billing-address.service';
 
@@ -57,7 +60,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartBillingAddressService',
   let email;
   let mockDaffCart: DaffCart;
   let mockMagentoCart: MagentoCart;
-  let mockMagentoBillingAddress: MagentoCartAddress;
+  let mockMagentoBillingAddress: MagentoCartAddress<MagentoBillingCartAddress>;
   let mockDaffCartAddress: DaffCartAddress;
   let mockUpdateBillingAddressResponse: MagentoUpdateBillingAddressResponse;
   let mockUpdateBillingAddressWithEmailResponse: MagentoUpdateBillingAddressWithEmailResponse;
@@ -115,7 +118,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartBillingAddressService',
     mockDaffCartAddress.email = email;
     mockDaffCart.billing_address = mockDaffCartAddress;
     mockGetBillingAddressResponse = {
-      cart: {
+      cart: <MagentoCart>{
         __typename: 'Cart',
         billing_address: mockMagentoBillingAddress,
         email,
@@ -123,12 +126,12 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartBillingAddressService',
     };
     mockUpdateBillingAddressWithEmailResponse = {
       setBillingAddressOnCart: {
-        __typename: 'SetBillingAddressOnCart',
+        __typename: 'SetBillingAddressOnCartOutput',
         cart: mockMagentoCart,
       },
       setGuestEmailOnCart: {
-        __typename: 'SetGuestEmailOnCart',
-        cart: {
+        __typename: 'SetGuestEmailOnCartOutput',
+        cart: <MagentoCart>{
           __typename: 'Cart',
           email,
         },
@@ -136,7 +139,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartBillingAddressService',
     };
     mockUpdateBillingAddressResponse = {
       setBillingAddressOnCart: {
-        __typename: 'SetBillingAddressOnCart',
+        __typename: 'SetBillingAddressOnCartOutput',
         cart: mockMagentoCart,
       },
     };

@@ -1,13 +1,9 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type {
+  MagentoSetGuestEmailOnCartOutput,
+  MagentoSetShippingAddressesOnCartOutput,
+} from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoUpdateShippingAddressWithEmailResponse {
-  setShippingAddressesOnCart: MagentoGetCartResponse;
-  setGuestEmailOnCart: {
-    __typename?: string;
-    cart: {
-      __typename?: string;
-      email: MagentoGetCartResponse['cart']['email'];
-    };
-  };
+  setShippingAddressesOnCart: MagentoSetShippingAddressesOnCartOutput;
+  setGuestEmailOnCart: MagentoSetGuestEmailOnCartOutput;
 }
-

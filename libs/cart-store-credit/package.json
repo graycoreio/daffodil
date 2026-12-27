@@ -21,7 +21,13 @@
     "@ngrx/effects": "0.0.0-PLACEHOLDER",
     "@ngrx/store": "0.0.0-PLACEHOLDER",
     "rxjs": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
+    "@daffodil/driver": "0.0.0-PLACEHOLDER",
+    "@daffodil/platform-types-magento": "0.0.0-PLACEHOLDER"
+  },
+  "peerDependenciesMeta": {
+    "@daffodil/platform-types-magento": {
+      "optional": true
+    }
   },
   "optionalDependencies": {
     "@apollo/client": "0.0.0-PLACEHOLDER",
@@ -33,7 +39,8 @@
     "@daffodil/core": "0.0.0-PLACEHOLDER",
     "@daffodil/customer-store-credit": "0.0.0-PLACEHOLDER",
     "@daffodil/cart": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER"
+    "@daffodil/driver": "0.0.0-PLACEHOLDER",
+    "@daffodil/platform-types-magento": "0.0.0-PLACEHOLDER"
   },
   "exports": {
     "./driver/magento/auto": {

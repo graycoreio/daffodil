@@ -17,7 +17,6 @@ import {
   DaffInvalidCouponCodeError,
 } from '@daffodil/cart/driver';
 import {
-  MagentoCart,
   MagentoApplyCouponResponse,
   MagentoListCartCouponsResponse,
   MagentoRemoveAllCouponsResponse,
@@ -32,6 +31,7 @@ import {
 } from '@daffodil/cart/testing';
 import { DaffBadInputError } from '@daffodil/driver';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartCouponService } from './cart-coupon.service';
 
@@ -84,11 +84,13 @@ describe('@daffodil/cart/driver/magento | CartCouponService', () => {
     orderNumber = '28349539482';
     mockApplyCouponResponse = {
       applyCouponToCart: {
+        __typename: 'ApplyCouponToCartOutput',
         cart: mockMagentoCart,
       },
     };
     mockRemoveAllCouponsResponse = {
       removeCouponFromCart: {
+        __typename: 'RemoveCouponFromCartOutput',
         cart: mockMagentoCart,
       },
     };

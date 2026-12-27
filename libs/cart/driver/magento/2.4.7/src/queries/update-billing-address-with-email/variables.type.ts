@@ -1,4 +1,4 @@
-import { MagentoBillingAddressInput } from '../../models/public_api';
+import type { MagentoBillingAddressInput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoCartUpdateBillingAddressWithEmailQueryVariables {
   cartId: string;

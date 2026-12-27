@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MagentoCartPaymentMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import { MagentoSelectedPaymentMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
 
 import { DaffMagentoCartPaymentTransformer } from './cart-payment.service';
 
 describe('@daffodil/cart/driver/magento | Transformer | MagentoCartPayment', () => {
   let service: DaffMagentoCartPaymentTransformer;
 
-  let magentoPaymentMethodFactory: MagentoCartPaymentMethodFactory;
+  let magentoPaymentMethodFactory: MagentoSelectedPaymentMethodFactory;
 
   let mockMagentoPaymentMethod;
 
@@ -20,7 +20,7 @@ describe('@daffodil/cart/driver/magento | Transformer | MagentoCartPayment', () 
 
     service = TestBed.inject(DaffMagentoCartPaymentTransformer);
 
-    magentoPaymentMethodFactory = TestBed.inject(MagentoCartPaymentMethodFactory);
+    magentoPaymentMethodFactory = TestBed.inject(MagentoSelectedPaymentMethodFactory);
 
     mockMagentoPaymentMethod = magentoPaymentMethodFactory.create();
   });

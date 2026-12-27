@@ -1,4 +1,4 @@
-import { MagentoCart } from '@daffodil/cart/driver/magento/2.4.7';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoGetCustomerCartResponse {
   __typename: string;

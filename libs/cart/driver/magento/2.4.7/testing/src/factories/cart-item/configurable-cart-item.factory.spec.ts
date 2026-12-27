@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MagentoConfigurableCartItem } from '@daffodil/cart/driver/magento/2.4.7';
+
+import type { MagentoConfigurableCartItem } from '@daffodil/platform-types-magento/auto';
 
 import { MagentoConfigurableCartItemFactory } from './configurable-cart-item.factory';
 

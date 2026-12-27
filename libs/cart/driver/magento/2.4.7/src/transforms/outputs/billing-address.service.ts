@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 
 import { DaffCartAddress } from '@daffodil/cart';
+import type { MagentoBillingCartAddress } from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartAddressTransformer } from './cart-address.service';
-import { MagentoCartAddress } from '../../models/responses/cart-address';
+import { MagentoCartAddress } from '../../models/public_api';
 
 /**
  * Transforms magento addresses into an object usable by daffodil.
@@ -21,7 +22,7 @@ export class DaffMagentoBillingAddressTransformer {
    *
    * @param address the address from a magento cart query.
    */
-  transform(address: MagentoCartAddress): DaffCartAddress {
+  transform(address: MagentoCartAddress<MagentoBillingCartAddress>): DaffCartAddress {
     return address
       ? this.addressTransformer.transform(address)
       : null;

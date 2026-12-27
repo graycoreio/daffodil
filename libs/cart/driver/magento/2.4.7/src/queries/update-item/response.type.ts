@@ -1,5 +1,5 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type { MagentoUpdateCartItemsOutput } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoUpdateCartItemResponse {
-  updateCartItems: MagentoGetCartResponse;
+  updateCartItems: MagentoUpdateCartItemsOutput;
 }

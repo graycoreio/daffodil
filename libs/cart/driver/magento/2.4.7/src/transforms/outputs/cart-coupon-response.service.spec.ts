@@ -2,9 +2,6 @@ import { TestBed } from '@angular/core/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import {
-  MagentoCartItem,
-  MagentoCart,
-  MagentoCartCoupon,
   DaffCartMagentoCartItemTransform,
   provideDaffCartMagentoCartItemTransforms,
 } from '@daffodil/cart/driver/magento/2.4.7';
@@ -14,6 +11,11 @@ import {
   MagentoCartCouponFactory,
 } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { DaffCartFactory } from '@daffodil/cart/testing';
+import type {
+  MagentoAppliedCoupon,
+  MagentoCart,
+  MagentoCartItemInterface,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartTransformer } from './cart.service';
 
@@ -27,8 +29,8 @@ describe('@daffodil/cart/driver/magento | CartCouponResponse', () => {
 
   let mockDaffCart: DaffCart;
   let mockMagentoCart: MagentoCart;
-  let mockMagentoCoupon: MagentoCartCoupon;
-  let mockCartItem: MagentoCartItem;
+  let mockMagentoCoupon: MagentoAppliedCoupon;
+  let mockCartItem: MagentoCartItemInterface;
   let transform: DaffCartMagentoCartItemTransform;
   let transformName: string;
 

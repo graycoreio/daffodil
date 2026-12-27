@@ -1,18 +1,11 @@
-import { MagentoGetCartResponse } from '../get-cart/public_api';
+import type {
+  MagentoSetBillingAddressOnCartOutput,
+  MagentoSetGuestEmailOnCartOutput,
+  MagentoSetPaymentMethodOnCartOutput,
+} from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoSetSelectedPaymentMethodWithBillingAndEmailResponse {
-  setPaymentMethodOnCart: {
-    __typename: string;
-    cart: {
-      id: MagentoGetCartResponse['cart']['id'];
-    };
-  };
-  setBillingAddressOnCart: {
-    __typename: string;
-    cart: {
-      id: MagentoGetCartResponse['cart']['id'];
-    };
-  };
-  setGuestEmailOnCart: MagentoGetCartResponse;
+  setPaymentMethodOnCart: MagentoSetPaymentMethodOnCartOutput;
+  setBillingAddressOnCart: MagentoSetBillingAddressOnCartOutput;
+  setGuestEmailOnCart: MagentoSetGuestEmailOnCartOutput;
 }
-

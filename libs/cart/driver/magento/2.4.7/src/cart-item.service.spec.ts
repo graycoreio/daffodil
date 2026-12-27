@@ -27,10 +27,6 @@ import {
 import {
   DaffMagentoCartTransformer,
   DaffMagentoCartItemUpdateInputTransformer,
-  MagentoCart,
-  MagentoCartItem,
-  MagentoCartItemInput,
-  MagentoCartItemUpdateInput,
   MagentoListCartItemsResponse,
   MagentoUpdateCartItemResponse,
   MagentoRemoveCartItemResponse,
@@ -41,7 +37,6 @@ import {
   addCartItem,
   DaffCartMagentoCartItemTransform,
   provideDaffCartMagentoCartItemTransforms,
-  MagentoCartUserInputErrorType,
 } from '@daffodil/cart/driver/magento/2.4.7';
 import {
   MagentoCartFactory,
@@ -54,6 +49,14 @@ import {
 import { DaffError } from '@daffodil/core';
 import { DaffBadInputError } from '@daffodil/driver';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoCart,
+  MagentoCartItemInput,
+  MagentoCartItemInterface,
+  MagentoCartItemUpdateInput,
+  MagentoCartUserInputError,
+  MagentoUpdateCartItemsOutput,
+} from '@daffodil/platform-types-magento/auto';
 import { DaffProduct } from '@daffodil/product';
 import { DaffProductFactory } from '@daffodil/product/testing';
 
@@ -83,7 +86,7 @@ describe('@daffodil/cart/driver/magento | CartItemService', () => {
   let mockDaffProduct: DaffProduct;
   let mockDaffCart: DaffCart;
   let mockMagentoCart: MagentoCart;
-  let mockMagentoCartItem: MagentoCartItem;
+  let mockMagentoCartItem: MagentoCartItemInterface;
   let mockDaffCartItemInput: DaffSimpleCartItemInput;
   let mockDaffCompositeCartItemInput: DaffCompositeCartItemInput;
   let mockDaffConfigurableCartItemInput: DaffConfigurableCartItemInput;
@@ -168,7 +171,7 @@ describe('@daffodil/cart/driver/magento | CartItemService', () => {
       quantity: 3,
     };
     mockListCartItemResponse = {
-      cart: {
+      cart: <MagentoCart>{
         __typename: 'Cart',
         items: [mockMagentoCartItem],
       },
@@ -181,14 +184,14 @@ describe('@daffodil/cart/driver/magento | CartItemService', () => {
       },
     };
     mockUpdateCartItemResponse = {
-      updateCartItems: {
-        __typename: 'UpdateCartItems',
+      updateCartItems: <MagentoUpdateCartItemsOutput>{
+        __typename: 'UpdateCartItemsOutput',
         cart: mockMagentoCart,
       },
     };
     mockRemoveCartItemResponse = {
       removeItemFromCart: {
-        __typename: 'RemoveItemFromCart',
+        __typename: 'RemoveItemFromCartOutput',
         cart: mockMagentoCart,
       },
     };
@@ -232,7 +235,7 @@ describe('@daffodil/cart/driver/magento | CartItemService', () => {
     describe('when the products response contains nully values', () => {
       beforeEach(() => {
         mockListCartItemResponse = {
-          cart: {
+          cart: <MagentoCart>{
             __typename: 'Cart',
             items: [null, null, mockMagentoCartItem],
           },
@@ -350,7 +353,7 @@ describe('@daffodil/cart/driver/magento | CartItemService', () => {
 
     describe('when there are errors', () => {
       beforeEach(() => {
-        mockAddCartItemResponse.addProductsToCart.user_errors.push({ code: MagentoCartUserInputErrorType.INSUFFICIENT_STOCK, message: 'Product out of stock' });
+        mockAddCartItemResponse.addProductsToCart.user_errors.push(<MagentoCartUserInputError>{ __typename: 'CartUserInputError', code: 'INSUFFICIENT_STOCK', message: 'Product out of stock' });
       });
 
       it('should throw an error', done => {

@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { DaffCartPaymentMethod } from '@daffodil/cart';
-
-import { MagentoPaymentMethodInput } from '../../models/requests/payment-method';
+import type { MagentoPaymentMethodInput } from '@daffodil/platform-types-magento/auto';
 
 @Injectable({
   providedIn: 'root',

@@ -11,13 +11,16 @@ import { catchError } from 'rxjs';
 
 import { DaffCartPaymentMethod } from '@daffodil/cart';
 import {
-  MagentoCartPaymentMethod,
   MagentoListPaymentMethodsResponse,
   DaffMagentoCartPaymentTransformer,
 } from '@daffodil/cart/driver/magento/2.4.7';
-import { MagentoCartPaymentMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
+import { MagentoAvailablePaymentMethodFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { DaffCartPaymentFactory } from '@daffodil/cart/testing';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoAvailablePaymentMethod ,
+  MagentoCart,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartPaymentMethodsService } from './cart-payment-methods.service';
 import { listPaymentMethods } from './queries/public_api';
@@ -31,11 +34,11 @@ describe('@daffodil/cart/driver/magento | CartPaymentMethodsService', () => {
   let magentoCartPaymentTransformerSpy: jasmine.Spy;
 
   let daffCartPaymentFactory: DaffCartPaymentFactory;
-  let magentoPaymentMethodFactory: MagentoCartPaymentMethodFactory;
+  let magentoPaymentMethodFactory: MagentoAvailablePaymentMethodFactory;
 
   let cartId;
   let mockDaffCartPayment: DaffCartPaymentMethod;
-  let mockMagentoPaymentMethod: MagentoCartPaymentMethod;
+  let mockMagentoPaymentMethod: MagentoAvailablePaymentMethod;
   let mockListCartPaymentMethodsResponse: MagentoListPaymentMethodsResponse;
 
   beforeEach(() => {
@@ -60,20 +63,14 @@ describe('@daffodil/cart/driver/magento | CartPaymentMethodsService', () => {
     magentoCartPaymentTransformerService = TestBed.inject(DaffMagentoCartPaymentTransformer);
 
     daffCartPaymentFactory = TestBed.inject(DaffCartPaymentFactory);
-    magentoPaymentMethodFactory = TestBed.inject(MagentoCartPaymentMethodFactory);
+    magentoPaymentMethodFactory = TestBed.inject(MagentoAvailablePaymentMethodFactory);
 
     mockDaffCartPayment = daffCartPaymentFactory.create();
-    // TODO: create a factory and model for MagentoAvailablePaymentMethod
-    const temp = magentoPaymentMethodFactory.create();
-    mockMagentoPaymentMethod = {
-      __typename: 'AvailablePaymentMethod',
-      code: temp.code,
-      title: temp.title,
-    };
+    mockMagentoPaymentMethod = magentoPaymentMethodFactory.create();
 
     cartId = '15';
     mockListCartPaymentMethodsResponse = {
-      cart: {
+      cart: <MagentoCart>{
         __typename: 'Cart',
         available_payment_methods: [mockMagentoPaymentMethod],
       },

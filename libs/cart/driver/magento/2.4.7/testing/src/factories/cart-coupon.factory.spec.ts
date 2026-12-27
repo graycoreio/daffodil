@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MagentoCartCoupon } from '@daffodil/cart/driver/magento/2.4.7';
+
+import type { MagentoAppliedCoupon } from '@daffodil/platform-types-magento/auto';
 
 import { MagentoCartCouponFactory } from './cart-coupon.factory';
 
@@ -20,7 +21,7 @@ describe('Cart | Testing | Factories | CartCouponFactory', () => {
   });
 
   describe('create', () => {
-    let result: MagentoCartCoupon;
+    let result: MagentoAppliedCoupon;
 
     beforeEach(() => {
       result = factory.create();

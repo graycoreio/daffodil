@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 
-import { MagentoShippingAddress } from '@daffodil/cart/driver/magento/2.4.7';
+
+import type { MagentoShippingCartAddress } from '@daffodil/platform-types-magento/auto';
 
 import { MagentoShippingAddressFactory } from './shipping-address.factory';
 
@@ -20,7 +21,7 @@ describe('@daffodil/cart/driver/magento/testing | MagentoShippingAddressFactory'
   });
 
   describe('create', () => {
-    let result: MagentoShippingAddress;
+    let result: MagentoShippingCartAddress;
 
     beforeEach(() => {
       result = factory.create();

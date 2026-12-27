@@ -1,9 +1,5 @@
-import { MagentoCartAddress } from '../../models/responses/cart-address';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 
 export interface MagentoGetBillingAddressResponse {
-  cart: {
-    __typename: string;
-    billing_address: MagentoCartAddress;
-    email: string;
-  };
+  cart: MagentoCart;
 }

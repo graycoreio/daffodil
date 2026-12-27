@@ -3,9 +3,9 @@ import {
   DaffConfigurableCartItem,
   DaffConfigurableCartItemAttribute,
 } from '@daffodil/cart';
+import type { MagentoConfigurableCartItem } from '@daffodil/platform-types-magento/auto';
 
 import { transformMagentoSimpleCartItem } from './simple-cart-item-transformer';
-import { MagentoConfigurableCartItem } from '../../../models/responses/cart-item';
 
 function transformConfigurableCartItemAttribute(
   option: MagentoConfigurableCartItem['configurable_options'][0],

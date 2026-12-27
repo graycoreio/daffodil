@@ -25,6 +25,7 @@ import {
 } from '@daffodil/cart';
 import { DaffCartItemServiceInterface } from '@daffodil/cart/driver';
 import { DaffQueuedApollo } from '@daffodil/core/graphql';
+import type { MagentoCartItemInput } from '@daffodil/platform-types-magento/auto';
 
 import {
   magentoCartTransformUserError,
@@ -36,7 +37,6 @@ import {
   DAFF_CART_MAGENTO_CART_ITEM_TRANSFORMS,
 } from './injection-tokens/public_api';
 import { DaffCartMagentoCartItemTransform } from './interfaces/public_api';
-import { MagentoCartItemInput } from './models/requests/cart-item';
 import {
   MagentoAddCartItemResponse,
   MagentoListCartItemsResponse,

@@ -23,8 +23,6 @@ import {
   DaffProductOutOfStockError,
 } from '@daffodil/cart/driver';
 import {
-  MagentoCart,
-  MagentoCartItem,
   MagentoGetCartResponse,
   MagentoCreateCartResponse,
   DaffMagentoCartTransformer,
@@ -42,6 +40,10 @@ import {
   DaffCartItemFactory,
 } from '@daffodil/cart/testing';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoCart,
+  MagentoCartItemInterface,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartService } from './cart.service';
 
@@ -60,7 +62,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartService', () => {
   let cartId;
   let mockDaffCart: DaffCart;
   let mockMagentoCart: MagentoCart;
-  let mockMagentoCartItem: MagentoCartItem;
+  let mockMagentoCartItem: MagentoCartItemInterface;
   let mockDaffCartItem: DaffCartItem;
   let mockCartResponse: MagentoGetCartResponse;
   let mockCreateCartResponse: MagentoCreateCartResponse;
@@ -114,7 +116,6 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartService', () => {
       createEmptyCart: cartId,
     };
     mockCartResponse = {
-      __typename: 'Cart',
       cart: mockMagentoCart,
     };
     mockMergeCartsResponse = {

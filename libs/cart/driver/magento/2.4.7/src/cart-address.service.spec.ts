@@ -15,18 +15,17 @@ import {
 } from '@daffodil/cart';
 import { DaffCartDriverErrorCodes } from '@daffodil/cart/driver';
 import {
-  MagentoCart,
   MagentoUpdateAddressResponse,
   MagentoUpdateAddressWithEmailResponse,
-  MagentoShippingAddress,
-  MagentoShippingAddressInput,
   DaffMagentoCartTransformer,
   DaffMagentoCartAddressInputTransformer,
+  MagentoCartAddress,
   updateAddress,
   updateAddressWithEmail,
 } from '@daffodil/cart/driver/magento/2.4.7';
 import {
   MagentoCartFactory,
+  MagentoCartAddressFactory,
   MagentoCartAddressInputFactory,
   MagentoShippingAddressFactory,
 } from '@daffodil/cart/driver/magento/2.4.7/testing';
@@ -36,6 +35,11 @@ import {
 } from '@daffodil/cart/testing';
 import { DaffError } from '@daffodil/core';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoCart,
+  MagentoShippingAddressInput,
+  MagentoShippingCartAddress,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartAddressService } from './cart-address.service';
 
@@ -56,7 +60,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartAddressService', () => 
   let email;
   let mockDaffCart: DaffCart;
   let mockMagentoCart: MagentoCart;
-  let mockMagentoShippingAddress: MagentoShippingAddress;
+  let mockMagentoShippingAddress: MagentoCartAddress<MagentoShippingCartAddress>;
   let mockDaffCartAddress: DaffCartAddress;
   let mockMagentoShippingAddressInput: MagentoShippingAddressInput;
   let mockUpdateAddressResponse: MagentoUpdateAddressResponse;
@@ -110,41 +114,41 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartAddressService', () => 
     cartId = mockDaffCart.id;
     email = mockMagentoShippingAddress.email;
     mockMagentoCart.email = email;
-    mockMagentoCart.billing_address = mockMagentoShippingAddress;
+    mockMagentoCart.billing_address = TestBed.inject(MagentoCartAddressFactory).create({ email });
     mockMagentoCart.shipping_addresses = [mockMagentoShippingAddress];
     mockDaffCartAddress.email = email;
     mockDaffCart.billing_address = mockDaffCartAddress;
     mockDaffCart.shipping_address = mockDaffCartAddress;
     mockUpdateAddressResponse = {
       setBillingAddressOnCart: {
-        __typename: 'SetBillingAddressOnCart',
-        cart: {
+        __typename: 'SetBillingAddressOnCartOutput',
+        cart: <MagentoCart>{
           __typename: 'Cart',
           id: cartId,
         },
       },
       setShippingAddressesOnCart: {
-        __typename: 'SetShippingAddresses',
+        __typename: 'SetShippingAddressesOnCartOutput',
         cart: mockMagentoCart,
       },
     };
     mockUpdateAddressWithEmailResponse = {
       setBillingAddressOnCart: {
-        __typename: 'SetBillingAddressOnCart',
-        cart: {
+        __typename: 'SetBillingAddressOnCartOutput',
+        cart: <MagentoCart>{
           __typename: 'Cart',
           id: cartId,
         },
       },
       setShippingAddressesOnCart: {
-        __typename: 'SetShippingAddresses',
-        cart: {
+        __typename: 'SetShippingAddressesOnCartOutput',
+        cart: <MagentoCart>{
           __typename: 'Cart',
           id: cartId,
         },
       },
       setGuestEmailOnCart: {
-        __typename: 'setGuestEmailOnCart',
+        __typename: 'SetGuestEmailOnCartOutput',
         cart: mockMagentoCart,
       },
     };

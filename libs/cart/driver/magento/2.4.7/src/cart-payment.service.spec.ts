@@ -15,9 +15,6 @@ import {
   DaffCartAddress,
 } from '@daffodil/cart';
 import {
-  MagentoCart,
-  MagentoCartPaymentMethod,
-  MagentoBillingAddressInput,
   MagentoCartAddress,
   MagentoSetSelectedPaymentMethodResponse,
   MagentoSetSelectedPaymentMethodWithBillingResponse,
@@ -34,7 +31,7 @@ import {
 } from '@daffodil/cart/driver/magento/2.4.7';
 import {
   MagentoCartFactory,
-  MagentoCartPaymentMethodFactory,
+  MagentoSelectedPaymentMethodFactory,
   MagentoCartAddressFactory,
   MagentoCartAddressInputFactory,
 } from '@daffodil/cart/driver/magento/2.4.7/testing';
@@ -44,6 +41,12 @@ import {
   DaffCartPaymentFactory,
 } from '@daffodil/cart/testing';
 import { MAGENTO_POSSIBLE_TYPES } from '@daffodil/driver/magento/2.4.7';
+import type {
+  MagentoBillingAddressInput,
+  MagentoCart,
+  MagentoSelectedPaymentMethod,
+  MagentoBillingCartAddress,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartPaymentService } from './cart-payment.service';
 
@@ -57,7 +60,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
   let magentoCartFactory: MagentoCartFactory;
   let magentoBillingAddressFactory: MagentoCartAddressFactory;
   let magentoCartAddressInputFactory: MagentoCartAddressInputFactory;
-  let magentoPaymentMethodFactory: MagentoCartPaymentMethodFactory;
+  let magentoPaymentMethodFactory: MagentoSelectedPaymentMethodFactory;
 
   let magentoCartTransformerSpy;
   let magentoBillingRateTransformerSpy;
@@ -72,9 +75,9 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
   let mockDaffCartPaymentMethod: DaffCartPaymentMethod;
 
   let mockMagentoCart: MagentoCart;
-  let mockMagentoCartPaymentMethod: MagentoCartPaymentMethod;
+  let mockMagentoSelectedPaymentMethod: MagentoSelectedPaymentMethod;
   let mockMagentoBillingAddressInput: MagentoBillingAddressInput;
-  let mockMagentoBillingAddress: MagentoCartAddress;
+  let mockMagentoBillingAddress: MagentoCartAddress<MagentoBillingCartAddress>;
 
   let mockSetSelectedPaymentMethodResponse: MagentoSetSelectedPaymentMethodResponse;
   let mockSetSelectedPaymentMethodWithBillingResponse: MagentoSetSelectedPaymentMethodWithBillingResponse;
@@ -120,7 +123,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
     daffCartPaymentFactory = TestBed.inject(DaffCartPaymentFactory);
     daffCartAddressFactory = TestBed.inject(DaffCartAddressFactory);
     magentoCartAddressInputFactory = TestBed.inject(MagentoCartAddressInputFactory);
-    magentoPaymentMethodFactory = TestBed.inject(MagentoCartPaymentMethodFactory);
+    magentoPaymentMethodFactory = TestBed.inject(MagentoSelectedPaymentMethodFactory);
     magentoCartFactory = TestBed.inject(MagentoCartFactory);
 
     magentoCartTransformerSpy = TestBed.inject(DaffMagentoCartTransformer);
@@ -133,10 +136,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
     mockDaffCartAddress = daffCartAddressFactory.create();
     mockDaffCartPaymentMethod = daffCartPaymentFactory.create();
     mockMagentoCart = magentoCartFactory.create();
-    mockMagentoCartPaymentMethod = {
-      ...magentoPaymentMethodFactory.create(),
-      __typename: 'SelectedPaymentMethod',
-    };
+    mockMagentoSelectedPaymentMethod = magentoPaymentMethodFactory.create();
     mockMagentoBillingAddress = magentoBillingAddressFactory.create();
     mockMagentoBillingAddressInput = {
       address: magentoCartAddressInputFactory.create(),
@@ -147,40 +147,40 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
     mockDaffCart.payment = mockDaffCartPaymentMethod;
     mockDaffCart.billing_address = mockDaffCartAddress;
     mockMagentoCart.billing_address = mockMagentoBillingAddress;
-    mockMagentoCart.selected_payment_method = mockMagentoCartPaymentMethod;
+    mockMagentoCart.selected_payment_method = mockMagentoSelectedPaymentMethod;
     mockGetSelectedPaymentMethodResponse = {
-      cart: {
+      cart: <MagentoCart>{
         __typename: 'Cart',
-        selected_payment_method: mockMagentoCartPaymentMethod,
+        selected_payment_method: mockMagentoSelectedPaymentMethod,
       },
     };
     mockSetSelectedPaymentMethodResponse = {
       setPaymentMethodOnCart: {
-        __typename: 'SetPaymentMethod',
+        __typename: 'SetPaymentMethodOnCartOutput',
         cart: mockMagentoCart,
       },
     };
     mockSetSelectedPaymentMethodWithBillingResponse = {
       setPaymentMethodOnCart: {
-        __typename: 'SetPaymentMethod',
+        __typename: 'SetPaymentMethodOnCartOutput',
         cart: mockMagentoCart,
       },
       setBillingAddressOnCart: {
-        __typename: 'SetBillingAddressOnCart',
+        __typename: 'SetBillingAddressOnCartOutput',
         cart: mockMagentoCart,
       },
     };
     mockSetSelectedPaymentMethodWithBillingAndEmailResponse = {
       setPaymentMethodOnCart: {
-        __typename: 'SetPaymentMethod',
+        __typename: 'SetPaymentMethodOnCartOutput',
         cart: mockMagentoCart,
       },
       setBillingAddressOnCart: {
-        __typename: 'SetBillingAddressOnCart',
+        __typename: 'SetBillingAddressOnCartOutput',
         cart: mockMagentoCart,
       },
       setGuestEmailOnCart: {
-        __typename: 'SetGuestEmail',
+        __typename: 'SetGuestEmailOnCartOutput',
         cart: mockMagentoCart,
       },
     };
@@ -221,7 +221,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
 
     it('should call the transformer with the correct argument', done => {
       service.get(cartId).subscribe(() => {
-        expect(magentoBillingRateTransformerSpy.transform).toHaveBeenCalledWith(jasmine.objectContaining(mockMagentoCartPaymentMethod));
+        expect(magentoBillingRateTransformerSpy.transform).toHaveBeenCalledWith(jasmine.objectContaining(mockMagentoSelectedPaymentMethod));
         done();
       });
 
@@ -257,7 +257,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
     beforeEach(() => {
       method = 'method';
 
-      mockMagentoCartPaymentMethod.code = method;
+      mockMagentoSelectedPaymentMethod.code = method;
       mockDaffCartPaymentMethod.method = method;
     });
 
@@ -340,7 +340,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
           mockMagentoBillingAddress.street = [street];
           mockDaffCartAddress.email = newEmail;
           mockDaffCartAddress.street = street;
-          mockMagentoCartPaymentMethod.code = method;
+          mockMagentoSelectedPaymentMethod.code = method;
           mockDaffCartPaymentMethod.method = method;
         });
 
@@ -371,7 +371,7 @@ describe('@daffodil/cart/driver/magento | DaffMagentoCartPaymentService', () => 
           mockDaffCartAddress.email = null;
           mockMagentoBillingAddress.street = [street];
           mockDaffCartAddress.street = street;
-          mockMagentoCartPaymentMethod.code = method;
+          mockMagentoSelectedPaymentMethod.code = method;
           mockDaffCartPaymentMethod.method = method;
         });
 

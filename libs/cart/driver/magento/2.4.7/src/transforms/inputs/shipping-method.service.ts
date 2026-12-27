@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
 
 import { DaffCartShippingRate } from '@daffodil/cart';
-
-import { MagentoShippingMethodInput } from '../../models/requests/shipping-method';
+import type { MagentoShippingMethodInput } from '@daffodil/platform-types-magento/auto';
 
 @Injectable({
   providedIn: 'root',

@@ -1,12 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 
 import { DaffCartAddress } from '@daffodil/cart';
-import {
-  DaffMagentoCartAddressInputTransformer,
-  MagentoBillingAddressInput,
-} from '@daffodil/cart/driver/magento/2.4.7';
+import { DaffMagentoCartAddressInputTransformer } from '@daffodil/cart/driver/magento/2.4.7';
 import { MagentoCartAddressInputFactory } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { DaffCartAddressFactory } from '@daffodil/cart/testing';
+import type { MagentoBillingAddressInput } from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoBillingAddressInputTransformer } from './billing-address.service';
 

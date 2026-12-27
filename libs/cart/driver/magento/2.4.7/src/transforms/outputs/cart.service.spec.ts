@@ -6,10 +6,6 @@ import {
 } from '@daffodil/cart';
 import {
   MagentoCartAddress,
-  MagentoShippingAddress,
-  MagentoCartShippingMethod,
-  MagentoCartItem,
-  MagentoCartPaymentMethod,
   DaffMagentoCartPaymentTransformer,
   DaffMagentoCartAddressTransformer,
   DaffMagentoCartShippingRateTransformer,
@@ -22,13 +18,22 @@ import {
   MagentoShippingAddressFactory,
   MagentoCartItemFactory,
   MagentoCartAddressFactory,
-  MagentoCartShippingMethodFactory,
+  MagentoAvailableShippingMethodFactory,
+  MagentoSelectedShippingMethodFactory,
 } from '@daffodil/cart/driver/magento/2.4.7/testing';
 import { DaffCartFactory } from '@daffodil/cart/testing';
 import { daffAdd } from '@daffodil/core';
+import type {
+  MagentoCart,
+  MagentoCartItemInterface,
+  MagentoAvailableShippingMethod,
+  MagentoBillingCartAddress,
+  MagentoSelectedPaymentMethod,
+  MagentoSelectedShippingMethod,
+  MagentoShippingCartAddress,
+} from '@daffodil/platform-types-magento/auto';
 
 import { DaffMagentoCartTransformer } from './cart.service';
-import { MagentoCart } from '../../models/public_api';
 
 describe('@daffodil/cart/driver/magento | MagentoCart', () => {
   let service: DaffMagentoCartTransformer;
@@ -38,15 +43,17 @@ describe('@daffodil/cart/driver/magento | MagentoCart', () => {
   let magentoShippingAddressFactory: MagentoShippingAddressFactory;
   let magentoCartAddressFactory: MagentoCartAddressFactory;
   let magentoCartItemFactory: MagentoCartItemFactory;
-  let magentoShippingMethodFactory: MagentoCartShippingMethodFactory;
+  let magentoShippingMethodFactory: MagentoSelectedShippingMethodFactory;
+  let magentoAvailableShippingMethodFactory: MagentoAvailableShippingMethodFactory;
 
   let mockDaffCart: DaffCart;
   let mockMagentoCart: MagentoCart;
-  let mockBillingAddress: MagentoCartAddress;
-  let mockShippingAddress: MagentoShippingAddress;
-  let mockShippingMethod: MagentoCartShippingMethod;
-  let mockCartItem: MagentoCartItem;
-  let mockPaymentMethod: MagentoCartPaymentMethod;
+  let mockBillingAddress: MagentoCartAddress<MagentoBillingCartAddress>;
+  let mockShippingAddress: MagentoCartAddress<MagentoShippingCartAddress>;
+  let mockShippingMethod: MagentoSelectedShippingMethod;
+  let mockAvailableShippingMethod: MagentoAvailableShippingMethod;
+  let mockCartItem: MagentoCartItemInterface;
+  let mockPaymentMethod: MagentoSelectedPaymentMethod;
   let transform: DaffCartMagentoCartItemTransform;
   let transformName: string;
 
@@ -96,7 +103,8 @@ describe('@daffodil/cart/driver/magento | MagentoCart', () => {
     magentoShippingAddressFactory = TestBed.inject(MagentoShippingAddressFactory);
     magentoCartAddressFactory = TestBed.inject(MagentoCartAddressFactory);
     magentoCartItemFactory = TestBed.inject(MagentoCartItemFactory);
-    magentoShippingMethodFactory = TestBed.inject(MagentoCartShippingMethodFactory);
+    magentoShippingMethodFactory = TestBed.inject(MagentoSelectedShippingMethodFactory);
+    magentoAvailableShippingMethodFactory = TestBed.inject(MagentoAvailableShippingMethodFactory);
 
     mockDaffCart = daffCartFactory.create();
     mockMagentoCart = magentoCartFactory.create({
@@ -104,6 +112,7 @@ describe('@daffodil/cart/driver/magento | MagentoCart', () => {
         magentoShippingAddressFactory.create({
           selected_shipping_method: magentoShippingMethodFactory.create({
             amount: {
+              __typename: 'Money',
               value: 100,
               currency: 'USD',
             },
@@ -116,21 +125,23 @@ describe('@daffodil/cart/driver/magento | MagentoCart', () => {
       email: mockMagentoCart.email,
     };
     mockBillingAddress = {
-      ...magentoShippingAddressFactory.create(),
+      ...magentoCartAddressFactory.create(),
       email: mockMagentoCart.email,
     };
     mockCartItem = magentoCartItemFactory.create();
     mockShippingMethod = magentoShippingMethodFactory.create();
+    mockAvailableShippingMethod = magentoAvailableShippingMethodFactory.create();
     mockMagentoCart.shipping_addresses = [mockShippingAddress];
     mockMagentoCart.billing_address = mockBillingAddress;
     mockMagentoCart.items = [mockCartItem];
     mockPaymentMethod = mockMagentoCart.selected_payment_method;
     mockShippingAddress.selected_shipping_method = mockShippingMethod;
-    mockShippingAddress.available_shipping_methods = [mockShippingMethod];
+    mockShippingAddress.available_shipping_methods = [mockAvailableShippingMethod];
 
     cartAddressTransformerSpy.transform.withArgs(mockBillingAddress).and.returnValue(mockDaffCart.billing_address);
     shippingAddressTransformerSpy.transform.and.returnValue(mockDaffCart.shipping_address);
     cartShippingRateTransformerSpy.transform.withArgs(mockShippingMethod).and.returnValue(mockDaffCart.shipping_information);
+    cartShippingRateTransformerSpy.transform.withArgs(mockAvailableShippingMethod).and.returnValue(mockDaffCart.shipping_information);
     cartPaymentTransformerSpy.transform.withArgs(mockPaymentMethod).and.returnValue(mockDaffCart.payment);
   });
 
