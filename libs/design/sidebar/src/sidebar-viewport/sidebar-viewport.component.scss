@@ -1,3 +1,4 @@
+@use '../helper/animation';
 @use '../helper/variables';
 @use '../../../scss/layout';
 
@@ -10,11 +11,35 @@
 	position: relative;
 	width: 100%;
 	z-index: variables.$daff-sidebar-viewport-z-index;
+	// the content stays clipped until it has finished shifting back
+	transition: overflow 0ms animation.$duration;
+	transition-behavior: allow-discrete;
 
 	.daff-sidebar-viewport__inner {
 		display: flex;
 		flex-direction: column;
 		height: 100%;
+	}
+
+	.daff-sidebar-viewport__nav,
+	.daff-sidebar-viewport__content {
+		transition: transform animation.$duration animation.$animate-in-transition;
+	}
+
+	&.under-open {
+		overflow: clip;
+		transition: overflow 0ms;
+
+		daff-sidebar-viewport-backdrop,
+		.daff-sidebar-viewport__nav,
+		.daff-sidebar-viewport__content {
+			transform: translateX(var(--daff-sidebar-viewport-content-shift, 0));
+		}
+
+		.daff-sidebar-viewport__nav,
+		.daff-sidebar-viewport__content {
+			transition: transform animation.$duration animation.$animate-out-transition;
+		}
 	}
 
 	&.pad-left {

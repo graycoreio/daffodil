@@ -10,7 +10,6 @@ import {
   TestBed,
   waitForAsync,
 } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { isSidebarViewportContentPadded } from './content-pad';
 import { DaffSidebarComponent } from '../../sidebar/sidebar.component';
@@ -39,7 +38,6 @@ describe('@daffodil/design | sidebar-viewport | isSidebarViewportContentPadded',
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         IterableWrapperComponent,
       ],
     }).compileComponents();

@@ -4,10 +4,8 @@ import {
   ComponentFixture,
   TestBed,
 } from '@angular/core/testing';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
 import { DaffSidebarViewportComponent } from './../sidebar-viewport.component';
-import { DaffSidebarAnimationStates } from '../../animation/sidebar-animation-state';
 import { DaffSidebarComponent } from '../../sidebar/sidebar.component';
 
 describe('@daffodil/design/sidebar | DaffSidebarViewportComponent | Defaults', () => {
@@ -17,7 +15,6 @@ describe('@daffodil/design/sidebar | DaffSidebarViewportComponent | Defaults', (
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       imports: [
-        NoopAnimationsModule,
         A11yModule,
         DaffSidebarViewportComponent,
         DaffSidebarComponent,
@@ -39,7 +36,9 @@ describe('@daffodil/design/sidebar | DaffSidebarViewportComponent | Defaults', (
     expect(component).toBeTruthy();
   });
 
-  it('should have the _animationState should be `open` by default', () => {
-    expect(component._animationState).toEqual({ value: DaffSidebarAnimationStates.CLOSED, params: { shift: '0px' }});
+  it('should not shift the content by default', () => {
+    expect(component._isContentShifted).toBeFalse();
+    expect(component._shift).toEqual('0px');
+    expect(fixture.nativeElement.classList).not.toContain('under-open');
   });
 });

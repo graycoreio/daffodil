@@ -1,4 +1,3 @@
-import { AnimationEvent } from '@angular/animations';
 import {
   Component,
   Output,
@@ -7,37 +6,25 @@ import {
   ChangeDetectionStrategy,
   HostListener,
   HostBinding,
-  OnInit,
 } from '@angular/core';
-
-import { daffSidebarViewportBackdropAnimations } from './animation/backdrop-animation';
-import { getAnimationState } from './animation/backdrop-animation-state';
 
 @Component({
   selector: 'daff-sidebar-viewport-backdrop',
   template: '<ng-content></ng-content>',
   styleUrls: ['./sidebar-viewport-backdrop.component.scss'],
-  animations: [
-    daffSidebarViewportBackdropAnimations.fadeBackdrop,
-  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DaffSidebarViewportBackdropComponent implements OnInit {
-
-  /**
-   * @docs-private
-   */
-  @HostBinding('class.interactable') interactableClass = true;
-
+export class DaffSidebarViewportBackdropComponent {
   /**
    * Determines whether or not the backdrop is transparent.
    */
   @Input() @HostBinding('class.transparent') transparent = false;
 
   /**
-   * Determines whether or not the backdrop is interactable.
+   * Determines whether or not the backdrop is interactable. A non-interactable
+   * backdrop is faded out and ignores pointer events.
    */
-  @Input() interactable = true;
+  @Input() @HostBinding('class.interactable') interactable = true;
 
   /**
    * Boolean property that determines whether or not the
@@ -49,41 +36,6 @@ export class DaffSidebarViewportBackdropComponent implements OnInit {
    * Output event triggered when the backdrop is clicked.
    */
   @Output() backdropClicked: EventEmitter<void> = new EventEmitter<void>();
-
-  /**
-   * @docs-private
-   */
-  ngOnInit(): void {
-    this.interactableClass = this.interactable;
-  }
-
-  /**
-   * @docs-private
-   *
-   * Animation hook for that controls the backdrops
-   * entrance and fade animations.
-   */
-  @HostBinding('@fadeBackdrop') get fadeBackdropTrigger() {
-    return getAnimationState(this.interactable);
-  }
-
-  /**
-   * @docs-private
-   */
-  @HostListener('@fadeBackdrop.done', ['$event'])
-  animationDone(e: AnimationEvent) {
-    this.interactableClass = !(e.toState === ':leave' || e.toState === 'non-interactable');
-  }
-
-  /**
-   * @docs-private
-   */
-  @HostListener('@fadeBackdrop.start', ['$event'])
-  animationStart(e: AnimationEvent) {
-    if(e.toState === ':enter' || e.toState === 'interactable'){
-      this.interactableClass = true;
-    }
-  }
 
   /**
    * @docs-private

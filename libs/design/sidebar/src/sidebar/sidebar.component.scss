@@ -1,3 +1,4 @@
+@use '../helper/animation';
 @use '../helper/variables';
 @use '../../../scss/layout';
 
@@ -36,8 +37,10 @@ $default-sidebar-width: 15rem;
 			right: 0;
 		}
 
-		@include layout.breakpoint(big-tablet) {
-			visibility: visible;
+		&.open {
+			@include layout.breakpoint(big-tablet) {
+				visibility: visible;
+			}
 		}
 	}
 
@@ -56,8 +59,38 @@ $default-sidebar-width: 15rem;
 		}
 	}
 
+	// the sidebar stays visible until it has finished closing
+	&.over,
+	&.under {
+		visibility: hidden;
+		transition: visibility 0ms animation.$duration;
+
+		&.open {
+			visibility: visible;
+			transition: visibility 0ms;
+		}
+	}
+
 	&.over {
 		z-index: variables.$daff-sidebar-sidebar-over-z-index;
+		transition:
+			transform animation.$duration animation.$animate-out-transition,
+			visibility 0ms animation.$duration;
+
+		&.left {
+			transform: translateX(-100%);
+		}
+
+		&.right {
+			transform: translateX(100%);
+		}
+
+		&.open {
+			transform: none;
+			transition:
+				transform animation.$duration animation.$animate-in-transition,
+				visibility 0ms;
+		}
 	}
 
 	&.under {

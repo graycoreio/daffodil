@@ -1,5 +1,4 @@
 /* eslint-disable quote-props */
-import { AnimationEvent } from '@angular/animations';
 import {
   Component,
   Output,
@@ -33,12 +32,6 @@ import {
   isViewportContentShifted,
   sidebarViewportContentShift,
 } from './utils/content-shift';
-import { daffSidebarAnimations } from '../animation/sidebar-animation';
-import { DaffSidebarAnimationStates } from '../animation/sidebar-animation-state';
-import {
-  DaffSidebarViewportAnimationStateWithParams,
-  getSidebarViewportAnimationState,
-} from '../animation/sidebar-viewport-animation-state';
 import { DaffSidebarComponent } from '../sidebar/sidebar.component';
 import { DaffSidebarViewportBackdropComponent } from '../sidebar-viewport-backdrop/sidebar-viewport-backdrop.component';
 
@@ -66,9 +59,6 @@ import { DaffSidebarViewportBackdropComponent } from '../sidebar-viewport-backdr
   templateUrl: './sidebar-viewport.component.html',
   styleUrls: ['./sidebar-viewport.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    daffSidebarAnimations.transformContent,
-  ],
   providers: [
     {
       provide: DAFF_SIDEBAR_SCROLL_TOKEN,
@@ -81,30 +71,14 @@ import { DaffSidebarViewportBackdropComponent } from '../sidebar-viewport-backdr
     '[class.above]': 'navPlacement === "above"',
     '[class.pad-left]': '_isPaddedLeft',
     '[class.pad-right]': '_isPaddedRight',
+    '[class.under-open]': '_isContentShifted',
+    '[style.--daff-sidebar-viewport-content-shift]': '_shift',
   },
   imports: [
     DaffSidebarViewportBackdropComponent,
   ],
 })
 export class DaffSidebarViewportComponent implements AfterContentChecked, OnDestroy {
-  /**
-   * @docs-private
-   */
-  onContentAnimationStart(e: AnimationEvent) {
-    if(e.toState === 'open') {
-      this._elementRef.nativeElement.style.overflow = 'clip';
-    }
-  }
-
-  /**
-   * @docs-private
-   */
-  onContentAnimationDone(e: AnimationEvent) {
-    if(e.toState === 'closed') {
-      this._elementRef.nativeElement.style.overflow = null;
-    }
-  }
-
   /**
    * The placement of the nav in relation to the sidebar. Note that this is really only available when there is a `side-fixed` sidebar.
    */
@@ -126,10 +100,19 @@ export class DaffSidebarViewportComponent implements AfterContentChecked, OnDest
   @ContentChildren(DaffSidebarComponent, { descendants: false }) private sidebars: QueryList<DaffSidebarComponent>;
 
   /**
+   * @docs-private
+   *
    * The number of pixels that the main content of the page should be shifted to
    * right when there are child sidebars.
    */
-  private _shift = '0px';
+  _shift = '0px';
+
+  /**
+   * @docs-private
+   *
+   * Whether an open `under` sidebar is shifting the content.
+   */
+  _isContentShifted = false;
 
   /**
    * @docs-private
@@ -149,13 +132,6 @@ export class DaffSidebarViewportComponent implements AfterContentChecked, OnDest
   _backdropInteractable = false;
 
   /**
-   * @docs-private
-   *
-   * The animation state
-   */
-  _animationState: DaffSidebarViewportAnimationStateWithParams = { value: DaffSidebarAnimationStates.CLOSED, params: { shift: '0px' }};
-
-  /**
    * Event fired when the backdrop is clicked. This is often used to close the sidebar.
    */
   @Output() backdropClicked: EventEmitter<void> = new EventEmitter<void>();
@@ -167,14 +143,11 @@ export class DaffSidebarViewportComponent implements AfterContentChecked, OnDest
     const nextShift = sidebarViewportContentShift(this.sidebars) + 'px';
     if (this._shift !== nextShift) {
       this._shift = nextShift;
-
-      this.updateAnimationState();
       this.cdRef.markForCheck();
     }
     const nextBackdropInteractable = sidebarViewportBackdropInteractable(this.sidebars);
     if (this._backdropInteractable !== nextBackdropInteractable) {
       this._backdropInteractable = nextBackdropInteractable;
-      this.updateAnimationState();
       this.cdRef.markForCheck();
       if(nextBackdropInteractable) {
         if(!this.parentViewport && !hasParentViewport(this._elementRef.nativeElement)) {
@@ -193,6 +166,7 @@ export class DaffSidebarViewportComponent implements AfterContentChecked, OnDest
 
     this._isPaddedLeft = isSidebarViewportContentPadded(this.sidebars, 'left');
     this._isPaddedRight = isSidebarViewportContentPadded(this.sidebars, 'right');
+    this._isContentShifted = this.sidebars.some((sidebar) => isViewportContentShifted(sidebar.mode(), sidebar.open()));
   }
 
   /**
@@ -204,21 +178,6 @@ export class DaffSidebarViewportComponent implements AfterContentChecked, OnDest
     } else {
       this.scroll.enable();
     }
-  }
-
-  /**
-   * @docs-private
-   *
-   * Updates the animation state of the viewport depending upon the state
-   * of all sidebars within the viewport.
-   */
-  private updateAnimationState() {
-    this._animationState = {
-      value: getSidebarViewportAnimationState(
-        this.sidebars.reduce((acc: boolean, sidebar) => acc || isViewportContentShifted(sidebar.mode(), sidebar.open()), false),
-      ),
-      params: { shift: this._shift },
-    };
   }
 
   /**
