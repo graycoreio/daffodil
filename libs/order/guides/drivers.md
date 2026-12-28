@@ -40,7 +40,10 @@ import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 import { provideDaffOrderMagentoDriver } from '@daffodil/order/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffOrderMagentoDriver()],
+  providers: [
+    provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
+    provideDaffOrderMagentoDriver(),
+  ],
 };
 ```
 

@@ -21,7 +21,12 @@ import { provideDaffCartStoreCreditInMemoryDriver } from '@daffodil/cart-store-c
 import { provideDaffInMemoryDriver } from '@daffodil/driver/in-memory';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideHttpClient(), provideDaffInMemoryDriver(), provideDaffCartInMemoryDriver(), provideDaffCartStoreCreditInMemoryDriver()],
+  providers: [
+    provideHttpClient(),
+    provideDaffInMemoryDriver(),
+    provideDaffCartInMemoryDriver(),
+    provideDaffCartStoreCreditInMemoryDriver(),
+  ],
 };
 ```
 
@@ -42,7 +47,11 @@ import { provideDaffCartStoreCreditMagentoDriver } from '@daffodil/cart-store-cr
 import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffCartMagentoDriver(), provideDaffCartStoreCreditMagentoDriver()],
+  providers: [
+    provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
+    provideDaffCartMagentoDriver(),
+    provideDaffCartStoreCreditMagentoDriver(),
+  ],
 };
 ```
 
