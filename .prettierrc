@@ -12,7 +12,8 @@
     {
       "files": "*.md",
       "options": {
-        "useTabs": false
+        "useTabs": false,
+        "embeddedLanguageFormatting": "off"
       }
     }
   ]

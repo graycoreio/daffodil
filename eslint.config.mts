@@ -1,6 +1,7 @@
+import markdown from '@eslint/markdown';
 import { defineConfig, globalIgnores } from "eslint/config";
 import { angularEslintConfig, baseEslintConfig, jestEslintConfig, typescriptEslintConfig } from './dist/eslint-config';
-import {config as packageJsonEslintConfig} from './dist/eslint/daff-packages'
+import {config as packageJsonEslintConfig, rules as daffPackagesRules} from './dist/eslint/daff-packages'
 
 /**
  * The options of the `no-restricted-imports` rule for every TypeScript file.
@@ -24,7 +25,10 @@ export const restrictedImports = {
 
 export default defineConfig([
   globalIgnores([
-    "node_modules"
+    "node_modules",
+    '**/CHANGELOG.md',
+    // only the TypeScript code blocks of a markdown file are linted
+    '**/*.md/*.html',
   ]),
   baseEslintConfig,
   typescriptEslintConfig,
@@ -129,6 +133,31 @@ export default defineConfig([
         },
       ],
       '@typescript-eslint/consistent-type-imports': 'error',
+    },
+  },
+  {
+    files: ['**/*.md'],
+    plugins: {
+      markdown,
+    },
+    processor: 'markdown/markdown',
+  },
+  {
+    // the `ts` code blocks of a markdown file, which the processor names `<file>.md/<index>.ts`.
+    // They keep the style rules of the TypeScript source.
+    // The rules below are off because a code block is a part of a file, not a whole one.
+    files: ['**/*.md/*.ts'],
+    plugins: {
+      // a code block of a README can name these rules in an ESLint comment
+      'daff-packages': { rules: daffPackagesRules },
+    },
+    rules: {
+      '@typescript-eslint/no-shadow': 'off',
+      'daff-packages/graphql-key-fields': 'off',
+      'daff-packages/graphql-known-fields': 'off',
+      'import/no-restricted-paths': 'off',
+      'no-console': 'off',
+      'unused-imports/no-unused-imports': 'off',
     },
   },
 ]);
