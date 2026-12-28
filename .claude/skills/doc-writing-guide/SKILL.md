@@ -42,7 +42,8 @@ Daffodil docs are generated from markdown and TypeScript in this repo, then serv
 - Prefer current Angular idioms: standalone components, `inject()`, and `provide*` functions. Only show `NgModule` setup when the package has no standalone API, or in a deprecation notice.
 - Show imports for every Daffodil symbol in a TypeScript sample.
 - Comments explain _why_, not _what_.
-- Indent with 2 spaces, never tabs. Prettier enforces this for markdown through the `*.md` override in `.prettierrc`.
+- Indent with 2 spaces, never tabs.
+- `ts` and `typescript` blocks follow the ESLint style rules of the TypeScript source, such as single quotes, semicolons, trailing commas, and import order. The lint of the package checks them (see section VI).
 
 ## II. Where docs live and how they render
 
@@ -169,6 +170,15 @@ yarn add @daffodil/cart
 ````
 
 There is no code block metadata (no titles, line highlighting, or file includes). Put the file name in the sentence before the block if it matters.
+
+ESLint parses every `ts` and `typescript` block as a file. Write a block as whole statements where you can. If a block is only a part of a statement, such as a single property, a class member, or code with a `...` placeholder, ESLint cannot parse it. Put `<!-- eslint-skip -->` on the line above its fence:
+
+````markdown
+<!-- eslint-skip -->
+```ts
+outDir: 'dist/docs-assets',
+```
+````
 
 ### Notes and callouts
 
@@ -301,4 +311,5 @@ Only files under a package's `src/` (and its secondary entry points' `src/`) are
 - Check that every repo-relative link points at a file that exists.
 - Check that every `<example name="...">` name is registered in the matching `provider.ts`. The build checks that it has an example folder.
 - Reread headings for sentence case and new pages for an `index.json` entry.
-- Run `npx prettier --write <file>` on each markdown file you changed.
+- Run `npx prettier --write <file>` on each markdown file you changed. Prettier formats the markdown, such as tables and lists. It does not format the code blocks.
+- Run the lint of the project that owns each markdown file you changed: `npx nx run <project>:lint`, such as `npx nx run @daffodil/cart:lint`. ESLint checks the `ts` and `typescript` blocks. `npx nx run <project>:lint --fix` fixes most style errors. The files in `docs/` belong to the lint of `@daffodil/daffio`.
