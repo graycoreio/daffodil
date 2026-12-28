@@ -9,12 +9,12 @@ To get started, provide the response token in your common engine render:
 
 `server.ts`
 ```ts
-import { provideDaffSsrExpressResponse } from '@daffodil/ssr/express'
+import { provideDaffSsrExpressResponse } from '@daffodil/ssr/express';
 
 // the rest of the file from https://angular.dev/guide/ssr#configure-server-side-rendering is omitted
 
 server.get('*', (req, res, next) => {
-  const {protocol, originalUrl, baseUrl, headers} = req;
+  const { protocol, originalUrl, baseUrl, headers } = req;
   commonEngine
     .render({
       bootstrap,
@@ -22,7 +22,7 @@ server.get('*', (req, res, next) => {
       url: `${protocol}://${headers.host}${originalUrl}`,
       publicPath: browserDistFolder,
       providers: [
-        {provide: APP_BASE_HREF, useValue: req.baseUrl},
+        { provide: APP_BASE_HREF, useValue: req.baseUrl },
         provideDaffSsrExpressResponse(res),
       ],
     })

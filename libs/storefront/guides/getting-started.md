@@ -62,17 +62,17 @@ The components in Storefront UI can be configured with custom colors in addition
 Now you're ready to use Storefront UI components!
 
 ```ts
-import { DAFF_SF_CAROUSEL_COMPONENTS } from '@daffodil/storefront/carousel';
-import { DAFF_CARD_COMPONENTS } from '@daffodil/design/card';
 import { DAFF_BASIC_BUTTON_COMPONENTS } from '@daffodil/design/button';
+import { DAFF_CARD_COMPONENTS } from '@daffodil/design/card';
+import { DAFF_SF_CAROUSEL_COMPONENTS } from '@daffodil/storefront/carousel';
 
 @Component({
   selector: 'custom-component',
   templateUrl: './custom-component.component.html',
   imports: [
     DAFF_SF_CAROUSEL_COMPONENTS,
-		DAFF_CARD_COMPONENTS,
-		DAFF_BASIC_BUTTON_COMPONENTS,
+    DAFF_CARD_COMPONENTS,
+    DAFF_BASIC_BUTTON_COMPONENTS,
   ],
 })
 export class CustomComponent {}

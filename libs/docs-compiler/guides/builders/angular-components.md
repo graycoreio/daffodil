@@ -11,7 +11,11 @@ description: Build a page for each component of an Angular component library wit
 Create a source of this builder with `daffDocsAngularComponents`:
 
 ```ts
-import { daffDocsAngularComponents, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsAngularComponents,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -48,7 +52,12 @@ The API docs of every source are read together, so the docs of one source can li
 The builder lists the components by their folder names, and the groups in the order of [`groups`](#groups). To order the groups among the library's guides, add a [`markdown`](/libs/docs-compiler/guides/builders/markdown.md#navigation-order) source to the same tree:
 
 ```ts
-import { daffDocsAngularComponents, daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsAngularComponents,
+  daffDocsMarkdown,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',

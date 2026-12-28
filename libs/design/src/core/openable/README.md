@@ -20,7 +20,11 @@ Only use one mode in a component.
 Use `DaffOpenableDirective` as an Angular host directive, and inject it to open or close the component:
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
+
 import { DaffOpenableDirective } from '@daffodil/design';
 
 @Component({
@@ -58,7 +62,11 @@ The following example controls `custom-component` from a parent component:
 In stateful mode, `reveal`, `hide`, and `toggle` change `open` directly and emit `toggled`. Set `stateless` to `false`, and leave `open` out of the host directive's `inputs`:
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
+
 import { DaffOpenableDirective } from '@daffodil/design';
 
 @Component({

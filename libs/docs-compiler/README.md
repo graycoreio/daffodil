@@ -21,7 +21,12 @@ The compiler skips the build if nothing changed, and reuses its work between the
 A docs config lists the trees of your docs. A tree is the docs served at one URL path, with one navigation. One or more sources fill it, and the builder of each source reads it and writes its docs:
 
 ```ts
-import { daffDocsMarkdown, daffDocsTree, daffDocsTypeScriptApi, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsMarkdown,
+  daffDocsTree,
+  daffDocsTypeScriptApi,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -118,7 +123,10 @@ The `angular-components` builder has types of its own, for its component pages. 
 To build the docs from your own script, create a compiler for your config, and call `build`:
 
 ```ts
-import { daffDocsCreateCompiler, daffDocsLoadConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsCreateCompiler,
+  daffDocsLoadConfig,
+} from '@daffodil/docs-compiler';
 
 const config = await daffDocsLoadConfig('docs.config.ts', process.cwd());
 const compiler = daffDocsCreateCompiler(config);
@@ -163,11 +171,15 @@ The config is a TypeScript or a JavaScript file that default-exports the config.
 `docs.config.ts`:
 
 ```ts
-import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsMarkdown,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs',
-  trees: [daffDocsTree({ path: '/docs/guides', sources: [daffDocsMarkdown({ source: 'docs/guides' })] })],
+  trees: [daffDocsTree({ path: '/docs/guides', sources: [daffDocsMarkdown({ source: 'docs/guides' })]})],
 });
 ```
 

@@ -29,6 +29,7 @@ Add `provideExternalRouter` to your application configuration:
 ```ts
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
+
 import { provideExternalRouter } from '@daffodil/external-router';
 
 export const appConfig: ApplicationConfig = {

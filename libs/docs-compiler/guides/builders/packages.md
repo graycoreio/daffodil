@@ -11,14 +11,18 @@ description: Build the READMEs and guides of many packages at once with the pack
 Create a source of this builder with `daffDocsPackages`:
 
 ```ts
-import { daffDocsPackages, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsPackages,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
   trees: [
     daffDocsTree({
       path: '/docs/packages',
-      sources: [daffDocsPackages({ source: ['libs/*', '!libs/design'] })],
+      sources: [daffDocsPackages({ source: ['libs/*', '!libs/design']})],
     }),
   ],
 });

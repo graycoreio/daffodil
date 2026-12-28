@@ -11,7 +11,11 @@ description: Build API docs for packages that follow Daffodil's conventions with
 Create a source of this builder with `daffDocsDaffodilApi`:
 
 ```ts
-import { daffDocsDaffodilApi, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsDaffodilApi,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -19,7 +23,7 @@ export default defineDocsConfig({
     daffDocsTree({
       path: '/docs/api',
       title: 'API',
-      sources: [daffDocsDaffodilApi({ source: ['libs/*', '!libs/design'] })],
+      sources: [daffDocsDaffodilApi({ source: ['libs/*', '!libs/design']})],
     }),
   ],
 });

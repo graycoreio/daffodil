@@ -13,14 +13,15 @@ To set up in the root component:
 3. Include `DaffContactInMemoryDriverModule.forRoot()` and `HttpClientInMemoryWebApiModule` in the imports section.
 
 ```ts
-import { HttpClientInMemoryWebApiModule } from "angular-in-memory-web-api";
+import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+
 import { DaffNewsletterInMemoryDriverModule } from '@daffodil/newsletter/testing';
 
 @NgModule({
   imports: [
     DaffNewsletterInMemoryDriverModule.forRoot(),
-    HttpClientInMemoryWebApiModule.forRoot()
-  ]
+    HttpClientInMemoryWebApiModule.forRoot(),
+  ],
 })
 export class AppModule {}
 ```

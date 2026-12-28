@@ -11,7 +11,11 @@ description: Write the color palettes of a folder of Sass files to a JSON file w
 Create a source of this builder with `daffDocsColorPalettes`, and add it to `outputs` with the path of the file:
 
 ```ts
-import { daffDocsColorPalettes, daffDocsOutput, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsColorPalettes,
+  daffDocsOutput,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',

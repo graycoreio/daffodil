@@ -16,11 +16,18 @@ Most driver methods return an [Observable](https://rxjs.dev/api/index/class/Obse
 
 
 ```ts
-import { Component, Inject, OnInit } from '@angular/core';
+import {
+  Component,
+  Inject,
+  OnInit,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { DaffProduct } from '@daffodil/product';
-import { DaffProductDriver, DaffProductServiceInterface } from '@daffodil/product/driver';
+import {
+  DaffProductDriver,
+  DaffProductServiceInterface,
+} from '@daffodil/product/driver';
 
 @Component({
   template: `
@@ -49,12 +56,21 @@ The state layer builds upon the driver layer to provide app-wide Redux state man
 State usage is more complex than driver but offers more advanced capabilities like loading states and error handling.
 
 ```ts
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DaffState, DaffStateError } from '@daffodil/core/state';
+import {
+  DaffState,
+  DaffStateError,
+} from '@daffodil/core/state';
 import { DaffProduct } from '@daffodil/product';
-import { DaffProductPageFacade, DaffProductPageLoad } from '@daffodil/product/state';
+import {
+  DaffProductPageFacade,
+  DaffProductPageLoad,
+} from '@daffodil/product/state';
 
 @Component({
   template: `

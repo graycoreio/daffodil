@@ -61,11 +61,17 @@ Adobe Commerce has them, so it needs no extra module. Magento Open Source and Ma
 Inject the driver with the `DaffCustomerStoreCreditDriver` token and call it directly. The following example loads the store credit of the customer who is logged in.
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { DaffCustomerStoreCredit } from '@daffodil/customer-store-credit';
-import { DaffCustomerStoreCreditDriver, DaffCustomerStoreCreditDriverInterface } from '@daffodil/customer-store-credit/driver';
+import {
+  DaffCustomerStoreCreditDriver,
+  DaffCustomerStoreCreditDriverInterface,
+} from '@daffodil/customer-store-credit/driver';
 
 @Component({
   selector: 'app-store-credit',

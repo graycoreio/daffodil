@@ -16,8 +16,8 @@ The facade is an abstraction that provides all the functionality needed for stan
 @ngModule({
   imports:[
     StoreModule.forRoot({}),
-    DaffCartStateModule
-  ]
+    DaffCartStateModule,
+  ],
 })
 export class AppModule {}
 ```
@@ -58,7 +58,7 @@ import {
   DaffCartItemInput,
   DaffCartItemInputType,
   DaffCartFacade,
-  DaffCartItem
+  DaffCartItem,
 } from '@daffodil/cart';
 
 export class CartItemComponent implements OnInit {
@@ -74,14 +74,14 @@ export class CartItemComponent implements OnInit {
     this.loading$ = this.cartFacade.itemLoading$;
 
     // load the cart items
-    this.cartFacade.dispatch(new DaffCartItemList())
+    this.cartFacade.dispatch(new DaffCartItemList());
   }
 
   addSimpleItem(productId: string, qty: number) {
     const input: DaffCartItemInput = {
       type: DaffCartItemInputType.Simple,
       productId,
-      qty
+      qty,
     };
     this.cartFacade.dispatch(new DaffCartItemAdd(input));
   }
@@ -104,7 +104,7 @@ import {
   DaffCartItemInput,
   DaffCartItemInputType,
   DaffCartItem,
-  getDaffCartSelectors
+  getDaffCartSelectors,
 } from '@daffodil/cart';
 
 export class CartItemComponent implements OnInit {
@@ -118,7 +118,7 @@ export class CartItemComponent implements OnInit {
     const {
       selectCartItems,
       selectItemErrors,
-      selectItemLoading
+      selectItemLoading,
     } = getDaffCartSelectors();
 
     this.items$ = this.store.pipe(select(selectCartItems));
@@ -126,14 +126,14 @@ export class CartItemComponent implements OnInit {
     this.loading$ = this.store.pipe(select(selectItemLoading));
 
     // load the cart items
-    this.store.dispatch(new DaffCartItemList())
+    this.store.dispatch(new DaffCartItemList());
   }
 
   addSimpleItem(productId: string, qty: number) {
     const input: DaffCartItemInput = {
       type: DaffCartItemInputType.Simple,
       productId,
-      qty
+      qty,
     };
     this.store.dispatch(new DaffCartItemAdd(input));
   }
@@ -158,17 +158,22 @@ At the moment, the following scenarios are handled by the `DaffResolvedCartGuard
 Assuming that you're already using the `DaffCartStateModule` and have previously selected a [driver](/libs/cart/guides/drivers.md) for `@daffodil/cart`, you can simply add the guard to your route's `canActivate` and the guard will handle the rest.
 
 ```ts
-import { Routes, RouterModule } from '@angular/router';
-import { HelloComponent } from './hello.component';
-import { DaffResolvedCartGuard } from '@daffodil/cart/state';
+import {
+  Routes,
+  RouterModule,
+} from '@angular/router';
+
 import { DaffCartInMemoryDriverModule } from '@daffodil/cart/driver/in-memory';
+import { DaffResolvedCartGuard } from '@daffodil/cart/state';
+
+import { HelloComponent } from './hello.component';
 export const appRoutes: [
-   {
-      path: '',
-      component: HelloComponent,
-      canActivate: [DaffResolvedCartGuard],
-   }
-]
+  {
+    path: '';
+    component: HelloComponent;
+    canActivate: [DaffResolvedCartGuard];
+  }
+];
 
 @NgModule({
   imports: [
@@ -221,17 +226,22 @@ If you need the guarantee, you can nest the guards.
 You can import it like so:
 
 ```ts
-import { Routes, RouterModule } from '@angular/router';
-import { HelloComponent } from './hello.component';
-import { DaffResolvedCartGuard } from '@daffodil/cart/state';
+import {
+  Routes,
+  RouterModule,
+} from '@angular/router';
+
 import { DaffCartInMemoryDriverModule } from '@daffodil/cart/driver/in-memory';
+import { DaffResolvedCartGuard } from '@daffodil/cart/state';
+
+import { HelloComponent } from './hello.component';
 export const appRoutes: [
-   {
-      path: '',
-      component: HelloComponent,
-      canActivate: [DaffResolvedCartGuard],
-   }
-]
+  {
+    path: '';
+    component: HelloComponent;
+    canActivate: [DaffResolvedCartGuard];
+  }
+];
 
 @NgModule({
   imports: [

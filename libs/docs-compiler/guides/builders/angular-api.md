@@ -11,7 +11,11 @@ description: Build API docs for an Angular library of services, directives, and 
 Create a source of this builder with `daffDocsAngularApi`:
 
 ```ts
-import { daffDocsAngularApi, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsAngularApi,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',

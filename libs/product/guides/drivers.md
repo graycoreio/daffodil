@@ -13,12 +13,12 @@ First, you'll need to create a layer between your app and the `DaffProductInMemo
 
 ```ts
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class MyAppInMemoryService implements InMemoryDbService {
   constructor(
     private productTestingService: DaffInMemoryBackendProductService,
-    private myAppTestingService: MyAppTestingService
+    private myAppTestingService: MyAppTestingService,
   ) {}
 
   parseRequestUrl(url: string, utils: RequestInfoUtilities): ParsedRequestUrl {
@@ -45,7 +45,7 @@ export class MyAppInMemoryService implements InMemoryDbService {
   createDb(): MockMyAppDatabase {
     return {
       ...this.productTestingService.createDb(),
-      ...myAppCreatesOtherPartsOfTheMockDatabase()
+      ...myAppCreatesOtherPartsOfTheMockDatabase(),
     };
   }
 }

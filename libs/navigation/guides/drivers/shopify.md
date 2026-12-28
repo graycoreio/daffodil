@@ -18,19 +18,20 @@ Before using the Shopify navigation driver, ensure you have:
 
 ## Usage
 ```ts
-import { ApplicationConfig } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig } from '@angular/core';
+
 import { provideDaffShopifyDriver } from '@daffodil/driver/shopify';
 import { provideDaffNavigationShopifyDriver } from '@daffodil/navigation/driver/shopify';
 
 export const appConfig: ApplicationConfig = {
-	providers: [
-		provideHttpClient(),
-		provideDaffShopifyDriver({
-			domain: 'https://your-shopify-store.myshopify.com',
-			accessToken: 'YOUR_STOREFRONT_ACCESS_TOKEN'
-		}),
-		provideDaffNavigationShopifyDriver(),
-	],
+  providers: [
+    provideHttpClient(),
+    provideDaffShopifyDriver({
+      domain: 'https://your-shopify-store.myshopify.com',
+      accessToken: 'YOUR_STOREFRONT_ACCESS_TOKEN',
+    }),
+    provideDaffNavigationShopifyDriver(),
+  ],
 };
 ```

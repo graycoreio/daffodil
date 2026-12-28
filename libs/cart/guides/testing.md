@@ -12,7 +12,7 @@ The following example demonstrates how to unit test a component using Daffodil m
 ```ts
 import {
   DaffCartFacade,
-  DaffCartCreate
+  DaffCartCreate,
 } from '@daffodil/cart';
 
 @Component({})
@@ -37,7 +37,7 @@ import {
   DaffCartFacade,
   DaffCartCreate,
   DaffCartStateTestingModule,
-  MockDaffCartFacade
+  MockDaffCartFacade,
 } from '@daffodil/cart';
 
 describe('CartComponent', () => {
@@ -48,8 +48,8 @@ describe('CartComponent', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [
-        DaffCartStateTestingModule // this provides the MockDaffCartFacade
-      ]
+        DaffCartStateTestingModule, // this provides the MockDaffCartFacade
+      ],
     });
 
     mockCartFacade = TestBed.inject(DaffCartFacade);
@@ -64,8 +64,8 @@ describe('CartComponent', () => {
 
   describe('when createCart is called', () => {
     beforeEach(() => {
-      component.createCart()
-    })
+      component.createCart();
+    });
 
     it('should dispatch cart creation', () => {
       const expected = new DaffCartCreate();
@@ -78,10 +78,10 @@ describe('CartComponent', () => {
       // mock facade fields are `BehaviorSubject`s
       // use the `next` method to mock stream values
       mockCartFacade.loading$.next(true);
-    })
+    });
 
     it('should set loading$ to true', () => {
-      const expected = hot('a', {a: true});
+      const expected = hot('a', { a: true });
       expect(component.loading$).toBeObservable(expected);
     });
   });

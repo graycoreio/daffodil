@@ -57,7 +57,7 @@ All Daffodil layers can operate on generic extensions of vanilla Daffodil models
 ```ts
 import {
   DaffCartFacade,
-  DaffCart
+  DaffCart,
 } from '@daffodil/cart';
 
 interface CustomCart extends DaffCart {

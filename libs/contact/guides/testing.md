@@ -30,15 +30,21 @@ The following example demonstrates how to unit test a component using the mock f
 
 `contact-form.component.ts`
 ```ts
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DaffContactFacade, DaffContactSubmit } from '@daffodil/contact/state';
+import {
+  DaffContactFacade,
+  DaffContactSubmit,
+} from '@daffodil/contact/state';
 import { DaffStateError } from '@daffodil/core/state';
 
 @Component({
   selector: 'app-contact-form',
-  templateUrl: './contact-form.component.html'
+  templateUrl: './contact-form.component.html',
 })
 export class ContactFormComponent implements OnInit {
   loading$: Observable<boolean>;
@@ -63,7 +69,10 @@ export class ContactFormComponent implements OnInit {
 
 `contact-form.component.spec.ts`
 ```ts
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  TestBed,
+} from '@angular/core/testing';
 import { hot } from 'jasmine-marbles';
 
 import {
@@ -84,8 +93,8 @@ describe('ContactFormComponent', () => {
     TestBed.configureTestingModule({
       declarations: [ContactFormComponent],
       imports: [
-        DaffContactStateTestingModule // this provides the MockDaffContactFacade
-      ]
+        DaffContactStateTestingModule, // this provides the MockDaffContactFacade
+      ],
     });
 
     mockContactFacade = TestBed.inject(DaffContactFacade);
@@ -142,7 +151,7 @@ describe('ContactFormComponent', () => {
 
   describe('when the form submission fails', () => {
     const errors = [
-      { code: 'VALIDATION_ERROR', message: 'Email is required' }
+      { code: 'VALIDATION_ERROR', message: 'Email is required' },
     ];
 
     beforeEach(() => {

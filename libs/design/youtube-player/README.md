@@ -12,6 +12,7 @@ Import `DAFF_YOUTUBE_PLAYER_COMPONENTS` into your component:
 
 ```ts
 import { Component } from '@angular/core';
+
 import { DAFF_YOUTUBE_PLAYER_COMPONENTS } from '@daffodil/design/youtube-player';
 
 @Component({

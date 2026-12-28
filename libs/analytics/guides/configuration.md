@@ -15,7 +15,7 @@ import { DaffAnalyticsModule } from '@daffodil/analytics';
   imports: [
     DaffAnalyticsModule.forRoot(
       [],
-      { analyzeableActions: ['ActionA', 'ActionB'] }
+      { analyzeableActions: ['ActionA', 'ActionB'] },
     ),
   ],
 })

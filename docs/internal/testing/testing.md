@@ -14,13 +14,13 @@ Unfortunately, unless we (the authors of the library) are very particular about 
 Consider the code in the file `my-library-function.spec.ts` in the fake package `@daffodil/library`:
 
 ```ts
+import { myLibraryFunction } from './my-library-function';
 import { SomeImport } from './path-to-other-import';
 
-import { myLibraryFunction } from './my-library-function';
 
 describe('My Library Function', () => {
   it('should work', () => {
-    expect(myLibraryFunction(SomeImport)).toEqual("Something");
+    expect(myLibraryFunction(SomeImport)).toEqual('Something');
   });
 });
 ```
@@ -42,7 +42,7 @@ import { myLibraryFunction } from './my-library-function';
 
 describe('My Library Function', () => {
   it('should work', () => {
-    expect(myLibraryFunction(SomeImport)).toEqual("Something");
+    expect(myLibraryFunction(SomeImport)).toEqual('Something');
   });
 });
 ```

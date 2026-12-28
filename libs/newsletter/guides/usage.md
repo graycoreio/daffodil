@@ -22,7 +22,7 @@ To do so, the facade will dispatch an action of type `DaffNewsletterSubscribe<T>
 import {
   DaffNewsletterSubscribe,
   DaffNewsletterSubmission,
-  DaffNewsletterFacade
+  DaffNewsletterFacade,
 } from '@daffodil/newsletter';
 
 export class NewsletterComponent implements OnInit {
@@ -80,17 +80,17 @@ After customizing the payload, you can dispatch a `DaffNewsletterSubscribe` with
 import {
   DaffNewsletterSubscribe,
   DaffNewsletterSubmission,
-  DaffNewsletterFacade
+  DaffNewsletterFacade,
 } from '@daffodil/newsletter';
 
 export class NewsletterComponent {
   constructor(public newsletterFacade: DaffNewsletterFacade) {}
 
   dataToSubmit: MyNewsletterSubmission = {
-    email = "johndoe@email.com",
-    name = "John Doe",
-    address= "1800 John Doe's street" 
-  }
+    email = 'johndoe@email.com',
+    name = 'John Doe',
+    address= '1800 John Doe\'s street',
+  };
 
   submitData() {
     this.newsletterFacade.dispatch(new DaffNewsletterSubscribe<MyNewsletterSubmission>(this.dataToSubmit));

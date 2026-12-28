@@ -24,8 +24,16 @@ Focus provides two utilities to handle this:
 The following example pushes the focused element onto the stack when a panel opens, moves focus to the first focusable element inside the panel, and returns focus when the panel closes:
 
 ```ts
-import { Component, ElementRef, inject } from '@angular/core';
-import { DaffFocusStackService, daffFocusableElementsSelector } from '@daffodil/design';
+import {
+  Component,
+  ElementRef,
+  inject,
+} from '@angular/core';
+
+import {
+  DaffFocusStackService,
+  daffFocusableElementsSelector,
+} from '@daffodil/design';
 
 @Component({
   selector: 'custom-panel',

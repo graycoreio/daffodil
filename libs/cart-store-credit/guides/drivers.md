@@ -64,11 +64,17 @@ Adobe Commerce has them, so it needs no extra module. Magento Open Source and Ma
 Inject the driver with the `DaffCartStoreCreditDriver` token and call it directly. The following example applies the customer's store credit to a cart and removes it again.
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { DaffCartWithStoreCredit } from '@daffodil/cart-store-credit';
-import { DaffCartStoreCreditDriver, DaffCartStoreCreditDriverInterface } from '@daffodil/cart-store-credit/driver';
+import {
+  DaffCartStoreCreditDriver,
+  DaffCartStoreCreditDriverInterface,
+} from '@daffodil/cart-store-credit/driver';
 
 @Component({
   selector: 'app-cart-store-credit',

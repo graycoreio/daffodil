@@ -106,8 +106,8 @@ In addition to the controls that Daffodil Design provides, you can create your o
   providers: [
     {
       provide: DaffFormFieldControl,
-      useExisting: CustomControlComponent
-    }
+      useExisting: CustomControlComponent,
+    },
   ],
 })
 export class CustomControlComponent implements DaffFormFieldControl<any> {}

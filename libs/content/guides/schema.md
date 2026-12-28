@@ -25,7 +25,7 @@ Text schemas represent simple text nodes.
 ```typescript
 const textSchema: DaffTextSchema = {
   type: 'textSchema',
-  text: 'This is some text.'
+  text: 'This is some text.',
 };
 ```
 
@@ -41,14 +41,14 @@ const divSchema: DaffContentElementSchema = {
   element: 'div',
   attributes: {
     class: 'container',
-    id: 'main-content'
+    id: 'main-content',
   },
   children: [
     {
       type: 'textSchema',
-      text: 'Hello World'
-    }
-  ]
+      text: 'Hello World',
+    },
+  ],
 };
 ```
 
@@ -64,17 +64,17 @@ const heroSchema: DaffContentElementSchema = {
     base: {
       padding: '20px',
       backgroundColor: '#f5f5f5',
-      textAlign: 'center'
+      textAlign: 'center',
     },
     breakpoints: {
       '(min-width: 768px)': {
-        padding: '40px'
+        padding: '40px',
       },
       '(min-width: 1024px)': {
         padding: '60px',
-        fontSize: '1.5rem'
-      }
-    }
+        fontSize: '1.5rem',
+      },
+    },
   },
   children: [
     {
@@ -83,11 +83,11 @@ const heroSchema: DaffContentElementSchema = {
       children: [
         {
           type: 'textSchema',
-          text: 'Welcome to Our Site'
-        }
-      ]
-    }
-  ]
+          text: 'Welcome to Our Site',
+        },
+      ],
+    },
+  ],
 };
 ```
 
@@ -106,8 +106,8 @@ const productCardSchema: DaffContentComponentSchema = {
   inputs: {
     productId: '12345',
     showPrice: true,
-    variant: 'compact'
-  }
+    variant: 'compact',
+  },
 };
 ```
 
@@ -119,7 +119,7 @@ const cardSchema: DaffContentComponentSchema = {
   name: 'Card',
   inputs: {
     title: 'Featured Product',
-    variant: 'elevated'
+    variant: 'elevated',
   },
   children: [
     {
@@ -128,11 +128,11 @@ const cardSchema: DaffContentComponentSchema = {
       children: [
         {
           type: 'textSchema',
-          text: 'Check out our latest offering!'
-        }
-      ]
-    }
-  ]
+          text: 'Check out our latest offering!',
+        },
+      ],
+    },
+  ],
 };
 ```
 
@@ -145,25 +145,25 @@ const featureSectionSchema: DaffContentSchema = {
   type: 'elementSchema',
   element: 'section',
   attributes: {
-    class: 'feature-section'
+    class: 'feature-section',
   },
   styles: {
     base: {
       padding: '40px 20px',
-      backgroundColor: '#ffffff'
+      backgroundColor: '#ffffff',
     },
     breakpoints: {
       '(min-width: 768px)': {
-        padding: '80px 40px'
-      }
-    }
+        padding: '80px 40px',
+      },
+    },
   },
   children: [
     {
       type: 'elementSchema',
       element: 'div',
       attributes: {
-        class: 'container'
+        class: 'container',
       },
       children: [
         {
@@ -174,15 +174,15 @@ const featureSectionSchema: DaffContentSchema = {
               fontSize: '2rem',
               fontWeight: 'bold',
               marginBottom: '20px',
-              textAlign: 'center'
-            }
+              textAlign: 'center',
+            },
           },
           children: [
             {
               type: 'textSchema',
-              text: 'Featured Products'
-            }
-          ]
+              text: 'Featured Products',
+            },
+          ],
         },
         {
           type: 'elementSchema',
@@ -191,34 +191,34 @@ const featureSectionSchema: DaffContentSchema = {
             base: {
               display: 'grid',
               gridTemplateColumns: '1fr',
-              gap: '20px'
+              gap: '20px',
             },
             breakpoints: {
               '(min-width: 768px)': {
-                gridTemplateColumns: '1fr 1fr 1fr'
-              }
-            }
+                gridTemplateColumns: '1fr 1fr 1fr',
+              },
+            },
           },
           children: [
             {
               type: 'componentSchema',
               name: 'ProductCard',
-              inputs: { productId: '1', featured: true }
+              inputs: { productId: '1', featured: true },
             },
             {
               type: 'componentSchema',
               name: 'ProductCard',
-              inputs: { productId: '2', featured: true }
+              inputs: { productId: '2', featured: true },
             },
             {
               type: 'componentSchema',
               name: 'ProductCard',
-              inputs: { productId: '3', featured: true }
-            }
-          ]
-        }
-      ]
-    }
-  ]
+              inputs: { productId: '3', featured: true },
+            },
+          ],
+        },
+      ],
+    },
+  ],
 };
 ```

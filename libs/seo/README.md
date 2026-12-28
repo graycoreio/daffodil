@@ -26,6 +26,7 @@ manage page titles, meta tags, and canonical URLs:
 import { ApplicationConfig } from '@angular/core';
 import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
+
 import { provideDaffSeoState } from '@daffodil/seo/state';
 
 export const appConfig: ApplicationConfig = {

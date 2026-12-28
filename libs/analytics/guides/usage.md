@@ -9,9 +9,13 @@ In this example, `MyAnalyticsService` implements the `DaffAnalyticsTrackerClass`
 
 ```ts
 import { Injectable } from '@angular/core';
-import { DaffAnalyticsTrackerClass } from '@daffodil/analytics';
 import { Action } from '@ngrx/store';
-import { Observable, of } from 'rxjs';
+import {
+  Observable,
+  of,
+} from 'rxjs';
+
+import { DaffAnalyticsTrackerClass } from '@daffodil/analytics';
 
 @Injectable({
   providedIn: 'root',

@@ -32,7 +32,7 @@ const recipes: DaffDocsBuilder = {
         },
       },
     ],
-    nav: { collections: [context.name] },
+    nav: { collections: [context.name]},
   }),
 };
 
@@ -42,7 +42,11 @@ export default recipes;
 Then import it in your config, and give it to a source of a tree with `daffDocsSource`:
 
 ```ts
-import { daffDocsSource, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsSource,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 import recipes from './docs/recipes-builder';
 
@@ -66,7 +70,10 @@ The `transform` gives each page its URL path and its `sourceName`, the name of i
 This builder writes one JSON file with the names of the packages that `source` matches:
 
 ```ts
-import { type DaffDocsBuilder, daffDocsPackageFolders } from '@daffodil/docs-compiler';
+import {
+  type DaffDocsBuilder,
+  daffDocsPackageFolders,
+} from '@daffodil/docs-compiler';
 
 const packageList: DaffDocsBuilder = {
   name: 'package-list',
@@ -121,7 +128,10 @@ daffDocsOutput('/docs/package-list.json', daffDocsSource(packageList, { source: 
 `setup` gets the whole source as its first argument, so the builder reads the option from `input.scope`. To tell TypeScript about the option, add its type to `DaffDocsBuilder`:
 
 ```ts
-import { type DaffDocsBuilder, daffDocsPackageFolders } from '@daffodil/docs-compiler';
+import {
+  type DaffDocsBuilder,
+  daffDocsPackageFolders,
+} from '@daffodil/docs-compiler';
 
 interface PackageListOptions {
   scope?: string;
@@ -184,7 +194,11 @@ const packageList: DaffDocsBuilder<PackageListOptions, PackageList> = {
 `DaffDocsOf` of a config with a source or output of this builder now has `PackageList`. The config has to give the builder itself, not its module name:
 
 ```ts
-import { daffDocsOutput, daffDocsSource, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsOutput,
+  daffDocsSource,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 import packageList from './docs/package-list';
 
@@ -286,12 +300,23 @@ The fields stay at the top level, and are not nested in an object of their own, 
 The compiler writes what your builder returns, and doesn't check that it is right. Test that yourself: build a few small files with your builder, and compare the output with what you expect. This test does that for the [package list](#write-a-file-of-your-own-format):
 
 ```ts
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  mkdtempSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import {
+  expect,
+  it,
+} from 'vitest';
 
-import { daffDocsCreateCompiler, daffDocsResolveConfig } from '@daffodil/docs-compiler';
-import { expect, it } from 'vitest';
+import {
+  daffDocsCreateCompiler,
+  daffDocsResolveConfig,
+} from '@daffodil/docs-compiler';
 
 import packageList from './package-list';
 
@@ -341,7 +366,10 @@ For example, this builder copies a list of authors to the docs:
 ```ts
 import { join } from 'node:path';
 
-import { type DaffDocsBuilder, daffDocsReadInput } from '@daffodil/docs-compiler';
+import {
+  type DaffDocsBuilder,
+  daffDocsReadInput,
+} from '@daffodil/docs-compiler';
 
 const authors: DaffDocsBuilder = {
   name: 'authors',

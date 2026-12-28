@@ -68,11 +68,20 @@ bin/magento setup:upgrade
 Inject the driver with the `DaffOrderDriver` token and call it directly. The following example lists the orders of a guest cart and loads one of them.
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DaffOrder, DaffOrderCollection } from '@daffodil/order';
-import { DaffOrderDriver, DaffOrderServiceInterface } from '@daffodil/order/driver';
+import {
+  DaffOrder,
+  DaffOrderCollection,
+} from '@daffodil/order';
+import {
+  DaffOrderDriver,
+  DaffOrderServiceInterface,
+} from '@daffodil/order/driver';
 
 @Component({
   selector: 'app-guest-orders',

@@ -37,11 +37,13 @@ To use callout in a module, import `DaffCalloutModule` into your custom module:
 
 ```ts
 import { NgModule } from '@angular/core';
+
 import { DaffCalloutModule } from '@daffodil/design/callout';
+
 import { CustomComponent } from './custom.component';
 
 @NgModule({
-	declarations: [
+  declarations: [
     CustomComponent,
   ],
   exports: [

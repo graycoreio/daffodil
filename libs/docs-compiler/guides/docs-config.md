@@ -11,7 +11,11 @@ A tree is the model of the docs served underneath one URL path. A tree will also
 Create a config with `defineDocsConfig`, in a file such as `docs.config.ts`:
 
 ```ts
-import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsMarkdown,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -387,7 +391,10 @@ Create the config with `defineDocsConfig`. It keeps the builder of each source i
 `daffDocsLoadConfig` loads a config file and returns the config that the compiler runs. The `daff-docs-compiler` command uses it, and so can your own scripts:
 
 ```ts
-import { daffDocsCreateCompiler, daffDocsLoadConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsCreateCompiler,
+  daffDocsLoadConfig,
+} from '@daffodil/docs-compiler';
 
 const config = await daffDocsLoadConfig('docs.config.ts', __dirname);
 await daffDocsCreateCompiler(config).build();

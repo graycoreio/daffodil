@@ -13,6 +13,7 @@ Add `provideDaffToast()` to your application's root providers:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
+
 import { provideDaffToast } from '@daffodil/design/toast';
 
 export const appConfig: ApplicationConfig = {

@@ -44,7 +44,10 @@ Builds after the first only do the work for what changed. Refer to [Caches in me
 The `watch` method of a compiler does the same from your own script. It resolves after the first build:
 
 ```ts
-import { daffDocsCreateCompiler, daffDocsLoadConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsCreateCompiler,
+  daffDocsLoadConfig,
+} from '@daffodil/docs-compiler';
 
 const config = await daffDocsLoadConfig('docs.config.ts', process.cwd());
 
