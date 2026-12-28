@@ -14,6 +14,7 @@ import {
 import { DAFF_BUTTON_COMPONENTS } from '@daffodil/design/button';
 import { DAFF_CALLOUT_COMPONENTS } from '@daffodil/design/callout';
 import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
+import { DAFF_HERO_COMPONENTS } from '@daffodil/design/hero';
 
 import { COMMERCE_INSTALL_SCRIPT } from '../../home/components/home-callout-commerce/commerce-install.script';
 import { DaffioTerminalAnimationComponent } from '../../home/components/terminal-animation/terminal-animation.component';
@@ -61,6 +62,7 @@ const GENERATED_FILES = `src/app
     DAFF_BUTTON_COMPONENTS,
     DAFF_CALLOUT_COMPONENTS,
     DAFF_CONTAINER_COMPONENTS,
+    DAFF_HERO_COMPONENTS,
     DaffioLandingActionsComponent,
     DaffioCodeWindowComponent,
     DaffioTerminalAnimationComponent,

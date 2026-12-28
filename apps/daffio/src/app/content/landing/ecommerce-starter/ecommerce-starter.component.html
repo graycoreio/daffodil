@@ -1,69 +1,64 @@
-<section class="daffio-landing__section">
+<daff-hero color="theme" textAlignment="center">
   <daff-container size="lg">
-    <div class="daffio-landing__split">
-      <div>
-        <h1 class="daffio-landing__title">Open source ecommerce starter for Angular</h1>
-        <p class="daffio-landing__lead">
-          Run these four commands to get a storefront on localhost. It can run on demo data, Magento or Shopify.
-        </p>
-        <div class="daffio-starter__commands">
-          <button type="button"
-            class="daffio-starter__copy"
-            [cdkCopyToClipboard]="installCommands"
-            (cdkCopyToClipboardCopied)="onCopied($event)">
-            <fa-icon [icon]="isCopied() ? faCheck : faCopy"></fa-icon>
-            {{ isCopied() ? 'Copied' : 'Copy' }}
-          </button>
-          <pre class="daffio-starter__commands-text"><code>{{ installCommands }}</code></pre>
-        </div>
-        <daffio-landing-actions></daffio-landing-actions>
+    <h1 daffHeroTitle>Open source ecommerce starter for Angular</h1>
+    <p daffHeroSubtitle>
+      Run these four commands to get a storefront on localhost. It can run on demo data, Magento or Shopify.
+    </p>
+    <div daffHeroBody>
+      <daffio-landing-actions class="daffio-starter__actions"></daffio-landing-actions>
+      <div class="daffio-starter__commands">
+        <button type="button"
+          class="daffio-starter__copy"
+          [cdkCopyToClipboard]="installCommands"
+          (cdkCopyToClipboardCopied)="onCopied($event)">
+          <fa-icon [icon]="isCopied() ? faCheck : faCopy"></fa-icon>
+          {{ isCopied() ? 'Copied' : 'Copy' }}
+        </button>
+        <pre class="daffio-starter__commands-text"><code>{{ installCommands }}</code></pre>
       </div>
-      <daffio-terminal-animation
-        class="daffio-landing__window"
-        [script]="script"
-        label="A terminal running npx ng add @daffodil/commerce, which installs Daffodil, asks a few setup questions, and generates the files for a new store.">
-      </daffio-terminal-animation>
     </div>
   </daff-container>
-</section>
+</daff-hero>
 
-<section class="daffio-landing__section daffio-landing__section--band">
+<daff-callout>
   <daff-container size="lg">
-    <div class="daffio-landing__split daffio-landing__split--top">
+    <div class="daffio-starter__grid">
       <daffio-code-window class="daffio-landing__window" name="my-store (main files)" [code]="generatedFiles"></daffio-code-window>
-      <div>
-        <h2 class="daffio-landing__heading">What the starter generates</h2>
-        <p class="daffio-landing__text">
-          <code>ng add</code> generates these files in your project. They are regular Angular components, so you edit them like the rest of your app.
+      <div class="daffio-starter__text">
+        <h2 daffCalloutTitle>What the starter generates</h2>
+        <p daffCalloutSubtitle>
+          These files are added to your project as plain Angular code, so you can change any of them.
         </p>
-        <ul class="daffio-starter__includes">
-          <li>
-            <strong>Home, product list and product page</strong>
-            <span>Server-side rendered. A resolver loads the product before the page is shown.</span>
-          </li>
-          <li>
-            <strong>Navigation</strong>
-            <span>Loaded from your backend.</span>
-          </li>
-          <li>
-            <strong>The driver you picked</strong>
-            <span>Magento, Shopify or in-memory demo data, configured in <code>app.config.ts</code>.</span>
-          </li>
-          <li>
-            <strong>Routing for your backend's URLs</strong>
-            <span>Product URLs are the same ones your platform uses.</span>
-          </li>
-        </ul>
+        <div daffCalloutBody>
+          <ul class="daffio-starter__includes">
+            <li>
+              <strong>Home, product list and product page</strong>
+              <span>Server-side rendered. A resolver loads the product before the page is shown.</span>
+            </li>
+            <li>
+              <strong>Navigation</strong>
+              <span>Loaded from your backend.</span>
+            </li>
+            <li>
+              <strong>The driver you picked</strong>
+              <span>Magento, Shopify or in-memory demo data, configured in <code>app.config.ts</code>.</span>
+            </li>
+            <li>
+              <strong>Routing for your backend's URLs</strong>
+              <span>Product URLs are the same ones your platform uses.</span>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </daff-container>
-</section>
+</daff-callout>
 
 <daff-callout textAlignment="center" color="theme">
   <daff-container size="md">
-    <h2 daffCalloutTitle>More Daffodil packages</h2>
+    <h2 daffCalloutTitle>Add the rest of your store</h2>
     <p daffCalloutSubtitle>
-      Cart, checkout, customer accounts, search, reviews and a component library.
+      The starter includes products and navigation. Add cart, checkout, customer accounts, search and reviews as you need them.
     </p>
     <div daffCalloutBody class="daffio-landing__callout-actions">
       <a routerLink="/docs/packages" daff-button color="theme-contrast">See all packages</a>
