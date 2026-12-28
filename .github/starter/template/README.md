@@ -44,6 +44,7 @@ To learn how drivers work, read the [drivers guide](https://www.daff.io/docs/gui
 ## Help and feedback
 
 - [Documentation](https://www.daff.io/docs/guides/getting-started)
+- [Ask a question on Discord](https://discord.gg/BdaJVZ53sR)
 - [Report a problem](https://github.com/graycoreio/daffodil/issues)
 
 If the starter is useful to you, [star Daffodil on GitHub](https://github.com/graycoreio/daffodil).
