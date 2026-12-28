@@ -33,5 +33,14 @@ describe('@daffodil/cart-store-credit/testing | DaffCartWithStoreCreditFactory',
     it('should define all the required fields', () => {
       expect(result.appliedStoreCredit).toBeDefined();
     });
+
+    it('should create the cart with the cart factory', () => {
+      expect(result.id).toBeDefined();
+      expect(result.totals).toBeDefined();
+    });
+
+    it('should use the passed fields', () => {
+      expect(storeCreditFactory.create({ appliedStoreCredit: 5 }).appliedStoreCredit).toEqual(5);
+    });
   });
 });
