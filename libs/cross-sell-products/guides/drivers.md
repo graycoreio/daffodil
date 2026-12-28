@@ -14,6 +14,8 @@ Each driver adds the `crossSells` field to the `DaffCart` type. In an app that d
 
 If your app adds the cross-sell products to the cart itself, such as with its own driver, import `@daffodil/cross-sell-products/declare` once to add the field to `DaffCart`:
 
+<!-- eslint-disable import/no-unassigned-import -->
+
 ```ts
 import '@daffodil/cross-sell-products/declare';
 ```
