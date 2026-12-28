@@ -64,6 +64,7 @@ ESLint rejects a configuration with a `platform` that the rule doesn't know.
 Check the drivers of a platform. The rule takes one platform, so the files of the block are the drivers of that platform:
 
 <!-- eslint-skip -->
+
 ```ts
 {
   files: ['libs/*/driver/magento/**/*.ts'],
@@ -80,6 +81,7 @@ Check the drivers of a platform. The rule takes one platform, so the files of th
 Check the drivers of a second platform with a second block:
 
 <!-- eslint-skip -->
+
 ```ts
 {
   files: ['libs/*/driver/shopify/**/*.ts'],
@@ -96,6 +98,7 @@ Check the drivers of a second platform with a second block:
 Report a field as a warning:
 
 <!-- eslint-skip -->
+
 ```ts
 'daff-packages/graphql-known-fields': ['warn', { platform: 'magento' }],
 ```
@@ -103,6 +106,7 @@ Report a field as a warning:
 Read the packages from another directory, with another npm scope:
 
 <!-- eslint-skip -->
+
 ```ts
 'daff-packages/graphql-known-fields': ['error', {
   platform: 'magento',
@@ -114,6 +118,7 @@ Read the packages from another directory, with another npm scope:
 Turn the rule off for a driver that the rule can't check, such as a driver of an extension of the platform. Put the block after the one that turns the rule on:
 
 <!-- eslint-skip -->
+
 ```ts
 {
   files: ['libs/my-extension/driver/magento/**/*.ts'],
@@ -139,8 +144,6 @@ ESLint doesn't read a comment inside a template, so the rule reads this one itse
 
 Turn the rule off for one document, when the rest of the file can be checked:
 
-<!-- eslint-skip -->
-<!-- eslint-skip -->
 ```ts
 /* eslint-disable daff-packages/graphql-known-fields -- store credit is an extension of Magento */
 export const getStoreCredit = gql`

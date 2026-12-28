@@ -25,14 +25,13 @@ The `DaffBreakpoints` enum maps common device viewport widths to CSS media query
 
 ## Usage
 
-<!-- eslint-skip -->
 ```ts
 import {
   SERVER_SAFE_BREAKPOINT_OBSERVER,
-  DaffBreakpoints
+  DaffBreakpoints,
 } from '@daffodil/design';
 
-@Component({ ... })
+@Component({ /* ... */ })
 export class MyComponent {
   private breakpointObserver = inject(SERVER_SAFE_BREAKPOINT_OBSERVER);
 

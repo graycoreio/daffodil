@@ -11,6 +11,7 @@ This guide explains the parts of the docs compiler and how they fit together. Re
 You describe your docs as a list of trees. A tree is the docs served at one URL path, with one navigation, such as the guides. One or more sources fill it:
 
 <!-- eslint-skip -->
+
 ```ts
 trees: [
   daffDocsTree({
@@ -65,7 +66,6 @@ flowchart LR
 
 A tree can have sources with different builders, which read different kinds of files. Their docs share the tree's path and its navigation. Take a component library, whose docs are its guides, written in markdown, and one page per component, read from its Angular code:
 
-<!-- eslint-skip -->
 ```ts
 daffDocsTree({
   path: '/docs/design',
@@ -74,7 +74,7 @@ daffDocsTree({
     daffDocsMarkdown({ source: 'libs/design/guides' }),
     daffDocsAngularComponents({ source: 'libs/design' }),
   ],
-}),
+});
 ```
 
 The compiler writes one navigation index for the tree, `docs/design/index.json`. It lists the overview page of the site, the guides, and the component pages together. The `index.json` files of the guides order all of them. A reader sees one library, not a part per builder.
@@ -107,6 +107,7 @@ Builders never call each other. They work together through a plugin that they sh
 Take a site with a cart package and a library of components that use it:
 
 <!-- eslint-skip -->
+
 ```ts
 trees: [
   daffDocsTree({ path: '/docs/api', sources: [daffDocsAngularApi({ source: ['libs/*', '!libs/ui'] })] }),

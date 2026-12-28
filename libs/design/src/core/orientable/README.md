@@ -43,10 +43,11 @@ export class CustomComponent { }
 
 Set `defaultOrientation` to apply an orientation when `orientation` is not explicitly provided:
 
-<!-- eslint-skip -->
 ```ts
-constructor(private orientable: DaffOrientableDirective) {
-  this.orientable.defaultOrientation = 'vertical';
+export class CustomComponent {
+  constructor(private orientable: DaffOrientableDirective) {
+    this.orientable.defaultOrientation = 'vertical';
+  }
 }
 ```
 

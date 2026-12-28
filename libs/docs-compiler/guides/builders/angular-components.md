@@ -114,6 +114,7 @@ The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-con
 The folders of the navigation index that the component folders are sorted into:
 
 <!-- eslint-skip -->
+
 ```ts
 groups: [
   { title: 'Components', path: 'components', source: '*' },
@@ -134,6 +135,7 @@ A folder belongs to the first group that matches it. Its page is at the group's 
 The folder of the examples that the pages show, relative to `root`. Defaults to the folder next to the source with `-examples` added to its name, so `libs/design` has its examples in `libs/design-examples`:
 
 <!-- eslint-skip -->
+
 ```ts
 examples: 'examples/design',
 ```

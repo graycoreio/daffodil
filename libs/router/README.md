@@ -20,18 +20,17 @@ yarn add @daffodil/router
 ### Route named views
 Route named views adds the ability to define additional components in a `Route` config:
 
-<!-- eslint-skip -->
 ```ts
 const routes = [
   <DaffRouteWithNamedViews>{
-    ...
+    // ...
     data: {
       daffNamedViews: {
         key: MyComponent,
       },
     },
   },
-]
+];
 ```
 
 Each component is associated with a key and can be rendered like so:

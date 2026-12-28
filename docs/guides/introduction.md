@@ -50,16 +50,19 @@ export const appConfig: ApplicationConfig = {
 - Mock drivers for development and testing
 - Extensible architecture for custom integrations
 
-<!-- eslint-skip -->
 ```ts
-constructor(
-  @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface,
-) {}
+export class ProductComponent {
+  constructor(
+    @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface,
+  ) {}
 
-// Works with Magento, Shopify, or any custom implementation
-this.productDriver.get(productId).subscribe(product => {
-  // Handle product data consistently
-});
+  loadProduct(productId: string) {
+    // Works with Magento, Shopify, or any custom implementation
+    this.productDriver.get(productId).subscribe(product => {
+      // Handle product data consistently
+    });
+  }
+}
 ```
 
 ### Design system

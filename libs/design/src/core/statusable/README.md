@@ -45,10 +45,11 @@ export class CustomComponent { }
 
 Set `defaultStatus` to apply a status when `status` is not explicitly provided:
 
-<!-- eslint-skip -->
 ```ts
-constructor(private statusable: DaffStatusableDirective) {
-  this.statusable.defaultStatus = 'info';
+export class CustomComponent {
+  constructor(private statusable: DaffStatusableDirective) {
+    this.statusable.defaultStatus = 'info';
+  }
 }
 ```
 

@@ -114,14 +114,16 @@ export const appConfig: ApplicationConfig = {
 ```
 
 3. Inject and use the driver:
-<!-- eslint-skip -->
 ```ts
-import { DaffProductDriver, DaffProductServiceInterface } from '@daffodil/product';
+import {
+  DaffProductDriver,
+  DaffProductServiceInterface,
+} from '@daffodil/product';
 
-@Component({...})
+@Component({ /* ... */ })
 export class ProductComponent {
   constructor(
-    @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface
+    @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface,
   ) {}
 
   loadProduct(id: string) {

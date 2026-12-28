@@ -171,7 +171,7 @@ yarn add @daffodil/cart
 
 There is no code block metadata (no titles, line highlighting, or file includes). Put the file name in the sentence before the block if it matters.
 
-Put `<!-- eslint-skip -->` on the line above a `ts` block that ESLint cannot parse, such as a single property or a class member.
+Put `<!-- eslint-skip -->` above a `ts` block that ESLint cannot parse, such as a single property or a class member.
 
 ### Notes and callouts
 

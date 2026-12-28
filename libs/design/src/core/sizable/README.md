@@ -45,10 +45,11 @@ export class CustomComponent { }
 
 Set `defaultSize` to apply an size when `size` is not explicitly provided:
 
-<!-- eslint-skip -->
 ```ts
-constructor(private textAlignable: DaffSizableDirective) {
-  this.textAlignable.defaultSize = 'left';
+export class CustomComponent {
+  constructor(private textAlignable: DaffSizableDirective) {
+    this.textAlignable.defaultSize = 'left';
+  }
 }
 ```
 

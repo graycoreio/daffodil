@@ -125,13 +125,14 @@ Navigate to external routes using standard Angular router directives:
 <router-outlet></router-outlet>
 ```
 
-<!-- eslint-skip -->
 ```ts
 // Or navigate programmatically
-constructor(private router: Router) {}
+export class CustomComponent {
+  constructor(private router: Router) {}
 
-navigateToProduct() {
-  this.router.navigate(['/products/shirts']);
+  navigateToProduct() {
+    this.router.navigate(['/products/shirts']);
+  }
 }
 ```
 

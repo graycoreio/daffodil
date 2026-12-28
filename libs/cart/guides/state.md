@@ -199,6 +199,7 @@ The guard's return is observable, and as such, when paired with other guards it 
 For example, Angular provides no guarantee that either of these guards runs before the other.
 
 <!-- eslint-skip -->
+
 ```ts
 {
   ...,
@@ -209,6 +210,7 @@ For example, Angular provides no guarantee that either of these guards runs befo
 If you need the guarantee, you can nest the guards.
 
 <!-- eslint-skip -->
+
 ```ts
 {
   ...,

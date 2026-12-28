@@ -93,9 +93,8 @@ export const acmeApiBuilder = daffDocsApiBuilder('acme-api', [
 
 Give the builder to a source with `daffDocsSource`:
 
-<!-- eslint-skip -->
 ```ts
 import { daffDocsSource } from '@daffodil/docs-compiler';
 
-daffDocsSource(acmeApiBuilder, { source: 'libs/*' }),
+daffDocsSource(acmeApiBuilder, { source: 'libs/*' });
 ```

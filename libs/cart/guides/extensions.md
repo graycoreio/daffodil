@@ -10,15 +10,14 @@ If the packaged Daffodil drivers don't satisfy the required use cases, they can 
 
 If custom behavior is not needed for all driver methods, unimplemented methods can be delegated to the original driver. The following example demonstrates overriding the `create` method of the `DaffCartDriver` while using Magento.
 
-<!-- eslint-skip -->
 ```ts
 import {
   provideDaffCartDriver,
-  DaffMagentoCartService
+  DaffMagentoCartService,
 } from '@daffodil/cart';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 
 export class CustomMagentoCartService implements DaffCartServiceInterface {
@@ -40,14 +39,14 @@ export class CustomMagentoCartService implements DaffCartServiceInterface {
 
   clear(cartId: string): Observable<Partial<DaffCart>> {
     return this.cartDriver.clear(cartId);
-	}
+  }
 }
 
 @NgModule({
-  ...,
+  // ...
   providers: [
-    provideDaffCartDriver(CustomMagentoCartService)
-  ]
+    provideDaffCartDriver(CustomMagentoCartService),
+  ],
 })
 class AppModule {}
 ```
@@ -92,14 +91,14 @@ The additional fields are present on the untyped `extra_attributes` field.
 
 The following example demonstrates providing a GraphQL document using the `graphql-tag` library.
 
-<!-- eslint-skip -->
 ```ts
-import gql from 'graphql-tag';
+import { gql } from 'graphql-tag';
+
 import {
   provideDaffCartMagentoExtraCartFragments,
   DaffCartFacade,
   DaffCartLoad,
-  DaffCart
+  DaffCart,
 } from '@daffodil/cart';
 
 const extraCartFragment = gql`
@@ -116,10 +115,10 @@ const extraCartFragment = gql`
 `;
 
 @NgModule({
-  ...,
+  // ...
   providers: [
-    provideDaffCartMagentoExtraCartFragments(extraCartFragment)
-  ]
+    provideDaffCartMagentoExtraCartFragments(extraCartFragment),
+  ],
 })
 class AppModule {}
 
@@ -135,10 +134,10 @@ class CartComponent implements OnInit {
     this.loadCart();
     this.cart$ = this.cartFacade.cart$;
     this.field1$ = this.cart$.pipe(
-      map(cart => cart.extra_attributes?.field1)
+      map(cart => cart.extra_attributes?.field1),
     );
     this.field2$ = this.cart$.pipe(
-      map(cart => cart.extra_attributes?.shipping_addresses?.[0]?.field2)
+      map(cart => cart.extra_attributes?.shipping_addresses?.[0]?.field2),
     );
   }
 

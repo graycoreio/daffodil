@@ -48,10 +48,11 @@ export class CustomComponent { }
 
 Set `defaultColor` to apply a color when `color` is not explicitly provided:
 
-<!-- eslint-skip -->
 ```ts
-constructor(private colorable: DaffColorableDirective) {
-  this.colorable.defaultColor = 'primary';
+export class CustomComponent {
+  constructor(private colorable: DaffColorableDirective) {
+    this.colorable.defaultColor = 'primary';
+  }
 }
 ```
 

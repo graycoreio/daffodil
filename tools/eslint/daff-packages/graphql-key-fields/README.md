@@ -12,6 +12,7 @@ Drivers of platforms that use GraphQl can give Apollo's cache a set of type poli
 For example, [see the Magento type policies](https://github.com/graycoreio/daffodil/blob/develop/libs/driver/magento/src/apollo/type-policies.ts), specifically these contain object properties like:
 
 <!-- eslint-skip -->
+
 ```ts
 AvailablePaymentMethod: {
   keyFields: ['code'],
@@ -74,6 +75,7 @@ npx nx run-many -t lint
 The rule is turned on in `tools/eslint/daff-packages/index.ts`, for the drivers of each platform that has type policies. Today that is Magento:
 
 <!-- eslint-skip -->
+
 ```ts
 {
   files: ['libs/*/driver/magento/**/*.ts', 'libs/*/magento/**/*.ts'],
@@ -109,6 +111,7 @@ The Shopify driver has no type policies, so the rule is not turned on for it. It
 If the type policies of a driver move, name the new file:
 
 <!-- eslint-skip -->
+
 ```ts
 'daff-packages/graphql-key-fields': ['error', {
   platform: 'magento',
@@ -119,6 +122,7 @@ If the type policies of a driver move, name the new file:
 To see what the rule skips, also report what it could not verify. This is useful when you change the rule, or when you look for documents that it can't cover:
 
 <!-- eslint-skip -->
+
 ```ts
 'daff-packages/graphql-key-fields': ['error', {
   platform: 'magento',

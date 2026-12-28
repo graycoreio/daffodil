@@ -95,7 +95,6 @@ In `src/app/app.config.ts`, find the `provideMagentoDriver` call that `ng add` a
 
 The following example points the driver at the devcontainer, and pins the `default` store view. Set `uri` to your store's GraphQL endpoint, and import `HttpHeaders`:
 
-<!-- eslint-skip -->
 ```ts
 import { HttpHeaders } from '@angular/common/http';
 
@@ -104,7 +103,7 @@ provideMagentoDriver({
   uri: 'http://localhost:8000/graphql',
   // Pin the store view, so the storefront doesn't change if Magento's default store view changes.
   headers: new HttpHeaders({ Store: 'default' }),
-}),
+});
 ```
 
 Set the `Store` header to the code of the store view the storefront shows. To list your store views and their codes, run:

@@ -14,34 +14,33 @@ It is possible to interact with platforms by directly calling the drivers. While
 
 The following example illustrates using the `DaffShippingAddressGuard` to prevent accessing the shipping method page of checkout until a shipping address has been set.
 
-<!-- eslint-skip -->
 ```ts
 import {
   DaffShippingAddressGuard,
-  DaffCartShippingAddressGuardRedirectUrl
+  DaffCartShippingAddressGuardRedirectUrl,
 } from '@daffodil/cart';
 
 @NgModule({
   imports: [
-    ...,
+    // ...
     RouterModule.forRoot([
       {
         path: 'checkout/shipping',
         component: CheckoutShippingComponent,
-        canActivate: [DaffShippingAddressGuard]
+        canActivate: [DaffShippingAddressGuard],
       },
       {
         path: '',
         component: HomepageComponent,
       },
-    ])
+    ]),
   ],
   providers: [
     {
       provide: DaffCartShippingAddressGuardRedirectUrl,
-      useValue: '/'
-    }
-  ]
+      useValue: '/',
+    },
+  ],
 })
 class AppModule {}
 ```
@@ -51,22 +50,21 @@ class AppModule {}
 ## Providing platform-agnostic payment IDs
 `DaffCartFacade` provides a field (`paymentId$`) for agnostic payment IDs. The IDs must be user-supplied to prevent circular package dependencies. Provide an object for the `DaffCartPaymentMethodIdMap` token. The keys of this object should be cart payment methods and the values should be strings.
 
-<!-- eslint-skip -->
 ```ts
 import {
   provideDaffCartPaymentMethodIdMap,
   DaffCartFacade,
-  DaffCartPaymentMethod
+  DaffCartPaymentMethod,
 } from '@daffodil/cart';
 
 @NgModule({
-  ...,
+  // ...
   providers: [
     provideDaffCartPaymentMethodIdMap({
       authorizenet_accept_js: 'authorizenet',
-      payflowpro: 'paypal'
-    })
-  ]
+      payflowpro: 'paypal',
+    }),
+  ],
 })
 class AppModule {}
 
@@ -83,7 +81,7 @@ class CartComponent implements OnInit {
   setPayment(info) {
     this.cartFacade.dispatch(new DaffCartPaymentUpdate({
       method: 'authorizenet_accept_js',
-      payment_info: info
+      payment_info: info,
     }));
   }
 }
