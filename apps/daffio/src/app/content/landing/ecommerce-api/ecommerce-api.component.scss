@@ -1,11 +1,16 @@
 @use '@daffodil/design/scss/utilities' as daff;
 
 .daffio-api {
+	&__hero-actions {
+		justify-content: center;
+	}
+
 	&__platforms {
 		display: flex;
 		align-items: center;
 		justify-content: center;
 		gap: 1rem;
+		margin-top: 3rem;
 	}
 
 	&__logo {
@@ -30,10 +35,21 @@
 		}
 	}
 
+	&__stack {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+
+		@include daff.breakpoint(big-tablet) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
 	&__switch {
-		display: inline-flex;
+		display: flex;
+		width: fit-content;
 		gap: 0.25rem;
-		margin-bottom: 1.5rem;
+		margin: 0 auto 1.5rem;
 		padding: 0.25rem;
 		border: thin solid var(--daffio-landing-border);
 		border-radius: 2rem;
@@ -42,14 +58,14 @@
 
 	&__switch-button {
 		@include daff.clickable();
-		padding: 0.5rem 1.25rem;
+		font-size: 1rem;
+		line-height: 1.25rem;
+		background: none;
 		border: 0;
 		border-radius: 2rem;
-		background: none;
 		color: inherit;
-		font-size: 0.9375rem;
 		font-weight: 600;
-		line-height: 1.25rem;
+		padding: 0.5rem 1.25rem;
 
 		&--active {
 			background-color: var(--daffio-landing-control-active);
@@ -67,7 +83,7 @@
 
 	&__caption {
 		font-size: 0.875rem;
-		line-height: 1.5;
+		line-height: 1rem;
 		color: var(--daffio-landing-muted);
 	}
 
@@ -75,22 +91,26 @@
 		overflow-x: auto;
 	}
 
+	&__table-link {
+		margin: 1.5rem 0 0;
+	}
+
 	&__table {
 		width: 100%;
 		border-collapse: collapse;
-		font-size: 0.9375rem;
-		line-height: 1.4;
+		font-size: 1rem;
+		line-height: 1.25rem;
 	}
 
 	&__cell {
-		padding: 0.75rem 1rem 0.75rem 0;
 		border-bottom: thin solid var(--daffio-landing-border);
 		font-weight: 400;
+		padding: 0.75rem 1rem 0.75rem 0;
 		text-align: left;
 		white-space: nowrap;
 
 		&--head {
-			font-weight: 700;
+			font-weight: 600;
 		}
 
 		&--no {
@@ -98,7 +118,7 @@
 		}
 
 		&--yes {
-			font-weight: 600;
+			font-weight: 500;
 			color: var(--daffio-landing-yes);
 		}
 	}

@@ -1,13 +1,11 @@
-<section class="daffio-landing__section">
+<daff-hero textAlignment="center" color="theme">
   <daff-container size="lg">
-    <div class="daffio-landing__split">
-      <div>
-        <h1 class="daffio-landing__title">One ecommerce API for Magento and Shopify storefronts</h1>
-        <p class="daffio-landing__lead">
-          Daffodil is an open source Angular library. Your storefront calls Daffodil's TypeScript API, and a driver turns those calls into Magento GraphQL or Shopify Storefront API requests.
-        </p>
-        <daffio-landing-actions></daffio-landing-actions>
-      </div>
+    <h1 daffHeroTitle>One ecommerce API for Magento and Shopify</h1>
+    <p daffHeroSubtitle>
+      Daffodil is an open source Angular library. Your storefront calls Daffodil's TypeScript API, and a driver turns those calls into Magento GraphQL or Shopify Storefront API requests.
+    </p>
+    <div daffHeroBody>
+      <daffio-landing-actions class="daffio-api__hero-actions"></daffio-landing-actions>
       <div class="daffio-api__platforms">
         <img class="daffio-api__logo" src="/assets/magento-monotone-logo.svg" alt="Magento" width="300" height="83" />
         <span class="daffio-api__platforms-link" aria-hidden="true"></span>
@@ -17,48 +15,53 @@
       </div>
     </div>
   </daff-container>
-</section>
+</daff-hero>
 
-<section class="daffio-landing__section daffio-landing__section--band">
+<daff-callout textAlignment="center">
   <daff-container size="lg">
-    <h2 class="daffio-landing__heading">Switching from Magento to Shopify</h2>
-    <p class="daffio-landing__text">
-      The driver is set in <code>app.config.ts</code>. Choose a backend below to see that file for it. The service is the same for both.
+    <h2 daffCalloutTitle>Switching between Magento and Shopify</h2>
+    <p daffCalloutSubtitle>
+      Your storefront code stays the same. Only the providers in <code>app.config.ts</code> change.
     </p>
-    <div class="daffio-api__switch" role="group" aria-label="Backend">
-      @for (backend of backends; track backend.id) {
-        <button type="button"
-          class="daffio-api__switch-button"
-          [class.daffio-api__switch-button--active]="selected() === backend.id"
-          [attr.aria-pressed]="selected() === backend.id"
-          (click)="selected.set(backend.id)">
-          {{ backend.label }}
-        </button>
-      }
-    </div>
-    <div class="daffio-landing__split daffio-landing__split--even daffio-landing__split--top">
-      <figure class="daffio-api__file">
-        <daffio-code-window class="daffio-landing__window" name="product-page.service.ts" [html]="storefrontCode"></daffio-code-window>
-        <figcaption class="daffio-api__caption">A service in your storefront that loads a product by URL.</figcaption>
-      </figure>
-      <figure class="daffio-api__file">
-        <daffio-code-window class="daffio-landing__window" name="app.config.ts" [html]="config()"></daffio-code-window>
-        <figcaption class="daffio-api__caption">The providers for the backend you chose.</figcaption>
-      </figure>
+    <div daffCalloutBody>
+      <div class="daffio-api__switch" role="group" aria-label="Backend">
+        @for (backend of backends; track backend.id) {
+          <button type="button"
+            class="daffio-api__switch-button"
+            [class.daffio-api__switch-button--active]="selected() === backend.id"
+            [attr.aria-pressed]="selected() === backend.id"
+            (click)="selected.set(backend.id)">
+            {{ backend.label }}
+          </button>
+        }
+      </div>
+      <div class="daffio-api__stack">
+        <figure class="daffio-api__file">
+          <figcaption class="daffio-api__caption">Your storefront code</figcaption>
+          <daffio-code-window class="daffio-landing__window" name="product-page.service.ts" [html]="storefrontCode"></daffio-code-window>
+        </figure>
+        <figure class="daffio-api__file">
+          <figcaption class="daffio-api__caption">The providers for each backend</figcaption>
+          <daffio-code-window class="daffio-landing__window" name="app.config.ts" [html]="config()"></daffio-code-window>
+        </figure>
+      </div>
     </div>
   </daff-container>
-</section>
+</daff-callout>
 
-<section class="daffio-landing__section">
+<daff-callout color="theme">
   <daff-container size="lg">
-    <div class="daffio-landing__split daffio-landing__split--top">
+    <div class="daffio-landing__split">
       <div>
-        <h2 class="daffio-landing__heading">What works on each platform today</h2>
-        <p class="daffio-landing__text">
-          Magento has the most coverage, and its drivers also work with Adobe Commerce and Mage-OS. The Shopify drivers only cover the catalog so far. The in-memory drivers return fake data, which is handy when you don't have a backend yet.
+        <h2 daffCalloutTitle>What works on each platform</h2>
+        <p daffCalloutSubtitle>
+          The Magento drivers also work with Adobe Commerce and Mage-OS. The in-memory drivers return fake data, so you can build without a backend.
         </p>
-        <p class="daffio-landing__text">
-          <a routerLink="/docs/guides/platforms/driver-compatibility">See the full driver compatibility table</a>
+        <p class="daffio-api__table-link">
+          <a daff-button color="theme-contrast" routerLink="/docs/guides/platforms/driver-compatibility">
+            See the full table
+            <fa-icon [icon]="faArrowRight" size="sm"></fa-icon>
+          </a>
         </p>
       </div>
       <div class="daffio-api__table-wrapper">
@@ -85,13 +88,16 @@
       </div>
     </div>
   </daff-container>
-</section>
+</daff-callout>
 
-<section class="daffio-landing__section daffio-landing__section--band">
-  <daff-container size="md" class="daffio-landing__centered">
-    <h2 class="daffio-landing__heading">Try it in the demo</h2>
-    <p class="daffio-landing__text">
-      <a [href]="demoLink" target="_blank" rel="noopener noreferrer">demo.daff.io</a> has a developer tools panel where you can change the driver while the store is running. You can also point it at your own Magento or Shopify store.
+<daff-callout textAlignment="center" color="theme">
+  <daff-container size="md">
+    <h2 daffCalloutTitle>Try it yourself</h2>
+    <p daffCalloutSubtitle>
+      Change the driver while the store is running, or connect your own Magento or Shopify store.
     </p>
+    <div daffCalloutBody class="daffio-landing__callout-actions">
+      <a [href]="demoLink" target="_blank" rel="noopener noreferrer" daff-button color="primary">Open the demo</a>
+    </div>
   </daff-container>
-</section>
+</daff-callout>
