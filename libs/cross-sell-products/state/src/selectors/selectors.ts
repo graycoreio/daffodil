@@ -1,6 +1,8 @@
 import { createSelector } from '@ngrx/store';
 
+import { DaffCart } from '@daffodil/cart';
 import { getDaffCartSelectors } from '@daffodil/cart/state';
+import { DaffCartCrossSellProducts } from '@daffodil/cross-sell-products';
 
 const { selectCartValue } = getDaffCartSelectors();
 
@@ -10,5 +12,5 @@ const { selectCartValue } = getDaffCartSelectors();
  */
 export const selectCrossSellProducts = createSelector(
   selectCartValue,
-  (cart) => cart.crossSells ?? [],
+  (cart: DaffCart & DaffCartCrossSellProducts) => cart.crossSells ?? [],
 );

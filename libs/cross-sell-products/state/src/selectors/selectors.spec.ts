@@ -13,6 +13,7 @@ import {
   DaffResolveCartSuccess,
   provideDaffCartState,
 } from '@daffodil/cart/state';
+import { DaffCartCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProductTypeEnum } from '@daffodil/product';
 
 import { selectCrossSellProducts } from './selectors';
@@ -38,7 +39,7 @@ describe('@daffodil/cross-sell-products/state | selectCrossSellProducts', () => 
   });
 
   it('should return the cross-sell products of the cart', () => {
-    store.dispatch(new DaffResolveCartSuccess(<DaffCart>{
+    store.dispatch(new DaffResolveCartSuccess(<DaffCart & DaffCartCrossSellProducts>{
       id: 'cart',
       crossSells: [
         { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
@@ -65,7 +66,7 @@ describe('@daffodil/cross-sell-products/state | selectCrossSellProducts', () => 
   });
 
   it('should keep the cross-sell products when a later cart does not have the field', () => {
-    store.dispatch(new DaffResolveCartSuccess(<DaffCart>{
+    store.dispatch(new DaffResolveCartSuccess(<DaffCart & DaffCartCrossSellProducts>{
       id: 'cart',
       crossSells: [
         { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },

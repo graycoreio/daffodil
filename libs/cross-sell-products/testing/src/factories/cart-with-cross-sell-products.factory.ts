@@ -3,9 +3,7 @@ import { Injectable } from '@angular/core';
 import { DaffCart } from '@daffodil/cart';
 import { DaffCartFactory } from '@daffodil/cart/testing';
 import { DaffModelFactory } from '@daffodil/core/testing';
-// loads the `crossSells` field that `@daffodil/cross-sell-products` adds to `DaffCart`
-// eslint-disable-next-line import/no-unassigned-import
-import '@daffodil/cross-sell-products';
+import { DaffCartCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProductKindFactory } from '@daffodil/product/testing';
 
 /**
@@ -15,7 +13,7 @@ import { DaffProductKindFactory } from '@daffodil/product/testing';
 @Injectable({
   providedIn: 'root',
 })
-export class DaffCartWithCrossSellProductsFactory extends DaffModelFactory<DaffCart> {
+export class DaffCartWithCrossSellProductsFactory extends DaffModelFactory<DaffCart & DaffCartCrossSellProducts> {
   constructor(
     private cartFactory: DaffCartFactory,
     private productFactory: DaffProductKindFactory,
@@ -23,7 +21,7 @@ export class DaffCartWithCrossSellProductsFactory extends DaffModelFactory<DaffC
     super();
   }
 
-  override create(partial: Partial<DaffCart> = {}): DaffCart {
+  override create(partial: Partial<DaffCart & DaffCartCrossSellProducts> = {}): DaffCart & DaffCartCrossSellProducts {
     return {
       ...this.cartFactory.create(),
       crossSells: this.productFactory.createMany(3),

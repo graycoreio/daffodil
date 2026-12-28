@@ -8,9 +8,9 @@ import {
   provideDaffCartMagentoExtraCartFragmentFactories,
   provideDaffCartMagentoCartTransformFactories,
 } from '@daffodil/cart/driver/magento/2.4.7';
-// loads the `crossSells` field that `@daffodil/cross-sell-products` adds to `DaffCart`
+// adds the `crossSells` field to `DaffCart` in every app that imports this driver
 // eslint-disable-next-line import/no-unassigned-import
-import '@daffodil/cross-sell-products';
+import '@daffodil/cross-sell-products/declare';
 import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 import { DaffProduct } from '@daffodil/product';
 import {

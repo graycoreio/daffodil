@@ -12,6 +12,12 @@ A cross-sell products driver has no service of its own. It extends the `@daffodi
 
 Each driver adds the `crossSells` field to the `DaffCart` type. In an app that does not import a cross-sell products driver, `DaffCart` has no `crossSells` field and reading it is a compile error.
 
+If your app adds the cross-sell products to the cart itself, such as with its own driver, import `@daffodil/cross-sell-products/declare` once to add the field to `DaffCart`:
+
+```ts
+import '@daffodil/cross-sell-products/declare';
+```
+
 Each driver needs the `@daffodil/cart` and `@daffodil/product` drivers of the same platform. Set those up first.
 
 ## In-memory

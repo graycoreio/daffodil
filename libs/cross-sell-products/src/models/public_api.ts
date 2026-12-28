@@ -1,1 +1,1 @@
-export * from './cart';
+export { DaffCartCrossSellProducts } from './cart-cross-sell-products';
