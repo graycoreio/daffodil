@@ -60,7 +60,7 @@ rsync -a --delete \
   "$work_dir/$app_name/" "$out_dir/"
 
 cp "$script_dir/../../LICENSE" "$out_dir/LICENSE"
-sed -e "s/{{version}}/$version/g" -e "s|{{repo}}|${STARTER_REPO//\//%2F}|g" \
+sed -e "s|{{repo}}|${STARTER_REPO//\//%2F}|g" \
   "$script_dir/template/README.md" > "$out_dir/README.md"
 
 echo "The starter for Daffodil $version is in $out_dir"

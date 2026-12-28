@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://github.com/graycoreio/daffodil"><img src="https://raw.githubusercontent.com/graycoreio/daffodil/develop/apps/daffio/src/assets/appicons/icon-384x384.png" alt="Daffodil" width="120" height="120"></a>
+</p>
+
 # Angular ecommerce starter
 
 An open source ecommerce starter and storefront template for Angular, built with [Daffodil](https://github.com/graycoreio/daffodil). It is a headless ecommerce boilerplate that runs on demo data out of the box, and connects to Magento, Adobe Commerce, Mage-OS, or Shopify.
@@ -36,19 +40,6 @@ The storefront starts on the in-memory driver, which serves demo data and needs 
 - [Shopify](https://www.daff.io/docs/guides/platforms/shopify)
 
 To learn how drivers work, read the [drivers guide](https://www.daff.io/docs/guides/essentials/drivers).
-
-## How this repo is made
-
-This repo is generated. It holds exactly what these two commands create, with Daffodil {{version}}:
-
-```bash
-npx @angular/cli new storefront --style=scss --defaults
-npx ng add @daffodil/commerce --driver=in-memory
-```
-
-Each Daffodil release is one commit and one tag here. To see what an upgrade changes in a storefront, compare two tags, for example `git diff v0.95.0 v0.95.1`.
-
-Pull requests to this repo are overwritten by the next release. To change the starter, open a pull request on [Daffodil's schematic](https://github.com/graycoreio/daffodil/tree/develop/tools/schematics).
 
 ## Help and feedback
 
