@@ -229,11 +229,11 @@ A card template is a function. It gets the card text, `{ title, context: { text,
 ```ts
 import type { DaffOgImageTemplate } from '@daffodil/docs-compiler';
 
-const card: DaffOgImageTemplate = (card, assets) => ({
+const card: DaffOgImageTemplate = (text, assets) => ({
   type: 'div',
   props: {
     style: { width: assets.width, height: assets.height, display: 'flex', alignItems: 'center', fontFamily: assets.fonts[0] },
-    children: card.title,
+    children: text.title,
   },
 });
 

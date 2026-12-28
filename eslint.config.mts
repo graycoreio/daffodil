@@ -148,7 +148,6 @@ export default defineConfig([
     // The rules below are off because a code block is a part of a file, not a whole one.
     files: ['**/*.md/*.ts'],
     rules: {
-      '@typescript-eslint/no-shadow': 'off',
       'daff-packages/graphql-key-fields': 'off',
       'daff-packages/graphql-known-fields': 'off',
       'import/no-restricted-paths': 'off',
