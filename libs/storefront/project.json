@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/storefront/package.json",
           "libs/storefront/**/*.ts",
-          "libs/storefront/**/*.html"
+          "libs/storefront/**/*.html",
+          "libs/storefront/**/*.md"
         ],
         "eslintConfig": "libs/storefront/eslint.config.mts"
       },

@@ -113,7 +113,8 @@
         "lintFilePatterns": [
           "libs/seo/package.json",
           "libs/seo/**/*.ts",
-          "libs/seo/**/*.html"
+          "libs/seo/**/*.html",
+          "libs/seo/**/*.md"
         ]
       }
     },

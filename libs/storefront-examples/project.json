@@ -29,7 +29,8 @@
         "lintFilePatterns": [
           "libs/storefront-examples/package.json",
           "libs/storefront-examples/**/*.ts",
-          "libs/storefront-examples/**/*.html"
+          "libs/storefront-examples/**/*.html",
+          "libs/storefront-examples/**/*.md"
         ],
         "eslintConfig": "libs/storefront-examples/eslint.config.mts"
       }

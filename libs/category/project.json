@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/category/package.json",
           "libs/category/**/*.ts",
-          "libs/category/**/*.html"
+          "libs/category/**/*.html",
+          "libs/category/**/*.md"
         ]
       }
     },

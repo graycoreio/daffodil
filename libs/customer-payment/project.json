@@ -39,7 +39,8 @@
         "lintFilePatterns": [
           "libs/customer-payment/package.json",
           "libs/customer-payment/**/*.ts",
-          "libs/customer-payment/**/*.html"
+          "libs/customer-payment/**/*.html",
+          "libs/customer-payment/**/*.md"
         ]
       }
     },

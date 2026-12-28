@@ -42,7 +42,8 @@
         "lintFilePatterns": [
           "libs/core/package.json",
           "libs/core/**/*.ts",
-          "libs/core/**/*.html"
+          "libs/core/**/*.html",
+          "libs/core/**/*.md"
         ]
       }
     },

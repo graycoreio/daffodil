@@ -42,7 +42,8 @@
         "lintFilePatterns": [
           "libs/dev-tools/package.json",
           "libs/dev-tools/**/*.ts",
-          "libs/dev-tools/**/*.html"
+          "libs/dev-tools/**/*.html",
+          "libs/dev-tools/**/*.md"
         ]
       }
     },

@@ -202,7 +202,8 @@
       "options": {
         "lintFilePatterns": [
           "apps/demo/**/*.ts",
-          "apps/demo/**/*.html"
+          "apps/demo/**/*.html",
+          "apps/demo/**/*.md"
         ],
         "eslintConfig": "apps/demo/eslint.config.mts"
       },

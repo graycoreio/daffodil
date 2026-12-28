@@ -39,7 +39,8 @@
         "lintFilePatterns": [
           "libs/ssr/package.json",
           "libs/ssr/**/*.ts",
-          "libs/ssr/**/*.html"
+          "libs/ssr/**/*.html",
+          "libs/ssr/**/*.md"
         ]
       }
     },

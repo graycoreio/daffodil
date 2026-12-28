@@ -155,7 +155,8 @@
         "lintFilePatterns": [
           "libs/docs/package.json",
           "libs/docs/**/*.ts",
-          "libs/docs/**/*.html"
+          "libs/docs/**/*.html",
+          "libs/docs/**/*.md"
         ]
       }
     },

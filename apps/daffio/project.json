@@ -334,10 +334,18 @@
       "options": {
         "lintFilePatterns": [
           "apps/daffio/**/*.ts",
-          "apps/daffio/**/*.html"
+          "apps/daffio/**/*.html",
+          "apps/daffio/**/*.md",
+          "docs/**/*.md"
         ],
         "eslintConfig": "apps/daffio/eslint.config.mts"
       },
+      "inputs": [
+        "default",
+        "^production",
+        "eslint",
+        "{workspaceRoot}/docs/**/*.md"
+      ],
       "dependsOn": [
         "lint:scss",
         {

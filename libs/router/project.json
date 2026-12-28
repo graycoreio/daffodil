@@ -39,7 +39,8 @@
         "lintFilePatterns": [
           "libs/router/package.json",
           "libs/router/**/*.ts",
-          "libs/router/**/*.html"
+          "libs/router/**/*.html",
+          "libs/router/**/*.md"
         ]
       }
     },

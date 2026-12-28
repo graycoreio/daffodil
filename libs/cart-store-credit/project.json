@@ -39,7 +39,8 @@
         "lintFilePatterns": [
           "libs/cart-store-credit/package.json",
           "libs/cart-store-credit/**/*.ts",
-          "libs/cart-store-credit/**/*.html"
+          "libs/cart-store-credit/**/*.html",
+          "libs/cart-store-credit/**/*.md"
         ]
       }
     },

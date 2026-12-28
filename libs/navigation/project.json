@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/navigation/package.json",
           "libs/navigation/**/*.ts",
-          "libs/navigation/**/*.html"
+          "libs/navigation/**/*.html",
+          "libs/navigation/**/*.md"
         ]
       }
     },

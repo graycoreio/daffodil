@@ -43,7 +43,8 @@
         "lintFilePatterns": [
           "libs/content/package.json",
           "libs/content/**/*.ts",
-          "libs/content/**/*.html"
+          "libs/content/**/*.html",
+          "libs/content/**/*.md"
         ]
       }
     },

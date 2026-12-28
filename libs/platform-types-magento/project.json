@@ -27,7 +27,8 @@
       "options": {
         "lintFilePatterns": [
           "libs/platform-types-magento/package.json",
-          "libs/platform-types-magento/**/*.ts"
+          "libs/platform-types-magento/**/*.ts",
+          "libs/platform-types-magento/**/*.md"
         ],
         "eslintConfig": "libs/platform-types-magento/eslint.config.mts"
       }

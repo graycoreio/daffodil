@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/order/package.json",
           "libs/order/**/*.ts",
-          "libs/order/**/*.html"
+          "libs/order/**/*.html",
+          "libs/order/**/*.md"
         ]
       }
     },

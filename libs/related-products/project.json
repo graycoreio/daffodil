@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/related-products/package.json",
           "libs/related-products/**/*.ts",
-          "libs/related-products/**/*.html"
+          "libs/related-products/**/*.html",
+          "libs/related-products/**/*.md"
         ]
       }
     },

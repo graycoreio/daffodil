@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/geography/package.json",
           "libs/geography/**/*.ts",
-          "libs/geography/**/*.html"
+          "libs/geography/**/*.html",
+          "libs/geography/**/*.md"
         ]
       }
     },

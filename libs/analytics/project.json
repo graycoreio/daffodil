@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/analytics/package.json",
           "libs/analytics/**/*.ts",
-          "libs/analytics/**/*.html"
+          "libs/analytics/**/*.html",
+          "libs/analytics/**/*.md"
         ]
       }
     },

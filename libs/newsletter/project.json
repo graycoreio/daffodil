@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/newsletter/package.json",
           "libs/newsletter/**/*.ts",
-          "libs/newsletter/**/*.html"
+          "libs/newsletter/**/*.html",
+          "libs/newsletter/**/*.md"
         ]
       }
     },

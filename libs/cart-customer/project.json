@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/cart-customer/package.json",
           "libs/cart-customer/**/*.ts",
-          "libs/cart-customer/**/*.html"
+          "libs/cart-customer/**/*.html",
+          "libs/cart-customer/**/*.md"
         ]
       }
     },
