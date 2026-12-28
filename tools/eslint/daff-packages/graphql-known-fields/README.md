@@ -144,6 +144,8 @@ ESLint doesn't read a comment inside a template, so the rule reads this one itse
 
 Turn the rule off for one document, when the rest of the file can be checked:
 
+<!-- eslint-skip -->
+
 ```ts
 /* eslint-disable daff-packages/graphql-known-fields -- store credit is an extension of Magento */
 export const getStoreCredit = gql`
