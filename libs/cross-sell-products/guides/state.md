@@ -66,24 +66,19 @@ export class CrossSellProductsComponent {
 }
 ```
 
-If your app extends `DaffProduct`, pass your type to the facade to get it back from `crossSellProducts$`:
+If your app adds fields to `DaffProduct`, declare them on the model, in any file that your app compiles. `crossSellProducts$` then emits products that have them:
 
 ```ts
-import { inject } from '@angular/core';
-
-import { DaffCrossSellProductsFacade } from '@daffodil/cross-sell-products/state';
-import { DaffProduct } from '@daffodil/product';
-
-interface MyProduct extends DaffProduct {
-  rating: number;
+declare module '@daffodil/product' {
+  interface DaffProduct {
+    rating: number;
+  }
 }
-
-const facade: DaffCrossSellProductsFacade<MyProduct> = inject(DaffCrossSellProductsFacade);
 ```
 
 ## Use the selectors
 
-For more control, read the state with selectors. Call `getDaffCrossSellProductsSelectors` to get them. The function returns the same memoized selectors each time.
+For more control, read the state with selectors. Import them from `@daffodil/cross-sell-products/state`.
 
 | Selector                       | Returns                                    |
 | ------------------------------ | ------------------------------------------ |
@@ -98,13 +93,13 @@ import { inject, Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { map, Observable } from 'rxjs';
 
-import { DaffCrossSellProductStateRootSlice, getDaffCrossSellProductsSelectors } from '@daffodil/cross-sell-products/state';
+import { DaffCrossSellProductStateRootSlice, selectCrossSellProductIds } from '@daffodil/cross-sell-products/state';
 
 @Injectable({ providedIn: 'root' })
 export class CrossSellProductCountService {
   private store: Store<DaffCrossSellProductStateRootSlice> = inject(Store);
 
-  readonly count$: Observable<number> = this.store.select(getDaffCrossSellProductsSelectors().selectCrossSellProductIds).pipe(map((ids) => ids.length));
+  readonly count$: Observable<number> = this.store.select(selectCrossSellProductIds).pipe(map((ids) => ids.length));
 }
 ```
 

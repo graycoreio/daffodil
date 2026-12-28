@@ -7,12 +7,12 @@ import {
 } from '@ngrx/store';
 import { TestScheduler } from 'rxjs/testing';
 
+import { DaffCart } from '@daffodil/cart';
 import { provideDaffCartTestingDriver } from '@daffodil/cart/driver/testing';
 import {
   provideDaffCartState,
   DaffResolveCartSuccess,
 } from '@daffodil/cart/state';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import {
   provideDaffCrossSellState,
   DaffCrossSellProductStateRootSlice,
@@ -24,17 +24,16 @@ import {
   provideDaffProductState,
 } from '@daffodil/product/state';
 
-import { getDaffCrossSellProductsPageSelectors } from './selectors';
+import {
+  selectCrossSellProductIds,
+  selectCrossSellProducts,
+} from './selectors';
 
 describe('selectCrossSellProductsState', () => {
   let store: Store<DaffCrossSellProductStateRootSlice>;
   let crossSellProductFactory: DaffCartWithCrossSellProductsFactory;
-  let mockCart: DaffCartWithCrossSellProducts;
+  let mockCart: DaffCart;
   let testScheduler: TestScheduler;
-  const {
-    selectCrossSellProductIds,
-    selectCrossSellProducts,
-  } = getDaffCrossSellProductsPageSelectors();
 
   beforeEach(() => {
     TestBed.configureTestingModule({

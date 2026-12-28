@@ -1,5 +1,4 @@
 import { DaffCartStateRootSlice } from '@daffodil/cart/state';
-import { DaffProduct } from '@daffodil/product';
 import { DaffProductStateRootSlice } from '@daffodil/product/state';
 
 import { DaffCrossSellProductsReducerState } from './cross-sell-products/reducer-state.interface';
@@ -15,6 +14,6 @@ export interface DaffCrossSellProductsReducersState {
 /**
  * The footprint of the cross-sell product feature in the root state.
  */
-export interface DaffCrossSellProductStateRootSlice<T extends DaffProduct = DaffProduct> extends DaffProductStateRootSlice<T>, DaffCartStateRootSlice {
+export interface DaffCrossSellProductStateRootSlice extends DaffProductStateRootSlice, DaffCartStateRootSlice {
   [DAFF_CROSS_SELL_PRODUCTS_STORE_FEATURE_KEY]: DaffCrossSellProductsReducersState;
 }

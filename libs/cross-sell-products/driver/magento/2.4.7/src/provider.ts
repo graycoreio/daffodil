@@ -8,7 +8,6 @@ import {
   provideDaffCartMagentoExtraCartFragmentFactories,
   provideDaffCartMagentoCartTransformFactories,
 } from '@daffodil/cart/driver/magento/2.4.7';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
 import { DaffProduct } from '@daffodil/product';
 import {
@@ -34,7 +33,7 @@ export const provideMagentoCrossSellProductsDriver = () => makeEnvironmentProvid
   provideDaffCartMagentoCartTransformFactories(() => {
     const transformer = inject(DaffMagentoProductsTransformer);
     const config = inject(MAGENTO_PRODUCT_CONFIG_TOKEN);
-    return (daffCart: DaffCart, magentoCart: MagentoCart): DaffCartWithCrossSellProducts => {
+    return (daffCart: DaffCart, magentoCart: MagentoCart): DaffCart => {
       // the product driver does not use the types of `@daffodil/platform-types-magento` yet, so each cross-sell product is cast to the product driver's `MagentoProductPreview`
       const crossSells: Array<DaffProduct> = (magentoCart.items ?? [])
         .flatMap((item) => item?.product?.crosssell_products ?? [])

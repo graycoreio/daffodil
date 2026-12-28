@@ -10,7 +10,7 @@ import { DaffProduct } from '@daffodil/product';
 
 import { DaffCrossSellProductsFacadeInterface } from './cross-sell-product-facade.interface';
 import { DaffCrossSellProductStateRootSlice } from '../reducers/reducers-state.interface';
-import { getDaffCrossSellProductsSelectors } from '../selectors/public_api';
+import { selectCrossSellProducts } from '../selectors/public_api';
 
 /**
  * @inheritdoc
@@ -18,12 +18,11 @@ import { getDaffCrossSellProductsSelectors } from '../selectors/public_api';
 @Injectable({
   providedIn: 'root',
 })
-export class DaffCrossSellProductsFacade<T extends DaffProduct = DaffProduct> implements DaffCrossSellProductsFacadeInterface<T> {
-  crossSellProducts$: Observable<T[]>;
+export class DaffCrossSellProductsFacade implements DaffCrossSellProductsFacadeInterface {
+  crossSellProducts$: Observable<DaffProduct[]>;
 
-  constructor(private store: Store<DaffCrossSellProductStateRootSlice<T>>) {
-    const selectors = getDaffCrossSellProductsSelectors<T>();
-    this.crossSellProducts$ = this.store.pipe(select(selectors.selectCrossSellProducts));
+  constructor(private store: Store<DaffCrossSellProductStateRootSlice>) {
+    this.crossSellProducts$ = this.store.pipe(select(selectCrossSellProducts));
   }
 
   dispatch(action: Action<string>) {

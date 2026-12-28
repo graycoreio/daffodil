@@ -4,13 +4,12 @@ import { Observable } from 'rxjs';
 import { DaffStoreFacade } from '@daffodil/core/state';
 import { DaffProduct } from '@daffodil/product';
 
-
 /**
- * A facade for getting state about a particular product's cross-sell products.
+ * A facade for getting the cross-sell products of the cart.
  */
-export interface DaffCrossSellProductsFacadeInterface<T extends DaffProduct = DaffProduct> extends DaffStoreFacade<Action> {
+export interface DaffCrossSellProductsFacadeInterface extends DaffStoreFacade<Action> {
   /**
-   * A list of cross-sell products of the current product.
+   * The cross-sell products of the cart.
    */
-  crossSellProducts$: Observable<T[]>;
+  crossSellProducts$: Observable<DaffProduct[]>;
 }

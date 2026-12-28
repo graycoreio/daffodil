@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
+import { DaffCart } from '@daffodil/cart';
 import { DaffProductTestingModule } from '@daffodil/product/testing';
 
 import { DaffCartWithCrossSellProductsFactory } from './cart-with-cross-sell-products.factory';
@@ -27,7 +27,7 @@ describe('@daffodil/cross-sell-products/testing | DaffCartWithCrossSellProductsF
 
   describe('create', () => {
 
-    let result: DaffCartWithCrossSellProducts;
+    let result: DaffCart;
 
     beforeEach(() => {
       result = factory.create();

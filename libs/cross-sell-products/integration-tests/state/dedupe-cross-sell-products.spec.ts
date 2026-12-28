@@ -5,13 +5,13 @@ import {
   Store,
 } from '@ngrx/store';
 
+import { DaffCart } from '@daffodil/cart';
 import { provideDaffCartTestingDriver } from '@daffodil/cart/driver/testing';
 import {
   DAFF_CART_STORE_FEATURE_KEY ,
   provideDaffCartState,
   DaffResolveCartSuccess,
 } from '@daffodil/cart/state';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import {
   provideDaffCrossSellState,
   DaffCrossSellProductStateRootSlice,
@@ -22,7 +22,7 @@ import { provideDaffProductState } from '@daffodil/product/state';
 
 describe('@daffodil/cross-sell-products/state | Deduping CrossSell Products Only from Product Reducers', () => {
   let store: Store<DaffCrossSellProductStateRootSlice>;
-  let cart: DaffCartWithCrossSellProducts;
+  let cart: DaffCart;
   let crossSellProductFactory: DaffCartWithCrossSellProductsFactory;
 
   beforeEach(() => {
@@ -51,7 +51,7 @@ describe('@daffodil/cross-sell-products/state | Deduping CrossSell Products Only
 
     it('should not store nested cross-sell products in cart state', done => {
       store.subscribe((state) => {
-        expect((<Partial<DaffCartWithCrossSellProducts>>state[DAFF_CART_STORE_FEATURE_KEY].cart.cart).crossSells).toBeFalsy();
+        expect(state[DAFF_CART_STORE_FEATURE_KEY].cart.cart.crossSells).toBeFalsy();
         done();
       });
     });

@@ -8,7 +8,9 @@ description: Set up a @daffodil/cross-sell-products driver to load the cross-sel
 
 ## Overview
 
-A cross-sell products driver has no service of its own. It extends the `@daffodil/cart` driver of the same platform, so that every cart that the cart driver returns is a `DaffCartWithCrossSellProducts`. Its `crossSells` field has the cross-sell products of the cart. Your app makes no extra request.
+A cross-sell products driver has no service of its own. It extends the `@daffodil/cart` driver of the same platform, so that every cart that the cart driver returns has the cross-sell products of the cart in its `crossSells` field. Your app makes no extra request.
+
+The package adds the `crossSells` field to the `DaffCart` type. The field is optional, because a cart only has it when a cross-sell products driver is set up.
 
 Each driver needs the `@daffodil/cart` and `@daffodil/product` drivers of the same platform. Set those up first.
 
@@ -69,7 +71,6 @@ import { inject, Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 
 import { DaffCartDriver } from '@daffodil/cart/driver';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProduct } from '@daffodil/product';
 
 @Injectable({ providedIn: 'root' })
@@ -77,10 +78,7 @@ export class CrossSellProductsService {
   private cartDriver = inject(DaffCartDriver);
 
   get(cartId: string): Observable<DaffProduct[]> {
-    return this.cartDriver.get(cartId).pipe(
-      // the cart driver types the cart as a `DaffCart`, but the cross-sell products driver adds the cross-sell fields to it
-      map(({ response }) => (<DaffCartWithCrossSellProducts>response).crossSells),
-    );
+    return this.cartDriver.get(cartId).pipe(map(({ response }) => response.crossSells ?? []));
   }
 }
 ```

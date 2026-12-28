@@ -7,7 +7,6 @@ import {
   DaffCartRetrievalActionInjection,
   daffCartRetrievalGetResponse,
 } from '@daffodil/cart/state';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 
 import { DaffCrossSellProductsReducerState } from './reducer-state.interface';
 
@@ -25,7 +24,7 @@ export const daffCrossSellProductsInitialState: DaffCrossSellProductsReducerStat
  */
 export function daffCrossSellProductsReducerFactory(retrievalActions: Array<DaffCartRetrievalActionInjection>): ActionReducer<DaffCrossSellProductsReducerState, Action> {
   return (state = daffCrossSellProductsInitialState, action) => {
-    const cart = daffCartRetrievalGetResponse<DaffCartWithCrossSellProducts>(action, retrievalActions);
+    const cart = daffCartRetrievalGetResponse(action, retrievalActions);
     if (cart?.crossSells) {
       return {
         ...state,

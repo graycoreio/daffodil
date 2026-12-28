@@ -10,7 +10,6 @@ import {
   DaffCartRetrievalActionInjection,
   daffCartRetrievalGetResponse,
 } from '@daffodil/cart/state';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import {
   daffProductEntitiesAdapter,
   DaffProductReducersState,
@@ -23,7 +22,7 @@ import {
  */
 export function daffCrossSellProductEntitiesMetaReducerFactory<T extends DaffProductReducersState = DaffProductReducersState>(retrievalActions: Array<DaffCartRetrievalActionInjection>): MetaReducer<T, Action<string>> {
   return (reducer: ActionReducer<T, Action<string>>): ActionReducer<T, Action<string>> => (state: T | undefined, action: Action<string>) => {
-    const cart = daffCartRetrievalGetResponse<DaffCartWithCrossSellProducts>(action, retrievalActions);
+    const cart = daffCartRetrievalGetResponse(action, retrievalActions);
     if (state && cart && cart.crossSells) {
       const adapter = daffProductEntitiesAdapter();
       return reducer(
@@ -49,7 +48,7 @@ export function daffCrossSellProductEntitiesMetaReducerFactory<T extends DaffPro
 export function daffCrossSellProductsCartMetaReducerFactory<T extends DaffCartReducersState = DaffCartReducersState>(retrievalActions: Array<DaffCartRetrievalActionInjection>): MetaReducer<T, Action<string>> {
   return (reducer: ActionReducer<T, Action<string>>): ActionReducer<T, Action<string>> => (state: T | undefined, action: Action<string>) => {
     const injection = retrievalActions.find(({ type }) => type === action.type);
-    const payload = (<DaffCartRetrievalAction<DaffCartWithCrossSellProducts>>action).payload;
+    const payload = (<DaffCartRetrievalAction>action).payload;
     if (injection && !('transform' in injection) && payload?.crossSells) {
       const { crossSells, ...cart } = payload;
       return reducer(state, <DaffCartRetrievalAction>{ ...action, payload: cart });

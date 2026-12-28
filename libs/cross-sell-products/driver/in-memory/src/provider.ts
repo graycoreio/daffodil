@@ -6,7 +6,6 @@ import { RequestInfo } from 'angular-in-memory-web-api';
 
 import { DaffCart } from '@daffodil/cart';
 import { provideDaffCartInMemoryExtraAttributesHookFactory } from '@daffodil/cart/driver/in-memory';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffInMemoryBackendProductService } from '@daffodil/product/driver/in-memory';
 
 /**
@@ -15,7 +14,7 @@ import { DaffInMemoryBackendProductService } from '@daffodil/product/driver/in-m
 export const provideInMemoryCrossSellProductsDriver = () => makeEnvironmentProviders([
   provideDaffCartInMemoryExtraAttributesHookFactory(() => {
     const productBackend = inject(DaffInMemoryBackendProductService);
-    return (reqInfo: RequestInfo, cart: DaffCart): DaffCartWithCrossSellProducts => {
+    return (reqInfo: RequestInfo, cart: DaffCart): DaffCart => {
       // look up products in the backend via cart items' product ID
       // this is dependent on cart add item actually verifying that the products
       // exist in the backend before adding to the cart

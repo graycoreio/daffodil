@@ -1,12 +1,12 @@
 import { Action } from '@ngrx/store';
 
+import { DaffCart } from '@daffodil/cart';
 import {
   DaffCartActionTypes,
   DaffCartReducersState,
   DaffCartRetrievalActionInjection,
   DaffResolveCartSuccess,
 } from '@daffodil/cart/state';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProductTypeEnum } from '@daffodil/product';
 import {
   daffProductEntitiesAdapter,
@@ -27,7 +27,7 @@ describe('@daffodil/cross-sell-products/state | daffCrossSellProductEntitiesMeta
     const state = <DaffProductReducersState>{
       products: daffProductEntitiesAdapter().getInitialState(),
     };
-    const cart = <DaffCartWithCrossSellProducts>{
+    const cart = <DaffCart>{
       id: 'cart',
       crossSells: [
         { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
@@ -56,7 +56,7 @@ describe('@daffodil/cross-sell-products/state | daffCrossSellProductsCartMetaRed
   ];
 
   it('should remove the cross-sell products from the cart that the reducer gets', () => {
-    const cart = <DaffCartWithCrossSellProducts>{
+    const cart = <DaffCart>{
       id: 'cart',
       crossSells: [
         { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
@@ -69,12 +69,12 @@ describe('@daffodil/cross-sell-products/state | daffCrossSellProductsCartMetaRed
       return s;
     })(undefined, new DaffResolveCartSuccess(cart));
 
-    expect((<DaffResolveCartSuccess>received).payload).toEqual(<DaffCartWithCrossSellProducts>{ id: 'cart' });
+    expect((<DaffResolveCartSuccess>received).payload).toEqual(<DaffCart>{ id: 'cart' });
     expect(received.type).toEqual(DaffCartActionTypes.ResolveCartSuccessAction);
   });
 
   it('should not change the dispatched action', () => {
-    const cart = <DaffCartWithCrossSellProducts>{
+    const cart = <DaffCart>{
       id: 'cart',
       crossSells: [
         { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
@@ -84,7 +84,7 @@ describe('@daffodil/cross-sell-products/state | daffCrossSellProductsCartMetaRed
 
     daffCrossSellProductsCartMetaReducerFactory(retrievalActions)((s: DaffCartReducersState) => s)(undefined, action);
 
-    expect((<DaffCartWithCrossSellProducts>action.payload).crossSells.length).toEqual(1);
+    expect(action.payload.crossSells.length).toEqual(1);
   });
 
   it('should pass on an action that is not a retrieval action as it is', () => {
