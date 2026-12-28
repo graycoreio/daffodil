@@ -107,12 +107,12 @@ export class CrossSellProductCountService {
 
 ## Testing
 
-To test a component that uses the facade, import `DaffCrossSellProductsStateTestingModule` from `@daffodil/cross-sell-products/state/testing`. It replaces `DaffCrossSellProductsFacade` with `MockDaffCrossSellProductsFacade`, whose `crossSellProducts$` is a `BehaviorSubject` that your test sets.
+To test a component that uses the facade, add `provideDaffCrossSellProductsStateTesting` from `@daffodil/cross-sell-products/state/testing` to the providers of the test. It replaces `DaffCrossSellProductsFacade` with `MockDaffCrossSellProductsFacade`, whose `crossSellProducts$` is a `BehaviorSubject` that your test sets.
 
 ```ts
 import { TestBed } from '@angular/core/testing';
 
-import { DaffCrossSellProductsStateTestingModule, MockDaffCrossSellProductsFacade } from '@daffodil/cross-sell-products/state/testing';
+import { MockDaffCrossSellProductsFacade, provideDaffCrossSellProductsStateTesting } from '@daffodil/cross-sell-products/state/testing';
 import { DaffProductFactory } from '@daffodil/product/testing';
 
 import { CrossSellProductsComponent } from './cross-sell-products.component';
@@ -120,7 +120,8 @@ import { CrossSellProductsComponent } from './cross-sell-products.component';
 describe('CrossSellProductsComponent', () => {
   it('shows a link for each cross-sell product', () => {
     TestBed.configureTestingModule({
-      imports: [CrossSellProductsComponent, DaffCrossSellProductsStateTestingModule],
+      imports: [CrossSellProductsComponent],
+      providers: [provideDaffCrossSellProductsStateTesting()],
     });
     const fixture = TestBed.createComponent(CrossSellProductsComponent);
     const facade = TestBed.inject(MockDaffCrossSellProductsFacade);
