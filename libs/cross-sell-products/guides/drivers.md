@@ -67,8 +67,14 @@ If you use `@daffodil/cross-sell-products/state`, read the cross-sell products f
 If you call the `@daffodil/cart` driver directly, read the cross-sell products from the cart that it returns. The following example loads a cart and takes its cross-sell products.
 
 ```ts
-import { inject, Injectable } from '@angular/core';
-import { map, Observable } from 'rxjs';
+import {
+  inject,
+  Injectable,
+} from '@angular/core';
+import {
+  map,
+  Observable,
+} from 'rxjs';
 
 import { DaffCartDriver } from '@daffodil/cart/driver';
 import { DaffProduct } from '@daffodil/product';

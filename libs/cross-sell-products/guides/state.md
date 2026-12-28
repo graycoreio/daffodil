@@ -47,7 +47,11 @@ export const appConfig: ApplicationConfig = {
 
 ```ts
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+} from '@angular/core';
 
 import { DaffCrossSellProductsFacade } from '@daffodil/cross-sell-products/state';
 
@@ -89,11 +93,20 @@ For more control, read the state with selectors. Import them from `@daffodil/cro
 The following example counts the cross-sell products of the cart.
 
 ```ts
-import { inject, Injectable } from '@angular/core';
+import {
+  inject,
+  Injectable,
+} from '@angular/core';
 import { Store } from '@ngrx/store';
-import { map, Observable } from 'rxjs';
+import {
+  map,
+  Observable,
+} from 'rxjs';
 
-import { DaffCrossSellProductStateRootSlice, selectCrossSellProductIds } from '@daffodil/cross-sell-products/state';
+import {
+  DaffCrossSellProductStateRootSlice,
+  selectCrossSellProductIds,
+} from '@daffodil/cross-sell-products/state';
 
 @Injectable({ providedIn: 'root' })
 export class CrossSellProductCountService {
@@ -110,7 +123,10 @@ To test a component that uses the facade, add `provideDaffCrossSellProductsState
 ```ts
 import { TestBed } from '@angular/core/testing';
 
-import { MockDaffCrossSellProductsFacade, provideDaffCrossSellProductsStateTesting } from '@daffodil/cross-sell-products/state/testing';
+import {
+  MockDaffCrossSellProductsFacade,
+  provideDaffCrossSellProductsStateTesting,
+} from '@daffodil/cross-sell-products/state/testing';
 import { DaffProductFactory } from '@daffodil/product/testing';
 
 import { CrossSellProductsComponent } from './cross-sell-products.component';

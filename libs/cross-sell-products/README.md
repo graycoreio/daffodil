@@ -61,7 +61,11 @@ Inject `DaffCrossSellProductsFacade` and read `crossSellProducts$`. It emits the
 
 ```ts
 import { AsyncPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+} from '@angular/core';
 
 import { DaffCrossSellProductsFacade } from '@daffodil/cross-sell-products/state';
 
