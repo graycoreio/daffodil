@@ -1,0 +1,71 @@
+name: Publish Starter
+
+# Generates the starter storefront from the packages on npm and commits it to the starter repo,
+# with a tag for the version. See .github/starter.
+
+on:
+  workflow_run:
+    workflows:
+      - Publish Release
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version of @daffodil/commerce on npm to generate from, or "all" for every release that has no tag yet. Defaults to the latest.
+        type: string
+        required: false
+
+concurrency:
+  group: publish-starter
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  STARTER_OWNER: graycoreio
+  STARTER_NAME: create-ecommerce-app
+  # releases whose starter doesn't install or build, which "all" leaves out
+  STARTER_SKIP: 0.88.1 0.89.0 0.91.0
+
+jobs:
+  publish:
+    name: Publish Starter
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GRAYBOT_APP_CLIENT_ID }}
+          owner: ${{ env.STARTER_OWNER }}
+          repositories: ${{ env.STARTER_NAME }}
+          permission-contents: write
+
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.19.x
+
+      - name: Publish
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          STARTER_REPO: ${{ env.STARTER_OWNER }}/${{ env.STARTER_NAME }}
+          STARTER_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          case "$INPUT_VERSION" in
+            all) VERSIONS="$(npm view @daffodil/commerce versions --json | jq -r --arg skip "$STARTER_SKIP" '.[] | select(test("-") | not) | select(. as $v | ($skip | split(" ") | index($v)) | not)')" ;;
+            '')  VERSIONS="$(npm view @daffodil/commerce version)" ;;
+            *)   VERSIONS="${INPUT_VERSION#v}" ;;
+          esac
+          for VERSION in $VERSIONS; do
+            .github/starter/publish.sh "$VERSION" "https://x-access-token:${STARTER_TOKEN}@github.com/${STARTER_REPO}.git"
+          done
