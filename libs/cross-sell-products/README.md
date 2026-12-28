@@ -9,7 +9,6 @@ A cross-sell product is a product that a store suggests because of what is alrea
 `@daffodil/cross-sell-products` is an optional package that extends `@daffodil/cart` and `@daffodil/product`:
 
 - Its drivers add the cross-sell products to the carts that the cart driver returns. Your app calls nothing extra.
-- Its state stores the cross-sell products with the other products of `@daffodil/product/state`.
 - `DaffCrossSellProductsFacade` gives you the cross-sell products of the current cart.
 
 ## Installation
@@ -30,12 +29,11 @@ yarn add @daffodil/cross-sell-products
 
 ## Getting started
 
-`@daffodil/cross-sell-products` needs the state and a driver of both `@daffodil/cart` and `@daffodil/product`. Set those up first.
+`@daffodil/cross-sell-products` needs the state of `@daffodil/cart` and a driver of both `@daffodil/cart` and `@daffodil/product`. Set those up first.
 
-1. Add `provideDaffCrossSellState` to the same providers as `provideDaffCartState` and `provideDaffProductState`.
-2. Add the cross-sell products driver for your platform. See the [drivers guide](/libs/cross-sell-products/guides/drivers.md).
+Then add the cross-sell products driver for your platform. See the [drivers guide](/libs/cross-sell-products/guides/drivers.md).
 
-The following example sets up the state and the Magento driver in your app config:
+The following example sets up the cart state and the Magento driver in your app config:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -45,13 +43,11 @@ import { provideStore } from '@ngrx/store';
 import { provideDaffCartMagentoDriver } from '@daffodil/cart/driver/magento/auto';
 import { provideDaffCartState } from '@daffodil/cart/state';
 import { provideMagentoCrossSellProductsDriver } from '@daffodil/cross-sell-products/driver/magento/auto';
-import { provideDaffCrossSellState } from '@daffodil/cross-sell-products/state';
 import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/auto';
-import { provideDaffProductState } from '@daffodil/product/state';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideStore(), provideEffects(), provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffProductMagentoDriver(), provideDaffCartMagentoDriver(), provideMagentoCrossSellProductsDriver(), provideDaffProductState(), provideDaffCartState(), provideDaffCrossSellState()],
+  providers: [provideStore(), provideEffects(), provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffProductMagentoDriver(), provideDaffCartMagentoDriver(), provideMagentoCrossSellProductsDriver(), provideDaffCartState()],
 };
 ```
 
@@ -84,7 +80,7 @@ export class CrossSellProductsComponent {
 }
 ```
 
-See the [state guide](/libs/cross-sell-products/guides/state.md) for the selectors and for testing.
+See the [state guide](/libs/cross-sell-products/guides/state.md) for the selector and for testing.
 
 ## Drivers
 

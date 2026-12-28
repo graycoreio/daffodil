@@ -1,28 +1,20 @@
 ---
-description: Read the cross-sell products of a cart in an Angular storefront with the NgRx state, facade, and selectors of @daffodil/cross-sell-products.
+description: Read the cross-sell products of a cart in an Angular storefront with the NgRx state, facade, and selector of @daffodil/cross-sell-products.
 ---
 
 # State
 
-`@daffodil/cross-sell-products/state` keeps the cross-sell products of the cart in your app's NgRx state. Read them with `DaffCrossSellProductsFacade` or with selectors.
+`@daffodil/cross-sell-products/state` reads the cross-sell products of the cart from your app's NgRx state. Read them with `DaffCrossSellProductsFacade` or with a selector.
 
 ## Overview
 
-`@daffodil/cross-sell-products/state` has no actions or effects of its own. It listens to the cart actions of `@daffodil/cart/state` that return a cart, such as `DaffResolveCartSuccess`. Each time one returns a cart with cross-sell products:
+`@daffodil/cross-sell-products/state` has no actions, effects, or reducers of its own. A [cross-sell products driver](/libs/cross-sell-products/guides/drivers.md) adds the cross-sell products to each cart in its `crossSells` field, and `@daffodil/cart/state` stores them with the cart. The facade and the selector read that field.
 
-- The cross-sell products are added to the product entities of `@daffodil/product/state`.
-- The IDs of the cross-sell products are stored in the cross-sell products state.
-- The cross-sell products are removed from the cart before `@daffodil/cart/state` stores it, so each product is only stored once.
-
-The facade and the selectors join the IDs with the product entities, so a cross-sell product is always the same object as that product elsewhere in your app.
-
-You don't dispatch an action to load cross-sell products. They arrive with the cart each time your app loads or changes it.
+You don't dispatch an action to load cross-sell products. They arrive with the cart each time your app loads or changes it. If a cart action returns a part of the cart that has no `crossSells` field, the state keeps the cross-sell products that it has.
 
 ## Set up the state
 
-`@daffodil/cross-sell-products/state` needs the state of `@daffodil/cart` and `@daffodil/product`, and a [cross-sell products driver](/libs/cross-sell-products/guides/drivers.md).
-
-To set up the state, add `provideDaffCrossSellState` to the same providers as `provideDaffCartState` and `provideDaffProductState`. Your app must set up the store with `provideStore`:
+`@daffodil/cross-sell-products/state` has nothing to set up. It needs the state of `@daffodil/cart` and a [cross-sell products driver](/libs/cross-sell-products/guides/drivers.md):
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -30,16 +22,15 @@ import { provideEffects } from '@ngrx/effects';
 import { provideStore } from '@ngrx/store';
 
 import { provideDaffCartState } from '@daffodil/cart/state';
-import { provideDaffCrossSellState } from '@daffodil/cross-sell-products/state';
-import { provideDaffProductState } from '@daffodil/product/state';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideStore(), provideEffects(), provideDaffProductState(), provideDaffCartState(), provideDaffCrossSellState()],
+  providers: [
+    provideStore(),
+    provideEffects(),
+    provideDaffCartState(),
+  ],
 };
 ```
-
-> [!IMPORTANT]
-> Provide the three states in the same place. If you provide the cart state in a lazy-loaded route, provide the product state and `provideDaffCrossSellState` in that route too.
 
 ## Use the facade
 
@@ -80,15 +71,9 @@ declare module '@daffodil/product' {
 }
 ```
 
-## Use the selectors
+## Use the selector
 
-For more control, read the state with selectors. Import them from `@daffodil/cross-sell-products/state`.
-
-| Selector                       | Returns                                    |
-| ------------------------------ | ------------------------------------------ |
-| `selectCrossSellProductIds`    | The IDs of the cart's cross-sell products. |
-| `selectCrossSellProducts`      | The cart's cross-sell products.            |
-| `selectCrossSellProductsState` | The whole cross-sell products state.       |
+For more control, read the state with `selectCrossSellProducts`. It returns the cross-sell products of the cart, and an empty list if the cart has none.
 
 The following example counts the cross-sell products of the cart.
 
@@ -103,16 +88,14 @@ import {
   Observable,
 } from 'rxjs';
 
-import {
-  DaffCrossSellProductStateRootSlice,
-  selectCrossSellProductIds,
-} from '@daffodil/cross-sell-products/state';
+import { DaffCartStateRootSlice } from '@daffodil/cart/state';
+import { selectCrossSellProducts } from '@daffodil/cross-sell-products/state';
 
 @Injectable({ providedIn: 'root' })
 export class CrossSellProductCountService {
-  private store: Store<DaffCrossSellProductStateRootSlice> = inject(Store);
+  private store: Store<DaffCartStateRootSlice> = inject(Store);
 
-  readonly count$: Observable<number> = this.store.select(selectCrossSellProductIds).pipe(map((ids) => ids.length));
+  readonly count$: Observable<number> = this.store.select(selectCrossSellProducts).pipe(map((products) => products.length));
 }
 ```
 

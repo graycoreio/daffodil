@@ -3,36 +3,22 @@ import { provideEffects } from '@ngrx/effects';
 import {
   provideStore,
   Store,
-  select,
 } from '@ngrx/store';
 import { TestScheduler } from 'rxjs/testing';
 
 import { DaffCart } from '@daffodil/cart';
 import { provideDaffCartTestingDriver } from '@daffodil/cart/driver/testing';
 import {
-  provideDaffCartState,
+  DaffCartStateRootSlice,
   DaffResolveCartSuccess,
+  provideDaffCartState,
 } from '@daffodil/cart/state';
-import {
-  provideDaffCrossSellState,
-  DaffCrossSellProductStateRootSlice,
-} from '@daffodil/cross-sell-products/state';
-import { DaffCartWithCrossSellProductsFactory } from '@daffodil/cross-sell-products/testing';
-import { provideDaffProductTestingDriver } from '@daffodil/product/driver/testing';
-import {
-  DAFF_PRODUCT_STORE_FEATURE_KEY,
-  provideDaffProductState,
-} from '@daffodil/product/state';
+import { DaffProductTypeEnum } from '@daffodil/product';
 
-import {
-  selectCrossSellProductIds,
-  selectCrossSellProducts,
-} from './selectors';
+import { selectCrossSellProducts } from './selectors';
 
-describe('selectCrossSellProductsState', () => {
-  let store: Store<DaffCrossSellProductStateRootSlice>;
-  let crossSellProductFactory: DaffCartWithCrossSellProductsFactory;
-  let mockCart: DaffCart;
+describe('@daffodil/cross-sell-products/state | selectCrossSellProducts', () => {
+  let store: Store<DaffCartStateRootSlice>;
   let testScheduler: TestScheduler;
 
   beforeEach(() => {
@@ -40,47 +26,58 @@ describe('selectCrossSellProductsState', () => {
       providers: [
         provideStore(),
         provideEffects(),
-        provideDaffProductTestingDriver(),
         provideDaffCartTestingDriver(),
         provideDaffCartState(),
-        provideDaffProductState(),
-        provideDaffCrossSellState(),
       ],
     });
 
     store = TestBed.inject(Store);
-    crossSellProductFactory = TestBed.inject(DaffCartWithCrossSellProductsFactory);
-
-    mockCart = crossSellProductFactory.create();
-
-    store.dispatch(new DaffResolveCartSuccess(mockCart));
-
     testScheduler = new TestScheduler((actual, expected) => {
       expect(actual).toEqual(expected);
     });
   });
 
-  describe('selectCrossSellProductIds', () => {
+  it('should return the cross-sell products of the cart', () => {
+    store.dispatch(new DaffResolveCartSuccess(<DaffCart>{
+      id: 'cart',
+      crossSells: [
+        { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
+        { id: 'b', type: DaffProductTypeEnum.Simple, url: '/b', name: 'B', thumbnail: null },
+      ],
+    }));
 
-    it('returns the cross-sell product IDs', () => {
-      const selector = store.pipe(select(selectCrossSellProductIds));
-
-      testScheduler.run(({ expectObservable }) => {
-        expectObservable(selector).toBe('a', { a: mockCart.crossSells.map(({ id }) => id) });
+    testScheduler.run(({ expectObservable }) => {
+      expectObservable(store.select(selectCrossSellProducts)).toBe('a', {
+        a: [
+          { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
+          { id: 'b', type: DaffProductTypeEnum.Simple, url: '/b', name: 'B', thumbnail: null },
+        ],
       });
     });
   });
 
-  describe('selectCrossSellProducts', () => {
+  it('should return an empty list when the cart has no cross-sell products', () => {
+    store.dispatch(new DaffResolveCartSuccess(<DaffCart>{ id: 'cart' }));
 
-    it('returns the cross-sell products', (done) => {
-      store.subscribe((state) => {
-        const selector = store.pipe(select(selectCrossSellProducts));
+    testScheduler.run(({ expectObservable }) => {
+      expectObservable(store.select(selectCrossSellProducts)).toBe('a', { a: []});
+    });
+  });
 
-        testScheduler.run(({ expectObservable }) => {
-          expectObservable(selector).toBe('a', { a: mockCart.crossSells.map(({ id }) => state[DAFF_PRODUCT_STORE_FEATURE_KEY].products.entities[id]) });
-        });
-        done();
+  it('should keep the cross-sell products when a later cart does not have the field', () => {
+    store.dispatch(new DaffResolveCartSuccess(<DaffCart>{
+      id: 'cart',
+      crossSells: [
+        { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
+      ],
+    }));
+    store.dispatch(new DaffResolveCartSuccess(<DaffCart>{ id: 'cart', coupons: []}));
+
+    testScheduler.run(({ expectObservable }) => {
+      expectObservable(store.select(selectCrossSellProducts)).toBe('a', {
+        a: [
+          { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
+        ],
       });
     });
   });

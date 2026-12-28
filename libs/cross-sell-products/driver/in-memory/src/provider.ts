@@ -6,6 +6,9 @@ import { RequestInfo } from 'angular-in-memory-web-api';
 
 import { DaffCart } from '@daffodil/cart';
 import { provideDaffCartInMemoryExtraAttributesHookFactory } from '@daffodil/cart/driver/in-memory';
+// loads the `crossSells` field that `@daffodil/cross-sell-products` adds to `DaffCart`
+// eslint-disable-next-line import/no-unassigned-import
+import '@daffodil/cross-sell-products';
 import { DaffInMemoryBackendProductService } from '@daffodil/product/driver/in-memory';
 
 /**

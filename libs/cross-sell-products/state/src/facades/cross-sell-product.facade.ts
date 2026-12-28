@@ -6,10 +6,10 @@ import {
 } from '@ngrx/store';
 import { Observable } from 'rxjs';
 
+import { DaffCartStateRootSlice } from '@daffodil/cart/state';
 import { DaffProduct } from '@daffodil/product';
 
 import { DaffCrossSellProductsFacadeInterface } from './cross-sell-product-facade.interface';
-import { DaffCrossSellProductStateRootSlice } from '../reducers/reducers-state.interface';
 import { selectCrossSellProducts } from '../selectors/public_api';
 
 /**
@@ -21,7 +21,7 @@ import { selectCrossSellProducts } from '../selectors/public_api';
 export class DaffCrossSellProductsFacade implements DaffCrossSellProductsFacadeInterface {
   crossSellProducts$: Observable<DaffProduct[]>;
 
-  constructor(private store: Store<DaffCrossSellProductStateRootSlice>) {
+  constructor(private store: Store<DaffCartStateRootSlice>) {
     this.crossSellProducts$ = this.store.pipe(select(selectCrossSellProducts));
   }
 

@@ -1,5 +1,1 @@
-export {
-  selectCrossSellProductsState,
-  selectCrossSellProductIds,
-  selectCrossSellProducts,
-} from './selectors';
+export { selectCrossSellProducts } from './selectors';
