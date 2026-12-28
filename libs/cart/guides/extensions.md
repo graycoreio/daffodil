@@ -10,6 +10,7 @@ If the packaged Daffodil drivers don't satisfy the required use cases, they can 
 
 If custom behavior is not needed for all driver methods, unimplemented methods can be delegated to the original driver. The following example demonstrates overriding the `create` method of the `DaffCartDriver` while using Magento.
 
+<!-- eslint-skip -->
 ```ts
 import {
   provideDaffCartDriver,
@@ -91,6 +92,7 @@ The additional fields are present on the untyped `extra_attributes` field.
 
 The following example demonstrates providing a GraphQL document using the `graphql-tag` library.
 
+<!-- eslint-skip -->
 ```ts
 import gql from 'graphql-tag';
 import {

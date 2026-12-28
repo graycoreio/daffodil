@@ -18,6 +18,7 @@ Daffodil abstracts the storage layer behind the `DaffPersistenceService` interfa
 The storage service used can be configured by providing the `DaffPersistenceServiceToken` injection token. The following example demonstrates how to provide appropriate services based on the current environment.
 
 <!-- TODO: find a better example -->
+<!-- eslint-skip -->
 ```ts
 import { PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';

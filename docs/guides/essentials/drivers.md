@@ -114,6 +114,7 @@ export const appConfig: ApplicationConfig = {
 ```
 
 3. Inject and use the driver:
+<!-- eslint-skip -->
 ```ts
 import { DaffProductDriver, DaffProductServiceInterface } from '@daffodil/product';
 

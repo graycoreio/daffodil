@@ -101,6 +101,7 @@ export default packageList;
 
 Save it as `docs/package-list.ts`. The file is not a page and has no navigation, so it is an output, with the path that the builder writes to:
 
+<!-- eslint-skip -->
 ```ts
 import packageList from './docs/package-list';
 
@@ -121,6 +122,7 @@ An option is a setting that the docs config passes to your builder, so that you 
 
 You choose the name of the option. Here it is `scope`, and the config sets it on the source, next to `source`:
 
+<!-- eslint-skip -->
 ```ts
 daffDocsOutput('/docs/package-list.json', daffDocsSource(packageList, { source: 'libs/*', scope: '@acme' })),
 ```

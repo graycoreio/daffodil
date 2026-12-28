@@ -76,6 +76,7 @@ To hide the close button, set `dismissible` to `false` on `<daff-modal-header>`:
 ### Position
 By default, modals are horizontally and vertically centered on the screen. You can position a modal at the top of the screen by passing a `position` configuration when opening the modal:
 
+<!-- eslint-skip -->
 ```ts
 constructor(private modalService: DaffModalService) {}
 
@@ -93,6 +94,7 @@ showModal() {
 
 You can also adjust how far from the top the modal appears by setting `offsetTop`:
 
+<!-- eslint-skip -->
 ```ts
 showModal() {
   this.modal = this.modalService.open(
@@ -129,6 +131,7 @@ Modal implements the [Dialog (Modal) WAI-ARIA design pattern](https://www.w3.org
 <button daff-button (click)="showModal()" aria-haspopup="dialog">Open Modal</button>
 ```
 
+<!-- eslint-skip -->
 ```ts
 constructor(private modalService: DaffModalService) {}
 

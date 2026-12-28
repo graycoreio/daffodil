@@ -112,6 +112,7 @@ In `src/app/app.config.ts`, find the `provideMagentoDriver` call that `ng add` a
 
 The following example points the driver at the devcontainer, and pins the `default` store view. Set `uri` to your store's GraphQL endpoint, and import `HttpHeaders`:
 
+<!-- eslint-skip -->
 ```ts
 import { HttpHeaders } from '@angular/common/http';
 

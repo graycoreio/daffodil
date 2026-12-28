@@ -44,6 +44,7 @@ export class CustomComponent { }
 
 Set `defaultAlignment` to apply an alignment when `textAlignment` is not explicitly provided:
 
+<!-- eslint-skip -->
 ```ts
 constructor(private textAlignable: DaffTextAlignableDirective) {
   this.textAlignable.defaultAlignment = 'left';

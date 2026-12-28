@@ -23,6 +23,7 @@ yarn add @daffodil/newsletter
 1. Import the `StoreModule` and the `DaffNewsletterModule` in the root component of your application.
 2. Include `StoreModule.forRoot({})` in the imports section. This will be relevant later on when utilizing the redux and state management features of `@daffodil/newsletter`.
 
+<!-- eslint-skip -->
 ```ts
 import { DaffNewsletterModule } from '@daffodil/newsletter';
 import { StoreModule } from '@ngrx/store';

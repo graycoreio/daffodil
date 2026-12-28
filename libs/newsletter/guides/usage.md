@@ -26,12 +26,16 @@ import {
 } from '@daffodil/newsletter';
 
 export class NewsletterComponent implements OnInit {
+  success$: Observable<boolean>;
+  error$: Observable<string>;
+  loading$: Observable<boolean>;
+
   constructor(public newsletterFacade: DaffNewsletterFacade) {}
 
   ngOnInit() {
-    success$: Observable<boolean> = this.newsletterFacade.success$;
-    error$: Observable<string> = this.newsletterFacade.error$;
-    loading$: Observable<boolean> = this.newsletterFacade.loading$;
+    this.success$ = this.newsletterFacade.success$;
+    this.error$ = this.newsletterFacade.error$;
+    this.loading$ = this.newsletterFacade.loading$;
   }
 
   email = 'JohnDoe@email.com';
@@ -87,9 +91,9 @@ export class NewsletterComponent {
   constructor(public newsletterFacade: DaffNewsletterFacade) {}
 
   dataToSubmit: MyNewsletterSubmission = {
-    email = 'johndoe@email.com',
-    name = 'John Doe',
-    address= '1800 John Doe\'s street',
+    email: 'johndoe@email.com',
+    name: 'John Doe',
+    address: '1800 John Doe\'s street',
   };
 
   submitData() {

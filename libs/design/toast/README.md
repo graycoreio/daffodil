@@ -79,6 +79,7 @@ Toast status can be set when opening a toast through the `DaffToastService` by u
 ### Positions
 On desktop, toasts appear in the top-right corner by default. Customize their position using the `position` property in `provideDaffToast()`:
 
+<!-- eslint-skip -->
 ```ts
 providers: [
   provideDaffToast({

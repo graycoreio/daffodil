@@ -50,6 +50,7 @@ export const appConfig: ApplicationConfig = {
 - Mock drivers for development and testing
 - Extensible architecture for custom integrations
 
+<!-- eslint-skip -->
 ```ts
 constructor(
   @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface,

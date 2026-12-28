@@ -14,6 +14,7 @@ It is possible to interact with platforms by directly calling the drivers. While
 
 The following example illustrates using the `DaffShippingAddressGuard` to prevent accessing the shipping method page of checkout until a shipping address has been set.
 
+<!-- eslint-skip -->
 ```ts
 import {
   DaffShippingAddressGuard,
@@ -50,6 +51,7 @@ class AppModule {}
 ## Providing platform-agnostic payment IDs
 `DaffCartFacade` provides a field (`paymentId$`) for agnostic payment IDs. The IDs must be user-supplied to prevent circular package dependencies. Provide an object for the `DaffCartPaymentMethodIdMap` token. The keys of this object should be cart payment methods and the values should be strings.
 
+<!-- eslint-skip -->
 ```ts
 import {
   provideDaffCartPaymentMethodIdMap,

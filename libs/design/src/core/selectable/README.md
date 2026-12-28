@@ -36,6 +36,7 @@ export class CustomComponent { }
 
 Call `select()` or `deselect()` to change the selected state from your component. `select()` also emits the `becameSelected` event:
 
+<!-- eslint-skip -->
 ```ts
 constructor(private selectable: DaffSelectableDirective) {}
 

@@ -48,6 +48,7 @@ Only `outDir` and `trees` are required:
 
 The folder that the docs are written to, relative to `root`:
 
+<!-- eslint-skip -->
 ```ts
 outDir: 'dist/docs-assets',
 ```
@@ -58,6 +59,7 @@ With this option, the page `/docs/guides/intro` is written to `dist/docs-assets/
 
 The parts of the docs. Create each one with `daffDocsTree`:
 
+<!-- eslint-skip -->
 ```ts
 trees: [
   daffDocsTree({ path: '/docs/guides', sources: [daffDocsMarkdown({ source: 'docs/guides' })] }),
@@ -71,6 +73,7 @@ No two trees can have the same path. To put the docs of more than one source in 
 
 Sources whose builders write files that are not pages, such as a JSON file that your site reads. An output has no navigation. Create each one with `daffDocsOutput`, the path that its builder writes to, and a source:
 
+<!-- eslint-skip -->
 ```ts
 import driverSupport from './docs/driver-support';
 
@@ -87,6 +90,7 @@ The folder that all other paths are relative to. It is relative to the config fi
 
 For a config in `apps/site/docs.config.ts`, this sets the root to the folder that holds `apps`:
 
+<!-- eslint-skip -->
 ```ts
 root: '../..',
 ```
@@ -99,6 +103,7 @@ What to do with a link that doesn't resolve to a doc:
 - `warn` adds the list to the build's warnings. This is the default.
 - `ignore` leaves dead links alone.
 
+<!-- eslint-skip -->
 ```ts
 deadLinks: 'error',
 ```
@@ -143,6 +148,7 @@ The image is served from `/assets/docs/deploy/menu.webp`. The compiler doesn't c
 
 The file that the URL path of every page is written to, one per line. It is relative to `outDir`. A site can use it to know which pages to prerender:
 
+<!-- eslint-skip -->
 ```ts
 routesFile: 'routes.txt',
 ```
@@ -245,6 +251,7 @@ The default card shows the logo, the context, and the title in dark text on whit
 
 The URL path of the tree. Its files are written to the same path in `outDir`, so this tree is written to `docs/guides`:
 
+<!-- eslint-skip -->
 ```ts
 path: '/docs/guides',
 ```
@@ -253,6 +260,7 @@ path: '/docs/guides',
 
 These are the files that fill out the tree. Each source has a builder that reads files. The docs of all of the sources combine together to form the tree's navigation output. For example, the guides of a component library and its component pages are two sources of one tree:
 
+<!-- eslint-skip -->
 ```ts
 daffDocsTree({
   path: '/docs/design',
@@ -269,6 +277,7 @@ The resulting tree output gets one navigation index, which lists the pages of bo
 
 The label of the tree's breadcrumb. Defaults to the last segment of `path`, capitalized, so `/docs/guides` is `Guides`. Set it when that isn't the label you want:
 
+<!-- eslint-skip -->
 ```ts
 daffDocsTree({
   path: '/docs/api',
@@ -283,6 +292,7 @@ A page of a built-in builder gets a breadcrumb for each folder of its tree's pat
 
 A site can render some pages itself, such as the landing page of a component library, and still list them in the navigation of a tree. `pages` lists them. At least one source of the tree must have a navigation index, or the build fails.
 
+<!-- eslint-skip -->
 ```ts
 daffDocsTree({
   path: '/docs/design',
@@ -320,12 +330,14 @@ A source of a built-in builder that finds no docs in its `source` fails the buil
 
 Every source has a `source`: where its docs are read from, relative to `root`. The `markdown` and `angular-components` builders take one folder:
 
+<!-- eslint-skip -->
 ```ts
 daffDocsMarkdown({ source: 'docs/guides' }),
 ```
 
 The `packages` builder and the API builders take a glob, or a list of globs. A glob that starts with `!` leaves out what it matches:
 
+<!-- eslint-skip -->
 ```ts
 daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design'] }),
 ```
@@ -334,6 +346,7 @@ daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design'] }),
 
 Import your builder and give it to `daffDocsSource` with its options. The options are checked against the ones that your builder declares:
 
+<!-- eslint-skip -->
 ```ts
 import changelog from './docs/changelog';
 

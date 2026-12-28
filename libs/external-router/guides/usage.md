@@ -125,6 +125,7 @@ Navigate to external routes using standard Angular router directives:
 <router-outlet></router-outlet>
 ```
 
+<!-- eslint-skip -->
 ```ts
 // Or navigate programmatically
 constructor(private router: Router) {}

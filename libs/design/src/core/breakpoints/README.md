@@ -25,6 +25,7 @@ The `DaffBreakpoints` enum maps common device viewport widths to CSS media query
 
 ## Usage
 
+<!-- eslint-skip -->
 ```ts
 import {
   SERVER_SAFE_BREAKPOINT_OBSERVER,
