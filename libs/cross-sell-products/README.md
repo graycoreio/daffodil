@@ -33,7 +33,7 @@ yarn add @daffodil/cross-sell-products
 `@daffodil/cross-sell-products` needs the state and a driver of both `@daffodil/cart` and `@daffodil/product`. Set those up first.
 
 1. Add `provideDaffCrossSellState` to the same providers as `provideDaffCartState` and `provideDaffProductState`.
-2. Add the cross-sell products driver for your platform. See [drivers](#drivers).
+2. Add the cross-sell products driver for your platform. See the [drivers guide](/libs/cross-sell-products/guides/drivers.md).
 
 The following example sets up the state and the Magento driver in your app config:
 
@@ -80,24 +80,8 @@ export class CrossSellProductsComponent {
 }
 ```
 
-The cart that the `@daffodil/cart` driver returns is a `DaffCartWithCrossSellProducts`. If you call the driver without the state, read the products from its `crossSells` field.
+See the [state guide](/libs/cross-sell-products/guides/state.md) for the selectors and for testing.
 
 ## Drivers
 
-Set up the cross-sell products driver for the same platform as your `@daffodil/cart` and `@daffodil/product` drivers. Only set up one at a time.
-
-| Platform  | Provider                                 | Import from                                         |
-| --------- | ---------------------------------------- | --------------------------------------------------- |
-| Magento   | `provideMagentoCrossSellProductsDriver`  | `@daffodil/cross-sell-products/driver/magento/auto` |
-| In-memory | `provideInMemoryCrossSellProductsDriver` | `@daffodil/cross-sell-products/driver/in-memory`    |
-
-The Magento driver adds the cross-sell products of each cart item to the cart queries of `@daffodil/cart`. The in-memory driver adds fake cross-sell products to the carts of the `@daffodil/cart` in-memory driver, so you can develop without a platform. Don't use it in production.
-
-> [!NOTE]
-> An import from `@daffodil/cross-sell-products/driver/magento/auto` only works when your build sets a Magento version. See [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers). Otherwise, import from a specific version, such as `@daffodil/cross-sell-products/driver/magento/2.4.7`.
-
-## Testing
-
-To test a component that uses the facade, import `DaffCrossSellProductsStateTestingModule` from `@daffodil/cross-sell-products/state/testing`. It replaces `DaffCrossSellProductsFacade` with `MockDaffCrossSellProductsFacade`, whose `crossSellProducts$` is a `BehaviorSubject` that your test can set.
-
-`DaffCartWithCrossSellProductsFactory` from `@daffodil/cross-sell-products/testing` creates a cart with fake cross-sell products.
+See the [drivers guide](/libs/cross-sell-products/guides/drivers.md) to load cross-sell products with Magento or the in-memory driver.
