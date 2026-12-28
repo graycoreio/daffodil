@@ -150,7 +150,6 @@ export default defineConfig([
     rules: {
       'daff-packages/graphql-key-fields': 'off',
       'daff-packages/graphql-known-fields': 'off',
-      'import/no-restricted-paths': 'off',
       'no-console': 'off',
       'unused-imports/no-unused-imports': 'off',
     },
