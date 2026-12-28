@@ -45,6 +45,16 @@
 		}
 	}
 
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+
+		@include daff.breakpoint(big-tablet) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
 	&__switch {
 		display: flex;
 		width: fit-content;
