@@ -8,7 +8,7 @@ description: Set up a @daffodil/cross-sell-products driver to load the cross-sel
 
 ## Overview
 
-A cross-sell products driver has no service of its own. It extends the `@daffodil/cart` driver of the same platform, so that every cart that the cart driver returns has the cross-sell products of the cart in its `crossSells` field. Your app makes no extra request.
+A cross-sell products driver has no service of its own. It extends the `@daffodil/cart` driver of the same platform, so that every cart that the cart driver returns has the cross-sell products of the cart in its `crossSells` field. Your app calls nothing extra. Whether the driver makes an extra request to the platform depends on the driver.
 
 The package adds the `crossSells` field to the `DaffCart` type. The field is optional, because a cart only has it when a cross-sell products driver is set up.
 
@@ -36,7 +36,7 @@ export const appConfig: ApplicationConfig = {
 
 ## Magento
 
-The Magento driver adds the cross-sell products of each cart item to the cart queries of the `@daffodil/cart` Magento driver. It reads the `crosssell_products` field of Magento's products, which Magento Open Source, Mage-OS, and Adobe Commerce all have. Your store needs no extra module.
+The Magento driver adds the cross-sell products of each cart item to the cart queries of the `@daffodil/cart` Magento driver, so it makes no extra request. It reads the `crosssell_products` field of Magento's products, which Magento Open Source, Mage-OS, and Adobe Commerce all have. Your store needs no extra module.
 
 A product only has cross-sell products if you assign them to it in the Magento admin.
 

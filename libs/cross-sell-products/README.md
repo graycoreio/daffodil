@@ -8,7 +8,7 @@ A cross-sell product is a product that a store suggests because of what is alrea
 
 `@daffodil/cross-sell-products` is an optional package that extends `@daffodil/cart` and `@daffodil/product`:
 
-- Its drivers load the cross-sell products together with the cart. Your app makes no extra request.
+- Its drivers add the cross-sell products to the carts that the cart driver returns. Your app calls nothing extra.
 - Its state stores the cross-sell products with the other products of `@daffodil/product/state`.
 - `DaffCrossSellProductsFacade` gives you the cross-sell products of the current cart.
 
