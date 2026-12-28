@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/cross-sell-products/package.json",
           "libs/cross-sell-products/**/*.ts",
-          "libs/cross-sell-products/**/*.html"
+          "libs/cross-sell-products/**/*.html",
+          "libs/cross-sell-products/**/*.md"
         ]
       }
     },
