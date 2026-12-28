@@ -5,6 +5,16 @@
 		--daffio-landing-actions-justify: center;
 	}
 
+	&__grid {
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 2rem;
+
+		@include daff.breakpoint(big-tablet) {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
 	&__link {
 		color: inherit;
 		text-decoration: underline;
