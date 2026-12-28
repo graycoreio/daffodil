@@ -40,13 +40,6 @@
     "apollo-angular": "0.0.0-PLACEHOLDER",
     "@faker-js/faker": "0.0.0-PLACEHOLDER"
   },
-  "devDependencies": {
-    "@daffodil/core": "0.0.0-PLACEHOLDER",
-    "@daffodil/cart": "0.0.0-PLACEHOLDER",
-    "@daffodil/driver": "0.0.0-PLACEHOLDER",
-    "@daffodil/product": "0.0.0-PLACEHOLDER",
-    "@daffodil/platform-types-magento": "0.0.0-PLACEHOLDER"
-  },
   "exports": {
     "./driver/magento/auto": {
       "cross-sell-products-magento-2.4.7": {
