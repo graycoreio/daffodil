@@ -8,6 +8,9 @@
       "node"
     ]
   },
+  "files": [
+    "./src/models/cart.ts"
+  ],
   "include": [
     "**/*.spec.ts",
     "**/*.d.ts"
