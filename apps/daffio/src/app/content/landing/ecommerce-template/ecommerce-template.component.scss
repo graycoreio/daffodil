@@ -5,6 +5,11 @@
 		--daffio-landing-actions-justify: center;
 	}
 
+	&__link {
+		color: inherit;
+		text-decoration: underline;
+	}
+
 	&__browser {
 		margin-top: 3rem;
 		overflow: hidden;

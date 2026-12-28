@@ -1,46 +1,37 @@
-<section class="daffio-landing__section daffio-template__hero">
-  <daff-container size="md" class="daffio-landing__centered">
-    <h1 class="daffio-landing__title">Open source ecommerce template</h1>
-    <p class="daffio-landing__lead">
-      A free Angular storefront template for Magento, Adobe Commerce, Mage-OS and Shopify.
-    </p>
-    <daffio-landing-actions></daffio-landing-actions>
-  </daff-container>
+<daff-hero textAlignment="center" color="theme" class="daffio-template__hero">
   <daff-container size="lg">
-    <div class="daffio-template__browser daffio-landing__window">
-      <div class="daffio-template__browser-bar">
-        <span class="daffio-template__browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <a class="daffio-template__browser-address" [href]="demoLink" target="_blank" rel="noopener noreferrer">{{ demoHost }}</a>
-      </div>
-      <iframe class="daffio-template__browser-frame"
-        [src]="demoFrame"
-        title="The Daffodil demo storefront"></iframe>
-    </div>
-  </daff-container>
-</section>
-
-<daff-callout textAlignment="center">
-  <daff-container size="md">
-    <h2 daffCalloutTitle>MIT licensed, and generated into your own repo</h2>
-    <p daffCalloutSubtitle>
-      You can use it in a commercial store, and there is no paid version. The pages are Angular components that you can change.
+    <h1 daffHeroTitle>An open source ecommerce template for Angular</h1>
+    <p daffHeroSubtitle>
+      Built with Angular for Magento, Adobe Commerce, Mage-OS and Shopify.
     </p>
-    <div daffCalloutBody class="daffio-landing__callout-actions">
-      <a [href]="licenseLink" target="_blank" rel="noopener noreferrer" daff-stroked-button color="theme-contrast">Read the license</a>
+    <div daffHeroBody>
+      <daffio-landing-actions></daffio-landing-actions>
+      <div class="daffio-template__browser daffio-landing__window">
+        <div class="daffio-template__browser-bar">
+          <span class="daffio-template__browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+          <a class="daffio-template__browser-address" [href]="demoLink" target="_blank" rel="noopener noreferrer">{{ demoHost }}</a>
+        </div>
+        <iframe class="daffio-template__browser-frame"
+          [src]="demoFrame"
+          title="The Daffodil demo storefront"></iframe>
+      </div>
     </div>
   </daff-container>
-</daff-callout>
+</daff-hero>
 
-<section class="daffio-landing__section">
+<daff-callout>
   <daff-container size="lg">
     <div class="daffio-landing__split">
       <div>
-        <h2 class="daffio-landing__heading">Run the template on your machine</h2>
-        <p class="daffio-landing__text">
-          These commands create a new Angular app and add the template to it. The <a routerLink="/docs/guides/getting-started">getting started guide</a> explains each step.
+        <h2 daffCalloutTitle>Run the template on your machine</h2>
+        <p daffCalloutSubtitle>
+          These commands create a new Angular app and add the template to it. The <a class="daffio-template__link" routerLink="/docs/guides/getting-started">getting started guide</a> explains each step.
+        </p>
+        <p daffCalloutSubtitle>
+          The template is <a class="daffio-template__link" [href]="licenseLink" target="_blank" rel="noopener noreferrer">MIT licensed</a>, with no paid version. Its pages are Angular components in your project, so you can change any of them.
         </p>
       </div>
       <daffio-code-window class="daffio-landing__window" name="Terminal" [html]="installCommands"></daffio-code-window>
     </div>
   </daff-container>
-</section>
+</daff-callout>

@@ -7,9 +7,9 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 import { DAFF_BRANDING_CONSTANTS } from '@daffodil/branding';
-import { DAFF_BUTTON_COMPONENTS } from '@daffodil/design/button';
 import { DAFF_CALLOUT_COMPONENTS } from '@daffodil/design/callout';
 import { DAFF_CONTAINER_COMPONENTS } from '@daffodil/design/container';
+import { DAFF_HERO_COMPONENTS } from '@daffodil/design/hero';
 
 import { DaffioLandingActionsComponent } from '../actions/actions.component';
 import { DaffioCodeWindowComponent } from '../code-window/code-window.component';
@@ -25,9 +25,9 @@ import { DAFFIO_LANDING_INSTALL_SNIPPET } from '../snippets';
   },
   imports: [
     RouterLink,
-    DAFF_BUTTON_COMPONENTS,
     DAFF_CALLOUT_COMPONENTS,
     DAFF_CONTAINER_COMPONENTS,
+    DAFF_HERO_COMPONENTS,
     DaffioLandingActionsComponent,
     DaffioCodeWindowComponent,
   ],
