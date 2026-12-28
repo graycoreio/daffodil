@@ -7,35 +7,38 @@ import {
 } from '@daffodil/cart/testing';
 import { DaffModelFactory } from '@daffodil/core/testing';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
+import { DaffProduct } from '@daffodil/product';
 import { DaffProductKindFactory } from '@daffodil/product/testing';
 
 /**
- * Mocked DaffCartWithCrossSellProducts object.
+ * Mock class for {@link DaffCartWithCrossSellProducts}.
  */
-export class MockCartWithCrossSellProducts extends MockCart implements DaffCartWithCrossSellProducts {
-  crossSells = this.productFactory.createMany(3);
+export class MockDaffCartWithCrossSellProducts extends MockCart implements DaffCartWithCrossSellProducts {
+  crossSells: DaffProduct[];
 
   constructor(
-    protected productFactory: DaffProductKindFactory,
     totalFactory: DaffCartTotalFactory,
     shippingInformationFactory: DaffCartShippingRateFactory,
+    productFactory: DaffProductKindFactory,
   ) {
     super(totalFactory, shippingInformationFactory);
+
+    this.crossSells = productFactory.createMany(3);
   }
 }
 
 /**
- * Factory for creating DaffCartWithCrossSellProductss.
+ * Model factory for {@link DaffCartWithCrossSellProducts}.
  */
 @Injectable({
   providedIn: 'root',
 })
-export class DaffCartWithCrossSellProductsFactory extends DaffModelFactory<DaffCartWithCrossSellProducts, typeof MockCartWithCrossSellProducts>{
+export class DaffCartWithCrossSellProductsFactory extends DaffModelFactory<DaffCartWithCrossSellProducts, typeof MockDaffCartWithCrossSellProducts>{
   constructor(
-    productFactory: DaffProductKindFactory,
     totalFactory: DaffCartTotalFactory,
     shippingInformationFactory: DaffCartShippingRateFactory,
+    productFactory: DaffProductKindFactory,
   ) {
-    super(MockCartWithCrossSellProducts, productFactory, totalFactory, shippingInformationFactory);
+    super(MockDaffCartWithCrossSellProducts, totalFactory, shippingInformationFactory, productFactory);
   }
 }

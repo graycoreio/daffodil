@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProductTestingModule } from '@daffodil/product/testing';
 
-import { DaffCartWithCrossSellProductsFactory } from './cross-sell-product.factory';
+import { DaffCartWithCrossSellProductsFactory } from './cart-with-cross-sell-products.factory';
 
 describe('@daffodil/cross-sell-products/testing | DaffCartWithCrossSellProductsFactory', () => {
   let factory: DaffCartWithCrossSellProductsFactory;

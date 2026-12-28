@@ -1,1 +1,1 @@
-export { DaffCartWithCrossSellProductsFactory } from './cross-sell-product.factory';
+export { DaffCartWithCrossSellProductsFactory } from './cart-with-cross-sell-products.factory';
