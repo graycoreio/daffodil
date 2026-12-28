@@ -2,6 +2,7 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "composite": true,
+    "strict": true,
     "outDir": "../../dist/out-tsc/libs/cross-sell-products",
     "declarationMap": true,
     "declaration": true,

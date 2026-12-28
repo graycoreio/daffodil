@@ -36,7 +36,10 @@ export const provideMagentoCrossSellProductsDriver = () => makeEnvironmentProvid
     const config = inject(MAGENTO_PRODUCT_CONFIG_TOKEN);
     return (daffCart: DaffCart, magentoCart: MagentoCart): DaffCartWithCrossSellProducts => {
       // the product driver does not use the types of `@daffodil/platform-types-magento` yet, so each cross-sell product is cast to the product driver's `MagentoProductPreview`
-      const crossSells = magentoCart.items.reduce((acc, item) => acc.concat(item.product.crosssell_products.map((p) => transformer.transformMagentoProduct(<MagentoProductPreview><unknown>p, config.baseMediaUrl))), <Array<DaffProduct>>[]);
+      const crossSells: Array<DaffProduct> = (magentoCart.items ?? [])
+        .flatMap((item) => item?.product?.crosssell_products ?? [])
+        .filter((p) => !!p)
+        .map((p) => transformer.transformMagentoProduct(<MagentoProductPreview><unknown>p, config.baseMediaUrl));
       return {
         ...daffCart,
         crossSells,

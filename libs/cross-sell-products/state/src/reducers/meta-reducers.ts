@@ -21,9 +21,9 @@ import {
  * and adds them to product entities state.
  */
 export function daffCrossSellProductEntitiesMetaReducerFactory<T extends DaffProductReducersState = DaffProductReducersState>(retrievalActions: Array<DaffCartRetrievalActionInjection>): MetaReducer<T, Action<string>> {
-  return (reducer: ActionReducer<T, Action<string>>): ActionReducer<T, Action<string>> => (state: T, action: Action<string>) => {
+  return (reducer: ActionReducer<T, Action<string>>): ActionReducer<T, Action<string>> => (state: T | undefined, action: Action<string>) => {
     const cart = daffCartRetrievalGetResponse<DaffCartWithCrossSellProducts>(action, retrievalActions);
-    if (cart && cart.crossSells) {
+    if (state && cart && cart.crossSells) {
       const adapter = daffProductEntitiesAdapter();
       return reducer(
         {
@@ -43,7 +43,7 @@ export function daffCrossSellProductEntitiesMetaReducerFactory<T extends DaffPro
  * duplicated in state.
  */
 export function daffCrossSellProductsCartMetaReducerFactory<T extends DaffCartReducersState = DaffCartReducersState>(retrievalActions: Array<DaffCartRetrievalActionInjection>): MetaReducer<T, Action<string>> {
-  return (reducer: ActionReducer<T, Action<string>>): ActionReducer<T, Action<string>> => (state: T, action: Action<string>) => {
+  return (reducer: ActionReducer<T, Action<string>>): ActionReducer<T, Action<string>> => (state: T | undefined, action: Action<string>) => {
     const cart = daffCartRetrievalGetResponse<DaffCartWithCrossSellProducts>(action, retrievalActions);
     if (cart && cart.crossSells) {
       // TODO: figure out how to do this without mutating state
