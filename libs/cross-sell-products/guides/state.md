@@ -8,11 +8,13 @@ description: Read the cross-sell products of a cart in an Angular storefront wit
 
 ## Overview
 
-`@daffodil/cross-sell-products/state` has no reducers, actions, or effects of its own. It extends the state of `@daffodil/cart` and `@daffodil/product`:
+`@daffodil/cross-sell-products/state` has no actions or effects of its own. It listens to the cart actions of `@daffodil/cart/state` that return a cart, such as `DaffResolveCartSuccess`. Each time one returns a cart with cross-sell products:
 
-- When a cart action returns a cart, such as `DaffResolveCartSuccess`, the cross-sell products of that cart are added to the product entities of `@daffodil/product/state`.
-- The cart in `@daffodil/cart/state` keeps the IDs of its cross-sell products in `crossSellIds`.
-- The facade and the selectors join the two, so a cross-sell product is always the same object as that product elsewhere in your app.
+- The cross-sell products are added to the product entities of `@daffodil/product/state`.
+- The IDs of the cross-sell products are stored in the cross-sell products state.
+- The cross-sell products are removed from the cart before `@daffodil/cart/state` stores it, so each product is only stored once.
+
+The facade and the selectors join the IDs with the product entities, so a cross-sell product is always the same object as that product elsewhere in your app.
 
 You don't dispatch an action to load cross-sell products. They arrive with the cart each time your app loads or changes it.
 
@@ -20,7 +22,7 @@ You don't dispatch an action to load cross-sell products. They arrive with the c
 
 `@daffodil/cross-sell-products/state` needs the state of `@daffodil/cart` and `@daffodil/product`, and a [cross-sell products driver](/libs/cross-sell-products/guides/drivers.md).
 
-To set up the state, add `provideDaffCrossSellState` to the same providers as `provideDaffCartState` and `provideDaffProductState`:
+To set up the state, add `provideDaffCrossSellState` to the same providers as `provideDaffCartState` and `provideDaffProductState`. Your app must set up the store with `provideStore`:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
@@ -83,10 +85,11 @@ const facade: DaffCrossSellProductsFacade<MyProduct> = inject(DaffCrossSellProdu
 
 For more control, read the state with selectors. Call `getDaffCrossSellProductsSelectors` to get them. The function returns the same memoized selectors each time.
 
-| Selector                    | Returns                                    |
-| --------------------------- | ------------------------------------------ |
-| `selectCrossSellProductIds` | The IDs of the cart's cross-sell products. |
-| `selectCrossSellProducts`   | The cart's cross-sell products.            |
+| Selector                       | Returns                                    |
+| ------------------------------ | ------------------------------------------ |
+| `selectCrossSellProductIds`    | The IDs of the cart's cross-sell products. |
+| `selectCrossSellProducts`      | The cart's cross-sell products.            |
+| `selectCrossSellProductsState` | The whole cross-sell products state.       |
 
 The following example counts the cross-sell products of the cart.
 

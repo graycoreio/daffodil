@@ -14,7 +14,6 @@ import { DaffProductKindFactory } from '@daffodil/product/testing';
  */
 export class MockCartWithCrossSellProducts extends MockCart implements DaffCartWithCrossSellProducts {
   crossSells = this.productFactory.createMany(3);
-  crossSellIds = this.crossSells.map((p) => p.id);
 
   constructor(
     protected productFactory: DaffProductKindFactory,

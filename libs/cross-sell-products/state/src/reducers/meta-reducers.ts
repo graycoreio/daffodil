@@ -6,6 +6,7 @@ import {
 
 import {
   DaffCartReducersState,
+  DaffCartRetrievalAction,
   DaffCartRetrievalActionInjection,
   daffCartRetrievalGetResponse,
 } from '@daffodil/cart/state';
@@ -39,21 +40,20 @@ export function daffCrossSellProductEntitiesMetaReducerFactory<T extends DaffPro
 }
 
 /**
- * A meta reducer that removes cross sells from the cart so that they are not
- * duplicated in state.
+ * A meta reducer that removes the cross-sell products from the cart before the cart reducers store it,
+ * so that the products are only stored in the product entities.
+ * It does not change the action that was dispatched.
+ *
+ * A retrieval action that needs a transform to get its cart is passed on as it is.
  */
 export function daffCrossSellProductsCartMetaReducerFactory<T extends DaffCartReducersState = DaffCartReducersState>(retrievalActions: Array<DaffCartRetrievalActionInjection>): MetaReducer<T, Action<string>> {
   return (reducer: ActionReducer<T, Action<string>>): ActionReducer<T, Action<string>> => (state: T | undefined, action: Action<string>) => {
-    const cart = daffCartRetrievalGetResponse<DaffCartWithCrossSellProducts>(action, retrievalActions);
-    if (cart && cart.crossSells) {
-      // TODO: figure out how to do this without mutating state
-      // cart.crossSells = undefined;
-      return reducer(
-        state,
-        action,
-      );
-    } else {
-      return reducer(state, action);
+    const injection = retrievalActions.find(({ type }) => type === action.type);
+    const payload = (<DaffCartRetrievalAction<DaffCartWithCrossSellProducts>>action).payload;
+    if (injection && !('transform' in injection) && payload?.crossSells) {
+      const { crossSells, ...cart } = payload;
+      return reducer(state, <DaffCartRetrievalAction>{ ...action, payload: cart });
     }
+    return reducer(state, action);
   };
 }

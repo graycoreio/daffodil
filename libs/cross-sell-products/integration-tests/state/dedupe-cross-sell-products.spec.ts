@@ -1,14 +1,14 @@
 import { TestBed } from '@angular/core/testing';
-import { EffectsModule } from '@ngrx/effects';
+import { provideEffects } from '@ngrx/effects';
 import {
-  StoreModule,
+  provideStore,
   Store,
 } from '@ngrx/store';
 
-import { DaffTestingCartDriverModule } from '@daffodil/cart/driver/testing';
+import { provideDaffCartTestingDriver } from '@daffodil/cart/driver/testing';
 import {
   DAFF_CART_STORE_FEATURE_KEY ,
-  DaffCartStateModule,
+  provideDaffCartState,
   DaffResolveCartSuccess,
 } from '@daffodil/cart/state';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
@@ -17,8 +17,8 @@ import {
   DaffCrossSellProductStateRootSlice,
 } from '@daffodil/cross-sell-products/state';
 import { DaffCartWithCrossSellProductsFactory } from '@daffodil/cross-sell-products/testing';
-import { DaffProductTestingDriverModule } from '@daffodil/product/driver/testing';
-import { DaffProductStateModule } from '@daffodil/product/state';
+import { provideDaffProductTestingDriver } from '@daffodil/product/driver/testing';
+import { provideDaffProductState } from '@daffodil/product/state';
 
 describe('@daffodil/cross-sell-products/state | Deduping CrossSell Products Only from Product Reducers', () => {
   let store: Store<DaffCrossSellProductStateRootSlice>;
@@ -27,15 +27,13 @@ describe('@daffodil/cross-sell-products/state | Deduping CrossSell Products Only
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        StoreModule.forRoot({}),
-        EffectsModule.forRoot(),
-        DaffProductTestingDriverModule.forRoot(),
-        DaffTestingCartDriverModule.forRoot(),
-        DaffCartStateModule,
-        DaffProductStateModule,
-      ],
       providers: [
+        provideStore(),
+        provideEffects(),
+        provideDaffProductTestingDriver(),
+        provideDaffCartTestingDriver(),
+        provideDaffCartState(),
+        provideDaffProductState(),
         provideDaffCrossSellState(),
       ],
     });
@@ -51,9 +49,9 @@ describe('@daffodil/cross-sell-products/state | Deduping CrossSell Products Only
       store.dispatch(new DaffResolveCartSuccess(cart));
     });
 
-    xit('should not store nested cross-sell products in cart state', done => {
+    it('should not store nested cross-sell products in cart state', done => {
       store.subscribe((state) => {
-        expect(state[DAFF_CART_STORE_FEATURE_KEY].cart.cart?.crossSells).toBeFalsy();
+        expect((<Partial<DaffCartWithCrossSellProducts>>state[DAFF_CART_STORE_FEATURE_KEY].cart.cart).crossSells).toBeFalsy();
         done();
       });
     });

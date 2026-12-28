@@ -9,5 +9,4 @@ export interface DaffCartWithCrossSellProducts<T extends DaffProduct = DaffProdu
    * A list of cross-sell products.
    */
   crossSells: Array<T>;
-  crossSellIds: Array<T['id']>;
 }

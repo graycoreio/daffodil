@@ -43,7 +43,6 @@ export const provideMagentoCrossSellProductsDriver = () => makeEnvironmentProvid
       return {
         ...daffCart,
         crossSells,
-        crossSellIds: crossSells.map((p) => p.id),
       };
     };
   }),

@@ -35,13 +35,6 @@ describe('@daffodil/cross-sell-products/testing | DaffCartWithCrossSellProductsF
 
     it('should return at least one cross-sell product', () => {
       expect(result.crossSells.length).toBeGreaterThan(0);
-      expect(result.crossSellIds.length).toBeGreaterThan(0);
-    });
-
-    it('should use product IDs from the list of cross sells', () => {
-      result.crossSellIds.forEach((id) => {
-        expect(result.crossSells).toContain(jasmine.objectContaining({ id }));
-      });
     });
   });
 });

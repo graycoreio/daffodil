@@ -4,12 +4,11 @@ import {
   defaultMemoize,
 } from '@ngrx/store';
 
-import { getDaffCartSelectors } from '@daffodil/cart/state';
-import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
 import { DaffProduct } from '@daffodil/product';
 import { getDaffProductSelectors } from '@daffodil/product/state';
 
 import { DaffCrossSellProductStateRootSlice } from '../../reducers/reducers-state.interface';
+import { getDaffCrossSellProductsFeatureSelector } from '../feature.selector';
 
 /**
  * An interface for selectors of cross-sell products for the current product page.
@@ -28,17 +27,15 @@ export interface DaffCrossSellProductsMemoizedSelectors<T extends DaffProduct = 
 
 const createCrossSellProductSelectors = <T extends DaffProduct = DaffProduct>(): DaffCrossSellProductsMemoizedSelectors<T> => {
 
-  const {
-    selectCartValue,
-  } = getDaffCartSelectors<DaffCartWithCrossSellProducts<T>>();
+  const { selectCrossSellProductsState } = getDaffCrossSellProductsFeatureSelector<T>();
   const {
     selectProduct,
     selectProductEntities,
   } = getDaffProductSelectors<T>();
 
-  const selectCrossSellProductIds = createSelector<DaffCrossSellProductStateRootSlice<T>, DaffCartWithCrossSellProducts<T>, Array<T['id']>>(
-    selectCartValue,
-    (state) => state.crossSellIds ?? [],
+  const selectCrossSellProductIds = createSelector(
+    selectCrossSellProductsState,
+    (state): T['id'][] => state.crossSellProducts.crossSellProductIds,
   );
 
   const selectCrossSellProducts = createSelector(

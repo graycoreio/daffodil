@@ -26,7 +26,6 @@ export const provideInMemoryCrossSellProductsDriver = () => makeEnvironmentProvi
       return {
         ...cart,
         crossSells,
-        crossSellIds: crossSells.map((product) => product.id),
       };
     };
   }),

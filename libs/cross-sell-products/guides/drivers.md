@@ -8,12 +8,7 @@ description: Set up a @daffodil/cross-sell-products driver to load the cross-sel
 
 ## Overview
 
-A cross-sell products driver has no service of its own. It extends the `@daffodil/cart` driver of the same platform, so that every cart that the cart driver returns is a `DaffCartWithCrossSellProducts`. Your app makes no extra request.
-
-| Field          | Description                          |
-| -------------- | ------------------------------------ |
-| `crossSells`   | The cross-sell products of the cart. |
-| `crossSellIds` | The IDs of the cross-sell products.  |
+A cross-sell products driver has no service of its own. It extends the `@daffodil/cart` driver of the same platform, so that every cart that the cart driver returns is a `DaffCartWithCrossSellProducts`. Its `crossSells` field has the cross-sell products of the cart. Your app makes no extra request.
 
 Each driver needs the `@daffodil/cart` and `@daffodil/product` drivers of the same platform. Set those up first.
 

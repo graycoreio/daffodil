@@ -1,65 +1,101 @@
-// import { TestBed } from '@angular/core/testing';
+import { Action } from '@ngrx/store';
 
-// import { DaffCrossSellProduct } from '@daffodil/cross-sell-products';
-// import { DaffCrossSellProductFactory } from '@daffodil/cross-sell-products/testing';
-// import { DaffProduct } from '@daffodil/product';
-// import { DaffProductPageLoadSuccess } from '@daffodil/product/state';
-// import {
-//   DaffProductFactory,
-//   DaffProductTestingModule,
-// } from '@daffodil/product/testing';
+import {
+  DaffCartActionTypes,
+  DaffCartReducersState,
+  DaffCartRetrievalActionInjection,
+  DaffResolveCartSuccess,
+} from '@daffodil/cart/state';
+import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
+import { DaffProductTypeEnum } from '@daffodil/product';
+import {
+  daffProductEntitiesAdapter,
+  DaffProductReducersState,
+} from '@daffodil/product/state';
 
-// import { daffCrossSellProductsDedupeMetaReducer } from './meta-reducers';
+import {
+  daffCrossSellProductEntitiesMetaReducerFactory,
+  daffCrossSellProductsCartMetaReducerFactory,
+} from './meta-reducers';
 
-// interface MockState {
-//   product: DaffProduct;
-// }
+describe('@daffodil/cross-sell-products/state | daffCrossSellProductEntitiesMetaReducerFactory', () => {
+  const retrievalActions: DaffCartRetrievalActionInjection[] = [
+    { type: DaffCartActionTypes.ResolveCartSuccessAction },
+  ];
 
-// const initialState: MockState = {
-//   product: null,
-// };
+  it('should add the cross-sell products of a retrieved cart to the product entities', () => {
+    const state = <DaffProductReducersState>{
+      products: daffProductEntitiesAdapter().getInitialState(),
+    };
+    const cart = <DaffCartWithCrossSellProducts>{
+      id: 'cart',
+      crossSells: [
+        { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
+      ],
+    };
 
-// function reducer(state: MockState = initialState, action: DaffProductPageLoadSuccess): MockState {
-//   return {
-//     ...state,
-//     product: action.payload.products[0],
-//   };
-// }
+    const result = daffCrossSellProductEntitiesMetaReducerFactory(retrievalActions)((s) => s)(state, new DaffResolveCartSuccess(cart));
 
-// describe('@daffodil/cross-sell-products/state | daffCrossSellProductsDedupeMetaReducer', () => {
-//   let mockCrossSellProduct: DaffCrossSellProduct;
-//   let crossSellProductFactory: DaffCrossSellProductFactory;
-//   let productFactory: DaffProductFactory;
+    expect(result.products.entities['a']).toEqual({ id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null });
+  });
 
-//   let result: MockState;
+  it('should pass the state on when the action is not a retrieval action', () => {
+    const state = <DaffProductReducersState>{
+      products: daffProductEntitiesAdapter().getInitialState(),
+    };
 
-//   beforeEach(() => {
-//     TestBed.configureTestingModule({
-//       imports: [
-//         DaffProductTestingModule,
-//       ],
-//     });
+    const result = daffCrossSellProductEntitiesMetaReducerFactory(retrievalActions)((s) => s)(state, { type: 'unknown' });
 
-//     productFactory = TestBed.inject(DaffProductFactory);
-//     crossSellProductFactory = TestBed.inject(DaffCrossSellProductFactory);
-//     mockCrossSellProduct = crossSellProductFactory.create({
-//       crossSell: productFactory.createMany(3),
-//     });
+    expect(result).toBe(state);
+  });
+});
 
-//     result = daffCrossSellProductsDedupeMetaReducer(reducer)(
-//       initialState,
-//       new DaffProductPageLoadSuccess({
-//         id: mockCrossSellProduct.id,
-//         products: [mockCrossSellProduct],
-//       }),
-//     );
-//   });
+describe('@daffodil/cross-sell-products/state | daffCrossSellProductsCartMetaReducerFactory', () => {
+  const retrievalActions: DaffCartRetrievalActionInjection[] = [
+    { type: DaffCartActionTypes.ResolveCartSuccessAction },
+  ];
 
-//   it('should remove the nested cross-sell products from the payload', () => {
-//     expect((<DaffCrossSellProduct>result.product).crossSell).toBeFalsy();
-//   });
+  it('should remove the cross-sell products from the cart that the reducer gets', () => {
+    const cart = <DaffCartWithCrossSellProducts>{
+      id: 'cart',
+      crossSells: [
+        { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
+      ],
+    };
+    let received: Action;
 
-//   it('should not mutate the original product object', () => {
-//     expect(mockCrossSellProduct.crossSell).toBeTruthy();
-//   });
-// });
+    daffCrossSellProductsCartMetaReducerFactory(retrievalActions)((s: DaffCartReducersState, a) => {
+      received = a;
+      return s;
+    })(undefined, new DaffResolveCartSuccess(cart));
+
+    expect((<DaffResolveCartSuccess>received).payload).toEqual(<DaffCartWithCrossSellProducts>{ id: 'cart' });
+    expect(received.type).toEqual(DaffCartActionTypes.ResolveCartSuccessAction);
+  });
+
+  it('should not change the dispatched action', () => {
+    const cart = <DaffCartWithCrossSellProducts>{
+      id: 'cart',
+      crossSells: [
+        { id: 'a', type: DaffProductTypeEnum.Simple, url: '/a', name: 'A', thumbnail: null },
+      ],
+    };
+    const action = new DaffResolveCartSuccess(cart);
+
+    daffCrossSellProductsCartMetaReducerFactory(retrievalActions)((s: DaffCartReducersState) => s)(undefined, action);
+
+    expect((<DaffCartWithCrossSellProducts>action.payload).crossSells.length).toEqual(1);
+  });
+
+  it('should pass on an action that is not a retrieval action as it is', () => {
+    const action = { type: 'unknown' };
+    let received: Action;
+
+    daffCrossSellProductsCartMetaReducerFactory(retrievalActions)((s: DaffCartReducersState, a) => {
+      received = a;
+      return s;
+    })(undefined, action);
+
+    expect(received).toBe(action);
+  });
+});

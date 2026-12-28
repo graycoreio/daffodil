@@ -1,15 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-import { EffectsModule } from '@ngrx/effects';
+import { provideEffects } from '@ngrx/effects';
 import {
-  StoreModule,
+  provideStore,
   Store,
   select,
 } from '@ngrx/store';
 import { TestScheduler } from 'rxjs/testing';
 
-import { DaffTestingCartDriverModule } from '@daffodil/cart/driver/testing';
+import { provideDaffCartTestingDriver } from '@daffodil/cart/driver/testing';
 import {
-  DaffCartStateModule,
+  provideDaffCartState,
   DaffResolveCartSuccess,
 } from '@daffodil/cart/state';
 import { DaffCartWithCrossSellProducts } from '@daffodil/cross-sell-products';
@@ -18,10 +18,10 @@ import {
   DaffCrossSellProductStateRootSlice,
 } from '@daffodil/cross-sell-products/state';
 import { DaffCartWithCrossSellProductsFactory } from '@daffodil/cross-sell-products/testing';
-import { DaffProductTestingDriverModule } from '@daffodil/product/driver/testing';
+import { provideDaffProductTestingDriver } from '@daffodil/product/driver/testing';
 import {
   DAFF_PRODUCT_STORE_FEATURE_KEY,
-  DaffProductStateModule,
+  provideDaffProductState,
 } from '@daffodil/product/state';
 
 import { getDaffCrossSellProductsPageSelectors } from './selectors';
@@ -38,15 +38,13 @@ describe('selectCrossSellProductsState', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [
-        StoreModule.forRoot({}),
-        EffectsModule.forRoot(),
-        DaffProductTestingDriverModule.forRoot(),
-        DaffTestingCartDriverModule.forRoot(),
-        DaffCartStateModule,
-        DaffProductStateModule,
-      ],
       providers: [
+        provideStore(),
+        provideEffects(),
+        provideDaffProductTestingDriver(),
+        provideDaffCartTestingDriver(),
+        provideDaffCartState(),
+        provideDaffProductState(),
         provideDaffCrossSellState(),
       ],
     });
@@ -69,7 +67,7 @@ describe('selectCrossSellProductsState', () => {
       const selector = store.pipe(select(selectCrossSellProductIds));
 
       testScheduler.run(({ expectObservable }) => {
-        expectObservable(selector).toBe('a', { a: mockCart.crossSellIds });
+        expectObservable(selector).toBe('a', { a: mockCart.crossSells.map(({ id }) => id) });
       });
     });
   });
@@ -81,7 +79,7 @@ describe('selectCrossSellProductsState', () => {
         const selector = store.pipe(select(selectCrossSellProducts));
 
         testScheduler.run(({ expectObservable }) => {
-          expectObservable(selector).toBe('a', { a: mockCart.crossSellIds.map((id) => state[DAFF_PRODUCT_STORE_FEATURE_KEY].products.entities[id]) });
+          expectObservable(selector).toBe('a', { a: mockCart.crossSells.map(({ id }) => state[DAFF_PRODUCT_STORE_FEATURE_KEY].products.entities[id]) });
         });
         done();
       });
