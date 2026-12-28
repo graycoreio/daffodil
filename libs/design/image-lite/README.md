@@ -12,6 +12,7 @@ Import `DAFF_IMAGE_LITE_COMPONENTS` into your component:
 
 ```ts
 import { Component } from '@angular/core';
+
 import { DAFF_IMAGE_LITE_COMPONENTS } from '@daffodil/design/image-lite';
 
 @Component({

@@ -18,8 +18,8 @@ import { DaffContactStateModule } from '@daffodil/contact/state';
 @NgModule({
   imports:[
     StoreModule.forRoot({}),
-    DaffContactStateModule
-  ]
+    DaffContactStateModule,
+  ],
 })
 export class AppModule {}
 ```
@@ -51,7 +51,10 @@ The `DaffContactFacade` provides the following observable streams to enhance you
 Sample usage:
 
 ```ts
-import { Component, OnInit } from '@angular/core';
+import {
+  Component,
+  OnInit,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { DaffContactFacade } from '@daffodil/contact/state';
@@ -91,7 +94,7 @@ interface ContactFormData {
 const payload: ContactFormData = {
   email: 'customer@example.com',
   name: 'John Doe',
-  message: 'I have a question about your products.'
+  message: 'I have a question about your products.',
 };
 
 this.contactFacade.dispatch(new DaffContactSubmit(payload));
@@ -123,7 +126,7 @@ Retries a failed submission with the same payload.
 import { DaffContactRetry } from '@daffodil/contact/state';
 
 const payload = {
-  email: 'customer@example.com'
+  email: 'customer@example.com',
 };
 
 this.contactFacade.dispatch(new DaffContactRetry(payload));
@@ -189,16 +192,27 @@ The following example illustrates a complete contact form component using the fa
 ### Component
 
 ```ts
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  Component,
+  OnInit,
+} from '@angular/core';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+} from '@angular/forms';
 import { Observable } from 'rxjs';
 
-import { DaffContactFacade, DaffContactSubmit, DaffContactReset } from '@daffodil/contact/state';
+import {
+  DaffContactFacade,
+  DaffContactSubmit,
+  DaffContactReset,
+} from '@daffodil/contact/state';
 import { DaffStateError } from '@daffodil/core/state';
 
 @Component({
   selector: 'app-contact-form',
-  templateUrl: './contact-form.component.html'
+  templateUrl: './contact-form.component.html',
 })
 export class ContactFormComponent implements OnInit {
   contactForm: FormGroup;
@@ -208,7 +222,7 @@ export class ContactFormComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private contactFacade: DaffContactFacade
+    private contactFacade: DaffContactFacade,
   ) {}
 
   ngOnInit() {
@@ -216,7 +230,7 @@ export class ContactFormComponent implements OnInit {
       name: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       phone: [''],
-      message: ['', Validators.required]
+      message: ['', Validators.required],
     });
 
     this.loading$ = this.contactFacade.loading$;

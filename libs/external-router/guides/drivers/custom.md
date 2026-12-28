@@ -16,10 +16,13 @@ Additionally, URLs returned by the driver's `resolve` method should be in a form
 
 ```ts
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
+import {
+  Observable,
+  of,
+} from 'rxjs';
 
-import { DaffExternalRouterDriverInterface } from '@daffodil/external-router/driver';
 import { DaffExternallyResolvableUrl } from '@daffodil/external-router';
+import { DaffExternalRouterDriverInterface } from '@daffodil/external-router/driver';
 
 @Injectable({
   providedIn: 'root',
@@ -27,10 +30,10 @@ import { DaffExternallyResolvableUrl } from '@daffodil/external-router';
 class MyCustomExternalRouterDriver implements DaffExternalRouterDriverInterface {
   resolve(url: string): Observable<DaffExternallyResolvableUrl> {
     return {
-      url: "test.html",
-      type: "SOME_VALUE";
-      code: 200;
-      data: null;
+      url: 'test.html',
+      type: 'SOME_VALUE',
+      code: 200,
+      data: null,
     };
   }
 }

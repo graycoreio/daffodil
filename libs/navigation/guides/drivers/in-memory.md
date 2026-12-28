@@ -14,17 +14,18 @@ The `@daffodil/navigation` in-memory driver provides randomly generated menus fo
 
 ## Usage
 ```ts
-import { ApplicationConfig } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
+import { ApplicationConfig } from '@angular/core';
+
 import { provideDaffInMemoryDriver } from '@daffodil/driver/in-memory';
 import { provideDaffNavigationInMemoryDriver } from '@daffodil/navigation/driver/in-memory';
 
 export const appConfig: ApplicationConfig = {
-	providers: [
-		provideHttpClient(),
-		provideDaffInMemoryDriver(myConfig),
-		provideDaffNavigationInMemoryDriver(),
-	],
+  providers: [
+    provideHttpClient(),
+    provideDaffInMemoryDriver(myConfig),
+    provideDaffNavigationInMemoryDriver(),
+  ],
 };
 ```
 
@@ -84,5 +85,5 @@ const customNavigationTree: DaffNavigationTree = {
 Then add it to your `appConfig` providers alongside `provideDaffNavigationInMemoryDriver()`:
 
 ```ts
-provideDaffNavigationInMemorySeedDataProvider(() => customNavigationTree)
+provideDaffNavigationInMemorySeedDataProvider(() => customNavigationTree);
 ```

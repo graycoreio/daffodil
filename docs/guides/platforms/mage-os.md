@@ -120,7 +120,7 @@ provideMagentoDriver({
   uri: 'http://localhost:8000/graphql',
   // Pin the store view, so the storefront doesn't change if Mage-OS's default store view changes.
   headers: new HttpHeaders({ Store: 'default' }),
-}),
+});
 ```
 
 Set the `Store` header to the code of the store view the storefront shows. To list your store views and their codes, run:

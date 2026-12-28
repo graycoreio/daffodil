@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/customer/package.json",
           "libs/customer/**/*.ts",
-          "libs/customer/**/*.html"
+          "libs/customer/**/*.html",
+          "libs/customer/**/*.md"
         ]
       }
     },

@@ -24,15 +24,17 @@ yarn add @daffodil/newsletter
 2. Include `StoreModule.forRoot({})` in the imports section. This will be relevant later on when utilizing the redux and state management features of `@daffodil/newsletter`.
 
 ```ts
-import { DaffNewsletterModule } from '@daffodil/newsletter';
 import { StoreModule } from '@ngrx/store';
 
-@ngModule({
+import { DaffNewsletterModule } from '@daffodil/newsletter';
+
+@NgModule({
   imports: [
     StoreModule.forRoot({}),
-    DaffNewsletterModule
-  ]
+    DaffNewsletterModule,
+  ],
 })
+export class AppModule {}
 ```
 
 ## Live demo

@@ -31,7 +31,10 @@ Create a `app.routes.spec.ts` file to verify that your routes operate properly:
 import { provideLocationMocks } from '@angular/common/testing';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import {
+  Router,
+  provideRouter,
+} from '@angular/router';
 
 import { provideExternalRouter } from '@daffodil/external-router';
 import { provideDaffExternalRouterTestingDriver } from '@daffodil/external-router/driver/testing';

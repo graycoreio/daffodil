@@ -9,12 +9,15 @@ Inject the `DAFF_SSR_RESPONSE` and call `status` to set the status code on the S
 
 app.component.ts
 ```ts
-import { DaffSsrResponse, DAFF_SSR_RESPONSE } from '@daffodil/ssr'
+import {
+  DaffSsrResponse,
+  DAFF_SSR_RESPONSE,
+} from '@daffodil/ssr';
 
 @Component()
 class AppComponent {
   constructor(
-    @Inject(DAFF_SSR_RESPONSE) private response: DaffSsrResponse
+    @Inject(DAFF_SSR_RESPONSE) private response: DaffSsrResponse,
   ) {
     this.response.status(404);
   }
@@ -26,12 +29,15 @@ Inject the `DAFF_SSR_RESPONSE` and call `append` to add a header to the SSR docu
 
 app.component.ts
 ```ts
-import { DaffSsrResponse, DAFF_SSR_RESPONSE } from '@daffodil/ssr'
+import {
+  DaffSsrResponse,
+  DAFF_SSR_RESPONSE,
+} from '@daffodil/ssr';
 
 @Component()
 class AppComponent {
   constructor(
-    @Inject(DAFF_SSR_RESPONSE) private response: DaffSsrResponse
+    @Inject(DAFF_SSR_RESPONSE) private response: DaffSsrResponse,
   ) {
     this.response.append('Link', '<https://www.mydomain.com>; rel=preconnect');
   }
@@ -48,12 +54,12 @@ import {
   DaffSsrHeaderLinkAssetPreloader,
   DaffSsrHeadersLinkPreloadAssetKind,
   DaffSsrHeadersLinkPreloadAssetPriority,
-} from '@daffodil/ssr'
+} from '@daffodil/ssr';
 
 @Component()
 class AppComponent {
   constructor(
-    private assetPreloadService: DaffSsrHeaderLinkAssetPreloader
+    private assetPreloadService: DaffSsrHeaderLinkAssetPreloader,
   ) {
     this.assetPreloadService.addHeader(
       '/asset/logo.png',

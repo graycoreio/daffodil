@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/authorizenet/package.json",
           "libs/authorizenet/**/*.ts",
-          "libs/authorizenet/**/*.html"
+          "libs/authorizenet/**/*.html",
+          "libs/authorizenet/**/*.md"
         ]
       }
     },

@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/upsell-products/package.json",
           "libs/upsell-products/**/*.ts",
-          "libs/upsell-products/**/*.html"
+          "libs/upsell-products/**/*.html",
+          "libs/upsell-products/**/*.md"
         ]
       }
     },

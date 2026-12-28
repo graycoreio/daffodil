@@ -10,6 +10,7 @@ Each example must be registered via `provideDaffDocsExampleContent` from `@daffo
 
 ```ts
 import { makeEnvironmentProviders } from '@angular/core';
+
 import { provideDaffDocsExampleContent } from '@daffodil/docs';
 
 export const provideMyExampleContent = () => makeEnvironmentProviders(provideDaffDocsExampleContent(

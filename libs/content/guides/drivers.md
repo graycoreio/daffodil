@@ -25,7 +25,10 @@ import { provideDaffContentMagentoDriver } from '@daffodil/content/driver/magent
 import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffContentMagentoDriver()],
+  providers: [
+    provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
+    provideDaffContentMagentoDriver(),
+  ],
 };
 ```
 
@@ -49,11 +52,25 @@ You don't need the module to load CMS blocks or the HTML of a CMS page.
 Inject a driver with its token and call it directly. The following example loads CMS blocks, the HTML of a CMS page, and the content schema of a CMS page.
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { DaffContentBlockCollection, DaffContentHtmlPage, DaffContentSchemaPage } from '@daffodil/content';
-import { DaffContentDriver, DaffContentPageHtmlDriver, DaffContentPageHtmlServiceInterface, DaffContentPageSchemaDriver, DaffContentPageSchemaServiceInterface, DaffContentServiceInterface } from '@daffodil/content/driver';
+import {
+  DaffContentBlockCollection,
+  DaffContentHtmlPage,
+  DaffContentSchemaPage,
+} from '@daffodil/content';
+import {
+  DaffContentDriver,
+  DaffContentPageHtmlDriver,
+  DaffContentPageHtmlServiceInterface,
+  DaffContentPageSchemaDriver,
+  DaffContentPageSchemaServiceInterface,
+  DaffContentServiceInterface,
+} from '@daffodil/content/driver';
 
 @Component({
   selector: 'app-content',

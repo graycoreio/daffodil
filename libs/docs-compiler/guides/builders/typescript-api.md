@@ -11,7 +11,11 @@ description: Build API docs from the JSDoc of TypeScript packages with the TypeS
 Create a source of this builder with `daffDocsTypeScriptApi`:
 
 ```ts
-import { daffDocsTree, daffDocsTypeScriptApi, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsTree,
+  daffDocsTypeScriptApi,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -65,7 +69,10 @@ The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-con
 The roles of a source come from its builder. To add roles, make a builder with `daffDocsApiBuilder`. Its roles are tried in order, before those of TypeScript, and a symbol gets the role of the first one that matches it:
 
 ```ts
-import { daffDocsAngularApiRoles, daffDocsApiBuilder } from '@daffodil/docs-compiler';
+import {
+  daffDocsAngularApiRoles,
+  daffDocsApiBuilder,
+} from '@daffodil/docs-compiler';
 import { DaffDocsApiType } from '@daffodil/docs-compiler/contract';
 
 export const acmeApiBuilder = daffDocsApiBuilder('acme-api', [
@@ -89,5 +96,5 @@ Give the builder to a source with `daffDocsSource`:
 ```ts
 import { daffDocsSource } from '@daffodil/docs-compiler';
 
-daffDocsSource(acmeApiBuilder, { source: 'libs/*' }),
+daffDocsSource(acmeApiBuilder, { source: 'libs/*' });
 ```

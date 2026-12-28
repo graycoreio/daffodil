@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/contact/package.json",
           "libs/contact/**/*.ts",
-          "libs/contact/**/*.html"
+          "libs/contact/**/*.html",
+          "libs/contact/**/*.md"
         ]
       }
     },

@@ -24,7 +24,12 @@ The following example accepts a `DaffLazyComponent` as an input, loads it, and r
 
 ```ts
 import { NgComponentOutlet } from '@angular/common';
-import { Component, input, resource } from '@angular/core';
+import {
+  Component,
+  input,
+  resource,
+} from '@angular/core';
+
 import { DaffLazyComponent } from '@daffodil/design';
 
 @Component({

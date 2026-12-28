@@ -22,8 +22,8 @@ npm install --save @daffodil/router-store
 Use `daffRouterStateNavigatedClearErrorsReducer` to clear errors from any state that implements `DaffErrorable`:
 
 ```typescript
-import { daffRouterStateNavigatedClearErrorsReducer } from '@daffodil/router-store';
 import { DaffErrorable } from '@daffodil/core/state';
+import { daffRouterStateNavigatedClearErrorsReducer } from '@daffodil/router-store';
 
 interface MyState extends DaffErrorable {
   data: any[];
@@ -33,7 +33,7 @@ interface MyState extends DaffErrorable {
 const myReducer = (state: MyState, action: any): MyState => {
   // Handle router navigation error clearing
   const clearedState = daffRouterStateNavigatedClearErrorsReducer(state, action);
-  
+
   // Handle other actions
   switch (action.type) {
     // ... your action cases
@@ -49,8 +49,9 @@ Use `daffRouterStateNavigatedClearEntityErrorsReducerFactory` to create a reduce
 
 ```typescript
 import { createEntityAdapter } from '@ngrx/entity';
-import { daffRouterStateNavigatedClearEntityErrorsReducerFactory } from '@daffodil/router-store';
+
 import { DaffErrorable } from '@daffodil/core/state';
+import { daffRouterStateNavigatedClearEntityErrorsReducerFactory } from '@daffodil/router-store';
 
 interface MyEntity extends DaffErrorable {
   id: string;
@@ -63,7 +64,7 @@ const clearEntityErrorsReducer = daffRouterStateNavigatedClearEntityErrorsReduce
 const entityReducer = (state: EntityState<MyEntity>, action: any) => {
   // Handle router navigation error clearing for entities
   const clearedState = clearEntityErrorsReducer(state, action);
-  
+
   // Handle other actions
   switch (action.type) {
     // ... your action cases

@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/paypal/package.json",
           "libs/paypal/**/*.ts",
-          "libs/paypal/**/*.html"
+          "libs/paypal/**/*.html",
+          "libs/paypal/**/*.md"
         ]
       }
     },

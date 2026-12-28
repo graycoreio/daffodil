@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/external-router/package.json",
           "libs/external-router/**/*.ts",
-          "libs/external-router/**/*.html"
+          "libs/external-router/**/*.html",
+          "libs/external-router/**/*.md"
         ]
       }
     },

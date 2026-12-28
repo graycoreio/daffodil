@@ -29,6 +29,7 @@ Daffodil’s default theme is not automatically configured and must be added to 
 
 ```ts
 import { NgModule } from '@angular/core';
+
 import { DAFF_THEME_INITIALIZER } from '@daffodil/design';
 
 @NgModule({

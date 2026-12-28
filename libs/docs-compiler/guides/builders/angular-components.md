@@ -11,7 +11,11 @@ description: Build a page for each component of an Angular component library wit
 Create a source of this builder with `daffDocsAngularComponents`:
 
 ```ts
-import { daffDocsAngularComponents, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsAngularComponents,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -48,7 +52,12 @@ The API docs of every source are read together, so the docs of one source can li
 The builder lists the components by their folder names, and the groups in the order of [`groups`](#groups). To order the groups among the library's guides, add a [`markdown`](/libs/docs-compiler/guides/builders/markdown.md#navigation-order) source to the same tree:
 
 ```ts
-import { daffDocsAngularComponents, daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsAngularComponents,
+  daffDocsMarkdown,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -104,6 +113,8 @@ The tree of the source gives it its [`path`](/libs/docs-compiler/guides/docs-con
 
 The folders of the navigation index that the component folders are sorted into:
 
+<!-- eslint-skip -->
+
 ```ts
 groups: [
   { title: 'Components', path: 'components', source: '*' },
@@ -122,6 +133,8 @@ A folder belongs to the first group that matches it. Its page is at the group's 
 ### `examples`
 
 The folder of the examples that the pages show, relative to `root`. Defaults to the folder next to the source with `-examples` added to its name, so `libs/design` has its examples in `libs/design-examples`:
+
+<!-- eslint-skip -->
 
 ```ts
 examples: 'examples/design',

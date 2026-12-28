@@ -300,12 +300,13 @@ module.exports = {
 For Vitest, in `vitest.config.mts`:
 
 ```ts
-import { daffCommerceConditions } from '@daffodil/commerce/conditions';
 import { defineConfig } from 'vitest/config';
 
+import { daffCommerceConditions } from '@daffodil/commerce/conditions';
+
 export default defineConfig({
-	resolve: {
-		conditions: daffCommerceConditions(import.meta.dirname),
-	},
+  resolve: {
+    conditions: daffCommerceConditions(import.meta.dirname),
+  },
 });
 ```

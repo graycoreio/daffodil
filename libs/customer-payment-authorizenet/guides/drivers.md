@@ -53,11 +53,17 @@ This is a commercial module from another company. Install it in your store befor
 Inject the driver with the `DaffCustomerPaymentDriver` token and call it directly. The following example lists the saved cards of the customer and deletes one of them.
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { DaffCustomerPayment } from '@daffodil/customer-payment';
-import { DaffCustomerPaymentDriver, DaffCustomerPaymentDriverInterface } from '@daffodil/customer-payment/driver';
+import {
+  DaffCustomerPaymentDriver,
+  DaffCustomerPaymentDriverInterface,
+} from '@daffodil/customer-payment/driver';
 
 @Component({
   selector: 'app-saved-cards',

@@ -12,6 +12,7 @@ For example, you could be on [Magento](https://business.adobe.com/products/comme
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
+
 import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
 import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
 
@@ -27,6 +28,7 @@ And switch to [Shopify](https://www.shopify.com/) with just two lines of code:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
+
 import { provideShopifyDriver } from '@daffodil/driver/shopify';
 import { provideDaffProductShopifyDriver } from '@daffodil/product/driver/shopify';
 
@@ -49,14 +51,18 @@ export const appConfig: ApplicationConfig = {
 - Extensible architecture for custom integrations
 
 ```ts
-constructor(
-  @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface,
-) {}
+export class ProductComponent {
+  constructor(
+    @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface,
+  ) {}
 
-// Works with Magento, Shopify, or any custom implementation
-this.productDriver.get(productId).subscribe(product => {
-  // Handle product data consistently
-});
+  loadProduct(productId: string) {
+    // Works with Magento, Shopify, or any custom implementation
+    this.productDriver.get(productId).subscribe(product => {
+      // Handle product data consistently
+    });
+  }
+}
 ```
 
 ### Design system

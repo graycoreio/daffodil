@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/customer-auth/package.json",
           "libs/customer-auth/**/*.ts",
-          "libs/customer-auth/**/*.html"
+          "libs/customer-auth/**/*.html",
+          "libs/customer-auth/**/*.md"
         ]
       }
     },

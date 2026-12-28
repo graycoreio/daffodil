@@ -29,6 +29,7 @@ Add `provideExternalRouter` to your application configuration:
 ```ts
 import { ApplicationConfig } from '@angular/core';
 import { provideRouter } from '@angular/router';
+
 import { provideExternalRouter } from '@daffodil/external-router';
 
 export const appConfig: ApplicationConfig = {
@@ -126,10 +127,12 @@ Navigate to external routes using standard Angular router directives:
 
 ```ts
 // Or navigate programmatically
-constructor(private router: Router) {}
+export class CustomComponent {
+  constructor(private router: Router) {}
 
-navigateToProduct() {
-  this.router.navigate(['/products/shirts']);
+  navigateToProduct() {
+    this.router.navigate(['/products/shirts']);
+  }
 }
 ```
 

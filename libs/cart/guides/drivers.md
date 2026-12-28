@@ -18,6 +18,7 @@ To set up in the root component:
 
 ```ts
 import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+
 import { DaffCartInMemoryDriverModule } from '@daffodil/cart/testing';
 
 @NgModule({
@@ -43,6 +44,7 @@ To set up in the root component:
 
 ```ts
 import { provideApollo } from 'apollo-angular';
+
 import { DaffCartMagentoDriverModule } from '@daffodil/cart';
 
 @NgModule({
@@ -76,7 +78,13 @@ If your store adds types to Magento's GraphQL schema, give the Magento driver th
 The drivers can be injected into components and invoked directly. The following example shows how to list the items in the cart and add a simple item to the cart.
 
 ```ts
-import { DaffCartItemServiceInterface, DaffCartItemDriver, DaffCartItemInput, DaffCartItemInputType, DaffCartItem } from '@daffodil/cart';
+import {
+  DaffCartItemServiceInterface,
+  DaffCartItemDriver,
+  DaffCartItemInput,
+  DaffCartItemInputType,
+  DaffCartItem,
+} from '@daffodil/cart';
 
 export class CartItemComponent implements OnInit {
   items$: Observable<DaffCartItem[]>;

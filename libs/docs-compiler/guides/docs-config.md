@@ -11,7 +11,11 @@ A tree is the model of the docs served underneath one URL path. A tree will also
 Create a config with `defineDocsConfig`, in a file such as `docs.config.ts`:
 
 ```ts
-import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsMarkdown,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',
@@ -44,6 +48,8 @@ Only `outDir` and `trees` are required:
 
 The folder that the docs are written to, relative to `root`:
 
+<!-- eslint-skip -->
+
 ```ts
 outDir: 'dist/docs-assets',
 ```
@@ -53,6 +59,8 @@ With this option, the page `/docs/guides/intro` is written to `dist/docs-assets/
 ### `trees`
 
 The parts of the docs. Create each one with `daffDocsTree`:
+
+<!-- eslint-skip -->
 
 ```ts
 trees: [
@@ -66,6 +74,8 @@ No two trees can have the same path. To put the docs of more than one source in 
 ### `outputs`
 
 Sources whose builders write files that are not pages, such as a JSON file that your site reads. An output has no navigation. Create each one with `daffDocsOutput`, the path that its builder writes to, and a source:
+
+<!-- eslint-skip -->
 
 ```ts
 import driverSupport from './docs/driver-support';
@@ -83,6 +93,8 @@ The folder that all other paths are relative to. It is relative to the config fi
 
 For a config in `apps/site/docs.config.ts`, this sets the root to the folder that holds `apps`:
 
+<!-- eslint-skip -->
+
 ```ts
 root: '../..',
 ```
@@ -94,6 +106,8 @@ What to do with a link that doesn't resolve to a doc:
 - `error` fails the build with a list of every dead link.
 - `warn` adds the list to the build's warnings. This is the default.
 - `ignore` leaves dead links alone.
+
+<!-- eslint-skip -->
 
 ```ts
 deadLinks: 'error',
@@ -138,6 +152,8 @@ The image is served from `/assets/docs/deploy/menu.webp`. The compiler doesn't c
 ### `routesFile`
 
 The file that the URL path of every page is written to, one per line. It is relative to `outDir`. A site can use it to know which pages to prerender:
+
+<!-- eslint-skip -->
 
 ```ts
 routesFile: 'routes.txt',
@@ -213,11 +229,11 @@ A card template is a function. It gets the card text, `{ title, context: { text,
 ```ts
 import type { DaffOgImageTemplate } from '@daffodil/docs-compiler';
 
-const card: DaffOgImageTemplate = (card, assets) => ({
+const card: DaffOgImageTemplate = (text, assets) => ({
   type: 'div',
   props: {
     style: { width: assets.width, height: assets.height, display: 'flex', alignItems: 'center', fontFamily: assets.fonts[0] },
-    children: card.title,
+    children: text.title,
   },
 });
 
@@ -241,6 +257,8 @@ The default card shows the logo, the context, and the title in dark text on whit
 
 The URL path of the tree. Its files are written to the same path in `outDir`, so this tree is written to `docs/guides`:
 
+<!-- eslint-skip -->
+
 ```ts
 path: '/docs/guides',
 ```
@@ -256,7 +274,7 @@ daffDocsTree({
     daffDocsMarkdown({ source: 'libs/design/guides' }),
     daffDocsAngularComponents({ source: 'libs/design' }),
   ],
-}),
+});
 ```
 
 The resulting tree output gets one navigation index, which lists the pages of both. To order it, refer to [Navigation order](/libs/docs-compiler/guides/builders/angular-components.md#navigation-order). For how to create a source, refer to [Source functions](#source-functions).
@@ -270,7 +288,7 @@ daffDocsTree({
   path: '/docs/api',
   title: 'API',
   sources: [daffDocsTypeScriptApi({ source: 'libs/*' })],
-}),
+});
 ```
 
 A page of a built-in builder gets a breadcrumb for each folder of its tree's path, and then for each [group](/libs/docs-compiler/guides/builders/angular-components.md#groups) that holds the page. The breadcrumbs of a page in the tree above start with `Docs` and `API`.
@@ -284,7 +302,7 @@ daffDocsTree({
   path: '/docs/design',
   pages: [{ id: 'overview', title: 'Overview', path: '/docs/design' }],
   sources: [daffDocsMarkdown({ source: 'libs/design/guides' })],
-}),
+});
 ```
 
 | Key     | Description                                                                       |
@@ -317,13 +335,13 @@ A source of a built-in builder that finds no docs in its `source` fails the buil
 Every source has a `source`: where its docs are read from, relative to `root`. The `markdown` and `angular-components` builders take one folder:
 
 ```ts
-daffDocsMarkdown({ source: 'docs/guides' }),
+daffDocsMarkdown({ source: 'docs/guides' });
 ```
 
 The `packages` builder and the API builders take a glob, or a list of globs. A glob that starts with `!` leaves out what it matches:
 
 ```ts
-daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design'] }),
+daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design']});
 ```
 
 ### A builder of your own
@@ -336,7 +354,7 @@ import changelog from './docs/changelog';
 daffDocsTree({
   path: '/changelog',
   sources: [daffDocsSource(changelog, { source: 'CHANGELOG.md' })],
-}),
+});
 ```
 
 To write your own, refer to [Write a builder](/libs/docs-compiler/guides/write-a-builder.md).
@@ -387,7 +405,10 @@ Create the config with `defineDocsConfig`. It keeps the builder of each source i
 `daffDocsLoadConfig` loads a config file and returns the config that the compiler runs. The `daff-docs-compiler` command uses it, and so can your own scripts:
 
 ```ts
-import { daffDocsCreateCompiler, daffDocsLoadConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsCreateCompiler,
+  daffDocsLoadConfig,
+} from '@daffodil/docs-compiler';
 
 const config = await daffDocsLoadConfig('docs.config.ts', __dirname);
 await daffDocsCreateCompiler(config).build();

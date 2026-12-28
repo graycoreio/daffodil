@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/branding/package.json",
           "libs/branding/**/*.ts",
-          "libs/branding/**/*.html"
+          "libs/branding/**/*.html",
+          "libs/branding/**/*.md"
         ],
         "eslintConfig": "libs/branding/eslint.config.mts"
       }

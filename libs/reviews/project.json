@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/reviews/package.json",
           "libs/reviews/**/*.ts",
-          "libs/reviews/**/*.html"
+          "libs/reviews/**/*.html",
+          "libs/reviews/**/*.md"
         ]
       }
     },

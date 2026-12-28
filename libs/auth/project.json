@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/auth/package.json",
           "libs/auth/**/*.ts",
-          "libs/auth/**/*.html"
+          "libs/auth/**/*.html",
+          "libs/auth/**/*.md"
         ]
       }
     },

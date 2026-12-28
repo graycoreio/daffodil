@@ -23,14 +23,14 @@ Route named views adds the ability to define additional components in a `Route` 
 ```ts
 const routes = [
   <DaffRouteWithNamedViews>{
-    ...
+    // ...
     data: {
       daffNamedViews: {
         key: MyComponent,
       },
     },
   },
-]
+];
 ```
 
 Each component is associated with a key and can be rendered like so:

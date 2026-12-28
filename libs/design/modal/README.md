@@ -77,33 +77,37 @@ To hide the close button, set `dismissible` to `false` on `<daff-modal-header>`:
 By default, modals are horizontally and vertically centered on the screen. You can position a modal at the top of the screen by passing a `position` configuration when opening the modal:
 
 ```ts
-constructor(private modalService: DaffModalService) {}
+export class CustomComponent {
+  constructor(private modalService: DaffModalService) {}
 
-showModal() {
-  this.modal = this.modalService.open(
-    ModalContentComponent,
-    {
-      position: {
-        vertical: 'top',
+  showModal() {
+    this.modal = this.modalService.open(
+      ModalContentComponent,
+      {
+        position: {
+          vertical: 'top',
+        },
       },
-    },
-  );
+    );
+  }
 }
 ```
 
 You can also adjust how far from the top the modal appears by setting `offsetTop`:
 
 ```ts
-showModal() {
-  this.modal = this.modalService.open(
-    ModalContentComponent,
-    {
-      position: {
-        vertical: 'top',
-        offsetTop: '5rem',
-      }
-    },
-  );
+export class CustomComponent {
+  showModal() {
+    this.modal = this.modalService.open(
+      ModalContentComponent,
+      {
+        position: {
+          vertical: 'top',
+          offsetTop: '5rem',
+        },
+      },
+    );
+  }
 }
 ```
 
@@ -130,13 +134,15 @@ Modal implements the [Dialog (Modal) WAI-ARIA design pattern](https://www.w3.org
 ```
 
 ```ts
-constructor(private modalService: DaffModalService) {}
+export class CustomComponent {
+  constructor(private modalService: DaffModalService) {}
 
-showModal() {
-	this.modal = this.modalService.open(
-		BasicModalContentComponent,
-		{ ariaLabelledBy: 'Modal Title' },
-	);
+  showModal() {
+    this.modal = this.modalService.open(
+      BasicModalContentComponent,
+      { ariaLabelledBy: 'Modal Title' },
+    );
+  }
 }
 ```
 

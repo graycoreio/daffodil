@@ -11,7 +11,11 @@ description: Build a folder of markdown pages, with front matter and navigation 
 Create a source of this builder with `daffDocsMarkdown`:
 
 ```ts
-import { daffDocsMarkdown, daffDocsTree, defineDocsConfig } from '@daffodil/docs-compiler';
+import {
+  daffDocsMarkdown,
+  daffDocsTree,
+  defineDocsConfig,
+} from '@daffodil/docs-compiler';
 
 export default defineDocsConfig({
   outDir: 'dist/docs-assets',

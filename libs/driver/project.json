@@ -116,7 +116,8 @@
         "lintFilePatterns": [
           "libs/driver/package.json",
           "libs/driver/**/*.ts",
-          "libs/driver/**/*.html"
+          "libs/driver/**/*.html",
+          "libs/driver/**/*.md"
         ]
       }
     },

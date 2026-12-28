@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/forms/package.json",
           "libs/forms/**/*.ts",
-          "libs/forms/**/*.html"
+          "libs/forms/**/*.html",
+          "libs/forms/**/*.md"
         ]
       }
     },

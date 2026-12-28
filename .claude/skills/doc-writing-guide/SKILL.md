@@ -42,7 +42,8 @@ Daffodil docs are generated from markdown and TypeScript in this repo, then serv
 - Prefer current Angular idioms: standalone components, `inject()`, and `provide*` functions. Only show `NgModule` setup when the package has no standalone API, or in a deprecation notice.
 - Show imports for every Daffodil symbol in a TypeScript sample.
 - Comments explain _why_, not _what_.
-- Indent with 2 spaces, never tabs. Prettier enforces this for markdown through the `*.md` override in `.prettierrc`.
+- Indent with 2 spaces, never tabs.
+- ESLint lints `ts` and `typescript` blocks with the style rules of the TypeScript source.
 
 ## II. Where docs live and how they render
 
@@ -169,6 +170,8 @@ yarn add @daffodil/cart
 ````
 
 There is no code block metadata (no titles, line highlighting, or file includes). Put the file name in the sentence before the block if it matters.
+
+Put `<!-- eslint-skip -->` above a `ts` block that ESLint cannot parse, such as a single property or a class member.
 
 ### Notes and callouts
 
@@ -301,4 +304,5 @@ Only files under a package's `src/` (and its secondary entry points' `src/`) are
 - Check that every repo-relative link points at a file that exists.
 - Check that every `<example name="...">` name is registered in the matching `provider.ts`. The build checks that it has an example folder.
 - Reread headings for sentence case and new pages for an `index.json` entry.
-- Run `npx prettier --write <file>` on each markdown file you changed.
+- Run `npx prettier --write <file>` on each markdown file you changed. It does not format code blocks.
+- Run `npx nx run <project>:lint --fix` for the project of each markdown file you changed. `docs/` belongs to `@daffodil/daffio`.

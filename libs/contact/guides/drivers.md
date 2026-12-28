@@ -14,13 +14,14 @@ To set up in the root component:
 
 ```ts
 import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+
 import { DaffContactInMemoryDriverModule } from '@daffodil/contact/driver/in-memory';
 
 @NgModule({
   imports: [
     DaffContactInMemoryDriverModule.forRoot(),
-    HttpClientInMemoryWebApiModule.forRoot()
-  ]
+    HttpClientInMemoryWebApiModule.forRoot(),
+  ],
 })
 export class AppModule {}
 ```
@@ -45,8 +46,8 @@ const config: DaffHubspotConfig = { portalId: '123456', guid: 'ff9999' };
 
 @NgModule({
   imports: [
-    DaffContactHubSpotDriverModule.forRoot(config)
-  ]
+    DaffContactHubSpotDriverModule.forRoot(config),
+  ],
 })
 export class AppModule {}
 ```

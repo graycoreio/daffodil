@@ -81,7 +81,11 @@ The following example picks the URL by platform. Pass `API_URL` to your driver's
 
 ```ts
 import { isPlatformServer } from '@angular/common';
-import { inject, InjectionToken, PLATFORM_ID } from '@angular/core';
+import {
+  inject,
+  InjectionToken,
+  PLATFORM_ID,
+} from '@angular/core';
 
 export const API_URL = new InjectionToken<string>('API_URL', {
   providedIn: 'root',

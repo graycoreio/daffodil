@@ -27,7 +27,8 @@
       "options": {
         "lintFilePatterns": [
           "libs/platform-types-shopify/package.json",
-          "libs/platform-types-shopify/**/*.ts"
+          "libs/platform-types-shopify/**/*.ts",
+          "libs/platform-types-shopify/**/*.md"
         ],
         "eslintConfig": "libs/platform-types-shopify/eslint.config.mts"
       }

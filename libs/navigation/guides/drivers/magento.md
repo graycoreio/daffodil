@@ -13,6 +13,7 @@ The `@daffodil/navigation` Magento driver connects your storefront's menus to yo
 ## Usage
 ```ts
 import { ApplicationConfig } from '@angular/core';
+
 import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
 import { provideDaffNavigationMagentoDriver } from '@daffodil/navigation/driver/magento/2.4.7';
 
@@ -28,5 +29,5 @@ export const appConfig: ApplicationConfig = {
 By default, the driver calls [Magento's GraphQL API](https://developer.adobe.com/commerce/webapi/graphql/schema/store/queries/store-config/) to retrieve the store's root category. You can skip this call by providing a `rootCategoryId`:
 
 ```ts
-provideDaffNavigationMagentoDriver({ rootCategoryId: 'Mg==' })
+provideDaffNavigationMagentoDriver({ rootCategoryId: 'Mg==' });
 ```

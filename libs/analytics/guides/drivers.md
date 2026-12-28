@@ -16,12 +16,15 @@ description: Push ecommerce and virtual page view events from your Angular app t
 Import the driver and use the provided services and types to push events to the data layer:
 
 ```ts
-import { DaffAnalyticsDataLayer, provideDaffDataLayerTracker } from '@daffodil/analytics/driver/data-layer';
+import {
+  DaffAnalyticsDataLayer,
+  provideDaffDataLayerTracker,
+} from '@daffodil/analytics/driver/data-layer';
 
 @NgModule({
   providers: [
-    provideDaffDataLayerTracker(action => ({ ecommerce: { /* ... */ } }))
-  ]
+    provideDaffDataLayerTracker(action => ({ ecommerce: { /* ... */ } })),
+  ],
 })
 export class AppModule {}
 ```

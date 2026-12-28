@@ -10,8 +10,8 @@ Use select when you need users to pick one option from a list. It works like a s
 Import `DAFF_SELECT_COMPONENTS` and `DAFF_FORM_FIELD_COMPONENTS` into your component:
 
 ```ts
-import { DAFF_SELECT_COMPONENTS } from '@daffodil/design/select';
 import { DAFF_FORM_FIELD_COMPONENTS } from '@daffodil/design/form-field';
+import { DAFF_SELECT_COMPONENTS } from '@daffodil/design/select';
 
 @Component({
   selector: 'custom-component',

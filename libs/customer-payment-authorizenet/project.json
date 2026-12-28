@@ -39,7 +39,8 @@
         "lintFilePatterns": [
           "libs/customer-payment-authorizenet/package.json",
           "libs/customer-payment-authorizenet/**/*.ts",
-          "libs/customer-payment-authorizenet/**/*.html"
+          "libs/customer-payment-authorizenet/**/*.html",
+          "libs/customer-payment-authorizenet/**/*.md"
         ]
       }
     },

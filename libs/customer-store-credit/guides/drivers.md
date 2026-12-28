@@ -20,7 +20,11 @@ import { provideDaffCustomerStoreCreditInMemoryDriver } from '@daffodil/customer
 import { provideDaffInMemoryDriver } from '@daffodil/driver/in-memory';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideHttpClient(), provideDaffInMemoryDriver(), provideDaffCustomerStoreCreditInMemoryDriver()],
+  providers: [
+    provideHttpClient(),
+    provideDaffInMemoryDriver(),
+    provideDaffCustomerStoreCreditInMemoryDriver(),
+  ],
 };
 ```
 
@@ -40,7 +44,10 @@ import { provideDaffCustomerStoreCreditMagentoDriver } from '@daffodil/customer-
 import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffCustomerStoreCreditMagentoDriver()],
+  providers: [
+    provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
+    provideDaffCustomerStoreCreditMagentoDriver(),
+  ],
 };
 ```
 
@@ -61,11 +68,17 @@ Adobe Commerce has them, so it needs no extra module. Magento Open Source and Ma
 Inject the driver with the `DaffCustomerStoreCreditDriver` token and call it directly. The following example loads the store credit of the customer who is logged in.
 
 ```ts
-import { Component, inject } from '@angular/core';
+import {
+  Component,
+  inject,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
 import { DaffCustomerStoreCredit } from '@daffodil/customer-store-credit';
-import { DaffCustomerStoreCreditDriver, DaffCustomerStoreCreditDriverInterface } from '@daffodil/customer-store-credit/driver';
+import {
+  DaffCustomerStoreCreditDriver,
+  DaffCustomerStoreCreditDriverInterface,
+} from '@daffodil/customer-store-credit/driver';
 
 @Component({
   selector: 'app-store-credit',

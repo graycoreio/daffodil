@@ -41,7 +41,8 @@
         "lintFilePatterns": [
           "libs/checkout/package.json",
           "libs/checkout/**/*.ts",
-          "libs/checkout/**/*.html"
+          "libs/checkout/**/*.html",
+          "libs/checkout/**/*.md"
         ]
       }
     },

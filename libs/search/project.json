@@ -40,7 +40,8 @@
         "lintFilePatterns": [
           "libs/search/package.json",
           "libs/search/**/*.ts",
-          "libs/search/**/*.html"
+          "libs/search/**/*.html",
+          "libs/search/**/*.md"
         ]
       }
     },

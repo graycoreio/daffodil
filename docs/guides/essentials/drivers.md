@@ -48,6 +48,7 @@ Drivers are provided to your application using Angular providers:
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
+
 import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
 import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
 
@@ -55,15 +56,22 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideMagentoDriver(),
     provideDaffProductMagentoDriver(),
-  ]
+  ],
 };
 ```
 
 They are then used in components or other services like:
 
 ```ts
-import { Component, inject } from '@angular/core';
-import { DaffProductDriver, DaffProductServiceInterface } from '@daffodil/product/driver';
+import {
+  Component,
+  inject,
+} from '@angular/core';
+
+import {
+  DaffProductDriver,
+  DaffProductServiceInterface,
+} from '@daffodil/product/driver';
 
 export class ProductListComponent implements OnInit {
   private productDriver: DaffProductServiceInterface = inject(DaffProductDriver);
@@ -93,6 +101,7 @@ npm install @daffodil/product --save
 2. Configure the driver providers in your app config:
 ```ts
 import { ApplicationConfig } from '@angular/core';
+
 import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
 import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
 
@@ -100,18 +109,21 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideMagentoDriver(),
     provideDaffProductMagentoDriver(),
-  ]
+  ],
 };
 ```
 
 3. Inject and use the driver:
 ```ts
-import { DaffProductDriver, DaffProductServiceInterface } from '@daffodil/product';
+import {
+  DaffProductDriver,
+  DaffProductServiceInterface,
+} from '@daffodil/product';
 
-@Component({...})
+@Component({ /* ... */ })
 export class ProductComponent {
   constructor(
-    @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface
+    @Inject(DaffProductDriver) private productDriver: DaffProductServiceInterface,
   ) {}
 
   loadProduct(id: string) {
@@ -254,18 +266,23 @@ Generally, you will only use one driver per domain (e.g. product, cart, etc.). T
 Use environment variables to configure different drivers for different environments:
 
 ```ts
-import { ApplicationConfig, EnvironmentProviders } from '@angular/core';
-import { environment } from '../environments/environment';
-import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
+import {
+  ApplicationConfig,
+  EnvironmentProviders,
+} from '@angular/core';
+
 import { provideDaffProductInMemoryDriver } from '@daffodil/product/driver/in-memory';
+import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
+
+import { environment } from '../environments/environment';
 
 const driverProviders: EnvironmentProviders[] = environment.production ? provideDaffProductMagentoDriver() : provideDaffProductInMemoryDriver();
 
 export const appConfig: ApplicationConfig = {
-	providers: [
-		...driverProviders,
-		// other providers
-	],
+  providers: [
+    ...driverProviders,
+    // other providers
+  ],
 };
 ```
 

@@ -31,7 +31,7 @@ import { textPages } from './text-pages';
 const textBuilder: DaffDocsBuilder = {
   name: 'text',
   setup: (input, context) => ({
-    collections: [{ name: context.name, base: <string>input.source, include: ['**/*.txt'] }],
+    collections: [{ name: context.name, base: <string>input.source, include: ['**/*.txt']}],
     plugins: [textPages],
   }),
 };
@@ -217,7 +217,10 @@ Build again when a file that the plugin reads changes. This plugin copies `redir
 ```ts
 import { join } from 'node:path';
 
-import { type DaffDocsPlugin, daffDocsReadInput } from '@daffodil/docs-compiler';
+import {
+  type DaffDocsPlugin,
+  daffDocsReadInput,
+} from '@daffodil/docs-compiler';
 
 export const redirects: DaffDocsPlugin = {
   name: 'redirects',

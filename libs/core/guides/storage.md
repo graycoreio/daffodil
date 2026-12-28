@@ -19,25 +19,26 @@ The storage service used can be configured by providing the `DaffPersistenceServ
 
 <!-- TODO: find a better example -->
 ```ts
-import { PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { PLATFORM_ID } from '@angular/core';
+
 import {
   DaffPersistenceServiceToken,
   DaffLocalStorageService,
-  DaffErrorStorageService
+  DaffErrorStorageService,
 } from '@daffodil/core';
 
 @NgModule({
-  ...,
+  // ...
   providers: [
     {
       provide: DaffPersistenceServiceToken,
       deps: [PLATFORM_ID],
       useFactory: (platformId: string) => isPlatformBrowser(platformId)
         ? new DaffLocalStorageService(platformId)
-        : new DaffErrorStorageService()
-    }
-  ]
+        : new DaffErrorStorageService(),
+    },
+  ],
 })
 class AppModule {}
 ```
