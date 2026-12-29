@@ -8,7 +8,6 @@ The `@daffodil/cart` in-memory driver is for rapid development without the need 
 
 ## Overview
 
-- It uses `angular-in-memory-web-api` under the hood.
 - It keeps its carts in memory until the page is refreshed.
 - It takes the products of cart items from the `@daffodil/product` in-memory driver.
 - It is intended for development and testing. Don't use it in production.
