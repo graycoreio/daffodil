@@ -1,6 +1,6 @@
 import {
-  Injectable,
   Inject,
+  Injectable,
 } from '@angular/core';
 import {
   STATUS,
@@ -17,9 +17,9 @@ import { DaffInMemoryBackendProductService } from '@daffodil/product/driver/in-m
 import { DAFF_CART_IN_MEMORY_CART_SHIPPING_COLLECTION_NAME } from '../../collection-names';
 import { daffCartInMemoryComputeCartTotals } from '../../helpers/compute-cart-totals';
 import {
-  DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK,
-  DaffCartInMemoryExtraAttributesHook,
-} from '../../injection-tokens/public_api';
+  DAFF_CART_IN_MEMORY_CART_TRANSFORMER,
+  DaffCartInMemoryCartTransformer,
+} from '../../injection-tokens/cart-transformer/token';
 
 /**
  * @inheritdoc
@@ -31,7 +31,7 @@ export class DaffInMemoryBackendCartShippingInformationService implements DaffIn
   readonly collectionName = DAFF_CART_IN_MEMORY_CART_SHIPPING_COLLECTION_NAME;
 
   constructor(
-    @Inject(DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK) private extraFieldsHook: DaffCartInMemoryExtraAttributesHook,
+    @Inject(DAFF_CART_IN_MEMORY_CART_TRANSFORMER) private transformCart: DaffCartInMemoryCartTransformer,
     private productBackend: DaffInMemoryBackendProductService,
   ) {}
 
@@ -70,10 +70,7 @@ export class DaffInMemoryBackendCartShippingInformationService implements DaffIn
 
     cart.shipping_information = shippingInformation;
 
-    return {
-      ...daffCartInMemoryComputeCartTotals(cart, this.productBackend.products),
-      extra_attributes: this.extraFieldsHook(reqInfo, cart),
-    };
+    return this.transformCart(reqInfo, daffCartInMemoryComputeCartTotals(cart, this.productBackend.products), cart);
   }
 
   private removeShippingInformation(reqInfo: RequestInfo): DaffCart {
@@ -81,9 +78,6 @@ export class DaffInMemoryBackendCartShippingInformationService implements DaffIn
 
     cart.shipping_information = null;
 
-    return {
-      ...daffCartInMemoryComputeCartTotals(cart, this.productBackend.products),
-      extra_attributes: this.extraFieldsHook(reqInfo, cart),
-    };
+    return this.transformCart(reqInfo, daffCartInMemoryComputeCartTotals(cart, this.productBackend.products), cart);
   }
 }

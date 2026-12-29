@@ -1,6 +1,6 @@
 import {
-  Injectable,
   Inject,
+  Injectable,
 } from '@angular/core';
 import {
   STATUS,
@@ -20,9 +20,9 @@ import { DAFF_CART_IN_MEMORY_CART_ITEMS_COLLECTION_NAME } from '../../collection
 import { daffCartInMemoryComputeCartItemPrices } from '../../helpers/compute-cart-item-prices';
 import { daffCartInMemoryComputeCartTotals } from '../../helpers/compute-cart-totals';
 import {
-  DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK,
-  DaffCartInMemoryExtraAttributesHook,
-} from '../../injection-tokens/public_api';
+  DAFF_CART_IN_MEMORY_CART_TRANSFORMER,
+  DaffCartInMemoryCartTransformer,
+} from '../../injection-tokens/cart-transformer/token';
 
 /**
  * @inheritdoc
@@ -35,7 +35,7 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
 
   constructor(
     private cartItemFactory: DaffCartItemFactory,
-    @Inject(DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK) private extraFieldsHook: DaffCartInMemoryExtraAttributesHook,
+    @Inject(DAFF_CART_IN_MEMORY_CART_TRANSFORMER) private transformCart: DaffCartInMemoryCartTransformer,
     private productBackend: DaffInMemoryBackendProductService,
   ) {}
 
@@ -119,10 +119,9 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
           ...itemChanges,
         }, this.productBackend.products) : item,
       ),
-      extra_attributes: this.extraFieldsHook(reqInfo, cart),
     }, this.productBackend.products);
 
-    return reqInfo.collection[cartIndex];
+    return this.transformCart(reqInfo, reqInfo.collection[cartIndex], cart);
   }
 
   private addItem(reqInfo: RequestInfo): DaffCart {
@@ -140,7 +139,6 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
         items: cart.items.map(
           (item, index) => index === existingCartItemIndex ? daffCartInMemoryComputeCartItemPrices(updatedCartItem, this.productBackend.products) : item,
         ),
-        extra_attributes: this.extraFieldsHook(reqInfo, cart),
       }, this.productBackend.products);
     } else {
       reqInfo.collection[cartIndex] = daffCartInMemoryComputeCartTotals({
@@ -149,11 +147,10 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
           ...cart.items,
           daffCartInMemoryComputeCartItemPrices(this.transformItemInput(itemInput), this.productBackend.products),
         ],
-        extra_attributes: this.extraFieldsHook(reqInfo, cart),
       }, this.productBackend.products);
     }
 
-    return reqInfo.collection[cartIndex];
+    return this.transformCart(reqInfo, reqInfo.collection[cartIndex], cart);
   }
 
   private deleteItem(reqInfo: RequestInfo, itemId: DaffCartItem['id']): DaffCart {
@@ -163,9 +160,8 @@ export class DaffInMemoryBackendCartItemsService implements DaffInMemorySingleRo
     reqInfo.collection[cartIndex] = daffCartInMemoryComputeCartTotals({
       ...cart,
       items: cart.items.filter((item, index) => index !== itemIndex),
-      extra_attributes: this.extraFieldsHook(reqInfo, cart),
     }, this.productBackend.products);
 
-    return reqInfo.collection[cartIndex];
+    return this.transformCart(reqInfo, reqInfo.collection[cartIndex], cart);
   }
 }
