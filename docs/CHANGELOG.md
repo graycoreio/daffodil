@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.96.1](https://github.com/graycoreio/daffodil/compare/v0.96.0...v0.96.1) (2026-12-29)
+
+
+### Features
+
+* **cross-sell-products:** add `@daffodil/cross-sell-products` ([#4551](https://github.com/graycoreio/daffodil/issues/4551)) ([156034a](https://github.com/graycoreio/daffodil/commit/156034a50ea19590f57e7a619ddd134609795af6))
+
+
+### Bug Fixes
+
+* allow any Angular 22 minor of @angular-devkit/architect as a peer ([#5473](https://github.com/graycoreio/daffodil/issues/5473)) ([d0917fe](https://github.com/graycoreio/daffodil/commit/d0917fe6f1de82f34a5a85c0d51744727e50a7e2))
+
 ## [0.96.0](https://github.com/graycoreio/daffodil/compare/v0.95.1...v0.96.0) (2026-12-29)
 
 
