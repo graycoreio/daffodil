@@ -39,9 +39,13 @@ export const appConfig: ApplicationConfig = {
 
 ## Cart transforms
 
-To add fields to the carts that the driver returns, as the driver of your platform would, provide a cart transform. The backend runs every cart transform, in the order that they are provided, on each cart that it returns.
+Cart transforms are for extensions of the cart. You don't need one to use the driver.
 
-The following example adds the number of items to every cart.
+An extension adds fields to the cart that `@daffodil/cart` does not have, and the driver of a platform fills them in. The in-memory driver knows nothing about those fields, so the extension provides a cart transform that adds them to the in-memory carts. This applies to a package that extends the cart and to an app that adds its own fields.
+
+The backend runs every cart transform, in the order that they are provided, on each cart that it returns.
+
+The following example is an extension that adds the number of items to every cart.
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
