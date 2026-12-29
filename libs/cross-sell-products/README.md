@@ -92,4 +92,4 @@ See the [state guide](/libs/cross-sell-products/guides/state.md) for the selecto
 
 ## Drivers
 
-See the [drivers guide](/libs/cross-sell-products/guides/drivers.md) to load cross-sell products with Magento or the in-memory driver.
+See the [drivers guide](/libs/cross-sell-products/guides/drivers.md) to load cross-sell products with Magento, the in-memory driver, or a driver of your own.
