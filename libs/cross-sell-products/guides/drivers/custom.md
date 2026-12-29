@@ -63,7 +63,7 @@ export const provideCustomCrossSellProductsDriver = (): EnvironmentProviders => 
 
 ## Usage
 
-Add the provider function of your driver to the providers of your app config, after the cart driver. Don't set up a packaged `@daffodil/cross-sell-products` driver with it.
+Add the provider function of your driver to the providers of your app config, after the cart driver.
 
 ```ts
 import { ApplicationConfig } from '@angular/core';
