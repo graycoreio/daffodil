@@ -34,10 +34,6 @@ How you set the field depends on your cart driver. These are the supported ways:
 - If you use the Magento cart driver, provide a cart transform with `provideDaffCartMagentoCartTransformFactories`. To request more fields from Magento for it, provide a fragment with `provideDaffCartMagentoExtraCartFragmentFactories`.
 - If you use the in-memory cart driver, provide a cart transform with `provideDaffCartInMemoryCartTransformFactories`. See [cart transforms](/libs/cart/guides/drivers/in-memory.md#cart-transforms).
 
-A cart driver that is not in this list has no extension point for a custom driver. The testing cart driver of `@daffodil/cart/driver/testing` is one.
-
-A cart transform returns the cart at once, so the cross-sell products must be available when it runs.
-
 The following example is a custom driver for an app that uses the Magento cart driver and chooses the cross-sell products with its own service.
 
 ```ts
