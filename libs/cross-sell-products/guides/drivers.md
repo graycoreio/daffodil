@@ -12,19 +12,17 @@ A cross-sell products driver has no service of its own. It extends the `@daffodi
 
 Each driver adds the `crossSells` field to the `DaffCart` type. In an app that does not import a cross-sell products driver, `DaffCart` has no `crossSells` field and reading it is a compile error.
 
-If your app adds the cross-sell products to the cart itself, such as with its own driver, import `@daffodil/cross-sell-products/declare` once to add the field to `DaffCart`:
-
-<!-- eslint-disable import/no-unassigned-import -->
+If your app adds the cross-sell products to the cart itself, such as with its own driver, import `@daffodil/cross-sell-products/driver/declare` once to add the field to `DaffCart`:
 
 ```ts
-import '@daffodil/cross-sell-products/declare';
+import '@daffodil/cross-sell-products/driver/declare';
 ```
 
 Each driver needs the `@daffodil/cart` and `@daffodil/product` drivers of the same platform. Set those up first.
 
 ## In-memory
 
-The in-memory driver adds fake cross-sell products to the carts of the `@daffodil/cart` in-memory driver, so you can develop without a platform. It takes the products from the `@daffodil/product` in-memory driver. Don't use it in production.
+The in-memory driver adds fake cross-sell products to the carts of the `@daffodil/cart` in-memory driver, so you can develop without a platform. Each cart gets up to three products of the `@daffodil/product` in-memory driver that are not in the cart. Don't use it in production.
 
 To set up the driver, add `provideInMemoryCrossSellProductsDriver` to the providers of your app config, after the in-memory drivers of `@daffodil/product` and `@daffodil/cart`:
 
@@ -47,6 +45,8 @@ export const appConfig: ApplicationConfig = {
 The Magento driver adds the cross-sell products of each cart item to the cart queries of the `@daffodil/cart` Magento driver, so it makes no extra request. It reads the `crosssell_products` field of Magento's products, which Magento Open Source, Mage-OS, and Adobe Commerce all have. Your store needs no extra module.
 
 A product only has cross-sell products if you assign them to it in the Magento admin.
+
+The driver returns each cross-sell product once. A product that is a cross-sell of several cart items comes before one that is a cross-sell of fewer.
 
 To set up the driver, add `provideMagentoCrossSellProductsDriver` to the providers of your app config, after the Magento drivers of `@daffodil/product` and `@daffodil/cart`:
 
