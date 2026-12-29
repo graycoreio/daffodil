@@ -6,10 +6,11 @@ description: Set up a @daffodil/cart driver to manage the cart of your Angular s
 
 `@daffodil/cart` can interface with supported platforms through drivers. Choose the driver that corresponds to the platform of choice and follow the linked guide to set it up.
 
-| Driver                                              | Use it for                                    |
-| --------------------------------------------------- | --------------------------------------------- |
-| [In-memory](/libs/cart/guides/drivers/in-memory.md) | Development and testing without a platform.   |
-| [Magento](/libs/cart/guides/drivers/magento.md)     | Magento Open Source, Mage-OS, Adobe Commerce. |
+| Driver                                              | Use it for                                                                       |
+| --------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [In-memory](/libs/cart/guides/drivers/in-memory.md) | Development and testing without a platform.                                      |
+| [Magento](/libs/cart/guides/drivers/magento.md)     | Magento Open Source, Mage-OS, Adobe Commerce.                                    |
+| [Custom](/libs/cart/guides/drivers/custom.md)       | A platform that has no driver, or a change to the behavior of a packaged driver. |
 
 > [!NOTE]
 > Only set up one `@daffodil/cart` driver at a time.
