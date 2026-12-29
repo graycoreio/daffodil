@@ -8,7 +8,7 @@ Write a custom driver when your platform has no `@daffodil/cross-sell-products` 
 
 ## Overview
 
-A cross-sell products driver is not a service. It is a change to the cart driver, so that every cart that the cart driver returns has its cross-sell products in the `crossSells` field. A custom driver does two things:
+`@daffodil/cross-sell-products` has no driver interface to implement. A cross-sell products driver is a change to the cart driver, so that every cart that the cart driver returns has its cross-sell products in the `crossSells` field. A custom driver does two things:
 
 1. It adds the `crossSells` field to the `DaffCart` type.
 2. It sets `crossSells` on the carts that your cart driver returns.
