@@ -153,36 +153,3 @@ class CartComponent implements OnInit {
 ```
 
 > An extra cart fragment is defined and provided for the `DAFF_CART_MAGENTO_EXTRA_CART_FRAGMENTS` injection token. The `CartComponent` then loads the cart on initialization, which will query the cart and include the extra injected cart fields in the request. The component maps the extra fields from `cart.extra_attributes` to local fields.
-
-## In-memory cart transforms
-
-The in-memory driver returns the carts of a fake backend. To add fields to those carts, as the driver of your platform would, provide a cart transform. The backend runs every cart transform, in the order that they are provided, on each cart that it returns.
-
-The following example adds the number of items to every cart.
-
-```ts
-import { ApplicationConfig } from '@angular/core';
-
-import { DaffCart } from '@daffodil/cart';
-import {
-  provideDaffCartInMemoryCartTransforms,
-  provideDaffCartInMemoryDriver,
-} from '@daffodil/cart/driver/in-memory';
-
-export const appConfig: ApplicationConfig = {
-  providers: [
-    provideDaffCartInMemoryDriver(),
-    ...provideDaffCartInMemoryCartTransforms(
-      (cart: DaffCart) => ({
-        ...cart,
-        extra_attributes: {
-          ...cart.extra_attributes,
-          numberOfCartItems: cart.items.length,
-        },
-      }),
-    ),
-  ],
-};
-```
-
-A transform also gets the request as its second argument. If a transform needs to inject something, provide a factory for it with `provideDaffCartInMemoryCartTransformFactories`.
