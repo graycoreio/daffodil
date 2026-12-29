@@ -36,7 +36,13 @@ import { provideDaffInMemoryDriver } from '@daffodil/driver/in-memory';
 import { provideDaffProductInMemoryDriver } from '@daffodil/product/driver/in-memory';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideHttpClient(), provideDaffInMemoryDriver(), provideDaffProductInMemoryDriver(), provideDaffCartInMemoryDriver(), provideInMemoryCrossSellProductsDriver()],
+  providers: [
+    provideHttpClient(),
+    provideDaffInMemoryDriver(),
+    provideDaffProductInMemoryDriver(),
+    provideDaffCartInMemoryDriver(),
+    provideInMemoryCrossSellProductsDriver(),
+  ],
 };
 ```
 
@@ -59,7 +65,12 @@ import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffProductMagentoDriver(), provideDaffCartMagentoDriver(), provideMagentoCrossSellProductsDriver()],
+  providers: [
+    provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
+    provideDaffProductMagentoDriver(),
+    provideDaffCartMagentoDriver(),
+    provideMagentoCrossSellProductsDriver(),
+  ],
 };
 ```
 

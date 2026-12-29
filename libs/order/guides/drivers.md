@@ -20,7 +20,11 @@ import { provideDaffInMemoryDriver } from '@daffodil/driver/in-memory';
 import { provideDaffOrderInMemoryDriver } from '@daffodil/order/driver/in-memory';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideHttpClient(), provideDaffInMemoryDriver(), provideDaffOrderInMemoryDriver()],
+  providers: [
+    provideHttpClient(),
+    provideDaffInMemoryDriver(),
+    provideDaffOrderInMemoryDriver(),
+  ],
 };
 ```
 

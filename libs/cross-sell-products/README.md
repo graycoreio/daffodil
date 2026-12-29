@@ -47,7 +47,15 @@ import { provideMagentoDriver } from '@daffodil/driver/magento/auto';
 import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/auto';
 
 export const appConfig: ApplicationConfig = {
-  providers: [provideStore(), provideEffects(), provideMagentoDriver({ uri: 'https://www.example.com/graphql' }), provideDaffProductMagentoDriver(), provideDaffCartMagentoDriver(), provideMagentoCrossSellProductsDriver(), provideDaffCartState()],
+  providers: [
+    provideStore(),
+    provideEffects(),
+    provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
+    provideDaffProductMagentoDriver(),
+    provideDaffCartMagentoDriver(),
+    provideMagentoCrossSellProductsDriver(),
+    provideDaffCartState(),
+  ],
 };
 ```
 
