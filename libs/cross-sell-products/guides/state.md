@@ -61,16 +61,6 @@ export class CrossSellProductsComponent {
 }
 ```
 
-If your app adds fields to `DaffProduct`, declare them on the model, in any file that your app compiles. `crossSellProducts$` then emits products that have them:
-
-```ts
-declare module '@daffodil/product' {
-  interface DaffProduct {
-    rating: number;
-  }
-}
-```
-
 ## Use the selector
 
 For more control, read the state with `selectCrossSellProducts`. It returns the cross-sell products of the cart, and an empty list if the cart has none.
