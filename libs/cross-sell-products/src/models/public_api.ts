@@ -1,1 +1,4 @@
-export { DaffCartCrossSellProducts } from './cart-cross-sell-products';
+export {
+  DaffCartCrossSellProducts,
+  DaffCartWithCrossSellProducts,
+} from './cart-cross-sell-products';

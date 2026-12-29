@@ -16,8 +16,8 @@
       "@daffodil/cross-sell-products": [
         "./src"
       ],
-      "@daffodil/cross-sell-products/declare": [
-        "./declare/src"
+      "@daffodil/cross-sell-products/driver/declare": [
+        "./driver/declare/src"
       ],
       "@daffodil/cross-sell-products/state": [
         "./state/src"
