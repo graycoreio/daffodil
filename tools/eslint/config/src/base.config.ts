@@ -91,6 +91,10 @@ export const baseEslintConfig = defineConfig([
       'id-match': 'off',
       'import/no-unassigned-import': [
         'error',
+        {
+          // an entry point that only adds fields to a model of another package has nothing to import by name
+          allow: ['@daffodil/*/driver/declare'],
+        },
       ],
       'import/order': [
         'error',
