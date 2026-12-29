@@ -1,6 +1,6 @@
 import {
-  Injectable,
   Inject,
+  Injectable,
 } from '@angular/core';
 import {
   STATUS,
@@ -16,9 +16,9 @@ import { DaffInMemoryBackendProductService } from '@daffodil/product/driver/in-m
 import { DAFF_CART_IN_MEMORY_CART_COLLECTION_NAME } from '../../collection-names';
 import { daffCartInMemoryComputeCartTotals } from '../../helpers/compute-cart-totals';
 import {
-  DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK,
-  DaffCartInMemoryExtraAttributesHook,
-} from '../../injection-tokens/public_api';
+  DAFF_CART_IN_MEMORY_CART_TRANSFORMER,
+  DaffCartInMemoryCartTransformer,
+} from '../../injection-tokens/cart-transformer/token';
 
 /**
  * @inheritdoc
@@ -31,7 +31,7 @@ export class DaffInMemoryBackendCartService implements DaffInMemorySingleRouteab
 
   constructor(
     private cartFactory: DaffCartFactory,
-    @Inject(DAFF_CART_IN_MEMORY_EXTRA_ATTRIBUTES_HOOK) private extraFieldsHook: DaffCartInMemoryExtraAttributesHook,
+    @Inject(DAFF_CART_IN_MEMORY_CART_TRANSFORMER) private transformCart: DaffCartInMemoryCartTransformer,
     private productBackend: DaffInMemoryBackendProductService,
   ) {}
 
@@ -75,10 +75,7 @@ export class DaffInMemoryBackendCartService implements DaffInMemorySingleRouteab
     cart.items = [];
 
     return {
-      body: {
-        ...cart,
-        extra_attributes: this.extraFieldsHook(reqInfo, cart),
-      },
+      body: this.transformCart(reqInfo, cart),
       status: STATUS.OK,
     };
   }
@@ -121,10 +118,7 @@ export class DaffInMemoryBackendCartService implements DaffInMemorySingleRouteab
     reqInfo.collection.push(destinationCart);
 
     return {
-      body: {
-        ...destinationCart,
-        extra_attributes: this.extraFieldsHook(reqInfo, destinationCart),
-      },
+      body: this.transformCart(reqInfo, destinationCart),
       status: STATUS.OK,
     };
   }
@@ -134,10 +128,7 @@ export class DaffInMemoryBackendCartService implements DaffInMemorySingleRouteab
 
     return cart
       ? {
-        body: {
-          ...daffCartInMemoryComputeCartTotals(cart, this.productBackend.products),
-          extra_attributes: this.extraFieldsHook(reqInfo, <DaffCart>cart),
-        },
+        body: this.transformCart(reqInfo, daffCartInMemoryComputeCartTotals(cart, this.productBackend.products), <DaffCart>cart),
         status: STATUS.OK,
       }
       : {
