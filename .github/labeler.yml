@@ -64,6 +64,10 @@
   - changed-files:
       - any-glob-to-any-file: libs/core/**
 
+'package: cross-sell-products':
+  - changed-files:
+      - any-glob-to-any-file: libs/cross-sell-products/**
+
 'package: customer':
   - changed-files:
       - any-glob-to-any-file: libs/customer/**

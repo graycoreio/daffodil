@@ -1,0 +1,1 @@
+export { selectCrossSellProducts } from './selectors';

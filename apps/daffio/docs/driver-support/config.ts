@@ -59,7 +59,7 @@ export const DAFF_DRIVER_SUPPORT_CONFIG: DaffDriverSupportConfig = {
     },
     {
       label: 'Cart and checkout',
-      packages: ['cart', 'cart-customer', 'cart-store-credit', 'checkout', 'geography'],
+      packages: ['cart', 'cart-customer', 'cart-store-credit', 'checkout', 'cross-sell-products', 'geography'],
     },
     {
       label: 'Payments',
