@@ -59,7 +59,7 @@ import {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideDaffCartInMemoryDriver(),
-    ...provideDaffCartInMemoryCartTransforms(
+    provideDaffCartInMemoryCartTransforms(
       (cart: DaffCart) => ({
         ...cart,
         extra_attributes: {

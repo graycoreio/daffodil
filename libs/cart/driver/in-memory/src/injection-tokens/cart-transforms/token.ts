@@ -14,7 +14,7 @@ export const {
    * import { provideDaffCartInMemoryCartTransforms } from '@daffodil/cart/driver/in-memory';
    *
    * export const providers = [
-   *   ...provideDaffCartInMemoryCartTransforms(
+   *   provideDaffCartInMemoryCartTransforms(
    *     (cart: DaffCart) => ({
    *       ...cart,
    *       extra_attributes: {
