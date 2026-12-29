@@ -51,7 +51,7 @@
     "zone.js": "^0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/architect": "^0.2202.5",
+    "@angular-devkit/architect": ">=0.2200.0 <0.2300.0",
     "@angular-devkit/core": "^22",
     "@angular-devkit/schematics": "^22",
     "@angular-eslint/builder": "^22",
