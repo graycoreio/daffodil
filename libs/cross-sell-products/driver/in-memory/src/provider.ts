@@ -2,33 +2,30 @@ import {
   inject,
   makeEnvironmentProviders,
 } from '@angular/core';
-import { RequestInfo } from 'angular-in-memory-web-api';
 
 import { DaffCart } from '@daffodil/cart';
-import { provideDaffCartInMemoryExtraAttributesHookFactory } from '@daffodil/cart/driver/in-memory';
+import { provideDaffCartInMemoryCartTransformFactories } from '@daffodil/cart/driver/in-memory';
 // adds the `crossSells` field to `DaffCart` in every app that imports this driver
-// eslint-disable-next-line import/no-unassigned-import
-import '@daffodil/cross-sell-products/declare';
+import '@daffodil/cross-sell-products/driver/declare';
 import { DaffInMemoryBackendProductService } from '@daffodil/product/driver/in-memory';
 
 /**
+ * The most cross-sell products that the in-memory driver adds to a cart.
+ */
+const MAX_CROSS_SELL_PRODUCTS = 3;
+
+/**
  * Main provider entrypoint for `@daffodil/cross-sell-products/driver/in-memory`.
+ * It adds products of the in-memory product backend that are not in the cart to every cart that the in-memory cart backend returns.
  */
 export const provideInMemoryCrossSellProductsDriver = () => makeEnvironmentProviders([
-  provideDaffCartInMemoryExtraAttributesHookFactory(() => {
+  provideDaffCartInMemoryCartTransformFactories(() => {
     const productBackend = inject(DaffInMemoryBackendProductService);
-    return (reqInfo: RequestInfo, cart: DaffCart): DaffCart => {
-      // look up products in the backend via cart items' product ID
-      // this is dependent on cart add item actually verifying that the products
-      // exist in the backend before adding to the cart
-      const crossSells = cart.items
-        ?.map((item) => productBackend.products.find((product) => product.id === item.product_id))
-        .filter((e) => !!e)
-				?? [];
-      return {
-        ...cart,
-        crossSells,
-      };
-    };
+    return (cart: DaffCart): DaffCart => ({
+      ...cart,
+      crossSells: productBackend.products
+        .filter((product) => !(cart.items ?? []).some((item) => item.product_id === product.id))
+        .slice(0, MAX_CROSS_SELL_PRODUCTS),
+    });
   }),
 ]);
