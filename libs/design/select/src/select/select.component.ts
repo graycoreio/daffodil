@@ -300,6 +300,9 @@ export class DaffSelectComponent<T = unknown> extends DaffFormFieldControl<strin
   writeValue(value: T): void {
     this._value = value;
     this.cd.markForCheck();
+    // The form field reads whether the control is filled from its state, so a value written by the form has to be announced.
+    // This is not deferred, so that a select that starts with a value renders its label in place instead of animating it there.
+    this.emitState();
   }
 
   /**

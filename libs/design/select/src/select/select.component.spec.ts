@@ -19,7 +19,10 @@ import {
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 
-import { DAFF_FORM_FIELD_COMPONENTS } from '@daffodil/design/form-field';
+import {
+  DAFF_FORM_FIELD_COMPONENTS,
+  DaffFormFieldComponent,
+} from '@daffodil/design/form-field';
 import {
   DaffSelectComponent,
   DaffSelectOptionDirective,
@@ -267,6 +270,20 @@ describe('@daffodil/design/select | DaffSelectComponent', () => {
 
     it('should add the aria-expanded attribute to the button', () => {
       expect(buttonElement.attributes['aria-expanded']).toBeTruthy();
+    });
+  });
+
+  describe('when the form control value is set from outside', () => {
+    beforeEach(async () => {
+      wrapper.controlValue.setValue(3);
+      fixture.detectChanges();
+      await fixture.whenStable();
+    });
+
+    it('should tell the form field that it is filled', () => {
+      const formField: DaffFormFieldComponent = fixture.debugElement.query(By.directive(DaffFormFieldComponent)).componentInstance;
+
+      expect(formField.isFilled()).toBeTrue();
     });
   });
 
