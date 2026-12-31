@@ -42,8 +42,10 @@
 
 	&__options {
 		width: 100%;
+		max-height: 20rem;
 		border-radius: 0.25rem;
-		overflow: hidden;
+		overflow-x: hidden;
+		overflow-y: auto;
 	}
 
 	&__option {

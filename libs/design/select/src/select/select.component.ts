@@ -385,6 +385,8 @@ export class DaffSelectComponent<T = unknown> extends DaffFormFieldControl<strin
         delay(0),
       ).subscribe(() => {
         this.focusOptionsList();
+        // A long list scrolls, so the highlighted option may start out of view.
+        this.optionsElement?.nativeElement.children[this._highlighted]?.scrollIntoView({ block: 'nearest' });
       });
 
       this._overlay.attach(this.optionsTemplatePortal);
