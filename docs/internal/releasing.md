@@ -1,6 +1,6 @@
 # Versioning and releases
 
-This guide explains how Daffodil picks its version numbers and how a release goes from a merged pull request to packages on npm. Read it if you maintain Daffodil or want to know when your change ships.
+This guide explains how Daffodil picks its version numbers and how a release goes from a merged pull request to packages on npm. Read it if you maintain Daffodil or want to know when your change ships. For the policies that users of Daffodil rely on, such as support and deprecations, see the public [versioning and releases guide](/docs/guides/prologue/releases.md).
 
 ## Overview
 
