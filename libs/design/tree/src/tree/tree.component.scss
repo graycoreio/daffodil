@@ -54,8 +54,10 @@
 			padding: 0.0625rem var(--daff-tree-inset) 0.0625rem calc(var(--daff-tree-inset) + var(--daff-tree-indent));
 		}
 
-		&.grouped li {
-			--daff-tree-indent: calc(var(--tree-padding) * max(0, var(--daff-tree-level) - 2));
+		&.grouped {
+			li {
+				--daff-tree-indent: calc(var(--tree-padding) * max(0, var(--daff-tree-level) - 2));
+			}
 		}
 
 		.daff-tree__group {
