@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 
 import { DaffTreeNotifierService } from '../tree/tree-notifier.service';
+import { DaffTreeComponent } from '../tree/tree.component';
 import { DaffTreeFlatNode } from '../utils/flatten-tree';
 import { daffTreeOpenAncestors } from '../utils/open-ancestors';
 
@@ -50,6 +51,7 @@ import { daffTreeOpenAncestors } from '../utils/open-ancestors';
 export class DaffTreeItemDirective {
   private document = inject(DOCUMENT);
   private treeNotifier = inject(DaffTreeNotifierService);
+  private tree = inject(DaffTreeComponent, { optional: true });
 
   /**
    * The {@link DaffTreeFlatNode} associated with this specific tree item.
@@ -128,6 +130,11 @@ export class DaffTreeItemDirective {
    */
   toggleParent(node: DaffTreeFlatNode) {
     if(node._treeRef?.parent.parent === undefined) {
+      return;
+    }
+
+    // a group is always open, so its children cannot close it
+    if(this.tree?.grouped() && node.level === 2) {
       return;
     }
     node._treeRef.parent.open = !node._treeRef.parent.open;

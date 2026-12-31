@@ -17,6 +17,74 @@
 			display: none;
 		}
 	}
+
+	&__group {
+		@include t.text-truncate();
+		display: block;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		line-height: 1rem;
+		padding: 1.5rem var(--tree-padding) 0.5rem;
+		text-transform: uppercase;
+
+		li:first-child > & {
+			padding-top: 0.5rem;
+		}
+	}
+
+	// the children of a group take the indent of the top level, as the group is a label and not an item
+	&.grouped {
+		.daff-tree-item {
+			padding-left: calc(var(--tree-padding) * max(1, var(--depth) - 1));
+		}
+	}
+
+	&.inset {
+		--daff-tree-inset: 0.5rem;
+
+		// the indent is set on the list item, as that is where the level of a node is known.
+		// each item draws the guide lines of its ancestors, as the items of a tree are siblings in a flat list.
+		// the lines sit on the list item, whose padding keeps a gap between items without breaking the lines.
+		li {
+			--daff-tree-indent: calc(var(--tree-padding) * (var(--daff-tree-level) - 1));
+			background-position: calc(var(--daff-tree-inset) + 0.5rem) 0;
+			background-repeat: no-repeat;
+			background-size: var(--daff-tree-indent) 100%;
+			padding: 0.0625rem var(--daff-tree-inset) 0.0625rem calc(var(--daff-tree-inset) + var(--daff-tree-indent));
+		}
+
+		&.grouped li {
+			--daff-tree-indent: calc(var(--tree-padding) * max(0, var(--daff-tree-level) - 2));
+		}
+
+		.daff-tree__group {
+			padding-left: 0.75rem;
+			padding-right: 0.75rem;
+		}
+
+		.daff-tree-item {
+			border-radius: 0.5rem;
+			padding: 0.375rem 0.75rem;
+
+			&::before {
+				content: none;
+			}
+
+			// the color of a selected item marks it, so that its label keeps its width
+			&.selected {
+				font-weight: 400;
+			}
+
+			&.parent {
+				padding-right: 2.25rem;
+
+				&::after {
+					right: 0.75rem;
+				}
+			}
+		}
+	}
 }
 
 .daff-tree-item {

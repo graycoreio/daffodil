@@ -1,6 +1,7 @@
 /* eslint-disable quote-props */
 import { NgTemplateOutlet } from '@angular/common';
 import {
+  booleanAttribute,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -15,6 +16,10 @@ import {
 import { DaffArticleEncapsulatedDirective } from '@daffodil/design';
 
 import { DaffTreeNotifierService } from './tree-notifier.service';
+import {
+  DaffTreeAppearance,
+  DaffTreeAppearanceEnum,
+} from '../interfaces/tree-appearance';
 import { DaffTreeData } from '../interfaces/tree-data';
 import { DaffTreeRenderMode } from '../interfaces/tree-render-mode';
 import { flattenTree } from '../utils/flatten-tree';
@@ -40,6 +45,19 @@ let daffTreeId = 0;
  *
  * where `tree` is a {@link DaffTreeData}.
  *
+ * @example A grouped tree with the inset appearance
+ * ```html
+ * <ul daff-tree [tree]="tree" appearance="inset" grouped>
+ *   <ng-template #daffTreeItemWithChildrenTpl let-node>
+ *       <button daffTreeItem [node]="node">{{ node.title }} </button>
+ *   </ng-template>
+ *
+ *   <ng-template #daffTreeItemTpl let-node>
+ *       <a daffTreeItem [node]="node" [routerLink]="node.url">{{ node.title }}</a>
+ *   </ng-template>
+ * </ul>
+ * ```
+ *
  */
 @Component({
   // eslint-disable-next-line @angular-eslint/component-selector
@@ -56,6 +74,8 @@ let daffTreeId = 0;
   }],
   host: {
     'class': 'daff-tree',
+    '[class.inset]': 'appearance() === "inset"',
+    '[class.grouped]': 'grouped()',
   },
   imports: [
     NgTemplateOutlet,
@@ -88,11 +108,33 @@ export class DaffTreeComponent {
   readonly tree = input<DaffTreeData<unknown>>();
 
   /**
+   * The visual style of the tree. Defaults to `flush`.
+   */
+  readonly appearance = input(DaffTreeAppearanceEnum.Flush, {
+    transform: (value: DaffTreeAppearance | '' | null | undefined) =>
+      value || DaffTreeAppearanceEnum.Flush,
+  });
+
+  /**
+   * Whether the top-level nodes that have children are groups.
+   *
+   * A group renders as a label instead of an item.
+   * It is always open, so its children are always visible.
+   */
+  readonly grouped = input(false, { transform: booleanAttribute });
+
+  /**
    * The internal tree element.
    */
   private _tree = computed(() => {
     const tree = this.tree();
-    return tree ? hydrateTree(tree, this.id()) : undefined;
+    const uiTree = tree ? hydrateTree(tree, this.id()) : undefined;
+    if (uiTree && this.grouped()) {
+      uiTree.items.forEach((item) => {
+        item.open = true;
+      });
+    }
+    return uiTree;
   });
 
   /**
@@ -126,6 +168,14 @@ export class DaffTreeComponent {
    * @docs-private
    */
   readonly treeItemTemplate = contentChild<TemplateRef<any>>('daffTreeItemTpl');
+
+  /**
+   * The template used to render the label of a group, in place of the default label.
+   * It is only used when the tree is `grouped`.
+   *
+   * @docs-private
+   */
+  readonly groupTemplate = contentChild<TemplateRef<any>>('daffTreeGroupTpl');
 
   constructor() {
     this.notifier.notice$.subscribe(() => {
