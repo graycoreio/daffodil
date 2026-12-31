@@ -1,6 +1,6 @@
 # Versioning and releases
 
-This guide explains how Daffodil gets its version numbers and how a release gets to npm. For public verisoning policy, see the public [versioning and releases guide](/docs/guides/prologue/versioning-and-releases.md).
+This guide explains how Daffodil gets its version numbers and how a release gets to npm. For the versioning policy, see the public [versioning and releases guide](/docs/guides/prologue/versioning-and-releases.md).
 
 ## Overview
 
@@ -58,36 +58,27 @@ New dependencies go in as `0.0.0-PLACEHOLDER`, with the real range in the root `
 
 ## Creating a release
 
-1. Every push to `develop` runs the Create Release workflow, which opens or updates a draft pull request named `chore: release <version>`.
+1. Every push to `develop` runs the [Create Release workflow](https://github.com/graycoreio/daffodil/actions/workflows/release-please.yml), which opens or updates a draft pull request named `chore: release <version>`.
 2. Review it. It has the version bump, the new `docs/CHANGELOG.md` section, the package table in `README.md`, and the removal versions added to new `@deprecated` tags.
 3. The Check for Removals job fails if a symbol due for removal in this version still exists. Remove it on `develop`.
 4. Mark the pull request ready and merge it.
 
 Release Please then creates the `v<version>` tag and the GitHub release.
 
-### What the tag starts
-
-| Workflow               | What it does                                                                                                                                            |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Daffodil Build Release | Builds and tests from scratch, then deploys daff.io to production.                                                                                      |
-| Publish Release        | Runs after Daffodil Build Release succeeds. Publishes the packages to npm.                                                                              |
-| Publish Starter        | Runs after Publish Release succeeds. Generates the starter and tags it in [`create-ecommerce-app`](https://github.com/graycoreio/create-ecommerce-app). |
-| Upload Search Index    | Updates the daff.io search index.                                                                                                                       |
-| Subrepo Split          | Pushes the tag to [`magento2-cms-ai-builder`](https://github.com/graycoreio/magento2-cms-ai-builder).                                                   |
-
-Stable versions are published under the `latest` npm tag. Versions with a prerelease suffix, such as `0.94.1-rc.0`, are published under `next`.
+Everything after this, such as publishing the packages to npm, is automated by GitHub Actions workflows.
 
 ## Release candidates
 
 ### Creating one
 
-1. Run the Create Release workflow with `release-mode` set to `rc`.
-2. Merge the release pull request. Its version ends in `-rc.0`, and each later release candidate increases the number.
+1. Run the [Create Release workflow](https://github.com/graycoreio/daffodil/actions/workflows/release-please.yml) with `release-mode` set to `rc`.
+2. Go to the release pull request from step 1, double-checking that the version has an `-rc` suffix.
+3. Merge the release pull request.
 
 `rc` mode uses `release-please-config.rc.json`. Pushes to `develop` use `release-please-config.json`, so run `rc` mode again if a later push changes the version of the open release pull request.
 
 ### Graduating to stable
 
-1. Run the Create Release workflow with `release-mode` set to `stable`. It fails if the current version has no prerelease suffix.
-2. Merge the `chore: graduate <rc version> → <stable version>` pull request it opens. Its `Release-As` footer sets the next version.
+1. Run the [Create Release workflow](https://github.com/graycoreio/daffodil/actions/workflows/release-please.yml) with `release-mode` set to `stable`.
+2. Merge the `chore: graduate <rc version> → <stable version>` pull request it opens.
 3. Merge the release pull request that follows.
