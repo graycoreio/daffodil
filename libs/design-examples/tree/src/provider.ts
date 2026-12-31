@@ -7,5 +7,9 @@ export const provideDaffDesignTreeExamplesContent = () => makeEnvironmentProvide
     id: 'basic-tree',
     component: () => import('./basic-tree/basic-tree.component').then(c => c.BasicTreeExampleComponent),
   },
+  {
+    id: 'grouped-tree',
+    component: () => import('./grouped-tree/grouped-tree.component').then(c => c.GroupedTreeExampleComponent),
+  },
 ));
 
