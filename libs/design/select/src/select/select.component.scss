@@ -21,8 +21,12 @@
 		min-height: 3.5rem;
 		margin: 0;
 		outline: none;
-		padding: 1.5rem 0 0.5rem;
+		overflow: hidden;
+		// leaves room for the dropdown arrow of the form field
+		padding: 1.5rem 1.5rem 0.5rem 0;
 		text-align: left;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 		width: 100%;
 		position: relative;
 
