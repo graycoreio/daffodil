@@ -1,5 +1,5 @@
 @if (tree$ | async; as tree) {
-  <ul daff-tree [tree]="tree" [renderMode]="renderMode">
+  <ul daff-tree [tree]="tree" [renderMode]="renderMode" [appearance]="appearance" [grouped]="grouped">
     <ng-template #daffTreeItemWithChildrenTpl let-node>
       <button daffTreeItem [node]="node">{{ node.title }} </button>
     </ng-template>

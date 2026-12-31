@@ -19,6 +19,7 @@ import {
 } from 'rxjs';
 
 import {
+  DaffTreeAppearance,
   DaffTreeData,
   DaffTreeRenderMode,
   DAFF_TREE_COMPONENTS,
@@ -70,6 +71,16 @@ export class DaffioDocsListComponent {
    * Whether closed nodes of the list are rendered to the DOM.
    */
   @Input() renderMode: DaffTreeRenderMode = 'in-dom';
+
+  /**
+   * The visual style of the list.
+   */
+  @Input() appearance: DaffTreeAppearance = 'flush';
+
+  /**
+   * Whether the top-level entries that have children are shown as labels that are always open.
+   */
+  @Input() grouped = false;
 
   readonly tree$: Observable<DaffTreeData<unknown>> = this._list$.pipe(
     filter((list) => list !== null),

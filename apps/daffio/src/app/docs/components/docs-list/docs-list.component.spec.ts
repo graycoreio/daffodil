@@ -68,4 +68,30 @@ describe('DaffioDocsListComponent', () => {
     const buttons = fixture.debugElement.queryAll(By.css('button'));
     expect(buttons.length).toEqual(1);
   });
+
+  it('should render a top-level guide that has children as a label when the list is grouped', () => {
+    fixture.componentRef.setInput('list', {
+      id: 'root',
+      title: 'root',
+      children: [
+        {
+          id: 'essentials',
+          title: 'Essentials',
+          children: [
+            {
+              id: 'drivers',
+              title: 'Drivers',
+              children: [],
+            },
+          ],
+        },
+      ],
+    });
+    fixture.componentRef.setInput('grouped', true);
+    fixture.detectChanges();
+
+    expect(fixture.debugElement.query(By.css('.daff-tree__group')).nativeElement.textContent).toEqual('Essentials');
+    expect(fixture.debugElement.queryAll(By.css('button')).length).toEqual(0);
+    expect(fixture.debugElement.queryAll(By.css('li:not(.hidden) a')).length).toEqual(1);
+  });
 });
