@@ -9,32 +9,136 @@ Daffodil docs are generated from markdown and TypeScript in this repo, then serv
 
 ## I. Writing style
 
-### Tone and content
+Write the way an engineer who knows this code would explain it to a colleague at the next desk: plainly, well-reasoned and, in full sentences. The reader is in the middle of a task and wants to get back to it.
 
-- **Be direct and friendly.** Professional, not casual. Skip filler ("simply", "just", "easy").
-- **Write for a global audience.** Many readers are not native English speakers. Prefer common words and short sentences.
-- **Lead with the reader's task.** Explain what they need to do and why before how the internals work.
-- **Don't pre-announce.** Don't document unreleased features or make claims the code doesn't back up.
-- **Use descriptive link text.** Link text names the destination. Never "click here" or "this link".
+The rules in this section have reasons. When following a rule makes a sentence worse, the reason wins.
 
-### Language and grammar
+### Decide what the page is before you write
 
-- **Second person.** Address the reader as "you".
-- **Active voice.** "The driver sends the request", not "The request is sent".
-- **American English** spelling and punctuation.
-- **Conditions first.** "If you use Magento, set up fragment introspection."
-- **Define terms on first use**, including acronyms (for example, "Google Tag Manager (GTM)").
-- **One term per concept.** Daffodil terms to use consistently: _driver_, _facade_, _state_, _in-memory driver_, _testing driver_, _factory_, _platform_ (for Magento, Shopify, etc.).
-- **One idea per sentence.**
+Most unpleasant documentation is unpleasant because of decisions made before writing the first sentence. Before writing any documentation, please answer the following questions: 
+
+#### What kind of page it is? 
+
+A page does one job:
+
+| Kind        | The reader                                | The page                                                      |
+| ----------- | ----------------------------------------- | ------------------------------------------------------------- |
+| Tutorial    | Is new and wants a working result         | Walks one path from nothing to something that runs            |
+| How-to      | Has a working setup and one task to do    | Gives the steps for that task and nothing else                |
+| Reference   | Knows what they are looking for           | Lists options, versions, and behavior, with little prose      |
+| Explanation | Wants to understand why it works this way | Discusses design and trade-offs in paragraphs, with few steps |
+
+Don't mix them. If a tutorial needs a deployment section, an upgrade procedure, or a troubleshooting table, each of those is another page, and the tutorial links to it at the point where the reader would want it.
+
+#### Who is the reader?
+
+Write one sentence that names the reader, and keep it in mind: "An Angular developer who has never run Magento." Explain what that reader doesn't know and skip what they do. A page written for every possible reader explains everything, and nobody enjoys reading it.
+
+#### Which path does the page take?
+
+Pick one setup and one set of choices, and write the page for them. Mention an alternative once, in a sentence with a link, at the point where that reader would leave. If a page has more than three or four sentences that start with "If you", it is describing a decision tree, so choose a path or split the page.
+
+#### Where does the page end?
+
+The intro says what the reader will have when they finish and what they need to start. After that, leave things out: an edge case that most readers won't meet belongs in a reference or troubleshooting page. A page is finished when removing anything else would make the reader fail.
+
+### Voice
+
+The docs are written in one person's voice. The quoted passages in this section are that person's own writing, copied exactly, so read them for how they sound and not for their facts.
+
+From a guide, before and after a code sample:
+
+> Assuming that you're already using the `DaffCartStateModule` and have previously selected a [driver](../../drivers.md) for `@daffodil/cart`, you can simply add the guard to your route's `canActivate` and the guard will handle the rest.
+
+> Upon adding the code, load up the route and take a look at the Network Requests in your browser. You should see at least one request to your ecommerce systems's cart endpoint that attempts resolution.
+
+From the same guide, around two code samples:
+
+> For example, Angular provides no guarantee that either of these guards runs before the other.
+
+> If you need the guarantee, you can nest the guards.
+
+What this voice does:
+
+- It opens on the subject and names the symbol that does the work. There is no warm-up.
+- It states a prerequisite inside the sentence ("Assuming that you're already using"), not in a separate block.
+- It gives the reason with the connective written out: "as such", "as a result", "so that", "therefore", "this leads to".
+- It starts a sentence with a signpost word and a comma when the reader needs to know what the sentence is for: "Currently,", "At the moment,", "Specifically,", "For example,", "Unfortunately,".
+- It shows a concrete case before the general point, and tells the reader how to check that the step worked.
+- It states a limit or a breakage as a fact, where the reader meets it, with bold on the few words that matter: "**for guest users only**". Who is affected comes first, so that everyone else can stop reading. All caps for emphasis is rare.
+- It puts an aside in parentheses, a few words long, about one to a paragraph: "(a bad habit)".
+- It admits what isn't supported or isn't known yet, inside the explanation: "we haven't modeled exactly how we'd want this to work generically".
+- It uses contractions and plain working words, including "simply", "leverage", "the following", "e.g." and "upon". An idiom or a joke is allowed, rarely and with care.
+
+What this voice doesn't do. The quoted lines are from writing the author dislikes:
+
+- Phrasing that nobody would say out loud to a colleague: "pinned by commit, so fixes arrive with a version bump.", or "Honest trade-off:" as a lead-in.
+- An opening that rates the subject and tells the reader nothing: "this fixes a serious one."
+- A trailing list of what wasn't done or wasn't changed: "Not run: PHPStan and the mutation tests."
+- A sentence that tells the reader what they already know, or a short sentence of its own for a detail that belongs in the list or the table next to it.
+- A critical point mentioned in passing or at the end of a section.
+- A closing paragraph, or a closing question to the reader. The page ends when the content does.
+- Comma splices, em dashes, and sentences that carry two or three parentheticals.
+
+The rest of the voice:
+
+- Sound like someone who has done this. Say what you recommend and why, and state a trade-off in plain terms.
+- Be direct and friendly, and professional rather than casual.
+- Address the reader as "you": "You configure the driver in app.config.ts", not "The developer configures the driver in app.config.ts".
+- Use the present tense: "The command prints your Magento version", not "The command will print your Magento version".
+- Use the active voice: "The driver sends the request", not "The request is sent".
+- Don't document unreleased features or make claims the code doesn't back up.
+
+### Sentences and paragraphs
+
+Keep an idea and its reason together. A cause and its effect, a step and its purpose, and a rule and its exception are each one thought. Join them with "because", "so", "but", or "which". When they are split into separate sentences, the reader has to put them back together.
+
+In the author's words, from a pull request:
+
+> Previously, we leveraged a plugin around the relevant native Magento 2 Controller (webapi_rest/graphql) and as a result, we incurred significant overhead from Magento code when computing CORS headers.
+
+Finish the thought. When a sentence tells the reader that something is handled for them, or that they don't need something, say what is handled and what they can do as a result. A clipped clause leaves the reader to work out the benefit, and the benefit is the reason they are reading the page.
+
+A draft said:
+
+> The package asks for you.
+
+The author changed it to:
+
+> This package handles asking the platform what to do for these external routes for you.
+
+Vary the length of sentences. Most sentences are short or medium, but a run of sentences with the same length and shape reads as a list of facts and can be monotonous. Reread the paragraph for its rhythm. If every sentence lands on the same beat, join two of them or reorder them.
+
+In the author's words, from an issue. A long sentence carries the reasoning and a shorter one lands the verdict:
+
+> Looking at this, I have no idea where `util` comes from, no appreciation for whether or not it's imported from my project or a dependency and no way of knowing how to find the file. If I go check `includePaths` I'm then stuck sifting through how ever many paths are listed there. I feel that it is less than stellar and thus needs to be re-considered.
+
+Use plain words. Many readers are not native English speakers. Prefer common words, keep idioms rare, avoid cultural references, and keep each clause simple. A sentence with two clauses and an explicit "because" is easier for these readers than two fragments whose connection they have to guess. Past about 30 words, split the sentence.
+
+Use one name for each thing, and then use pronouns. Don't call the same thing a _driver_ in one paragraph and an _adapter_ in the next. Daffodil's terms are _driver_, _facade_, _state_, _in-memory driver_, _testing driver_, _factory_, and _platform_ (for Magento, Shopify, and so on). This rule is about names. It doesn't mean repeating the noun in every clause: after you name a thing, "it" is correct whenever the reader can't mistake what it refers to.
+
+Say each thing once. State a fact where the reader first needs it. If a later section depends on it, link back to it. Don't repeat the sentence or the note.
+
+Explain in paragraphs. Bullets are for items that are parallel and separate, such as prerequisites or the headers a proxy must forward. Reasoning goes in a paragraph, where one sentence can lead to the next. Don't follow a paragraph with bullets that restate it.
+
+Avoid stock frames. Three of them take over a page quickly:
+
+- "The following example…" before every code block. Say what the code does for the reader instead: "Point the driver at the devcontainer and pin the `default` store view:".
+- "Replace X with your Y" after every code block. State the placeholders once, near the top of the page: "The examples use `my-project` and `www.example.com`. Use your own project name and domain."
+- "See X for Y." as the last sentence of every section. Link a term where the sentence already mentions it, and keep a closing link for the one page the reader needs next.
+
+Conditions and terms. When a sentence has a condition, put it first: "If you use Magento, set up fragment introspection." Define a term on first use, including acronyms: "Google Tag Manager (GTM)".
 
 ### Formatting
 
-- **Sentence case headings.** Capitalize only the first word and proper nouns: "Fragment introspection", not "Fragment Introspection".
-- **Lists:** numbered for sequential steps, bullets for unordered items, tables for attribute/option/term pairs.
-- **Oxford comma.**
-- **Code font** for code-related text: package names (`@daffodil/cart`), symbols, file names, commands, attributes, and selectors.
-- **Bold** only for UI labels the reader will see.
-- **Dates:** "September 4, 2024", never "9/4/2024".
+- Headings: sentence case, so capitalize only the first word and proper nouns: "Fragment introspection", not "Fragment Introspection". A heading needs a body. A section that is one sentence and a link belongs in a neighboring paragraph.
+- Lists: numbered for sequential steps, bullets for unordered items, tables for attribute, option, or term pairs.
+- Alerts: at most two on a page. An alert is for something the reader will get wrong if they skim. A condition ("if you already have a store, skip this step") or an aside is a sentence in the text, not an alert. See [notes and callouts](#notes-and-callouts) for the syntax.
+- Code font for code-related text: package names (`@daffodil/cart`), symbols, file names, commands, attributes, and selectors.
+- Bold for UI labels the reader will see, and for the few words of a limit or a warning that the reader must not miss. Don't start bullets with a bold phrase.
+- Spelling and punctuation: American English, with the Oxford comma.
+- Dates: "September 4, 2024", never "9/4/2024".
+- Link text names the destination. Never "click here" or "this link".
 
 ### Code samples
 
@@ -202,7 +306,7 @@ Use a [GitHub alert](https://docs.github.com/en/get-started/writing-on-github/ge
   > `DaffButtonModule` is deprecated. Use the standalone component imports instead.
   ```
 
-Use alerts sparingly. If every section has one, none of them stand out.
+Use at most two alerts on a page. If every section has one, none of them stand out. A condition or an aside is a sentence in the text, not an alert.
 
 ### Raw HTML
 
@@ -298,6 +402,19 @@ API reference pages come from JSDoc on exported symbols. Every exported symbol s
 Only files under a package's `src/` (and its secondary entry points' `src/`) are read for API docs. A symbol that isn't exported from a public entry point has no API page.
 
 ## VI. Checking your work
+
+### Read the page as its reader
+
+Do this before the mechanical checks. A page can pass every check below and still be tiring to read.
+
+1. Reread the whole page from the top as the reader you named before you wrote it. Cut every sentence that reader could do without.
+2. Check that the page still does one job. If it grew a second one while you wrote, move that part to its own page.
+3. Look for a fact, note, or instruction that appears twice. Keep the first and link to it from the second.
+4. Count the patterns that pile up without being noticed: sentences that start with "If you", alerts, "The following example", "Replace … with", and sections that end with "See …". More than three or four of any one of them means the page needs another pass.
+5. Reread two paragraphs for rhythm. If the sentences all have the same length and shape, join the ones that share a cause and an effect.
+6. Check each heading for a body of more than one sentence.
+
+### Run the checks
 
 - The docs build (`npx nx run @daffodil/daffio:docs`) catches missing titles and incomplete `index.json` files, fails when a page shows an example that has no folder, and warns about links that don't resolve to a doc. It is a build, so ask the user before running it.
 - While you write, `npx nx run @daffodil/daffio:docs:watch` rebuilds the docs when a markdown, example, or TypeScript file changes. It prints the same errors and warnings as the build.
