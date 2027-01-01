@@ -44,11 +44,44 @@ A feature domain corresponds to a package, like `@daffodil/auth` or `@daffodil/c
 
 ### Providers
 
-A driver reaches your app as an Angular provider. You add the provider of the platform, such as `provideMagentoDriver`, and the provider of each feature's driver, such as `provideDaffProductMagentoDriver`, to your app config. Your components and services then inject the driver by its token, such as `DaffProductDriver`, so they never name the platform. [Setting up drivers](/docs/guides/essentials/drivers.md#setting-up-drivers) shows both steps.
+You add drivers to your application with Angular providers. In your app config, you add the provider of the platform and the provider of each feature's driver. For example, the Magento driver of `@daffodil/product`:
+
+```ts
+import { ApplicationConfig } from '@angular/core';
+
+import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
+import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
+    provideDaffProductMagentoDriver(),
+  ],
+};
+```
+
+Your components and services then inject the driver by its token, decoupling your code from the backing platform:
+
+```ts
+import {
+  Injectable,
+  inject,
+} from '@angular/core';
+
+import {
+  DaffProductDriver,
+  DaffProductServiceInterface,
+} from '@daffodil/product/driver';
+
+@Injectable({ providedIn: 'root' })
+export class ProductLoader {
+  private productDriver: DaffProductServiceInterface = inject(DaffProductDriver);
+}
+```
 
 ### Driver implementations
 
-Each package defines the drivers that it has, and the [driver compatibility](/docs/guides/platforms/driver-compatibility.md) guide lists the platforms of each package.
+Each package of Daffodil defines the drivers it has available, and the [driver compatibility](/docs/guides/platforms/driver-compatibility.md) guide lists the platforms of each package.
 
 Most packages also have an in-memory driver, which returns fake data for development, and a testing driver for unit and integration tests.
 
@@ -58,80 +91,36 @@ The drivers that the Daffodil team maintains are subpackages of their feature do
 - `@daffodil/product/driver/in-memory`
 - `@daffodil/product/driver/shopify`
 
-## Setting up drivers
-
-The steps use `@daffodil/product` with Magento, and `https://www.example.com/graphql` as the store's GraphQL endpoint. Use your own package, platform, and endpoint.
-
-1. Install the package that has the driver.
-
-   Install with npm:
-
-   ```bash
-   npm install @daffodil/product --save
-   ```
-
-   Install with yarn:
-
-   ```bash
-   yarn add @daffodil/product
-   ```
-
-2. In your app config, add the provider of the platform and the provider of the driver:
-
-   ```ts
-   import { ApplicationConfig } from '@angular/core';
-
-   import { provideMagentoDriver } from '@daffodil/driver/magento/2.4.7';
-   import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
-
-   export const appConfig: ApplicationConfig = {
-     providers: [
-       provideMagentoDriver({ uri: 'https://www.example.com/graphql' }),
-       provideDaffProductMagentoDriver(),
-     ],
-   };
-   ```
-
-3. Inject the driver by its token and call it:
-
-   ```ts
-   import {
-     Component,
-     inject,
-   } from '@angular/core';
-
-   import {
-     DaffProductDriver,
-     DaffProductServiceInterface,
-   } from '@daffodil/product/driver';
-
-   @Component({
-     selector: 'app-product',
-     template: '',
-   })
-   export class ProductComponent {
-     private productDriver: DaffProductServiceInterface = inject(DaffProductDriver);
-
-     loadProduct(id: string) {
-       return this.productDriver.get(id);
-     }
-   }
-   ```
-
-Upon adding the code, subscribe to `loadProduct` (for example, with the `async` pipe) and take a look at the network requests in your browser. You should see a request to your store's GraphQL endpoint.
-
 ## Versioned drivers
 
 Drivers talk to platforms through their APIs, and those APIs change over time. A single version of Daffodil may therefore ship several drivers for the same feature for the same platform, each one targeting a different range of platform versions. Versioned drivers live in subpackages named after the earliest platform version they support:
 
-```bash
-@daffodil/customer-order/driver/magento/2.4.5
-@daffodil/customer-order/driver/magento/2.4.6
+```ts
+import { provideDaffCustomerOrderMagentoDriver } from '@daffodil/customer-order/driver/magento/2.4.5';
+import { provideDaffCustomerOrderMagentoDriver } from '@daffodil/customer-order/driver/magento/2.4.6';
 ```
 
 Any given driver version supports its own platform version and every later version, up to the next driver version. In the example above, `2.4.5` covers Magento `2.4.5` up to (but not including) `2.4.6`, and `2.4.6` covers Magento `2.4.6` and everything after it.
 
-Not every package needs a new driver for every platform release, so the set of driver versions is different from package to package. A package with only one driver for a platform (like [Shopify](https://github.com/graycoreio/daffodil/tree/develop/libs/navigation/driver/shopify)) doesn't use a version subpackage at all.
+However, not every package needs a new driver for every platform release, so the set of driver versions is different from package to package. For example, `@daffodil/product` has a single Magento driver:
+
+```ts
+import { provideDaffProductMagentoDriver } from '@daffodil/product/driver/magento/2.4.7';
+```
+
+`@daffodil/external-router` has three:
+
+```ts
+import { provideDaffExternalRouterMagentoDriver } from '@daffodil/external-router/driver/magento/2.4.1';
+import { provideDaffExternalRouterMagentoDriver } from '@daffodil/external-router/driver/magento/2.4.2';
+import { provideDaffExternalRouterMagentoDriver } from '@daffodil/external-router/driver/magento/2.4.3';
+```
+
+A package with only one driver for a platform (like [Shopify](https://github.com/graycoreio/daffodil/tree/develop/libs/navigation/driver/shopify)) doesn't use a version subpackage at all. For example, the Shopify driver of `@daffodil/navigation`:
+
+```ts
+import { provideDaffNavigationShopifyDriver } from '@daffodil/navigation/driver/shopify';
+```
 
 ### Pinning a driver version
 
@@ -141,19 +130,21 @@ You can import a specific driver version directly:
 import { provideDaffCustomerOrderMagentoDriver } from '@daffodil/customer-order/driver/magento/2.4.6';
 ```
 
-Pinning a driver **doesn't pin its types**. A pinned driver still takes the types of the platform's schema from the platform version in your build configuration. For example, the Magento driver of `@daffodil/cart` reads its types from [`@daffodil/platform-types-magento`](/libs/platform-types-magento/README.md#the-types-that-the-drivers-use), and without a platform version, that package has no types to give it. As a result, either your build fails or TypeScript no longer checks your code against Magento's responses, depending on `skipLibCheck`. To avoid this, set `drivers` as shown in [builders](/docs/guides/essentials/drivers.md#builders), even if you pin every driver.
+Pinning a driver **doesn't tell Daffodil which version of the platform your store runs.** This version [is set in the `drivers` option of your `@daffodil/commerce:application` or `@daffodil/commerce:sync` builder](/docs/guides/essentials/drivers.md#builders).
+
+For example, `@daffodil/cart/driver/magento/2.4.7` is also the cart driver for Magento `2.4.8` and `2.4.9`. The driver's code is the same for all three.
 
 Pinning also makes upgrades your responsibility. Say your Magento store moves from `2.4.7-p10` to `2.4.7-p11` and that release breaks an API that Daffodil uses. When you go to upgrade your frontend in lock-step with Magento, you would need to work out:
 
-1. Where you use Daffodil drivers in your app.
-2. Whether or not the Daffodil packages you use have a driver that targets the new platform version.
-3. Which "driver version subpackage" of those Daffodil packages each of those imports should now point to.
+1.  Where you use Daffodil drivers in your app.
+2.  Whether or not the Daffodil packages you use have a driver that targets the new platform version.
+3.  Which "driver version subpackage" of those Daffodil packages each of those imports should now point to.
 
 Needless to say, this process is tedious, annoying, and will likely lead to errors when upgrading platform versions. That's why we created automatically versioned drivers.
 
 ### Automatically versioned drivers
 
-Automatically versioned drivers handle this for you. With this feature, you tell Daffodil which platform version your app targets, and at build time we pick the matching driver version for every package.
+Automatically versioned drivers handle the process of selecting which driver version is appropriate for you platform version for you. With this feature, you tell Daffodil which platform version your app targets, and at build time we pick the matching driver version for every package that supports auto-drivers.
 
 To use them, import each driver from its `auto` subpackage instead of a specific version. In an existing codebase, that means replacing the version in each import:
 
@@ -171,27 +162,36 @@ For each package, Daffodil picks:
 1. The driver version that exactly matches your platform version, if there is one.
 2. Otherwise, the closest driver version that is older than your platform version.
 
-For example, if a package ships `2.4.5` and `2.4.6` drivers:
+For example, say a package has two Magento drivers, `2.4.5` and `2.4.6`:
 
-| Platform version | Selected driver |
-| ---------------- | --------------- |
-| `2.4.5`          | `2.4.5`         |
-| `2.4.5-p3`       | `2.4.5`         |
-| `2.4.7-p11`      | `2.4.6`         |
-| `2.4.4`          | none (warning)  |
+| Your store runs | Daffodil selects | Why                                                                  |
+| --------------- | ---------------- | -------------------------------------------------------------------- |
+| `2.4.5`         | `2.4.5`          | There is a `2.4.5` driver.                                           |
+| `2.4.5-p3`      | `2.4.5`          | There is no `2.4.5-p3` driver, and `2.4.5` is the closest older one. |
+| `2.4.6`         | `2.4.6`          | There is a `2.4.6` driver.                                           |
+| `2.4.7-p11`     | `2.4.6`          | There is no `2.4.7` driver, and `2.4.6` is the closest older one.    |
 
-In the last row, both drivers are newer than Magento `2.4.4`, so Daffodil selects no driver for the package and the build logs a warning like:
+#### What happens if a platform version isn't supported?
+
+Typically, a package doesn't support your platform version when all of its drivers are newer than it. With the `2.4.5` and `2.4.6` drivers above, that is a store on Magento `2.4.4`. Daffodil then selects no driver for the package, and the build logs a warning like:
 
 ```bash
 # No supported magento version found for @daffodil/customer-order. Supported versions are 2.4.5,2.4.6
 ```
 
-> [!WARNING]
-> The build still succeeds after this warning. The `auto` import of that package then has no driver behind it, and the feature doesn't work in your storefront.
+The build then **fails**, because the `auto` import of that package has no driver behind it. You will see an error like `has no exported member 'provideDaffCustomerOrderMagentoDriver'`.
+
+#### What happens if a new platform version is incompatible and there is no new driver?
+
+Daffodil can't know that a platform release broke an API until there is a driver for it. Until then, it selects the closest older driver, as it does for any other version, and the build **succeeds without a warning**. With the `2.4.5` and `2.4.6` drivers above, a store that moves to Magento `2.4.8` still gets the `2.4.6` driver.
+
+The driver then calls an API that it wasn't written for, so the feature can fail while your storefront runs, for example with an error in a response from the platform.
+
+To fix it, either upgrade Daffodil to a version that has a driver for your platform version or, if there isn't one yet, please [open an issue](https://github.com/graycoreio/daffodil/issues/new/choose) or [contribute a driver](https://github.com/graycoreio/daffodil/blob/develop/CONTRIBUTING.md).
 
 #### Builders
 
-Daffodil performs this selection in a set of Angular builders from `@daffodil/commerce`. Use `@daffodil/commerce:application` for your `build` target and set your platform version in its `drivers` option:
+Daffodil performs this automatic version selection in a [set of Angular builders](/docs/guides/developer-tools/workspace-configuration.md#builders) from `@daffodil/commerce`. Use [`@daffodil/commerce:application`](/docs/guides/developer-tools/workspace-configuration.md#application-builder) for your `build` target and set your platform version in its `drivers` option:
 
 ```json
 {
@@ -208,7 +208,7 @@ Daffodil performs this selection in a set of Angular builders from `@daffodil/co
 }
 ```
 
-Your `serve`, `test`, and `extract-i18n` targets need the matching Daffodil builders, and TypeScript tools such as `tsc` and your editor need the sync builder. The [workspace configuration](/docs/guides/developer-tools/workspace-configuration.md) guide shows how to set up each one.
+Your [`serve`](/docs/guides/developer-tools/workspace-configuration.md#dev-server-builder), [`test`](/docs/guides/developer-tools/workspace-configuration.md#unit-test-builder), and [`extract-i18n`](/docs/guides/developer-tools/workspace-configuration.md#i18n-extraction-builder) targets need the matching Daffodil builders, and TypeScript tools such as `tsc` and your editor need the [sync builder](/docs/guides/developer-tools/workspace-configuration.md#sync-builder).
 
 ### Custom drivers
 
