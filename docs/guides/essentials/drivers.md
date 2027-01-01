@@ -85,10 +85,10 @@ Each package separately defines what drivers it currently has available. See [dr
 Most packages also have an in-memory driver, which returns fake data for development, and a testing driver for unit and integration tests.
 
 Drivers maintained by the Daffodil team are included as subpackages of feature domains. For example, `@daffodil/product` contains:
+
 - `@daffodil/product/driver/magento/2.4.7`
 - `@daffodil/product/driver/in-memory`
 - `@daffodil/product/driver/shopify`
-
 
 ## Setting up drivers
 
@@ -99,6 +99,7 @@ npm install @daffodil/product --save
 ```
 
 2. Configure the driver providers in your app config:
+
 ```ts
 import { ApplicationConfig } from '@angular/core';
 
@@ -114,6 +115,7 @@ export const appConfig: ApplicationConfig = {
 ```
 
 3. Inject and use the driver:
+
 ```ts
 import {
   DaffProductDriver,
@@ -159,6 +161,8 @@ However, this makes upgrades your responsibility. Say your Magento store moves f
 2. Whether or not the Daffodil packages you use have a driver that targets the new platform version.
 3. Which "driver version subpackage" of those Daffodil packages each of those imports should now point to.
 
+A pinned driver still takes the types of the platform's schema from the platform version in your build configuration. For example, the Magento driver of `@daffodil/cart` reads its types from [`@daffodil/platform-types-magento`](/libs/platform-types-magento/README.md#the-types-that-the-drivers-use), and without a platform version, it is typed against the oldest version of Magento that Adobe supports. As a result, on a newer version of Magento, your code that reads Magento's responses may not type check against the driver. To avoid this, set `drivers` as shown in [builders](/docs/guides/essentials/drivers.md#builders), even if you pin every driver.
+
 Needless to say, this process is tedious, annoying, and will likely lead to errors when upgrading platform versions. That's why we created Automatically versioned drivers.
 
 ### Automatically versioned drivers
@@ -191,7 +195,6 @@ For each package, Daffodil picks:
 
 > [!WARNING]
 > If every driver version in a package is newer than your platform version, the build logs a warning and adds no condition for that package. For example, with Magento `2.4.4`:
-
 
 For example, if a package ships `2.4.5` and `2.4.6` drivers:
 

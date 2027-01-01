@@ -2,7 +2,6 @@
 description: Configure the driver that connects an Angular storefront to Magento or Mage-OS, with Varnish caching and query limits.
 ---
 
-
 # Magento/MageOS
 
 The `@daffodil/driver/magento` package configures the integration between your storefront and Magento 2/MageOS ecommerce platforms.
@@ -13,19 +12,17 @@ The `@daffodil/driver/magento` package configures the integration between your s
 
 `provideMagentoDriver` comes from the entry point of a Magento version, such as `@daffodil/driver/magento/2.4.8`. Each of these entry points sets up the driver with the types of that version's GraphQL schema. The rest of the driver, such as `withOperationCache`, comes from `@daffodil/driver/magento`.
 
-
 - GraphQl Caching via conversion of relevant requests to Varnish cacheable GET requests. See [caching](#caching).
   - Configurable by other supplemental packages like `@daffodil/product` via `provideDaffMagentoCacheableOperation`
 - Predefined `TypePolicies` and `PossibleTypes` for Apollo's `InMemoryCache`.
 - Platform-specific cache clearing services for app state management and security in events where the page must have all of its memory cleared via the `DaffDriverHttpClientCacheServiceInterface`
-
 
 ## Prerequisites
 
 - Magento 2.4+ or MageOS instance
 - GraphQL endpoint enabled
 - CORS configured for cross-origin requests (if frontend and Magento are on different domains)
- 
+
 ### A note on CORS
 
 If the browser calls Magento on a different origin than the storefront, Magento must send CORS headers. See [configure CORS](/docs/guides/platforms/magento.md#configure-cors) in the Magento guide for the module, settings, and headers the driver needs.
@@ -204,8 +201,54 @@ To type the fields and queries that your store adds, generate the TypeScript typ
    export type ProductWarranty = Pick<MagentoProductInterface, 'sku' | 'name'>;
    ```
 
-> [!NOTE]
-> The generated file types your own code. Daffodil's drivers keep the types of the Magento version without customizations.
+### Use your types in the drivers
+
+The generated file types your own code. Daffodil's drivers keep the types of the Magento version without customizations, so a transform of a driver can't read a field that your store adds.
+
+To type the drivers against your store's schema, point the entry point that they import their types from, `@daffodil/platform-types-magento/auto`, at the generated file. In your `tsconfig.json`, add it to `paths`:
+
+```json
+{
+  "compilerOptions": {
+    "paths": {
+      "@daffodil/platform-types-magento/auto": ["./src/app/magento-types.ts"]
+    }
+  }
+}
+```
+
+The generated file replaces every type of the entry point, for every driver. Import from `auto` in your own code as well, and a transform can read your field. For example, with a module that adds `gift_note` to the cart:
+
+```ts
+import { gql } from 'graphql-tag';
+
+import { DaffCart } from '@daffodil/cart';
+import {
+  provideDaffCartMagentoCartTransforms,
+  provideDaffCartMagentoExtraCartFragments,
+} from '@daffodil/cart/driver/magento/auto';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
+
+const giftNoteFragment = gql`
+  fragment GiftNote on Cart {
+    gift_note
+  }
+`;
+
+export const provideGiftNote = () => [
+  provideDaffCartMagentoExtraCartFragments(giftNoteFragment),
+  provideDaffCartMagentoCartTransforms(
+    (daffCart: DaffCart, magentoCart: MagentoCart) => ({
+      ...daffCart,
+      giftNote: magentoCart.gift_note,
+    }),
+  ),
+];
+```
+
+Keep `typesPrefix` set to `Magento`, because the drivers import the types by those names. The drivers are now typed against the file and no longer against the platform version in [`drivers`](/docs/guides/essentials/drivers.md#builders), so generate the file again each time you upgrade your store.
+
+Currently, the Magento drivers of `@daffodil/cart`, `@daffodil/cart-customer`, `@daffodil/cart-store-credit`, `@daffodil/cross-sell-products`, and `@daffodil/external-router` read their types from this entry point. The other Magento drivers still have their own types, and the `paths` entry doesn't change them.
 
 ## GraphQL query limits
 
@@ -214,9 +257,10 @@ Magento rejects GraphQL queries that exceed a complexity of 300 or a depth of 20
 ## Common issues
 
 ### GraphQL endpoint not available
+
 If you receive errors about GraphQL not being available, ensure that:
+
 - Your Magento instance has GraphQL enabled
 - The `/graphql` endpoint is accessible
 - Your store is running an Adobe-supported Magento version
 - If the browser calls Magento on a different origin, Magento's CORS settings allow your storefront's origin. See [configure CORS](/docs/guides/platforms/magento.md#configure-cors).
-

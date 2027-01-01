@@ -24,6 +24,8 @@ Install with yarn:
 yarn add @daffodil/platform-types-magento --dev
 ```
 
+Daffodil's Magento drivers list this package as an optional peer dependency, so install it in every storefront that uses one. Without it, a workspace with `skipLibCheck` on (the default of the Angular CLI) still builds, but the Magento types of the drivers become `any` and TypeScript no longer checks your code against them.
+
 ## Usage
 
 Each version of Magento has its own entry point, named after the version. Import the types from the entry point of the version that your store runs:
@@ -38,3 +40,26 @@ The name of a type is the name of the type in Magento's schema, with `Magento` i
 
 > [!NOTE]
 > When Adobe ends its support for a version of Magento, the entry point of that version is removed from the package.
+
+## The types that the drivers use
+
+Daffodil's Magento drivers import their types from a separate entry point, `@daffodil/platform-types-magento/auto`. It has the types of the Magento version that you set in the [`drivers` option](/docs/guides/developer-tools/workspace-configuration.md#application-builder) of your build configuration. This applies to [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers) and to drivers that you pin to a version.
+
+Without a platform version, `auto` has the types of the oldest version of Magento that Adobe supports. If your store runs a newer version, the types of a driver then differ from the types of your version's entry point, and TypeScript reports an error where your code passes one to the other.
+
+In code that works with a driver, such as a transform, import from `auto` as well, so that your code and the driver always read the same types:
+
+```ts
+import { DaffCart } from '@daffodil/cart';
+import { provideDaffCartMagentoCartTransforms } from '@daffodil/cart/driver/magento/auto';
+import type { MagentoCart } from '@daffodil/platform-types-magento/auto';
+
+export const provideCartItemCount = () => provideDaffCartMagentoCartTransforms(
+  (daffCart: DaffCart, magentoCart: MagentoCart) => ({
+    ...daffCart,
+    itemCount: magentoCart.items?.length ?? 0,
+  }),
+);
+```
+
+To type the drivers against the schema of your own store, including the fields that your extensions add, refer to [stores with a custom GraphQL schema](/libs/driver/guides/magento.md#use-your-types-in-the-drivers).
