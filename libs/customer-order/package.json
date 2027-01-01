@@ -47,10 +47,6 @@
 			"customer-order-magento-2.4.6": {
 				"types": "./types/daffodil-customer-order-driver-magento-2.4.6.d.ts",
 				"default": "./fesm2022/daffodil-customer-order-driver-magento-2.4.6.mjs"
-			},
-			"default": {
-				"types": "./types/daffodil-customer-order-driver-magento-2.4.6.d.ts",
-				"default": "./fesm2022/daffodil-customer-order-driver-magento-2.4.6.mjs"
 			}
 		},
 		"./driver/magento/auto/testing": {
@@ -59,10 +55,6 @@
 				"default": "./fesm2022/daffodil-customer-order-driver-magento-2.4.5-testing.mjs"
 			},
 			"customer-order-magento-2.4.6": {
-				"types": "./types/daffodil-customer-order-driver-magento-2.4.6-testing.d.ts",
-				"default": "./fesm2022/daffodil-customer-order-driver-magento-2.4.6-testing.mjs"
-			},
-			"default": {
 				"types": "./types/daffodil-customer-order-driver-magento-2.4.6-testing.d.ts",
 				"default": "./fesm2022/daffodil-customer-order-driver-magento-2.4.6-testing.mjs"
 			}
