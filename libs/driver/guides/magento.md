@@ -4,41 +4,42 @@ description: Configure the driver that connects an Angular storefront to Magento
 
 # Magento/MageOS
 
-The `@daffodil/driver/magento` package configures the integration between your storefront and Magento 2/MageOS ecommerce platforms.
+`@daffodil/driver/magento` sets up the connection between your storefront and a Magento 2 or Mage-OS store. The Magento drivers of the other Daffodil packages, such as `@daffodil/cart`, send their requests through it.
 
 ## Features
 
-`@daffodil/driver/magento` provides fundamental configurations that other Daffodil packages use to interact with Magento-like platforms. Under the hood, this package configures the Apollo GraphQL client to query the Magento GraphQL API.
+Under the hood, `@daffodil/driver/magento` configures the Apollo GraphQL client to query Magento's GraphQL API. It gives you:
 
-`provideMagentoDriver` comes from the entry point of a Magento version, such as `@daffodil/driver/magento/2.4.8`. Each of these entry points sets up the driver with the types of that version's GraphQL schema. The rest of the driver, such as `withOperationCache`, comes from `@daffodil/driver/magento`.
+- [Caching](#caching) in Varnish, by sending the queries that Magento can cache as `GET` requests. Other packages, like `@daffodil/product`, register their own queries with `provideDaffMagentoCacheableOperation`.
+- The `typePolicies` and `possibleTypes` that Apollo's `InMemoryCache` needs for Magento's schema.
+- `DaffDriverHttpClientCacheMagentoService`, which clears everything that the page holds in memory when it has to, e.g. when a customer logs out.
 
-- GraphQl Caching via conversion of relevant requests to Varnish cacheable GET requests. See [caching](#caching).
-  - Configurable by other supplemental packages like `@daffodil/product` via `provideDaffMagentoCacheableOperation`
-- Predefined `TypePolicies` and `PossibleTypes` for Apollo's `InMemoryCache`.
-- Platform-specific cache clearing services for app state management and security in events where the page must have all of its memory cleared via the `DaffDriverHttpClientCacheServiceInterface`
+`provideMagentoDriver` comes from the entry point of a Magento version, such as `@daffodil/driver/magento/2.4.8`, because each of these entry points sets up the driver with the types of that version's GraphQL schema. The rest of the driver, such as `withOperationCache`, comes from `@daffodil/driver/magento`.
 
 ## Prerequisites
 
-- Magento 2.4+ or MageOS instance
-- GraphQL endpoint enabled
-- CORS configured for cross-origin requests (if frontend and Magento are on different domains)
+- A Magento 2.4+ or Mage-OS store.
+- The store's GraphQL endpoint, enabled and reachable from the storefront.
+- CORS, if the browser calls Magento on a different origin than the storefront.
 
 ### A note on CORS
 
-If the browser calls Magento on a different origin than the storefront, Magento must send CORS headers. See [configure CORS](/docs/guides/platforms/magento.md#configure-cors) in the Magento guide for the module, settings, and headers the driver needs.
+If the browser calls Magento on a different origin than the storefront, Magento must send CORS headers. The Magento guide lists the module, the settings, and the headers that the driver needs under [configure CORS](/docs/guides/platforms/magento.md#configure-cors).
 
-In production, serve Magento's `/graphql` endpoint from the storefront's own origin instead, so the browser doesn't need CORS. See [serve Magento and the storefront from one domain](/docs/guides/platforms/magento.md#serve-magento-and-the-storefront-from-one-domain).
+In production, you can avoid CORS altogether if you [serve Magento and the storefront from one domain](/docs/guides/platforms/magento.md#serve-magento-and-the-storefront-from-one-domain), so that the browser calls `/graphql` on the storefront's own origin.
 
 ## Caching
 
 > [!NOTE]
-> The examples in this section import `provideMagentoDriver` from `@daffodil/driver/magento/auto`, which only works when your build sets a Magento version. See [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers). Otherwise, import it from a specific version, such as `@daffodil/driver/magento/2.4.8`.
+> The examples in this section import `provideMagentoDriver` from `@daffodil/driver/magento/auto`, which only works when your build sets a Magento version for [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers). Otherwise, import it from a specific version, such as `@daffodil/driver/magento/2.4.8`.
 
 The Magento driver works with three caches:
 
-- **Magento's full-page cache.** Magento caches GraphQL responses in Varnish or Fastly, in front of PHP. The driver sends its requests in the form that this cache needs.
-- **Apollo's in-memory cache.** The driver's GraphQL client keeps query results in memory, so repeating a query in the same page load doesn't send a request.
-- **Transfer state.** With server-side rendering (SSR), the server can send its query results to the browser with the page, so the browser doesn't repeat them.
+| Cache                     | What it does                                                                                                                              |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Magento's full-page cache | Magento caches GraphQL responses in Varnish or Fastly, in front of PHP. The driver sends its requests in the form that this cache needs.  |
+| Apollo's in-memory cache  | The driver's GraphQL client keeps query results in memory, so repeating a query in the same page load doesn't send a request.             |
+| Transfer state            | With server-side rendering (SSR), the server can send its query results to the browser with the page, so the browser doesn't repeat them. |
 
 ### Magento's full-page cache
 
@@ -73,13 +74,13 @@ export const appConfig: ApplicationConfig = {
 
 You can also register a name from any provider with `provideDaffMagentoCacheableOperation('GetStoreLocations')`, or several names with `provideManyDaffMagentoCacheableOperations`.
 
-Only register queries that Magento can cache. A `GET` request puts the query in the URL, so very large queries can exceed a proxy's URL length limit.
+Only register queries that Magento can cache. A `GET` request also puts the query in the URL, and as a result, a very large query can exceed a proxy's URL length limit.
 
 #### The cache ID header
 
 Magento sends an `X-Magento-Cache-Id` response header that identifies the customer's context, such as their customer group. The driver reads the header from each response, and sends the latest value back on later requests, so that Magento serves the cached copy for that context.
 
-The driver keeps the value in memory. In the browser, it lasts until the page reloads. On the server, it lasts for one request.
+The driver keeps the value in memory, so it lasts until the page reloads in the browser and for one request on the server.
 
 #### What your setup needs
 
@@ -87,14 +88,14 @@ For these features to work:
 
 - If the browser calls Magento on a different origin than the storefront, Magento's CORS settings must allow the `Store` and `X-Magento-Cache-Id` request headers and expose the `X-Magento-Cache-Id` response header.
 - Every proxy between the storefront and Magento must forward `GET` query strings, the `Store` header, and the `X-Magento-Cache-Id` header in both directions.
-- Send `/graphql` through Varnish, not directly to PHP.
-- Don't cache `/graphql` in your own cache layer, such as a CDN in front of the storefront, or customers can see each other's data.
+- `/graphql` must go through Varnish, not directly to PHP.
+- Your own cache layer, such as a CDN in front of the storefront, must **not cache `/graphql`**, or customers can see each other's data.
 
 The [Magento](/docs/guides/platforms/magento.md) and [Mage-OS](/docs/guides/platforms/mage-os.md) platform guides show how to set these up.
 
 ### Apollo's in-memory cache
 
-`provideMagentoDriver` creates an Apollo `InMemoryCache` with Magento's `possibleTypes` and the driver's `typePolicies`. The `possibleTypes` and `typePolicies` options of `DaffMagentoDriverConfig` replace these defaults instead of extending them. See [stores with a custom GraphQL schema](#stores-with-a-custom-graphql-schema) for how to generate your store's `possibleTypes`. Passing your own `typePolicies` drops the driver's policies, such as the ones for the cart and the customer.
+`provideMagentoDriver` creates an Apollo `InMemoryCache` with Magento's `possibleTypes` and the driver's `typePolicies`. The `possibleTypes` and `typePolicies` options of `DaffMagentoDriverConfig` **replace these defaults** instead of extending them. As a result, passing your own `typePolicies` drops the driver's policies, such as the ones for the cart and the customer, and your own `possibleTypes` have to be the full set of your store, which you can generate as shown in [possible types](#possible-types).
 
 Most queries use Apollo's default fetch policy, so Apollo answers a repeated query from memory. Drivers for data that changes as the customer acts, such as the cart, ask Magento every time.
 
@@ -125,7 +126,7 @@ export const appConfig: ApplicationConfig = {
 
 ### Storefront page caches
 
-Magento purges its full-page cache when catalog data changes. It doesn't purge pages that your storefront or its CDN caches. See [keep cached pages fresh](/docs/guides/deployment/caching.md#keep-cached-pages-fresh).
+Magento purges its full-page cache when catalog data changes, but it doesn't purge the pages that your storefront or its CDN caches. The caching guide covers how to [keep cached pages fresh](/docs/guides/deployment/caching.md#keep-cached-pages-fresh).
 
 ## Possible types
 
@@ -133,7 +134,7 @@ Magento purges its full-page cache when catalog data changes. It doesn't purge p
 
 If your store adds a type that implements an interface or belongs to a union, such as a new product type, the driver doesn't know it. Apollo then drops the fields of the fragment from objects of that type when it reads them from its cache. To fix this, give the driver the possible types of your store:
 
-1. Generate the possible types of your store's GraphQL schema. See [fragment introspection](/libs/driver/guides/fragment-introspection.md).
+1. Generate the possible types of your store's GraphQL schema with [fragment introspection](/libs/driver/guides/fragment-introspection.md).
 
 2. In `src/app/app.config.ts`, pass them to `provideMagentoDriver` as the `possibleTypes` of `DaffMagentoDriverConfig`:
 
@@ -161,7 +162,7 @@ The possible types that you pass replace the ones of the driver, so generate the
 
 ## Stores with a custom GraphQL schema
 
-Daffodil's drivers are built against the GraphQL schema of a Magento version without customizations. Modules and custom code change your store's schema, and the driver doesn't know about those changes.
+Daffodil's drivers are built against the GraphQL schema of a Magento version without customizations. Modules and custom code change your store's schema, and as such, the drivers don't know about the types and the fields that your store adds.
 
 `@daffodil/driver` has two builders that you can use to read your store's schema and generate what the driver is missing:
 
@@ -203,9 +204,9 @@ To type the fields and queries that your store adds, generate the TypeScript typ
 
 ### Use your types in the drivers
 
-The generated file types your own code. Daffodil's drivers keep the types of the Magento version without customizations, so a transform of a driver can't read a field that your store adds.
+At this point, only your own code uses the generated types. Daffodil's drivers are still typed against Magento's schema without customizations, and as a result, a transform that you give to a driver can't read a field that your store adds.
 
-To type the drivers against your store's schema, point the entry point that they import their types from, `@daffodil/platform-types-magento/auto`, at the generated file. In your `tsconfig.json`, add it to `paths`:
+The drivers import their types from one entry point, `@daffodil/platform-types-magento/auto`. To type them against your store's schema, you can simply map that entry point to the generated file with `paths` in your `tsconfig.json`:
 
 ```json
 {
@@ -217,7 +218,7 @@ To type the drivers against your store's schema, point the entry point that they
 }
 ```
 
-The generated file replaces every type of the entry point, for every driver. Import from `auto` in your own code as well, and a transform can read your field. For example, with a module that adds `gift_note` to the cart:
+The generated file now replaces every type of the entry point, for every driver that reads from it. If you import from `auto` in your own code as well, a transform can read your field. For example, with a module that adds `gift_note` to the cart:
 
 ```ts
 import { gql } from 'graphql-tag';
@@ -246,9 +247,11 @@ export const provideGiftNote = () => [
 ];
 ```
 
-Keep `typesPrefix` set to `Magento`, because the drivers import the types by those names. The drivers are now typed against the file and no longer against the platform version in [`drivers`](/docs/guides/essentials/drivers.md#builders), so generate the file again each time you upgrade your store.
+If TypeScript reports that `gift_note` doesn't exist on `MagentoCart`, the tsconfig of that file isn't reading the `paths` entry.
 
-Currently, the Magento drivers of `@daffodil/cart`, `@daffodil/cart-customer`, `@daffodil/cart-store-credit`, `@daffodil/cross-sell-products`, and `@daffodil/external-router` read their types from this entry point. The other Magento drivers still have their own types, and the `paths` entry doesn't change them.
+Keep `typesPrefix` set to `Magento`, because the drivers import the types by those names. With the entry in place, the drivers are typed against the file and **no longer against the platform version** in [`drivers`](/docs/guides/essentials/drivers.md#builders), so generate the file again each time you upgrade your store.
+
+Currently, only the Magento drivers of `@daffodil/cart`, `@daffodil/cart-customer`, `@daffodil/cart-store-credit`, `@daffodil/cross-sell-products`, and `@daffodil/external-router` read their types from this entry point. Unfortunately, the other Magento drivers still have their own types, and the `paths` entry doesn't change them.
 
 ## GraphQL query limits
 
@@ -258,9 +261,9 @@ Magento rejects GraphQL queries that exceed a complexity of 300 or a depth of 20
 
 ### GraphQL endpoint not available
 
-If you receive errors about GraphQL not being available, ensure that:
+If you receive errors about GraphQL not being available, check that:
 
-- Your Magento instance has GraphQL enabled
-- The `/graphql` endpoint is accessible
-- Your store is running an Adobe-supported Magento version
-- If the browser calls Magento on a different origin, Magento's CORS settings allow your storefront's origin. See [configure CORS](/docs/guides/platforms/magento.md#configure-cors).
+- Your store has GraphQL enabled.
+- The `/graphql` endpoint is reachable from where the request is sent.
+- Your store runs a version of Magento that Adobe supports.
+- Magento's [CORS settings](/docs/guides/platforms/magento.md#configure-cors) allow your storefront's origin, if the browser calls Magento on a different origin.
