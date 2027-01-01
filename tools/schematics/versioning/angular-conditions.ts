@@ -1,7 +1,10 @@
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+
 import {
   parseSemanticVersion,
   semanticCompareVersions,
-} from './semantic/public_api';
+} from './semantic/public_api.ts';
 
 // TODO: consider `keepDefaultConditions` instead once the minimum supported @angular/build has it
 // (https://github.com/angular/angular-cli/issues/34838).
@@ -17,7 +20,7 @@ export const daffVersioningAngularDefaultConditions = (optimization: unknown): A
   const scripts = optimization === undefined
     ? true
     : typeof optimization === 'object' && optimization !== null
-      ? !!(<{ scripts?: unknown }>optimization).scripts
+      ? !!(optimization as { scripts?: unknown }).scripts
       : !!optimization;
   return ['module', scripts ? 'production' : 'development'];
 };
@@ -36,8 +39,9 @@ export const daffVersioningAngularAppliesConditions = (angularBuildVersion: stri
 };
 
 /**
- * Returns the version of the installed `@angular/build`.
+ * Returns the version of the installed `@angular/build`, resolved from the directory that the builder runs in.
+ *
+ * There is no `require` to call where this file is loaded as an ES module, which is how Nx loads it from its source in this repository.
  */
 export const daffVersioningAngularBuildVersion = (): string =>
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  require('@angular/build/package.json').version;
+  createRequire(join(process.cwd(), 'package.json'))('@angular/build/package.json').version;

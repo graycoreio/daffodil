@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import {
-  Builder,
-  BuilderContext,
-  BuilderOutput,
+  type Builder,
+  type BuilderContext,
+  type BuilderOutput,
   createBuilder,
   targetFromTargetString,
 } from '@angular-devkit/architect';
@@ -21,21 +21,21 @@ import {
   relative,
 } from 'path';
 
-import { DAFF_APPLICATION_BUILDER } from './build-target-context';
-import { collectPlatformVersions } from './collect-platform-versions';
-import { daffVersioningGetConditions } from './get-conditions';
+import { DAFF_APPLICATION_BUILDER } from './build-target-context.ts';
+import { collectPlatformVersions } from './collect-platform-versions.ts';
+import { daffVersioningGetConditions } from './get-conditions.ts';
 import {
-  DaffVersioningJsonEdit,
+  type DaffVersioningJsonEdit,
   daffVersioningParseJsonText,
   daffVersioningUpdateJsonText,
-} from './json-text';
-import { DaffPackagePlatformVersions } from './packages.type';
-import { DaffVersioningProject } from './project.type';
-import { syncProjects } from './sync-projects';
+} from './json-text.ts';
+import type { DaffPackagePlatformVersions } from './packages.type.ts';
+import type { DaffVersioningProject } from './project.type.ts';
+import { syncProjects } from './sync-projects.ts';
 import {
   daffVersioningFindTsConfigs,
   daffVersioningSyncTsConfig,
-} from './tsconfig-conditions';
+} from './tsconfig-conditions.ts';
 
 interface Options extends Partial<DaffVersioningProject> {
   /**

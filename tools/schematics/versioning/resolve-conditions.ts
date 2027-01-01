@@ -1,9 +1,9 @@
-import { BuilderContext } from '@angular-devkit/architect';
+import type { BuilderContext } from '@angular-devkit/architect';
 
-import { daffVersioningAngularDefaultConditions } from './angular-conditions';
-import { daffVersioningComputeConditions } from './compute-conditions';
-import { daffVersioningIsDriverCondition } from './driver-condition';
-import { DaffVersioningProject } from './project.type';
+import { daffVersioningAngularDefaultConditions } from './angular-conditions.ts';
+import { daffVersioningComputeConditions } from './compute-conditions.ts';
+import { daffVersioningIsDriverCondition } from './driver-condition.ts';
+import type { DaffVersioningProject } from './project.type.ts';
 
 /**
  * Collects the available auto versioned drivers and computes the build conditions
@@ -27,11 +27,11 @@ export const daffVersioningApplyConditions = <T extends { conditions?: Array<str
   conditions: Array<string>,
 ): T => {
   const { drivers, packages, ...rest } = options;
-  return <T>{
+  return {
     ...rest,
     conditions: conditions.concat(
       options.conditions?.filter((condition) => !daffVersioningIsDriverCondition(condition))
         ?? daffVersioningAngularDefaultConditions(options.optimization),
     ),
-  };
+  } as T;
 };

@@ -80,6 +80,7 @@
 	"plugins": [
 		"./tools/drivers/plugin.ts",
 		"./libs/docs/builders/schema/nx-plugin.ts",
+		"./tools/schematics/scripts/nx-plugin.ts",
 		{
 			"plugin": "@graycore/nx-remote-cache",
 			"options": {

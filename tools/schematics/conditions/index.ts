@@ -10,8 +10,8 @@ import {
   resolve,
 } from 'node:path';
 
-import { daffVersioningComputeConditions } from '../versioning/compute-conditions';
-import { DaffVersioningProject } from '../versioning/project.type';
+import { daffVersioningComputeConditions } from '../versioning/compute-conditions.ts';
+import { DaffVersioningProject } from '../versioning/project.type.ts';
 
 /**
  * Options for {@link daffCommerceConditions}.

@@ -1,7 +1,7 @@
-import { DaffPackagePlatformVersions } from './packages.type';
-import { DAFF_VERSIONING_PLATFORMS } from './platforms.const';
-import { DaffVersioningProject } from './project.type';
-import { daffVersioningIsSupportedPlatform } from './validate-platform';
+import type { DaffPackagePlatformVersions } from './packages.type.ts';
+import { DAFF_VERSIONING_PLATFORMS } from './platforms.const.ts';
+import type { DaffVersioningProject } from './project.type.ts';
+import { daffVersioningIsSupportedPlatform } from './validate-platform.ts';
 import { magentoFindSupportedVersion } from '../../versions/magento/find-supported.ts';
 
 /**
@@ -37,4 +37,4 @@ export const daffVersioningGetConditions = (daff: DaffVersioningProject, package
         return acc;
       }, conditions)
       : conditions;
-  }, <Array<string>>[]);
+  }, [] as Array<string>);

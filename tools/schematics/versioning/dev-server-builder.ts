@@ -1,10 +1,10 @@
 import {
-  DevServerBuilderOptions,
+  type DevServerBuilderOptions,
   executeDevServerBuilder,
 } from '@angular/build';
 import {
-  Builder,
-  BuilderContext,
+  type Builder,
+  type BuilderContext,
   createBuilder,
   targetFromTargetString,
 } from '@angular-devkit/architect';
@@ -13,17 +13,17 @@ import { json } from '@angular-devkit/core';
 import {
   daffVersioningAngularBuildVersion,
   daffVersioningAngularAppliesConditions,
-} from './angular-conditions';
+} from './angular-conditions.ts';
 import {
   DAFF_APPLICATION_BUILDER,
   daffVersioningCreateBuildTargetContext,
-} from './build-target-context';
-import { DaffVersioningProject } from './project.type';
+} from './build-target-context.ts';
+import type { DaffVersioningProject } from './project.type.ts';
 import {
   daffVersioningApplyConditions,
   daffVersioningResolveConditions,
-} from './resolve-conditions';
-import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions';
+} from './resolve-conditions.ts';
+import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions.ts';
 
 /**
  * @deprecated use {@link daffVersioningCreateBuildTargetContext}.
@@ -56,7 +56,7 @@ const builder: Builder<any> = createBuilder(async function* (options: DevServerB
     return;
   }
 
-  const buildOptions = <DaffVersioningProject & json.JsonObject><unknown>(await context.getTargetOptions(buildTarget));
+  const buildOptions = (await context.getTargetOptions(buildTarget)) as unknown as DaffVersioningProject & json.JsonObject;
   const conditions = await daffVersioningResolveConditions(buildOptions, context);
   context.logger.debug(`Running dev server with the following conditions: ${conditions}`);
   await daffVersioningCheckProjectTsConfig(context, project, typeof buildOptions.tsConfig === 'string' ? buildOptions.tsConfig : undefined, conditions);
@@ -64,10 +64,10 @@ const builder: Builder<any> = createBuilder(async function* (options: DevServerB
   yield* executeDevServerBuilder(
     // TODO: remove once the minimum supported @angular/build is 22.3.2
     daffVersioningAngularAppliesConditions(daffVersioningAngularBuildVersion()) ? options : { ...options, prebundle: false },
-    daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions)),
+    daffVersioningCreateBuildTargetContext(context, buildTarget, daffVersioningApplyConditions(buildOptions, conditions) as unknown as json.JsonObject),
   );
 });
 
-export { DAFF_APPLICATION_BUILDER } from './build-target-context';
+export { DAFF_APPLICATION_BUILDER } from './build-target-context.ts';
 
 export default builder;

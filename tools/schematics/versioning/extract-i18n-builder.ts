@@ -1,11 +1,11 @@
 import {
-  ExtractI18nBuilderOptions,
+  type ExtractI18nBuilderOptions,
   executeExtractI18nBuilder,
 } from '@angular/build';
 import {
-  Builder,
-  BuilderContext,
-  BuilderOutput,
+  type Builder,
+  type BuilderContext,
+  type BuilderOutput,
   createBuilder,
   targetFromTargetString,
 } from '@angular-devkit/architect';
@@ -14,12 +14,12 @@ import { json } from '@angular-devkit/core';
 import {
   DAFF_APPLICATION_BUILDER,
   daffVersioningCreateBuildTargetContext,
-} from './build-target-context';
-import { DaffVersioningProject } from './project.type';
+} from './build-target-context.ts';
+import type { DaffVersioningProject } from './project.type.ts';
 import {
   daffVersioningApplyConditions,
   daffVersioningResolveConditions,
-} from './resolve-conditions';
+} from './resolve-conditions.ts';
 
 /**
  * A builder which wraps `@angular/build:extract-i18n` and enables the automatic managing of the
@@ -45,7 +45,7 @@ const builder: Builder<any> = createBuilder(async (options: ExtractI18nBuilderOp
     return executeExtractI18nBuilder(options, context);
   }
 
-  const buildOptions = <DaffVersioningProject & json.JsonObject><unknown>(await context.getTargetOptions(buildTarget));
+  const buildOptions = (await context.getTargetOptions(buildTarget)) as unknown as DaffVersioningProject & json.JsonObject;
   const conditions = await daffVersioningResolveConditions(buildOptions, context);
   context.logger.debug(`Extracting messages with the following conditions: ${conditions}`);
 
@@ -55,7 +55,7 @@ const builder: Builder<any> = createBuilder(async (options: ExtractI18nBuilderOp
     daffVersioningCreateBuildTargetContext(
       context,
       buildTarget,
-      <json.JsonObject><unknown>daffVersioningApplyConditions({ ...buildOptions, optimization: false }, conditions),
+      daffVersioningApplyConditions({ ...buildOptions, optimization: false }, conditions) as unknown as json.JsonObject,
     ),
   );
 });

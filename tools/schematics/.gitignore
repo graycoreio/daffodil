@@ -1,0 +1,4 @@
+# Copied by scripts/nx-plugin.ts, from the installed @angular/build.
+versioning/dev-server.schema.json
+versioning/unit-test.schema.json
+versioning/extract-i18n.schema.json

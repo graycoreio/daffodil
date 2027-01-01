@@ -17,7 +17,7 @@ export interface DaffVersioningJsonEdit {
 const parse = (text: string): { source: ts.JsonSourceFile; root: ts.ObjectLiteralExpression } => {
   const source = ts.parseJsonText('file.json', text);
   const root = source.statements[0]?.expression;
-  const diagnostics: ReadonlyArray<ts.Diagnostic> = (<any>source).parseDiagnostics ?? [];
+  const diagnostics: ReadonlyArray<ts.Diagnostic> = (source as any).parseDiagnostics ?? [];
   if (diagnostics.length) {
     throw new Error(ts.flattenDiagnosticMessageText(diagnostics[0].messageText, '\n'));
   }

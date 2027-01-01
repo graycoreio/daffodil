@@ -17,9 +17,32 @@
         }
       }
     },
-    "build": {
-      "executor": "@angular/build:application",
+    "link-packages": {
+      "executor": "nx:run-commands",
+      "cache": false,
+      "dependsOn": [
+        "^build"
+      ],
       "options": {
+        "command": "node apps/demo/scripts/link-packages.mjs"
+      }
+    },
+    "sync": {
+      "executor": "@daffodil/commerce:sync"
+    },
+    "build": {
+      "executor": "@daffodil/commerce:application",
+      "dependsOn": [
+        "^build",
+        "link-packages"
+      ],
+      "options": {
+        "drivers": {
+          "magento": "2.4.8"
+        },
+        "packages": [
+          "dist/*"
+        ],
         "outputPath": "dist/apps/demo",
         "index": "apps/demo/src/index.html",
         "browser": "apps/demo/src/main.ts",
@@ -134,7 +157,10 @@
       ]
     },
     "serve": {
-      "executor": "@angular/build:dev-server",
+      "executor": "@daffodil/commerce:dev-server",
+      "dependsOn": [
+        "link-packages"
+      ],
       "defaultConfiguration": "development",
       "options": {
         "allowedHosts": [
@@ -163,7 +189,7 @@
       }
     },
     "extract-i18n": {
-      "executor": "@angular/build:extract-i18n",
+      "executor": "@daffodil/commerce:extract-i18n",
       "options": {
         "buildTarget": "@daffodil/demo:build"
       }

@@ -1,5 +1,5 @@
-import { DaffVersioningPlatform } from './platform.type';
-import { DAFF_VERSIONING_PLATFORMS } from './platforms.const';
+import type { DaffVersioningPlatform } from './platform.type.ts';
+import { DAFF_VERSIONING_PLATFORMS } from './platforms.const.ts';
 
 /**
  * Asserts that the passed platform is supported by the auto versioning feature.

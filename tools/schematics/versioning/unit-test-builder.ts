@@ -1,10 +1,10 @@
 import {
-  UnitTestBuilderOptions,
+  type UnitTestBuilderOptions,
   executeUnitTestBuilder,
 } from '@angular/build';
 import {
-  Builder,
-  BuilderContext,
+  type Builder,
+  type BuilderContext,
   createBuilder,
   targetFromTargetString,
 } from '@angular-devkit/architect';
@@ -13,21 +13,21 @@ import { json } from '@angular-devkit/core';
 import {
   daffVersioningAngularAppliesConditions,
   daffVersioningAngularBuildVersion,
-} from './angular-conditions';
+} from './angular-conditions.ts';
 import {
   DAFF_APPLICATION_BUILDER,
   daffVersioningCreateBuildTargetContext,
-} from './build-target-context';
-import { DaffVersioningProject } from './project.type';
+} from './build-target-context.ts';
+import type { DaffVersioningProject } from './project.type.ts';
 import {
   daffVersioningApplyConditions,
   daffVersioningResolveConditions,
-} from './resolve-conditions';
-import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions';
+} from './resolve-conditions.ts';
+import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions.ts';
 import {
   daffVersioningFindVitestConfig,
   daffVersioningWriteVitestConfig,
-} from './vitest-runner-config';
+} from './vitest-runner-config.ts';
 
 // TODO: remove the version checks once the minimum supported @angular/build is 22.3.2
 /**
@@ -76,12 +76,12 @@ const builder: Builder<any> = createBuilder(async function* (options: UnitTestBu
     return;
   }
 
-  const buildOptions = <DaffVersioningProject & json.JsonObject><unknown>(await context.getTargetOptions(buildTarget));
+  const buildOptions = (await context.getTargetOptions(buildTarget)) as unknown as DaffVersioningProject & json.JsonObject;
   const conditions = await daffVersioningResolveConditions(buildOptions, context);
   context.logger.debug(`Running unit tests with the following conditions: ${conditions}`);
   await daffVersioningCheckProjectTsConfig(context, project, typeof buildOptions.tsConfig === 'string' ? buildOptions.tsConfig : undefined, conditions);
 
-  const buildTargetContext = daffVersioningCreateBuildTargetContext(context, buildTarget, <json.JsonObject><unknown>daffVersioningApplyConditions(buildOptions, conditions));
+  const buildTargetContext = daffVersioningCreateBuildTargetContext(context, buildTarget, daffVersioningApplyConditions(buildOptions, conditions) as unknown as json.JsonObject);
   if (daffVersioningAngularAppliesConditions(daffVersioningAngularBuildVersion())) {
     yield* executeUnitTestBuilder(options, buildTargetContext);
     return;

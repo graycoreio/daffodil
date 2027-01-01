@@ -1,6 +1,6 @@
-import { collectPlatformVersionsSync } from './collect-platform-versions';
-import { daffVersioningGetConditions } from './get-conditions';
-import { DaffVersioningProject } from './project.type';
+import { collectPlatformVersionsSync } from './collect-platform-versions.ts';
+import { daffVersioningGetConditions } from './get-conditions.ts';
+import type { DaffVersioningProject } from './project.type.ts';
 
 /**
  * Collects the available auto versioned drivers under the workspace root and computes the build conditions
