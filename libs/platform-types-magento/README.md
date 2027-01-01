@@ -45,7 +45,7 @@ The name of a type is the name of the type in Magento's schema, with `Magento` i
 
 Daffodil's Magento drivers import their types from a separate entry point, `@daffodil/platform-types-magento/auto`. It has the types of the Magento version that you set in the [`drivers` option](/docs/guides/developer-tools/workspace-configuration.md#application-builder) of your build configuration, for [automatically versioned drivers](/docs/guides/essentials/drivers.md#automatically-versioned-drivers) and for drivers that you pin to a version alike.
 
-Without a platform version, `auto` has the types of the **oldest version** of Magento that Adobe supports. If your store runs a newer version, the types of a driver then differ from the types of your version's entry point, and as a result, TypeScript reports an error where your code passes one to the other.
+Without a platform version, `auto` has **no types**. Your code that imports from it then fails to build, with an error like `Module '"@daffodil/platform-types-magento/auto"' has no exported member 'MagentoCart'`. The drivers fail the same way with `skipLibCheck` off. With it on, they still build, but their Magento types become `any`, as they do when the package is missing.
 
 In code that works with a driver, such as a transform, you can simply import from `auto` as well, so that your code and the driver always read the same types:
 

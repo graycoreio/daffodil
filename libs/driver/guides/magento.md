@@ -175,7 +175,7 @@ Both run [GraphQL Code Generator](https://the-guild.dev/graphql/codegen).
 
 To type the fields and queries that your store adds, generate the TypeScript types of your store's schema.
 
-1. In `angular.json`, add a `generateTypes` target to the `architect` section of your project. The `path` is from the root of your workspace:
+1. In `angular.json`, add a `generateTypes` target to the `architect` section of your project. The `path` is from the root of your workspace. Keep `typesPrefix` set to `Magento`, because Daffodil's drivers import the types by those names:
 
    ```json
    "generateTypes": {
@@ -249,7 +249,7 @@ export const provideGiftNote = () => [
 
 If TypeScript reports that `gift_note` doesn't exist on `MagentoCart`, the tsconfig of that file isn't reading the `paths` entry.
 
-Keep `typesPrefix` set to `Magento`, because the drivers import the types by those names. With the entry in place, the drivers are typed against the file and **no longer against the platform version** in [`drivers`](/docs/guides/essentials/drivers.md#builders), so generate the file again each time you upgrade your store.
+With the entry in place, the drivers are typed against the file and **no longer against the platform version** in [`drivers`](/docs/guides/essentials/drivers.md#builders), so generate the file again each time you upgrade your store.
 
 Currently, only the Magento drivers of `@daffodil/cart`, `@daffodil/cart-customer`, `@daffodil/cart-store-credit`, `@daffodil/cross-sell-products`, and `@daffodil/external-router` read their types from this entry point. Unfortunately, the other Magento drivers still have their own types, and the `paths` entry doesn't change them.
 
