@@ -3,7 +3,14 @@
 	"compilerOptions": {
 		"outDir": "../../dist/out-tsc/apps/demo",
 		"types": ["jasmine", "node"],
-		"composite": true
+		"composite": true,
+		"paths": {
+			"@daffodil/docs": ["../../libs/docs", "../../dist/docs"],
+			"@daffodil/driver": ["../../libs/driver", "../../dist/driver"],
+			"@daffodil/seo": ["../../libs/seo", "../../dist/seo"],
+			"@daffodil/platform-types-magento/auto": ["../../dist/platform-types-magento/2.4.7"],
+			"@daffodil/*": ["../../dist/*"]
+		}
 	},
 	"include": ["**/*.spec.ts", "**/*.d.ts", "**/*.ts"],
 	"angularCompilerOptions": {

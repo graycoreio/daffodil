@@ -13,6 +13,9 @@
       "@daffodil/*": [
         "../../dist/*"
       ],
+      "@daffodil/platform-types-magento/auto": [
+        "../../dist/platform-types-magento/2.4.7"
+      ],
       "@daffodil/cross-sell-products": [
         "./src"
       ],
