@@ -43,18 +43,10 @@
       "product-configurable-magento-2.4.7": {
         "types": "./types/daffodil-product-configurable-driver-magento-2.4.7.d.ts",
         "default": "./fesm2022/daffodil-product-configurable-driver-magento-2.4.7.mjs"
-      },
-      "default": {
-        "types": "./types/daffodil-product-configurable-driver-magento-2.4.7.d.ts",
-        "default": "./fesm2022/daffodil-product-configurable-driver-magento-2.4.7.mjs"
       }
     },
     "./driver/magento/auto/testing": {
       "product-configurable-magento-2.4.7": {
-        "types": "./types/daffodil-product-configurable-driver-magento-2.4.7-testing.d.ts",
-        "default": "./fesm2022/daffodil-product-configurable-driver-magento-2.4.7-testing.mjs"
-      },
-      "default": {
         "types": "./types/daffodil-product-configurable-driver-magento-2.4.7-testing.d.ts",
         "default": "./fesm2022/daffodil-product-configurable-driver-magento-2.4.7-testing.mjs"
       }
