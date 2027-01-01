@@ -14,12 +14,12 @@ import {
 } from 'node:path';
 import * as ts from 'typescript';
 
-import { daffVersioningIsDriverCondition } from './driver-condition';
+import { daffVersioningIsDriverCondition } from './driver-condition.ts';
 import {
   findProperty,
   lineIndent,
   splice,
-} from './json-text';
+} from './json-text.ts';
 
 const formatArray = (items: Array<string>, indent: string, unit: string): string =>
   items.length

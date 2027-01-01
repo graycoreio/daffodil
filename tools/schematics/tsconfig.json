@@ -20,6 +20,7 @@
   "exclude": [
     "**/*.spec.ts",
     "**/files/**/*.ts",
+    "scripts/**/*.ts",
     "node_modules"
   ]
 }

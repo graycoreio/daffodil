@@ -5,10 +5,10 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 
-import { PackageJson } from './package-json.type';
-import { DaffPackagePlatformVersions } from './packages.type';
-import { daffVersioningIsSupportedPlatform } from './validate-platform';
-import { DaffVersionString } from './version.type';
+import type { PackageJson } from './package-json.type.ts';
+import type { DaffPackagePlatformVersions } from './packages.type.ts';
+import { daffVersioningIsSupportedPlatform } from './validate-platform.ts';
+import type { DaffVersionString } from './version.type.ts';
 
 const unique = <T,>(array: T[], comparator: (a: T, b: T) => boolean = (a, b) => a === b): T[] =>
   array.filter((a, index) => array.slice(index + 1).filter(b => comparator(a, b)).length === 0);
@@ -58,7 +58,7 @@ export function collectPlatformVersionsSync(searchGlobs: Array<string>): DaffPac
             const version = condition.match(new RegExp(`${packageName}-${platform}-(?<version>[\\w-.]*)`))?.groups?.version;
             if (version) {
               acc[platform] ??= {};
-              acc[platform][packageName] = unique([...acc[platform][packageName] ?? [], <DaffVersionString>version]);
+              acc[platform][packageName] = unique([...acc[platform][packageName] ?? [], version as DaffVersionString]);
             }
           });
         }
@@ -66,7 +66,7 @@ export function collectPlatformVersionsSync(searchGlobs: Array<string>): DaffPac
     }
 
     return acc;
-  }, <DaffPackagePlatformVersions>{});
+  }, {} as DaffPackagePlatformVersions);
 }
 
 /**

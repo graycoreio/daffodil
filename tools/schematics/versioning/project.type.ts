@@ -1,5 +1,5 @@
-import { MagentoVersionString } from './magento/public_api';
-import { SemanticVersionString } from './semantic/public_api';
+import type { MagentoVersionString } from './magento/public_api.ts';
+import type { SemanticVersionString } from './semantic/public_api.ts';
 
 /**
  * A configuration of driver information for a project using the auto driver versioning.

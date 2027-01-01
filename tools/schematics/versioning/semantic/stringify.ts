@@ -1,7 +1,7 @@
-import {
+import type {
   SemanticVersion,
   SemanticVersionString,
-} from './type';
+} from './type.ts';
 
 /**
  * Turns a {@link SemanticVersion} into a {@link SemanticVersionString}.

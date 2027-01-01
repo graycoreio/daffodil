@@ -1,7 +1,7 @@
-import { semanticCompareVersions } from './compare';
-import { parseSemanticVersion } from './parse';
-import { stringifySemanticVersion } from './stringify';
-import { SemanticVersionString } from './type';
+import { semanticCompareVersions } from './compare.ts';
+import { parseSemanticVersion } from './parse.ts';
+import { stringifySemanticVersion } from './stringify.ts';
+import type { SemanticVersionString } from './type.ts';
 
 /**
  * Finds the version of semantic that supports the specified target version.

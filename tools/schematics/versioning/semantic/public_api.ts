@@ -1,8 +1,8 @@
-export { semanticCompareVersions } from './compare';
-export { semanticFindSupportedVersion } from './find-supported';
-export { parseSemanticVersion } from './parse';
-export { stringifySemanticVersion } from './stringify';
-export {
+export { semanticCompareVersions } from './compare.ts';
+export { semanticFindSupportedVersion } from './find-supported.ts';
+export { parseSemanticVersion } from './parse.ts';
+export { stringifySemanticVersion } from './stringify.ts';
+export type {
   SemanticVersionString,
   SemanticVersion,
-} from './type';
+} from './type.ts';

@@ -6,7 +6,26 @@
 		"resolveJsonModule": true,
 		"allowSyntheticDefaultImports": true,
 		"skipLibCheck": true,
-		"composite": true
+		"composite": true,
+		"paths": {},
+		"customConditions": [
+			"upsell-products-magento-2.4.7",
+			"related-products-magento-2.4.7",
+			"product-configurable-magento-2.4.7",
+			"product-composite-magento-2.4.7",
+			"product-magento-2.4.7",
+			"platform-types-magento-magento-2.4.8",
+			"order-magento-2.4.1",
+			"navigation-magento-2.4.7",
+			"geography-magento-2.4.7",
+			"external-router-magento-2.4.3",
+			"driver-magento-2.4.8",
+			"checkout-magento-2.4.7",
+			"category-magento-2.4.7",
+			"cart-magento-2.4.7",
+			"authorizenet-magento-2.4.7",
+			"auth-magento-2.4.7"
+		]
 	},
 	"exclude": ["**/*.spec.ts"],
 	"include": ["**/*.ts"],

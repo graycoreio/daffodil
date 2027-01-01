@@ -1,4 +1,4 @@
-import {
+import type {
   BuilderContext,
   Target,
 } from '@angular-devkit/architect';

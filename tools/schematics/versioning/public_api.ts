@@ -1,14 +1,14 @@
-export { DaffPackagePlatformVersions } from './packages.type';
-export { DAFF_VERSIONING_PLATFORMS } from './platforms.const';
-export { DaffVersioningPlatform } from './platform.type';
-export { DaffVersioningProject } from './project.type';
-export { DaffVersionString } from './version.type';
-export { daffVersioningIsSupportedPlatform } from './validate-platform';
+export { DaffPackagePlatformVersions } from './packages.type.ts';
+export { DAFF_VERSIONING_PLATFORMS } from './platforms.const.ts';
+export { DaffVersioningPlatform } from './platform.type.ts';
+export { DaffVersioningProject } from './project.type.ts';
+export { DaffVersionString } from './version.type.ts';
+export { daffVersioningIsSupportedPlatform } from './validate-platform.ts';
 export {
   syncProjects,
   AngularWorkspace,
   NxProject,
-} from './sync-projects';
+} from './sync-projects.ts';
 
-export * from './magento/public_api';
-export * from './semantic/public_api';
+export * from './magento/public_api.ts';
+export * from './semantic/public_api.ts';

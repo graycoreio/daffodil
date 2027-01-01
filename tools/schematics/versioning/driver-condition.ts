@@ -1,4 +1,4 @@
-import { DAFF_VERSIONING_PLATFORMS } from './platforms.const';
+import { DAFF_VERSIONING_PLATFORMS } from './platforms.const.ts';
 
 const DRIVER_CONDITION = new RegExp(`^[\\w.-]+-(${DAFF_VERSIONING_PLATFORMS.join('|')})-\\d[\\w.-]*$`);
 

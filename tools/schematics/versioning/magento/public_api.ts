@@ -1,1 +1,1 @@
-export type { MagentoVersionString } from './type';
+export type { MagentoVersionString } from './type.ts';

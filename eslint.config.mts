@@ -123,7 +123,11 @@ export default defineConfig([
   {
     // in this repository, Nx loads the builders from their sources with the type stripping of Node.js,
     // which has no angle-bracket assertions and does not drop imports that are only used as types.
-    files: ['**/libs/docs/builders/**/*.ts'],
+    files: [
+      '**/libs/docs/builders/**/*.ts',
+      '**/tools/schematics/versioning/**/*.ts',
+      '**/tools/versions/**/*.ts',
+    ],
     ignores: ['**/*.spec.ts'],
     rules: {
       '@typescript-eslint/consistent-type-assertions': [

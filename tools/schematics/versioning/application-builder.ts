@@ -1,8 +1,8 @@
-import { ApplicationBuilderOptions } from '@angular/build';
+import type { ApplicationBuilderOptions } from '@angular/build';
 import {
-  Builder,
-  BuilderContext,
-  BuilderOutput,
+  type Builder,
+  type BuilderContext,
+  type BuilderOutput,
   createBuilder,
 } from '@angular-devkit/architect';
 import { json } from '@angular-devkit/core';
@@ -12,12 +12,12 @@ import {
 } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 
-import { DaffVersioningProject } from './project.type';
+import type { DaffVersioningProject } from './project.type.ts';
 import {
   daffVersioningApplyConditions,
   daffVersioningResolveConditions,
-} from './resolve-conditions';
-import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions';
+} from './resolve-conditions.ts';
+import { daffVersioningCheckProjectTsConfig } from './tsconfig-conditions.ts';
 
 interface Options extends DaffVersioningProject, ApplicationBuilderOptions {}
 
@@ -33,7 +33,7 @@ const builder: Builder<any> = createBuilder((options: Options, context: BuilderC
     if (context.target?.project) {
       await daffVersioningCheckProjectTsConfig(context, context.target.project, options.tsConfig, conditions);
     }
-    return context.scheduleBuilder('@angular/build:application', <json.JsonObject><unknown>daffVersioningApplyConditions(options, conditions), {
+    return context.scheduleBuilder('@angular/build:application', daffVersioningApplyConditions(options, conditions) as unknown as json.JsonObject, {
       target: context.target,
     });
   });

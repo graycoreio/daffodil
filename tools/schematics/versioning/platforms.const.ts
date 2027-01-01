@@ -1,4 +1,4 @@
-import { DaffVersioningPlatform } from './platform.type';
+import type { DaffVersioningPlatform } from './platform.type.ts';
 
 /**
  * The platforms that are supported by the driver auto versioning feature.

@@ -1,4 +1,4 @@
-import { SemanticVersion } from './type';
+import type { SemanticVersion } from './type.ts';
 
 const KEYS: Array<keyof SemanticVersion> = [
   'major',

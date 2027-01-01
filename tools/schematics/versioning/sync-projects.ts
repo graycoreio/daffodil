@@ -5,12 +5,12 @@ import type {
   TargetConfiguration,
 } from '@nx/devkit';
 
-import { daffVersioningAngularDefaultConditions } from './angular-conditions';
-import { DAFF_APPLICATION_BUILDER } from './build-target-context';
-import { daffVersioningIsDriverCondition } from './driver-condition';
-import { daffVersioningGetConditions } from './get-conditions';
-import { DaffPackagePlatformVersions } from './packages.type';
-import { DaffVersioningProject } from './project.type';
+import { daffVersioningAngularDefaultConditions } from './angular-conditions.ts';
+import { DAFF_APPLICATION_BUILDER } from './build-target-context.ts';
+import { daffVersioningIsDriverCondition } from './driver-condition.ts';
+import { daffVersioningGetConditions } from './get-conditions.ts';
+import type { DaffPackagePlatformVersions } from './packages.type.ts';
+import type { DaffVersioningProject } from './project.type.ts';
 
 export interface AngularWorkspace {
   name: string;
