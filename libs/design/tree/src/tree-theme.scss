@@ -61,13 +61,7 @@
 	}
 
 	.daff-tree__group {
-		@include daff-light-mode($mode) {
-			color: daff-color($neutral, 70);
-		}
-
-		@include daff-dark-mode($mode) {
-			color: daff-color($neutral, 40);
-		}
+		color: $base-contrast;
 	}
 
 	.daff-tree {
@@ -85,10 +79,12 @@
 
 				.daff-tree-item {
 					background-color: transparent;
+					color: daff-color($neutral, 70);
 
 					@media (hover: hover) {
 						&:hover {
 							background-color: daff-color($neutral, 20);
+							color: $base-contrast;
 						}
 					}
 
@@ -116,10 +112,12 @@
 
 				.daff-tree-item {
 					background-color: transparent;
+					color: daff-color($neutral, 40);
 
 					@media (hover: hover) {
 						&:hover {
 							background-color: daff-color($neutral, 90);
+							color: $base-contrast;
 						}
 					}
 
