@@ -52,25 +52,31 @@ For each page, the builder writes:
 
 ## Front matter
 
-To set the description of a page, start its file with front matter, a block of YAML between two `---` lines:
+To set the title and the description that search engines show for a page, start its file with front matter, a block of YAML between two `---` lines:
 
 ```markdown
 ---
+title: Set up a Magento or Shopify driver in Angular
 description: Set up a driver to connect your Angular storefront to Magento or Shopify.
 ---
 
 # Drivers
 ```
 
-The builder removes the front matter from the page and writes the description to the page's `meta.description`. Use it in the `description` meta tag of your site, which search engines show below the title of the page.
+The builder removes the front matter from the page and writes its fields to the page's `meta`.
 
-| Field         | Description                                                             |
-| ------------- | ----------------------------------------------------------------------- |
-| `description` | A summary of the page in plain text. It is at most 160 characters long. |
+| Field         | Description                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| `title`       | The title of the page for readers who don't know your docs, written to `meta.title`.                   |
+| `description` | A summary of the page in plain text, written to `meta.description`. It is at most 160 characters long. |
 
-The build fails if the front matter is not valid YAML, has any other field, or has a description that is longer than 160 characters.
+Use `meta.title` in the `<title>` element of your site and `meta.description` in its `description` meta tag. Search engines show the one as the heading of a result and the other below it.
 
-A page without a description in its front matter gets the text of its first paragraph, shortened to the sentences that fit in 160 characters.
+The `title` of the front matter doesn't replace the `# Title` line. The page's `title`, its breadcrumbs, its navigation item, and its search entry still use the heading, so a page can be "Drivers" in your navigation and have a longer title in search results.
+
+The build fails if the front matter is not valid YAML, has any other field, has a field that is not text, or has a description that is longer than 160 characters.
+
+A page without a `title` in its front matter has no `meta.title`, so use its `title` instead. A page without a description in its front matter gets the text of its first paragraph, shortened to the sentences that fit in 160 characters.
 
 ## Navigation order
 

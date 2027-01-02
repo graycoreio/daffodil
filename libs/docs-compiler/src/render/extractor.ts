@@ -13,29 +13,40 @@ const TITLE_REGEX = /^#(.*?)$/m;
 /**
  * The fields that the front matter of a markdown file can have.
  */
-const FRONT_MATTER_FIELDS = ['description'];
+const FRONT_MATTER_FIELDS = ['title', 'description'];
 
 /**
- * Returns the description in the front matter of a file, with its whitespace collapsed.
- * A file with any other field, or with a description that is not text or is longer than
+ * Returns a field of the front matter of a file, with its whitespace collapsed.
+ * A field that is not text fails the build.
+ */
+const frontMatterText = (data: Record<string, unknown>, field: string, path: string): string | undefined => {
+  if (data[field] === undefined) {
+    return undefined;
+  }
+  const value = data[field];
+  const text = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+  if (!text) {
+    throw new Error(`The "${field}" in the front matter of ${path} needs to be text.`);
+  }
+  return text;
+};
+
+/**
+ * Returns the title and the description in the front matter of a file.
+ * A file with any other field, or with a description that is longer than
  * {@link DAFF_DOCS_META_DESCRIPTION_MAX_LENGTH} characters, fails the build.
  */
-const frontMatterDescription = (data: Record<string, unknown>, path: string): string | undefined => {
+const readFrontMatter = (data: Record<string, unknown>, path: string): { title?: string; description?: string } => {
   const unknown = Object.keys(data).filter((key) => !FRONT_MATTER_FIELDS.includes(key));
   if (unknown.length) {
     throw new Error(`The front matter of ${path} has ${unknown.map((key) => `"${key}"`).join(', ')}, but only ${FRONT_MATTER_FIELDS.map((key) => `"${key}"`).join(', ')} can be set.`);
   }
-  if (data.description === undefined) {
-    return undefined;
-  }
-  const description = typeof data.description === 'string' ? data.description.replace(/\s+/g, ' ').trim() : '';
-  if (!description) {
-    throw new Error(`The "description" in the front matter of ${path} needs to be text.`);
-  }
-  if (description.length > DAFF_DOCS_META_DESCRIPTION_MAX_LENGTH) {
+  const title = frontMatterText(data, 'title', path);
+  const description = frontMatterText(data, 'description', path);
+  if (description && description.length > DAFF_DOCS_META_DESCRIPTION_MAX_LENGTH) {
     throw new Error(`The "description" in the front matter of ${path} is ${description.length} characters long. Shorten it to at most ${DAFF_DOCS_META_DESCRIPTION_MAX_LENGTH}, since search engines cut off the rest.`);
   }
-  return description;
+  return { title, description };
 };
 
 /**
@@ -52,8 +63,9 @@ const toId = (relativePath: string): string => {
  *
  * - Front matter, a YAML mapping between two `---` lines at the start of the file, is removed from the markdown.
  *   Its `description` is the description of the page, at most `DAFF_DOCS_META_DESCRIPTION_MAX_LENGTH` characters of text.
+ *   Its `title` is the title of the page for search engines and link previews, which the record keeps as `metaTitle`.
  *   It can have no other field. Front matter that breaks these rules fails the build.
- * - The title is the first heading. A file without one fails the build.
+ * - The title is the first heading, also for a file with a `title` in its front matter. A file without a heading fails the build.
  * - The id is the path inside the collection without the extension. A `README` or `index` file takes the id of its folder.
  * - The page is at `/<collection>/<id>`, with one slash before a collection that starts with one, and is written to the file that `daffDocsGetAssetPath` gives for that path,
  *   `<collection>/<id>.json` with capital letters made safe.
@@ -63,7 +75,7 @@ export const DAFF_DOCS_MARKDOWN_EXTRACTOR: DaffDocsExtractor = {
   test: (path) => path.endsWith('.md'),
   extract: (file: DaffDocsSourceFile) => {
     const { data, markdown } = daffDocsParseFrontMatter(file.content, file.path);
-    const description = frontMatterDescription(data, file.path);
+    const { title: metaTitle, description } = readFrontMatter(data, file.path);
     const title = TITLE_REGEX.exec(markdown)?.[1].trim();
     if (!title) {
       throw new Error(`${file.path} is missing a title. Start the file with a "# Title" line, after its front matter if it has any.`);
@@ -83,6 +95,7 @@ export const DAFF_DOCS_MARKDOWN_EXTRACTOR: DaffDocsExtractor = {
       sourcePath: file.path,
       relativePath: file.relativePath,
       aliases: [file.path],
+      ...metaTitle && { metaTitle },
       ...description && { description },
       markdown,
       // markdown-toc adds its own counters to each heading, which are left out

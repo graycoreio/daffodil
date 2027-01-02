@@ -33,7 +33,8 @@ export interface DaffBaseDoc {
    */
   og?: DaffDocOpenGraph;
   /**
-   * The values of the page's meta tags. Only a page with a description has them.
+   * The values of the page's meta tags. Only a page with a title for them or a description has them.
+   * The title is the `title` of the front matter of a markdown page.
    * The description of a markdown page is the `description` of its front matter, or else its first paragraph.
    * The description of an API page is the first paragraph of its symbol's JSDoc.
    */

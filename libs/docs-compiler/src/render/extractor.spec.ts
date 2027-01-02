@@ -104,6 +104,42 @@ describe('DAFF_DOCS_MARKDOWN_EXTRACTOR', () => {
     expect(record.tableOfContents).toEqual([{ content: 'Drivers', slug: 'drivers', lvl: 1 }]);
   });
 
+  it('should read the title of the front matter as the meta title and keep the heading as the title', () => {
+    const [record] = DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/magento.md',
+      relativePath: 'magento.md',
+      content: '---\ntitle: Magento driver for Angular storefronts\n---\n\n# Magento\n\nText.\n',
+    });
+
+    expect(record.metaTitle).toEqual('Magento driver for Angular storefronts');
+    expect(record.title).toEqual('Magento');
+    expect(record.markdown).toEqual('\n# Magento\n\nText.\n');
+  });
+
+  it('should leave out the meta title of a file without a title in its front matter', () => {
+    const [record] = DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/magento.md',
+      relativePath: 'magento.md',
+      content: '---\ndescription: Connect an Angular storefront to Magento.\n---\n\n# Magento\n',
+    });
+
+    expect(record).not.toHaveProperty('metaTitle');
+  });
+
+  it('should fail for a title of the front matter that is not text', () => {
+    expect(() => DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
+      collection: 'guides',
+      type: 'article',
+      path: '/docs/guides/magento.md',
+      relativePath: 'magento.md',
+      content: '---\ntitle: 42\n---\n# Magento\n',
+    })).toThrowError('The "title" in the front matter of /docs/guides/magento.md needs to be text.');
+  });
+
   it('should fail for a field of the front matter that it does not know', () => {
     expect(() => DAFF_DOCS_MARKDOWN_EXTRACTOR.extract({
       collection: 'guides',
@@ -111,7 +147,7 @@ describe('DAFF_DOCS_MARKDOWN_EXTRACTOR', () => {
       path: '/docs/guides/drivers.md',
       relativePath: 'drivers.md',
       content: '---\ndesciption: Connect a storefront.\n---\n# Drivers\n',
-    })).toThrowError('The front matter of /docs/guides/drivers.md has "desciption", but only "description" can be set.');
+    })).toThrowError('The front matter of /docs/guides/drivers.md has "desciption", but only "title", "description" can be set.');
   });
 
   it('should fail for a description that is not text', () => {

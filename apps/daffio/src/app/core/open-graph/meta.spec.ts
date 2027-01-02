@@ -65,6 +65,43 @@ describe('daffioGetOgTitleMeta', () => {
     expect(meta).toEqual({ property: 'og:title', content: 'Drivers' });
   });
 
+  it('should use the meta title of a guide that has one', () => {
+    const meta = daffioGetOgTitleMeta({
+      id: '/docs/guides/platforms/magento',
+      title: 'Magento',
+      type: DaffDocType.ARTICLE,
+      path: '/docs/guides/platforms/magento',
+      sourcePath: '/docs/guides/platforms/magento.md',
+      breadcrumbs: [
+        { label: 'Docs', path: '/docs' },
+        { label: 'Guides', path: '/docs/guides' },
+        { label: 'Magento', path: '/docs/guides/platforms/magento' },
+      ],
+      meta: { title: 'Magento driver for Angular storefronts' },
+    });
+
+    expect(meta).toEqual({ property: 'og:title', content: 'Magento driver for Angular storefronts' });
+  });
+
+  it('should not add the package to the meta title of a package guide', () => {
+    const meta = daffioGetOgTitleMeta({
+      id: '/docs/packages/product/drivers',
+      title: 'Drivers',
+      type: DaffDocType.ARTICLE,
+      path: '/docs/packages/product/drivers',
+      sourcePath: '/libs/product/guides/drivers.md',
+      breadcrumbs: [
+        { label: 'Docs', path: '/docs' },
+        { label: 'Packages', path: '/docs/packages' },
+        { label: '@daffodil/product', path: '/docs/packages/product' },
+        { label: 'Drivers', path: '/docs/packages/product/drivers' },
+      ],
+      meta: { title: 'Product drivers for Magento and Shopify' },
+    });
+
+    expect(meta).toEqual({ property: 'og:title', content: 'Product drivers for Magento and Shopify' });
+  });
+
   it('should add the package to the title of a package guide', () => {
     const meta = daffioGetOgTitleMeta({
       id: '/docs/packages/product/drivers',

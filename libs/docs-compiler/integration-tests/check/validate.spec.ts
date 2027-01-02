@@ -178,7 +178,8 @@ describe('validatePageDoc', () => {
     };
 
     expect(validatePageDoc({ ...guide, meta: { description: 'Buttons run an action.' }})).toEqual([]);
-    expect(validatePageDoc({ ...guide, meta: {}})).toEqual(['meta.description: missing required key']);
+    expect(validatePageDoc({ ...guide, meta: { title: 'Buttons for Angular storefronts' }})).toEqual([]);
+    expect(validatePageDoc({ ...guide, meta: { title: 42 }})).not.toEqual([]);
   });
 
   it('should report a missing required key', () => {
