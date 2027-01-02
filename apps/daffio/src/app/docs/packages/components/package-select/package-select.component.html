@@ -1,0 +1,8 @@
+<daff-form-field class="daffio-docs-package-select__field">
+	<daff-form-label>Package</daff-form-label>
+	<daff-select [options]="packages()" [formControl]="control">
+		<ng-template daffSelectOption let-option="option">
+			{{ option.title }}
+		</ng-template>
+	</daff-select>
+</daff-form-field>
