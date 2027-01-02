@@ -34,7 +34,7 @@
         "docs",
         "{workspaceRoot}/docs/guides/**/*.webp",
         "{workspaceRoot}/libs/**/package.json",
-        "{workspaceRoot}/tools/*/package.json",
+        "{workspaceRoot}/tools/**/package.json",
         "{workspaceRoot}/libs/branding/src/assets/daff-flower.svg"
       ],
       "outputs": [
@@ -107,7 +107,7 @@
         "docs",
         "{workspaceRoot}/docs/guides/**/*.webp",
         "{workspaceRoot}/libs/**/package.json",
-        "{workspaceRoot}/tools/*/package.json"
+        "{workspaceRoot}/tools/**/package.json"
       ],
       "outputs": [
         "{workspaceRoot}/dist/apps/daffio",
