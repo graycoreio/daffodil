@@ -11,6 +11,7 @@ import {
 import {
   take,
   catchError,
+  tap,
 } from 'rxjs/operators';
 
 import { daffUriTruncateQueryFragment } from '@daffodil/core/routing';
@@ -19,6 +20,8 @@ import {
   DaffDoc,
 } from '@daffodil/docs-compiler/contract';
 
+import { environment } from '../../../environments/environment';
+import { daffioSetRouteBreadcrumbSchema } from '../../seo/breadcrumb/route';
 import { DaffioDocsService } from '../services/docs.service';
 
 @Injectable({
@@ -33,6 +36,7 @@ export class DocsResolver<T extends DaffBaseDoc = DaffDoc>  {
       .get<T>(daffUriTruncateQueryFragment(state.url))
       .pipe(
         take(1),
+        tap((doc) => daffioSetRouteBreadcrumbSchema(environment.siteUrl, route, doc)),
         catchError(() => {
           this.router.navigate(['/404'], { skipLocationChange: true });
           return EMPTY;
