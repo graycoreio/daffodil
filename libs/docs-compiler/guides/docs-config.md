@@ -344,6 +344,12 @@ The `packages` builder and the API builders take a glob, or a list of globs. A g
 daffDocsPackages({ source: ['libs/*', 'tools/*', '!libs/design']});
 ```
 
+The last glob that matches a folder decides, so a glob can list a folder inside one that an earlier glob left out:
+
+```ts
+daffDocsPackages({ source: ['tools/*', '!tools/eslint', 'tools/eslint/config']});
+```
+
 ### A builder of your own
 
 Import your builder and give it to `daffDocsSource` with its options. The options are checked against the ones that your builder declares:

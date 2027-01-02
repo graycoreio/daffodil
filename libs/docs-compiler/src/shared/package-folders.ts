@@ -1,5 +1,8 @@
 import * as path from 'node:path';
-import { globSync } from 'tinyglobby';
+import {
+  globSync,
+  isDynamicPattern,
+} from 'tinyglobby';
 
 import {
   daffDocsLogGlob,
@@ -56,20 +59,46 @@ export const daffDocsReadPackageJson = (folder: string): DaffDocsPackageJson | u
   }
 };
 
+const GLOB_IGNORE = ['**/node_modules/**'];
+
+/**
+ * Returns the folders that one glob matches. The glob and its matches are inputs of the build.
+ */
+const globFolders = (pattern: string, root: string): Array<string> => {
+  const folders = globSync([pattern], { cwd: root, onlyDirectories: true, ignore: GLOB_IGNORE })
+    .map((folder) => folder.replaceAll('\\', '/').replace(/\/$/, ''));
+  daffDocsLogGlob({ cwd: root, patterns: [pattern], ignore: GLOB_IGNORE, directories: true }, folders);
+  return folders;
+};
+
+/**
+ * Whether a folder is one of the folders, or is inside one of them.
+ */
+const isWithin = (folder: string, folders: ReadonlyArray<string>): boolean =>
+  folders.some((parent) => folder === parent || folder.startsWith(`${parent}/`));
+
 /**
  * Lists the folders that globs match, in alphabetical order.
- * A glob that starts with `!` leaves out the folders it matches.
+ * A glob that starts with `!` leaves out the folders it matches, and the folders inside them.
+ * The last glob that matches a folder decides, so a glob that follows a `!` glob can list a folder inside the folders that were left out:
+ * `['tools/*', '!tools/eslint', 'tools/eslint/config']` lists `tools/eslint/config` and not `tools/eslint`.
  * Folders whose `package.json` is marked `"private": true` are left out, since they aren't published.
  * The globs, their matches and the `package.json` files are inputs of the build, see `cacheable`.
  *
  * @param root the absolute path that the globs are relative to.
  */
 export const daffDocsPackageFolders = (source: string | ReadonlyArray<string>, root: string): Array<DaffDocsPackageFolder> => {
-  const patterns = daffDocsSourceGlobs(source);
-  const ignore = ['**/node_modules/**'];
-  const folders = globSync(patterns, { cwd: root, onlyDirectories: true, ignore })
-    .map((folder) => folder.replaceAll('\\', '/').replace(/\/$/, ''));
-  daffDocsLogGlob({ cwd: root, patterns, ignore, directories: true }, folders);
+  const globs = daffDocsSourceGlobs(source).map((pattern) => {
+    const negated = pattern.startsWith('!');
+    const glob = negated ? pattern.slice(1) : pattern;
+    // a glob without a wildcard also lists the folders inside its folder, which aren't packages
+    const matches = globFolders(glob, root).filter((folder) => negated || isDynamicPattern(glob) || folder === glob.replace(/\/$/, ''));
+    return { negated, matches };
+  });
+  const listed = new Set(globs.filter((glob) => !glob.negated).flatMap((glob) => glob.matches));
+  const folders = Array.from(listed).filter((folder) =>
+    ![...globs].reverse().find((glob) => glob.negated ? isWithin(folder, glob.matches) : glob.matches.includes(folder))?.negated,
+  );
   return folders
     .sort()
     .map((folder) => ({

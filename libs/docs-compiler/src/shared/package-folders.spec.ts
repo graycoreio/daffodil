@@ -47,6 +47,27 @@ describe('daffDocsPackageFolders', () => {
       { folder: 'tools/eslint', base: 'tools', name: 'eslint', packageJson: undefined },
     ]);
   });
+
+  it('should list a folder that a glob matches after a negated glob left out the folder that holds it', () => {
+    addPackage('tools/builders', { name: '@daffodil/builders' });
+    addPackage('tools/eslint/config/src');
+    addPackage('tools/eslint/config', { name: '@daffodil/eslint-config' });
+    addPackage('tools/eslint/plugin', { name: 'eslint-plugin-daffodil' });
+
+    expect(daffDocsPackageFolders(['tools/*', '!tools/eslint', 'tools/eslint/config'], root)).toEqual([
+      { folder: 'tools/builders', base: 'tools', name: 'builders', packageJson: { name: '@daffodil/builders' }},
+      { folder: 'tools/eslint/config', base: 'tools/eslint', name: 'config', packageJson: { name: '@daffodil/eslint-config' }},
+    ]);
+  });
+
+  it('should leave out a folder that a negated glob matches after the glob that lists it', () => {
+    addPackage('tools/eslint/config', { name: '@daffodil/eslint-config' });
+    addPackage('tools/eslint/plugin', { name: 'eslint-plugin-daffodil' });
+
+    expect(daffDocsPackageFolders(['tools/eslint/*', '!tools/eslint/plugin'], root)).toEqual([
+      { folder: 'tools/eslint/config', base: 'tools/eslint', name: 'config', packageJson: { name: '@daffodil/eslint-config' }},
+    ]);
+  });
 });
 
 describe('daffDocsGroupPackageFolders', () => {

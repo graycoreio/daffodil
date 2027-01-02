@@ -17,7 +17,7 @@ import type { DaffDocsApiOptions } from '../shared/api/builder';
 export interface DaffDocsSourceBase {
   /**
    * Where the source's docs are read from, relative to `root`.
-   * A list of globs leaves out what a glob that starts with `!` matches.
+   * A list of globs leaves out what a glob that starts with `!` matches. The last glob that matches a folder decides.
    *
    * @example Every package but one
    * ```ts
