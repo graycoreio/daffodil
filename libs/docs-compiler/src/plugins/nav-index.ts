@@ -39,6 +39,11 @@ export interface DaffDocsNavIndexOptions<T extends DaffDocsNavItem = DaffDocsNav
    * Items that are inserted before the records' items.
    */
   roots?: Array<T>;
+  /**
+   * Whether each top level item gets an index of its own.
+   * Refer to {@link daffDocsNavIndex}.
+   */
+  split?: boolean;
 }
 
 /**
@@ -70,10 +75,51 @@ const defaultItem = (record: DaffDocsRecord): DaffDocsNavItem => ({
 });
 
 /**
+ * A node of a navigation index, as it is written.
+ */
+type NavNode = DaffDocsNavItem & { children: Array<NavNode> };
+
+/**
+ * Returns the path of the first page of a node: its own, or the first one that its children have, in their order.
+ */
+const firstPath = (node: NavNode): string | undefined =>
+  node.path ?? node.children.map(firstPath).find((childPath) => childPath !== undefined);
+
+/**
+ * Splits a navigation index into an index that lists its top level items without their children,
+ * and an index for each of them that holds its children.
+ */
+const splitIndex = (nodes: Array<NavNode>, output: string): Array<{ path: string; content: string }> => {
+  const folder = output.slice(0, output.lastIndexOf('/') + 1);
+  const unnamed = nodes.find((node) => !node.id);
+  if (unnamed) {
+    throw new Error(`The navigation index ${output} is split, but its item "${unnamed.title}" has no id to name its index with`);
+  }
+  return [
+    {
+      path: output,
+      content: JSON.stringify({ children: nodes.map((node) => ({ ...node, path: firstPath(node), children: []})) }, null, 2),
+    },
+    ...nodes.map((node) => ({
+      path: `${folder}${node.id}/index.json`,
+      content: JSON.stringify({
+        ...node,
+        // an item that is a page has no children, so it lists itself, the way a folder lists its own page
+        children: node.children.length ? node.children : [{ ...node, id: '', title: 'Overview' }],
+      }, null, 2),
+    })),
+  ];
+};
+
+/**
  * Writes a navigation index for a set of collections.
  *
  * The records of the collections are inserted into a navigation trie in graph order.
  * Each `index.json` file in a collection lists the ids of the items in its folder, in the order they are shown.
+ *
+ * With `split`, the index lists its top level items without their children, each with the path of its first page.
+ * The children of an item are written to an index of its own, `<id>/index.json` in the folder of the index.
+ * An item that is a page lists that page as its overview there.
  */
 export const daffDocsNavIndex = <T extends DaffDocsNavItem = DaffDocsNavItem>(options: DaffDocsNavIndexOptions<T>): DaffDocsPlugin => ({
   name: 'nav-index',
@@ -95,6 +141,10 @@ export const daffDocsNavIndex = <T extends DaffDocsNavItem = DaffDocsNavItem>(op
       daffDocsGenerateNavigationTrie<DaffDocsNavItem>([...(options.roots ?? []), ...items], { id: '', title: '', path: '' }),
       sortData,
     );
+
+    if (options.split) {
+      return splitIndex(JSON.parse(JSON.stringify(trie.children)), options.output);
+    }
 
     return [{
       path: options.output,

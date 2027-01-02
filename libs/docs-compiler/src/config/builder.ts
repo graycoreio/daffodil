@@ -65,6 +65,13 @@ export interface DaffDocsBuilderNav {
    * Items that are listed even when no record has their id.
    */
   roots?: Array<DaffDocsNavItem>;
+  /**
+   * Whether each top level item of the tree's index gets an index of its own, `<id>/index.json` in the tree's folder.
+   * The tree's index then lists its top level items without their children, each with the path of its first page.
+   * It is for a tree whose top level items are each browsed on their own, like the packages of a packages tree.
+   * The whole index of a tree is split when one of its sources sets this.
+   */
+  split?: boolean;
 }
 
 /**

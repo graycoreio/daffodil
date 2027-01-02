@@ -5,29 +5,20 @@ import {
   inject,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import {
-  NavigationEnd,
-  Router,
-} from '@angular/router';
-import {
-  filter,
-  map,
-  startWith,
-} from 'rxjs';
+import { Router } from '@angular/router';
 
+import {
+  DaffDocsNavIndex,
+  DaffDocsNavList,
+} from '@daffodil/docs-compiler/contract';
+import { DaffRouterDataService } from '@daffodil/router';
+
+import { DaffioRouteData } from '../../../../core/router/route.type';
 import { DaffioDocsListComponent } from '../../../components/docs-list/docs-list.component';
-import { useDaffioNavList } from '../../../composables/nav-index';
 import {
   DaffioDocsPackageSelectComponent,
   DaffioDocsPackageSelectOption,
 } from '../../components/package-select/package-select.component';
-import {
-  daffioDocsFindPackage,
-  daffioDocsPackageGuideList,
-  daffioDocsPackagePath,
-} from '../../helpers/package-nav';
-
-const stripQueryAndFragment = (url: string): string => url.split(/[?#]/)[0];
 
 /**
  * The sidebar of a package guide.
@@ -45,27 +36,12 @@ const stripQueryAndFragment = (url: string): string => url.split(/[?#]/)[0];
 })
 export class DaffioDocsPackagesListContainer {
   private router = inject(Router);
-  private index = toSignal(useDaffioNavList().list, { initialValue: null });
-  private path = toSignal(
-    this.router.events.pipe(
-      filter((event) => event instanceof NavigationEnd),
-      map(() => stripQueryAndFragment(this.router.url)),
-      startWith(stripQueryAndFragment(this.router.url)),
-    ),
-    { requireSync: true },
-  );
+  private data = toSignal(inject<DaffRouterDataService<DaffioRouteData>>(DaffRouterDataService).data$, { initialValue: null });
 
-  private readonly entries = computed(() => (this.index()?.children ?? []).map((pkg) => ({
-    pkg,
-    option: <DaffioDocsPackageSelectOption>{ title: pkg.title, path: daffioDocsPackagePath(pkg) },
-  })));
-
-  private readonly current = computed(() => {
-    const index = this.index();
-    const pkg = index ? daffioDocsFindPackage(index, this.path()) : null;
-
-    return this.entries().find((entry) => entry.pkg === pkg) ?? null;
-  });
+  private readonly entries = computed(() => (<DaffDocsNavIndex | undefined>this.data()?.['index'])?.children.map((pkg) => ({
+    id: pkg.id,
+    option: <DaffioDocsPackageSelectOption>{ title: pkg.title, path: pkg.path },
+  })) ?? []);
 
   /**
    * Every package, for the select.
@@ -73,17 +49,18 @@ export class DaffioDocsPackagesListContainer {
   readonly packages = computed(() => this.entries().map((entry) => entry.option));
 
   /**
-   * The package of the current page.
+   * The guides of the package of the current page.
+   * A page that is not in a package has none.
    */
-  readonly selected = computed(() => this.current()?.option ?? null);
+  readonly list = computed<DaffDocsNavList | null>(() => this.data()?.['packageIndex'] ?? null);
 
   /**
-   * The guides of the package of the current page.
+   * The package of the current page.
    */
-  readonly list = computed(() => {
-    const current = this.current();
+  readonly selected = computed(() => {
+    const id = this.list()?.id;
 
-    return current ? daffioDocsPackageGuideList(current.pkg) : null;
+    return this.entries().find((entry) => entry.id === id)?.option ?? null;
   });
 
   /**

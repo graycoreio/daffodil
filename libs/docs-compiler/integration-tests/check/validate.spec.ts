@@ -12,6 +12,7 @@ import {
   validateApiNavList,
   validateEmbeddedApiDocs,
   validateNavIndex,
+  validateNavList,
   validateOutputFile,
   validatePageDoc,
   validateRoutes,
@@ -257,6 +258,20 @@ describe('validatePageDoc', () => {
       path: '/docs/guides/getting-started',
       sourcePath: '/docs/guides/getting-started.md',
     })).toEqual(['type: missing required key', 'type: expected one of article, component, got undefined']);
+  });
+});
+
+describe('validateNavList', () => {
+  it('should accept a top level item with its children', () => {
+    expect(validateNavList({
+      id: 'cart',
+      title: '@daffodil/cart',
+      children: [{ id: '', title: 'Overview', path: '/docs/packages/cart', children: []}],
+    })).toEqual([]);
+  });
+
+  it('should report an item without an id', () => {
+    expect(validateNavList({ title: '@daffodil/cart', children: []})).toEqual(['id: missing required key']);
   });
 });
 
@@ -638,6 +653,7 @@ describe('classifyOutputFile', () => {
     expect(classifyOutputFile('docs/renderableRoutes.txt', layout)).toEqual('routes');
     expect(classifyOutputFile('docs/guides/index.json', layout)).toEqual('nav-index');
     expect(classifyOutputFile('docs/design/index.json', layout)).toEqual('nav-index');
+    expect(classifyOutputFile('docs/guides/essentials/index.json', layout)).toEqual('nav-list');
     expect(classifyOutputFile('docs/api/index.json', layout)).toEqual('api-nav-list');
     expect(classifyOutputFile('docs/search-index/api/cart/d_affc_art.json', layout)).toEqual('search-entry');
     expect(classifyOutputFile('docs/search-index/guides/getting-started.json', layout)).toEqual('search-entry');

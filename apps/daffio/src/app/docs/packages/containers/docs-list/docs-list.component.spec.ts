@@ -12,47 +12,47 @@ import { BehaviorSubject } from 'rxjs';
 import { DaffRouterDataService } from '@daffodil/router';
 
 import { DaffioDocsPackagesListContainer } from './docs-list.component';
+import { DaffioRouteData } from '../../../../core/router/route.type';
 
 describe('DaffioDocsPackagesListContainer', () => {
   let component: DaffioDocsPackagesListContainer;
   let fixture: ComponentFixture<DaffioDocsPackagesListContainer>;
   let router: Router;
+  let data: BehaviorSubject<DaffioRouteData>;
 
   beforeEach(async () => {
+    data = new BehaviorSubject<DaffioRouteData>({
+      index: {
+        children: [
+          { id: 'auth', title: '@daffodil/auth', path: '/docs/packages/auth', children: []},
+          { id: 'cart', title: '@daffodil/cart', path: '/docs/packages/cart', children: []},
+        ],
+      },
+      packageIndex: {
+        id: 'cart',
+        title: '@daffodil/cart',
+        children: [
+          { id: '', title: 'Overview', path: '/docs/packages/cart', children: []},
+          { id: 'state', title: 'State', path: '/docs/packages/cart/state', children: []},
+        ],
+      },
+    });
+
     await TestBed.configureTestingModule({
       imports: [
         DaffioDocsPackagesListContainer,
         NoopAnimationsModule,
       ],
       providers: [
-        provideRouter([{ path: '**', children: []}]),
+        provideRouter([]),
         {
           provide: DaffRouterDataService,
-          useValue: {
-            data$: new BehaviorSubject({
-              index: {
-                id: '',
-                title: '',
-                children: [
-                  { id: 'auth', title: '@daffodil/auth', path: '/docs/packages/auth', children: []},
-                  {
-                    id: 'cart',
-                    title: '@daffodil/cart',
-                    children: [
-                      { id: '', title: 'Overview', path: '/docs/packages/cart', children: []},
-                      { id: 'state', title: 'State', path: '/docs/packages/cart/state', children: []},
-                    ],
-                  },
-                ],
-              },
-            }),
-          },
+          useValue: { data$: data },
         },
       ],
     }).compileComponents();
 
     router = TestBed.inject(Router);
-    await router.navigateByUrl('/docs/packages/cart/state');
 
     fixture = TestBed.createComponent(DaffioDocsPackagesListContainer);
     component = fixture.componentInstance;
@@ -84,8 +84,18 @@ describe('DaffioDocsPackagesListContainer', () => {
     expect(items.map((item) => item.textContent?.trim())).toEqual(['Overview', 'State']);
   });
 
-  it('should follow the page to another package', async () => {
-    await router.navigateByUrl('/docs/packages/auth');
+  it('should follow the page to another package', () => {
+    data.next({
+      index: data.value['index'],
+      packageIndex: {
+        id: 'auth',
+        title: '@daffodil/auth',
+        path: '/docs/packages/auth',
+        children: [
+          { id: '', title: 'Overview', path: '/docs/packages/auth', children: []},
+        ],
+      },
+    });
     fixture.detectChanges();
 
     expect(component.selected()).toEqual({ title: '@daffodil/auth', path: '/docs/packages/auth' });
@@ -93,8 +103,8 @@ describe('DaffioDocsPackagesListContainer', () => {
   });
 
   describe('when the page changes to one that is not in a package', () => {
-    beforeEach(async () => {
-      await router.navigateByUrl('/docs/packages');
+    beforeEach(() => {
+      data.next({ index: data.value['index'] });
       fixture.detectChanges();
     });
 
@@ -102,9 +112,23 @@ describe('DaffioDocsPackagesListContainer', () => {
       expect(fixture.nativeElement.querySelector('daffio-docs-package-select')).toBeNull();
     });
 
+    it('should list no guides', () => {
+      expect(fixture.nativeElement.querySelector('.daff-tree-item')).toBeNull();
+    });
+
     describe('and then back to one in a package', () => {
-      beforeEach(async () => {
-        await router.navigateByUrl('/docs/packages/auth');
+      beforeEach(() => {
+        data.next({
+          index: data.value['index'],
+          packageIndex: {
+            id: 'auth',
+            title: '@daffodil/auth',
+            path: '/docs/packages/auth',
+            children: [
+              { id: '', title: 'Overview', path: '/docs/packages/auth', children: []},
+            ],
+          },
+        });
         fixture.detectChanges();
       });
 

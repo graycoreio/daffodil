@@ -150,6 +150,85 @@ describe('daffDocsNavIndex', () => {
     });
   });
 
+  describe('emit, when the index is split', () => {
+    const plugin = daffDocsNavIndex({
+      collections: ['packages'],
+      output: 'docs/packages/index.json',
+      roots: [{ id: 'all', title: 'All packages', path: '/docs/packages' }],
+      split: true,
+    });
+
+    it('should list the top level items without their children, each with the path of its first page', () => {
+      const files = plugin.emit?.({
+        records: [
+          { collection: 'packages', type: 'nav-order', id: 'cart', title: '', order: ['drivers', '', 'usage']},
+          { collection: 'packages', type: 'article', id: 'auth', title: '@daffodil/auth', path: '/docs/packages/auth' },
+          { collection: 'packages', type: 'article', id: 'cart', title: '@daffodil/cart', path: '/docs/packages/cart' },
+          { collection: 'packages', type: 'article', id: 'cart/usage', title: 'Usage', path: '/docs/packages/cart/usage' },
+          { collection: 'packages', type: 'article', id: 'cart/drivers/magento', title: 'Magento', path: '/docs/packages/cart/drivers/magento' },
+        ],
+      }, context);
+
+      expect(files?.[0].path).toEqual('docs/packages/index.json');
+      expect(JSON.parse(String(files?.[0].content))).toEqual({
+        children: [
+          { id: 'all', title: 'All packages', path: '/docs/packages', children: []},
+          { id: 'auth', title: '@daffodil/auth', path: '/docs/packages/auth', children: []},
+          { id: 'cart', title: '@daffodil/cart', path: '/docs/packages/cart/drivers/magento', children: []},
+        ],
+      });
+    });
+
+    it('should write the children of each top level item to an index of its own', () => {
+      const files = plugin.emit?.({
+        records: [
+          { collection: 'packages', type: 'article', id: 'cart', title: '@daffodil/cart', path: '/docs/packages/cart' },
+          { collection: 'packages', type: 'article', id: 'cart/usage', title: 'Usage', path: '/docs/packages/cart/usage' },
+        ],
+      }, context);
+
+      expect(files?.map((file) => file.path)).toEqual([
+        'docs/packages/index.json',
+        'docs/packages/all/index.json',
+        'docs/packages/cart/index.json',
+      ]);
+      expect(JSON.parse(String(files?.[2].content))).toEqual({
+        id: 'cart',
+        title: '@daffodil/cart',
+        children: [
+          { id: '', title: 'Overview', path: '/docs/packages/cart', children: []},
+          { id: 'usage', title: 'Usage', path: '/docs/packages/cart/usage', children: []},
+        ],
+      });
+    });
+
+    it('should list a top level item that is a page as the overview of its own index', () => {
+      const files = plugin.emit?.({
+        records: [
+          { collection: 'packages', type: 'article', id: 'auth', title: '@daffodil/auth', path: '/docs/packages/auth' },
+        ],
+      }, context);
+
+      expect(files?.[2].path).toEqual('docs/packages/auth/index.json');
+      expect(JSON.parse(String(files?.[2].content))).toEqual({
+        id: 'auth',
+        title: '@daffodil/auth',
+        path: '/docs/packages/auth',
+        children: [
+          { id: '', title: 'Overview', path: '/docs/packages/auth', children: []},
+        ],
+      });
+    });
+
+    it('should fail for a top level item that has no id', () => {
+      expect(() => plugin.emit?.({
+        records: [
+          { collection: 'packages', type: 'article', id: '', title: 'Packages', path: '/docs/packages/readme' },
+        ],
+      }, context)).toThrowError('The navigation index docs/packages/index.json is split, but its item "Packages" has no id to name its index with');
+    });
+  });
+
   describe('in a build', () => {
     let root: string;
 

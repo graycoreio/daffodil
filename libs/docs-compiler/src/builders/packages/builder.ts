@@ -2,6 +2,7 @@ import type { DaffDocsBuilder } from '../../config/builder';
 import type {
   DaffArticleDoc,
   DaffDocsNavIndex,
+  DaffDocsNavList,
 } from '../../contract';
 import type { DaffDocsCollection } from '../../model/public_api';
 import { guideNavItem } from '../../shared/nav-items';
@@ -19,12 +20,12 @@ import { transformPackageDoc } from '../../shared/transforms';
  * Builds the docs of packages: the READMEs of each package folder and the markdown in its `guides/` folder.
  *
  * `source` lists package folders, such as `libs/*`. Private packages are left out.
- * The packages of all folders share one navigation index.
+ * The navigation index of the tree lists the packages of all folders, and each package has an index of its own for its pages.
  * A package's name is the scope of its `package.json` name followed by the name of its folder,
  * so `tools/schematics`, published as `@daffodil/commerce`, is the package `@daffodil/schematics`.
  * The overview page of a package is described by the `description` of its `package.json`, unless its README has one in its front matter.
  */
-export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex> = {
+export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex | DaffDocsNavList> = {
   name: 'packages',
   cacheable: true,
   setup: (input, context) => {
@@ -64,7 +65,7 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | D
     return {
       collections,
       plugins: [crumbs],
-      nav: { collections: names, item: guideNavItem },
+      nav: { collections: names, item: guideNavItem, split: true },
     };
   },
 };

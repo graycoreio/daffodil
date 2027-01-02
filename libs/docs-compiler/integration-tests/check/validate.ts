@@ -383,6 +383,12 @@ export const validatePageExamples = (json: unknown): Array<string> => {
 export const validateNavIndex = (json: unknown): Array<string> => checkShape(json, navIndexShape);
 
 /**
+ * Checks the navigation index of a top level item of a tree whose index is split, such as `docs/packages/cart/index.json`.
+ * It is the item itself, with its children.
+ */
+export const validateNavList = (json: unknown): Array<string> => checkShape(json, navNodeShape);
+
+/**
  * Checks a search index entry, such as `docs/search-index/guides/getting-started.json`.
  * The id of an entry is the URL path of its page. Markdown pages have `contents`,
  * and API pages have the fields of their symbol, which `docType` tells apart.
@@ -549,6 +555,7 @@ export const validateRoutes = (text: string): Array<string> =>
 export type OutputFamily =
   | 'page'
   | 'nav-index'
+  | 'nav-list'
   | 'search-entry'
   | 'api-doc'
   | 'api-nav-list'
@@ -558,6 +565,7 @@ export type OutputFamily =
  * A format that the files of a folder of the output have.
  *
  * - `pages`: page docs, and the navigation index in `index.json` in the folder.
+ *   An `index.json` in a folder below it is the navigation index of a top level item, which a split index writes.
  * - `api`: API docs, and the list of packages in `index.json` in the folder.
  */
 export type FolderFormat = 'pages' | 'api';
@@ -610,7 +618,9 @@ export const outputTopFolders = (layout: OutputLayout): Array<string> => Array.f
 const folderFamily = (output: FolderFormat, relativePath: string): OutputFamily | undefined => {
   switch (output) {
     case 'pages':
-      return relativePath === 'index.json' ? 'nav-index' : relativePath.endsWith('.json') ? 'page' : undefined;
+      return relativePath === 'index.json'
+        ? 'nav-index'
+        : relativePath.endsWith('/index.json') ? 'nav-list' : relativePath.endsWith('.json') ? 'page' : undefined;
     case 'api':
       return relativePath === 'index.json' ? 'api-nav-list' : relativePath.endsWith('.json') ? 'api-doc' : undefined;
   }
@@ -664,6 +674,7 @@ export const isOwnFormatFile = (relativePath: string, layout: OutputLayout): boo
 export const JSON_VALIDATORS: Readonly<Record<Exclude<OutputFamily, 'routes'>, (json: unknown) => Array<string>>> = {
   page: validatePageDoc,
   'nav-index': validateNavIndex,
+  'nav-list': validateNavList,
   'search-entry': validateSearchEntry,
   'api-doc': validateApiDoc,
   'api-nav-list': validateApiNavList,

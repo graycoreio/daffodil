@@ -4,6 +4,7 @@ import { DaffSidebarModeEnum } from '@daffodil/design/sidebar';
 
 import { DAFFIO_DOCS_PACKAGES_LIST_SIDEBAR_REGISTRATION } from './containers/docs-list/sidebar.provider';
 import { DaffioPackagesOverviewPageComponent } from './pages/packages-overview/packages-overview.component';
+import { daffioDocsPackageIndexResolver } from './resolvers/package-index.resolver';
 import { DaffioRoute } from '../../core/router/route.type';
 import { daffioDocsIndexResolver } from '../index/resolver';
 import { DaffioDocsPageComponent } from '../pages/docs-page/docs-page.component';
@@ -35,6 +36,7 @@ export const daffioDocsPackagesRoutes = <Routes> [
         component: DaffioDocsPageComponent,
         resolve: {
           doc: DocsResolver,
+          packageIndex: daffioDocsPackageIndexResolver,
         },
         data: {
           daffioDockedSidebar: DAFFIO_DOCS_PACKAGES_LIST_SIDEBAR_REGISTRATION.id,
