@@ -81,8 +81,8 @@ const openGraphShape: Shape<DaffDocOpenGraph> = {
 };
 
 const metaShape: Shape<DaffDocMeta> = {
-  required: { description: 'string' },
-  optional: {},
+  required: {},
+  optional: { title: 'string', description: 'string' },
 };
 
 const articleDocShape: Shape<DaffArticleDoc> = {

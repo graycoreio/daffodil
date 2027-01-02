@@ -61,6 +61,12 @@ export interface DaffDocsRecord {
    */
   aliases?: Array<string>;
   /**
+   * The title of the page for search engines and link previews, which the author wrote for readers who don't know the docs.
+   * The markdown extractor sets this from the `title` in the front matter of a file.
+   * It doesn't replace `title`, which navigation, breadcrumbs, and search still show.
+   */
+  metaTitle?: string;
+  /**
    * A summary of the page in plain text, which the author wrote for its `description` meta tag.
    * The markdown extractor sets this from the `description` in the front matter of a file,
    * which is at most `DAFF_DOCS_META_DESCRIPTION_MAX_LENGTH` characters long.

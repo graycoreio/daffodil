@@ -18,12 +18,17 @@ export const daffioGetOgImageMeta = (siteUrl: string, doc: DaffBaseDoc | undefin
 
 /**
  * Builds the title of a page that shows a doc.
- * A doc that belongs to a package gets the package's name after its title, because titles like "Drivers" repeat across packages.
+ * A doc with a title for its meta tags, which its author wrote in the front matter of its file, uses that title as it is.
+ * Any other doc that belongs to a package gets the package's name after its title, because titles like "Drivers" repeat across packages.
  * Returns `undefined` for other pages.
  *
  * @param doc the doc that the page shows, if any.
  */
 export const daffioGetDocTitle = (doc: DaffBaseDoc | undefined): string | undefined => {
+  if (doc?.meta?.title) {
+    return doc.meta.title;
+  }
+
   const title = doc?.title;
 
   if (!title) {

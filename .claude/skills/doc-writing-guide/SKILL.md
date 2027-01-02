@@ -15,9 +15,9 @@ The rules in this section have reasons. When following a rule makes a sentence w
 
 ### Decide what the page is before you write
 
-Most unpleasant documentation is unpleasant because of decisions made before writing the first sentence. Before writing any documentation, please answer the following questions: 
+Most unpleasant documentation is unpleasant because of decisions made before writing the first sentence. Before writing any documentation, please answer the following questions:
 
-#### What kind of page it is? 
+#### What kind of page it is?
 
 A page does one job:
 
@@ -175,6 +175,22 @@ Every published markdown file **must** start with a single `# Title` line. Only 
 - Guides use a short task or topic name: `# Drivers`, `# Fragment introspection`.
 - Keep the intro under the title to one paragraph. Put any more context under `## Overview`.
 
+The `# Title` is what the navigation, the breadcrumbs, and search show, so it stays short. To give a guide a longer title in search results and link previews, add a `title` to its [front matter](#descriptions):
+
+```markdown
+---
+title: Magento driver for Angular storefronts
+description: Connect your Angular storefront to Magento, Adobe Commerce, or Mage-OS with the Magento driver.
+---
+
+# Magento
+```
+
+- Write it for someone who doesn't know Daffodil. Name Angular and the platform where they apply.
+- daff.io adds " | Daffodil" after it, so keep it to about 50 characters.
+- A package guide with a `title` in its front matter doesn't get its package's name added, so name the package in the title if it matters.
+- Like a description, don't add one to a package or component `README.md`.
+
 ### Descriptions
 
 The description of a page is what search engines show below its title. To write one, start the file with front matter, before the title:
@@ -189,7 +205,7 @@ description: Set up a driver to connect your Angular storefront to Magento or Sh
 
 - Say what the page covers and who it is for, in one or two sentences of plain text. No markdown.
 - Write for someone who doesn't know Daffodil. Name Angular and the platform where they apply.
-- Keep it to 160 characters or fewer. The build fails for a longer description, and for any other field in the front matter.
+- Keep it to 160 characters or fewer. The build fails for a longer description, and for any field in the front matter other than `title` and `description`.
 - A page without front matter gets its first paragraph as its description, cut to 160 characters. An API page gets the first paragraph of its symbol's JSDoc.
 - Don't add front matter to a package or component `README.md`. GitHub shows it as a table above the title. A package's overview page uses the `description` of its `package.json` instead, and a component page uses the summary line under its title.
 

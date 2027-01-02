@@ -15,6 +15,7 @@ export type DaffDocsPageFields = Pick<DaffDoc, 'id' | 'type' | 'path' | 'title' 
  * Returns what the compiler writes for a page: its id, type, path, title, breadcrumbs, source path, contents and table of contents.
  * The id of a page is its path.
  * A page also gets the description of its meta tags: the record's `description`, or else the first paragraph of its contents.
+ * A record with a `metaTitle` gets it as the title of its meta tags.
  * This is what the compiler writes for a record unless its collection has its own `serialize`.
  *
  * @param fields returns the fields that the collection adds to the page. They can't replace the fields of the page.
@@ -39,6 +40,11 @@ export const daffDocsSerializeRecord = <Fields extends object = object>(
     sourcePath: record.sourcePath ?? '',
     contents: record.contents ?? '',
     tableOfContents: record.tableOfContents ?? [],
-    ...description && { meta: { description }},
+    ...(record.metaTitle || description) && {
+      meta: {
+        ...record.metaTitle && { title: record.metaTitle },
+        ...description && { description },
+      },
+    },
   };
 };

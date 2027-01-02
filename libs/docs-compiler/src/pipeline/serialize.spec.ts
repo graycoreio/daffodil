@@ -34,6 +34,39 @@ describe('daffDocsSerializeRecord', () => {
     expect(page.meta).toEqual({ description: 'Drivers connect a storefront to a platform.' });
   });
 
+  it('should give a page the meta title of its record', () => {
+    const page = daffDocsSerializeRecord({
+      collection: 'guides',
+      type: 'article',
+      id: 'magento',
+      title: 'Magento',
+      path: '/guides/magento',
+      metaTitle: 'Magento driver for Angular storefronts',
+      description: 'Connect an Angular storefront to Magento.',
+      contents: '<h1>Magento</h1>',
+    });
+
+    expect(page.title).toEqual('Magento');
+    expect(page.meta).toEqual({
+      title: 'Magento driver for Angular storefronts',
+      description: 'Connect an Angular storefront to Magento.',
+    });
+  });
+
+  it('should give a page without text the meta title of its record', () => {
+    const page = daffDocsSerializeRecord({
+      collection: 'guides',
+      type: 'article',
+      id: 'magento',
+      title: 'Magento',
+      path: '/guides/magento',
+      metaTitle: 'Magento driver for Angular storefronts',
+      contents: '<h1>Magento</h1>',
+    });
+
+    expect(page.meta).toEqual({ title: 'Magento driver for Angular storefronts' });
+  });
+
   it('should leave out the meta of a page without text', () => {
     const page = daffDocsSerializeRecord({
       collection: 'guides',
