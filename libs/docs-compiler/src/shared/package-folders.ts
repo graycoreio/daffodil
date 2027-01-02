@@ -130,3 +130,19 @@ export const daffDocsNamesGlob = (names: ReadonlyArray<string>): string =>
  */
 export const daffDocsPackageScope = (name: string | undefined): string =>
   name?.startsWith('@') ? name.slice(0, name.indexOf('/')) : '';
+
+/**
+ * The name of the package in a folder: the name of its `package.json`, such as `@daffodil/cart`,
+ * or the name of the folder if it has none.
+ */
+export const daffDocsPackageName = (pkg: DaffDocsPackageFolder): string =>
+  pkg.packageJson?.name || pkg.name;
+
+/**
+ * The id of the package in a folder, which its pages are found by: its name without the scope.
+ * `tools/eslint/config`, published as `@daffodil/eslint-config`, is `eslint-config`.
+ */
+export const daffDocsPackageId = (pkg: DaffDocsPackageFolder): string => {
+  const name = daffDocsPackageName(pkg);
+  return name.startsWith('@') ? name.slice(name.indexOf('/') + 1) : name;
+};

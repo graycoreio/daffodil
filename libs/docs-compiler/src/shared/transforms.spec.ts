@@ -192,6 +192,61 @@ describe('transformPackageDoc', () => {
     expect(record.id).toEqual('cart/drivers');
     expect(record.outputPath).toEqual('docs/packages/cart/drivers.json');
   });
+
+  it('should place the pages of a package at the id of the package instead of its folder', () => {
+    const transform = transformPackageDoc(
+      { name: 'packages', path: '/docs/packages' },
+      () => '@daffodil/eslint-config',
+      () => undefined,
+      () => 'eslint-config',
+    );
+
+    const overview = transform({
+      collection: 'packages',
+      type: 'article',
+      id: 'config',
+      title: '@daffodil/eslint-config',
+      sourcePath: '/tools/eslint/config/README.md',
+      relativePath: 'config/README.md',
+    });
+    const guide = transform({
+      collection: 'packages',
+      type: 'article',
+      id: 'config/guides/config/rules',
+      title: 'Rules',
+      sourcePath: '/tools/eslint/config/guides/config/rules.md',
+      relativePath: 'config/guides/config/rules.md',
+    });
+
+    expect(overview).toEqual(expect.objectContaining({
+      id: 'eslint-config',
+      package: '@daffodil/eslint-config',
+      path: '/docs/packages/eslint-config',
+      outputPath: 'docs/packages/eslint-config.json',
+    }));
+    expect(guide.id).toEqual('eslint-config/config/rules');
+  });
+
+  it('should give an index.json record the id of its folder in the package', () => {
+    const transform = transformPackageDoc(
+      { name: 'packages', path: '/docs/packages' },
+      () => '@daffodil/eslint-config',
+      () => undefined,
+      () => 'eslint-config',
+    );
+
+    const record = transform({
+      collection: 'packages',
+      type: 'nav-order',
+      id: 'config/guides',
+      title: '',
+      sourcePath: '/tools/eslint/config/guides/index.json',
+      relativePath: 'config/guides/index.json',
+      order: ['', 'rules'],
+    });
+
+    expect(record.id).toEqual('eslint-config');
+  });
 });
 
 describe('transformComponentDoc', () => {

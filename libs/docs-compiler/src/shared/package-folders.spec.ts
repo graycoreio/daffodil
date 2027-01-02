@@ -13,6 +13,8 @@ import {
   daffDocsGroupPackageFolders,
   daffDocsNamesGlob,
   daffDocsPackageFolders,
+  daffDocsPackageId,
+  daffDocsPackageName,
   daffDocsPackageScope,
 } from './package-folders';
 
@@ -67,6 +69,30 @@ describe('daffDocsPackageFolders', () => {
     expect(daffDocsPackageFolders(['tools/eslint/*', '!tools/eslint/plugin'], root)).toEqual([
       { folder: 'tools/eslint/config', base: 'tools/eslint', name: 'config', packageJson: { name: '@daffodil/eslint-config' }},
     ]);
+  });
+});
+
+describe('daffDocsPackageName', () => {
+  it('should return the name of the package.json', () => {
+    expect(daffDocsPackageName({ folder: 'tools/schematics', base: 'tools', name: 'schematics', packageJson: { name: '@daffodil/commerce' }})).toEqual('@daffodil/commerce');
+  });
+
+  it('should return the name of a folder without a package.json', () => {
+    expect(daffDocsPackageName({ folder: 'tools/stylelint', base: 'tools', name: 'stylelint' })).toEqual('stylelint');
+  });
+});
+
+describe('daffDocsPackageId', () => {
+  it('should return the name of the package.json without its scope', () => {
+    expect(daffDocsPackageId({ folder: 'tools/eslint/config', base: 'tools/eslint', name: 'config', packageJson: { name: '@daffodil/eslint-config' }})).toEqual('eslint-config');
+  });
+
+  it('should return an unscoped name as it is', () => {
+    expect(daffDocsPackageId({ folder: 'tools/eslint/plugin', base: 'tools/eslint', name: 'plugin', packageJson: { name: 'eslint-plugin-daffodil' }})).toEqual('eslint-plugin-daffodil');
+  });
+
+  it('should return the name of a folder without a package.json', () => {
+    expect(daffDocsPackageId({ folder: 'tools/stylelint', base: 'tools', name: 'stylelint' })).toEqual('stylelint');
   });
 });
 

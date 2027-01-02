@@ -10,7 +10,8 @@ import {
   daffDocsGroupPackageFolders,
   daffDocsNamesGlob,
   daffDocsPackageFolders,
-  daffDocsPackageScope,
+  daffDocsPackageId,
+  daffDocsPackageName,
 } from '../../shared/package-folders';
 import { breadcrumbs } from '../../shared/plugins/breadcrumbs';
 import { pageFields } from '../../shared/serialize';
@@ -21,19 +22,31 @@ import { transformPackageDoc } from '../../shared/transforms';
  *
  * `source` lists package folders, such as `libs/*`. Private packages are left out.
  * The navigation index of the tree lists the packages of all folders, and each package has an index of its own for its pages.
- * A package's name is the scope of its `package.json` name followed by the name of its folder,
- * so `tools/schematics`, published as `@daffodil/commerce`, is the package `@daffodil/schematics`.
+ * A package is named by its `package.json`, and its pages are at its name without the scope,
+ * so `tools/schematics`, published as `@daffodil/commerce`, is the package `@daffodil/commerce` at `commerce`.
+ * A folder without a `package.json` is named by its folder.
  * The overview page of a package is described by the `description` of its `package.json`, unless its README has one in its front matter.
  */
 export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex | DaffDocsNavList> = {
   name: 'packages',
   cacheable: true,
   setup: (input, context) => {
-    const groups = daffDocsGroupPackageFolders(daffDocsPackageFolders(input.source, context.root));
+    const packageFolders = daffDocsPackageFolders(input.source, context.root);
+    const ids = new Map<string, string>();
+    packageFolders.forEach((pkg) => {
+      const id = daffDocsPackageId(pkg);
+      const other = ids.get(id);
+      if (other) {
+        throw new Error(`The source of ${input.path} has two packages with the id ${id}, ${other} and ${pkg.folder}`);
+      }
+      ids.set(id, pkg.folder);
+    });
+    const groups = daffDocsGroupPackageFolders(packageFolders);
     const docsSource = { name: context.name, path: input.path };
 
     const collections = Array.from(groups, ([base, packages]): DaffDocsCollection => {
-      const scopes = new Map(packages.map((pkg) => [pkg.name, daffDocsPackageScope(pkg.packageJson?.name)]));
+      const packageNames = new Map(packages.map((pkg) => [pkg.name, daffDocsPackageName(pkg)]));
+      const packageIds = new Map(packages.map((pkg) => [pkg.name, daffDocsPackageId(pkg)]));
       const descriptions = new Map(packages.map((pkg) => [pkg.name, pkg.packageJson?.description]));
       const folders = daffDocsNamesGlob(packages.map((pkg) => pkg.name));
       return {
@@ -48,8 +61,9 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | D
         exclude: ['**/node_modules/**'],
         transform: transformPackageDoc(
           docsSource,
-          (folder) => [scopes.get(folder), folder].filter(Boolean).join('/'),
+          (folder) => packageNames.get(folder) ?? folder,
           (folder) => descriptions.get(folder),
+          (folder) => packageIds.get(folder) ?? folder,
         ),
         fields: pageFields,
       };

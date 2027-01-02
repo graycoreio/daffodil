@@ -68,20 +68,25 @@ export const transformGuide = (source: DocsSource) => (record: DaffDocsRecord): 
  *
  * @param packageName returns the name of the package in a folder of the base, such as `@daffodil/cart` for `cart`.
  * @param packageDescription returns the description of the package in a folder of the base, if it has one.
+ * @param packageId returns the id of the package in a folder of the base, which replaces the folder in the ids and paths of its pages.
+ * Defaults to the name of the folder.
  */
 export const transformPackageDoc = (
   source: DocsSource,
   packageName: (folder: string) => string,
   packageDescription: (folder: string) => string | undefined = () => undefined,
+  packageId: (folder: string) => string = (folder) => folder,
 ) => (record: DaffDocsRecord): DaffodilDocRecord => {
+  const relativePath = <string>record.relativePath;
+  const [pkg] = relativePath.split('/');
+  const idPath = `${packageId(pkg)}${relativePath.slice(pkg.length)}`;
   if (record.type === DAFF_DOCS_NAV_ORDER_TYPE) {
-    return orderRecord(record);
+    return { ...record, id: navOrderId(idPath) };
   }
-  const [pkg] = (<string>record.relativePath).split('/');
-  const fromPackage = record.relativePath === `${pkg}/README.md` ? packageDescription(pkg)?.trim() : undefined;
+  const fromPackage = relativePath === `${pkg}/README.md` ? packageDescription(pkg)?.trim() : undefined;
   const description = record.description ?? (fromPackage ? daffDocsShortenDescription(fromPackage) : undefined);
   return {
-    ...placeDoc(record, source, sanitizeId(<string>record.relativePath, DOC_ID_SEGMENTS)),
+    ...placeDoc(record, source, sanitizeId(idPath, DOC_ID_SEGMENTS)),
     package: packageName(pkg),
     nestedBreadcrumbs: true,
     ...description && { description },
