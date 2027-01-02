@@ -10,11 +10,14 @@ import {
   catchError,
   of,
   take,
+  tap,
 } from 'rxjs';
 
 import { daffUriTruncateQueryFragment } from '@daffodil/core/routing';
 import { DaffPackageGuideDoc } from '@daffodil/docs-compiler/angular-components/contract';
 
+import { environment } from '../../../../environments/environment';
+import { daffioSetRouteBreadcrumbSchema } from '../../../seo/breadcrumb/route';
 import { DaffioDocsService } from '../../services/docs.service';
 
 /**
@@ -28,6 +31,7 @@ export const daffioDocsDesignComponentDocResolver: ResolveFn<DaffPackageGuideDoc
     .get<DaffPackageGuideDoc>(daffUriTruncateQueryFragment(state.url))
     .pipe(
       take(1),
+      tap((doc) => daffioSetRouteBreadcrumbSchema(environment.siteUrl, route, doc)),
       catchError(() => of(new RedirectCommand(router.parseUrl('/404'), { skipLocationChange: true }))),
     );
 };
