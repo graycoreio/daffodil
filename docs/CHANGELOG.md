@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.97.0](https://github.com/graycoreio/daffodil/compare/v0.96.1...v0.97.0) (2027-01-02)
+
+
+### ⚠ BREAKING CHANGES
+
+* **docs-compiler,daffio:** `description` of `DaffDocMeta` is optional, since a page can have a `meta.title` and no description. If you read `doc.meta.description` as a string, check that it is set.
+* **platform-types-magento:** `@daffodil/platform-types-magento/auto` no longer has types unless your build sets a Magento version. Before, it silently used the types of Magento 2.4.7. You are affected if you import a Magento driver by its version, such as `@daffodil/cart/driver/magento/2.4.7`, and either you use the `@daffodil/commerce` builders without `drivers` in their options, or you keep Angular's builders and have not run `@daffodil/commerce:sync` with your `drivers`. To fix it, [set `drivers` in the builder options](https://www.daff.io/docs/guides/essentials/drivers#automatically-versioned-drivers), run `@daffodil/commerce:sync` with your `drivers`, or add the `platform-types-magento-magento-<version>` condition for your version of Magento to your build. What you see depends on `skipLibCheck` in your tsconfig.
+    - With `skipLibCheck: true`, the default of an Angular project, your build only fails if your own code imports from `@daffodil/platform-types-magento/auto`. You will see errors like: `error TS2305: Module '"@daffodil/platform-types-magento/auto"' has no exported member 'MagentoCart'.`
+    - With `skipLibCheck: false`, your build also fails with the same errors in the driver's files in `node_modules`.
+
+### Features
+
+* **design:** add an inset appearance and groups to the tree ([#5475](https://github.com/graycoreio/daffodil/issues/5475)) ([fcf4262](https://github.com/graycoreio/daffodil/commit/fcf4262cd511a6b49be1ba793f9fedc98199fbed))
+* **docs-compiler,daffio:** read a title for a page's meta tags from its front matter ([#5491](https://github.com/graycoreio/daffodil/issues/5491)) ([c965441](https://github.com/graycoreio/daffodil/commit/c9654414b8b3faf28dd53fc7c092399eecb9c3d7))
+* **seo:** add types for the BreadcrumbList schema ([#5494](https://github.com/graycoreio/daffodil/issues/5494)) ([fe2a1ed](https://github.com/graycoreio/daffodil/commit/fe2a1ed09e0f8bcec258dfc618857348e9a70020))
+
+
+### Bug Fixes
+
+* **design:** float the label of a select when the form sets its value ([#5481](https://github.com/graycoreio/daffodil/issues/5481)) ([220167d](https://github.com/graycoreio/daffodil/commit/220167ddc70afe8ee1d97537cee2324a62f7d7fd))
+* **design:** scroll a long list of select options ([#5481](https://github.com/graycoreio/daffodil/issues/5481)) ([cf6ab59](https://github.com/graycoreio/daffodil/commit/cf6ab59118a27b3cf62e98d08a46dfb4626378c6))
+* **design:** set the groups of a tree apart from their items ([#5483](https://github.com/graycoreio/daffodil/issues/5483)) ([#5483](https://github.com/graycoreio/daffodil/issues/5483)) ([8575eeb](https://github.com/graycoreio/daffodil/commit/8575eebc118f9dd7352c84a522c79e332509ce07))
+* **design:** truncate a long value in the select field ([#5481](https://github.com/graycoreio/daffodil/issues/5481)) ([000730a](https://github.com/graycoreio/daffodil/commit/000730aa54a01c3e0540d9209f5d6ce10c4b1793))
+* **platform-types-magento:** export no types from auto without a platform version ([#5487](https://github.com/graycoreio/daffodil/issues/5487)) ([bc2d01e](https://github.com/graycoreio/daffodil/commit/bc2d01e822f484f3e90e6e511d4b4b8fd0955d6d))
+
 ## [0.96.1](https://github.com/graycoreio/daffodil/compare/v0.96.0...v0.96.1) (2026-12-29)
 
 
