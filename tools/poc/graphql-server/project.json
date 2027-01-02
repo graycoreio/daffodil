@@ -1,0 +1,22 @@
+{
+  "name": "@daffodil/poc-graphql-server",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/poc/graphql-server/src",
+  "projectType": "application",
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --import ./register.mjs src/server.mts",
+        "cwd": "tools/poc/graphql-server"
+      }
+    },
+    "smoke": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --import ./register.mjs src/smoke.mts",
+        "cwd": "tools/poc/graphql-server"
+      }
+    }
+  }
+}
