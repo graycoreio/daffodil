@@ -14,7 +14,7 @@ import { daffioGetRouteDoc } from '../open-graph/route-doc';
 /**
  * The title of pages that have no title of their own, such as the home page.
  */
-export const DAFFIO_DEFAULT_TITLE = 'Daffodil - A frontend toolkit for ecommerce';
+export const DAFFIO_DEFAULT_TITLE = 'Daffodil: Angular ecommerce framework | One storefront. Any backend.';
 
 /**
  * The site name that follows the title of a page.

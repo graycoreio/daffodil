@@ -74,6 +74,6 @@ describe('DaffioTitleStrategy', () => {
     await harness.navigateByUrl('/docs/packages/product/drivers');
     await harness.navigateByUrl('/why-pwa');
 
-    expect(title.getTitle()).toEqual('Daffodil - A frontend toolkit for ecommerce');
+    expect(title.getTitle()).toEqual('Daffodil: Angular ecommerce framework | One storefront. Any backend.');
   });
 });
