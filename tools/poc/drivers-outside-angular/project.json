@@ -1,0 +1,29 @@
+{
+  "name": "@daffodil/poc-drivers-outside-angular",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "tools/poc/drivers-outside-angular/src",
+  "projectType": "application",
+  "targets": {
+    "sizes": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node build.mjs",
+        "cwd": "tools/poc/drivers-outside-angular"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --import ./register.mjs serve.mjs",
+        "cwd": "tools/poc/drivers-outside-angular"
+      }
+    },
+    "verify": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node --import ./register.mjs verify.mjs",
+        "cwd": "tools/poc/drivers-outside-angular"
+      }
+    }
+  }
+}
