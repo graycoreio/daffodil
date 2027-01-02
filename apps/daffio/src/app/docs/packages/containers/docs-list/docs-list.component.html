@@ -1,0 +1,15 @@
+<!--
+	The sidebar body outlives the page, so it is still here, hidden, on the packages overview.
+	The select is removed there and created again with its package, because a select that goes from empty to filled animates its label.
+-->
+@if (selected(); as selected) {
+	<daffio-docs-package-select
+		class="daffio-docs-packages-list__select"
+		[packages]="packages()"
+		[selected]="selected"
+		(packageChange)="navigate($event)"
+	></daffio-docs-package-select>
+}
+@if (list(); as list) {
+	<daffio-docs-list [list]="list" appearance="inset" [grouped]="true"></daffio-docs-list>
+}
