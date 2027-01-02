@@ -20,18 +20,18 @@ import { transformPackageDoc } from '../../shared/transforms';
 /**
  * Builds the docs of packages: the READMEs of each package folder and the markdown in its `guides/` folder.
  *
- * `source` lists package folders, such as `libs/*`. Private packages are left out.
+ * `source` lists package folders, such as `libs/*`. Folders without a `package.json` and private packages are left out.
  * The navigation index of the tree lists the packages of all folders, and each package has an index of its own for its pages.
  * A package is named by its `package.json`, and its pages are at its name without the scope,
  * so `tools/schematics`, published as `@daffodil/commerce`, is the package `@daffodil/commerce` at `commerce`.
- * A folder without a `package.json` is named by its folder.
  * The overview page of a package is described by the `description` of its `package.json`, unless its README has one in its front matter.
  */
 export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | DaffDocsNavIndex | DaffDocsNavList> = {
   name: 'packages',
   cacheable: true,
   setup: (input, context) => {
-    const packageFolders = daffDocsPackageFolders(input.source, context.root);
+    // a folder without a package.json isn't a package
+    const packageFolders = daffDocsPackageFolders(input.source, context.root).filter((pkg) => pkg.packageJson);
     const ids = new Map<string, string>();
     packageFolders.forEach((pkg) => {
       const id = daffDocsPackageId(pkg);
@@ -70,7 +70,7 @@ export const daffDocsPackagesBuilder: DaffDocsBuilder<object, DaffArticleDoc | D
     });
     const names = collections.map((collection) => collection.name);
     if (!collections.length) {
-      throw new Error(`The source of ${input.path} found no packages that aren't private in its source, ${[input.source].flat().join(', ')}`);
+      throw new Error(`The source of ${input.path} found no folders with a package.json that isn't private in its source, ${[input.source].flat().join(', ')}`);
     }
 
     const crumbs = context.shared('breadcrumbs', breadcrumbs);

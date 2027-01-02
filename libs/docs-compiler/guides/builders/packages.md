@@ -47,7 +47,7 @@ The URL of a package comes from the `name` in its `package.json` with the scope 
 | `libs/cart`           | `@daffodil/cart`          | `/docs/packages/cart`          |
 | `tools/eslint/config` | `@daffodil/eslint-config` | `/docs/packages/eslint-config` |
 
-A folder without a `package.json` gets the name of the folder in its URL. If two packages of a source would get the same URL, such as `@acme/cart` and `@daffodil/cart`, the build fails.
+A folder without a `package.json` isn't a package, so it has no pages. If two packages of a source would get the same URL, such as `@acme/cart` and `@daffodil/cart`, the build fails.
 
 The navigation index of the tree, `docs/packages/index.json`, lists the packages, each with the path of its first page. The pages of a package are listed in an index of its own, such as `docs/packages/cart/index.json`, so that a site can show one package at a time without loading the pages of every other package. To order the pages of a package, refer to [Navigation order](#navigation-order).
 

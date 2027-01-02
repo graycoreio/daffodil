@@ -290,7 +290,8 @@ describe('daffDocsResolveConfig', () => {
 
   it.each(<const>[
     ['markdown', 'src/docs', 'found no .md files in its source, src/docs', daffDocsMarkdownBuilder],
-    ['packages', 'src/*', 'found no packages that aren\'t private in its source, src/*', daffDocsPackagesBuilder],
+    ['packages', 'src/*', 'found no folders with a package.json that isn\'t private in its source, src/*', daffDocsPackagesBuilder],
+    ['packages', 'libs/*', 'found no folders with a package.json that isn\'t private in its source, libs/*', daffDocsPackagesBuilder],
     ['typescript-api', 'src/*', 'found no packages that aren\'t private in its source, src/*', daffDocsTypeScriptApiBuilder],
     ['typescript-api', 'libs/*', 'found no src/index.ts files in its source, libs/*', daffDocsTypeScriptApiBuilder],
     ['angular-components', 'libs', 'found no component folders with a README.md in its source, libs', daffDocsAngularComponentsBuilder],
