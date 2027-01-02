@@ -15,14 +15,27 @@ export const homeRoute: Route = {
     daffSeoData: {
       schema: {
         '@context': 'https://schema.org',
-        '@type': 'Organization',
-        url: 'https://www.daff.io',
-        sameAs: ['https://www.linkedin.com/company/daffodil-pwa/', 'https://github.com/graycoreio/daffodil'],
-        logo: 'https://www.daff.io/assets/appicons/icon-512x512.png',
-        name: 'Daffodil',
-        description: DESCRIPTION,
-        email: 'hello@graycore.io',
-        telephone: '+1-513-394-7356',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            url: 'https://www.daff.io',
+            sameAs: [
+              'https://www.linkedin.com/company/daffodil-pwa/',
+              'https://github.com/graycoreio/daffodil',
+              'https://www.npmjs.com/org/daffodil',
+            ],
+            logo: 'https://www.daff.io/assets/appicons/icon-512x512.png',
+            name: 'Daffodil',
+            description: DESCRIPTION,
+            email: 'hello@graycore.io',
+            telephone: '+1-513-394-7356',
+          },
+          {
+            '@type': 'WebSite',
+            name: 'Daffodil',
+            url: 'https://www.daff.io',
+          },
+        ],
       },
     },
   },
