@@ -54,10 +54,11 @@ export const daffDocsFindRoot = (from: string): string => {
 /**
  * Merges what the sources of a tree add to its navigation index into one index.
  * It lists the roots of all of them first, then their records, each mapped by the `item` of its own source.
+ * The index is split when one of them asks for it.
  */
 const mergeNavs = (navs: ReadonlyArray<DaffDocsBuilderNav>, output: string): DaffDocsNavIndexOptions => {
   if (navs.length === 1) {
-    return { collections: navs[0].collections, output, item: navs[0].item, roots: navs[0].roots };
+    return { collections: navs[0].collections, output, item: navs[0].item, roots: navs[0].roots, split: navs[0].split };
   }
   return {
     collections: navs.flatMap((nav) => nav.collections),
@@ -67,6 +68,7 @@ const mergeNavs = (navs: ReadonlyArray<DaffDocsBuilderNav>, output: string): Daf
       return nav?.item ? nav.item(record) : { id: record.id, title: record.title, path: record.path };
     },
     roots: navs.flatMap((nav) => nav.roots ?? []),
+    split: navs.some((nav) => nav.split),
   };
 };
 

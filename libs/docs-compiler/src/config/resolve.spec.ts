@@ -115,6 +115,38 @@ describe('daffDocsResolveConfig', () => {
     ]);
   });
 
+  it('should split the nav index of a tree when one of its sources asks for it, with its pages and other sources', async () => {
+    const builder = (split: boolean): DaffDocsBuilder => ({
+      name: 'test',
+      setup: (source, context) => ({ nav: { collections: [context.name], split }}),
+    });
+    const config = await daffDocsResolveConfig({
+      outDir: 'dist',
+      trees: [{
+        path: '/docs/packages',
+        pages: [{ id: 'all', title: 'All packages', path: '/docs/packages' }],
+        sources: [
+          { builder: builder(false), source: 'tools' },
+          { builder: builder(true), source: 'libs' },
+        ],
+      }],
+    }, path.join(root, 'apps/site/docs.config.ts'));
+    const navIndex = config.plugins?.find((plugin) => plugin.name === 'nav-index');
+    const files = navIndex?.emit?.({
+      records: [
+        { collection: '/docs/packages', type: 'article', id: 'builders', title: 'Builders', path: '/docs/packages/builders' },
+        { collection: '/docs/packages#2', type: 'article', id: 'cart', title: 'Cart', path: '/docs/packages/cart' },
+      ],
+    }, { config, root, outDir: root, warn: () => {} }) ?? [];
+
+    expect(files.map((file) => file.path)).toEqual([
+      'docs/packages/index.json',
+      'docs/packages/all/index.json',
+      'docs/packages/builders/index.json',
+      'docs/packages/cart/index.json',
+    ]);
+  });
+
   it('should write the nav index of a tree to its folder', async () => {
     const builder: DaffDocsBuilder = {
       name: 'test',

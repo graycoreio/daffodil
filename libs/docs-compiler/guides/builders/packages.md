@@ -40,7 +40,7 @@ With the source above, these files become pages:
 
 As in the markdown builder, `src/`, `docs/`, and `guides/` are left out of the URL.
 
-All packages share one navigation index. To order it, refer to [Navigation order](#navigation-order).
+The navigation index of the tree, `docs/packages/index.json`, lists the packages, each with the path of its first page. The pages of a package are listed in an index of its own, such as `docs/packages/cart/index.json`, so that a site can show one package at a time without loading the pages of every other package. To order the pages of a package, refer to [Navigation order](#navigation-order).
 
 The overview page of a package gets the `description` of the package's `package.json` as its [description](/libs/docs-compiler/guides/builders/markdown.md#front-matter), shortened to the sentences that fit in 160 characters, unless its `README.md` sets one in its front matter. Every other page of a package gets its first paragraph, like the pages of the markdown builder.
 
@@ -50,7 +50,7 @@ For links, code blocks, alerts, and the rest of the markdown, refer to [What you
 
 ## Navigation order
 
-To order the items of a package in the navigation index, add an `index.json` file to its `guides/` folder. For example, with these files:
+To order the items of a package in its navigation index, add an `index.json` file to its `guides/` folder. For example, with these files:
 
 ```
 libs/cart/
@@ -70,7 +70,7 @@ libs/cart/
 ["", "usage", "drivers", "driver"]
 ```
 
-The navigation index then has this order in the package:
+The navigation index of the package then has this order:
 
 1. Overview, which is the `README.md`
 2. Usage

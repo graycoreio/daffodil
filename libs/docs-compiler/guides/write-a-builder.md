@@ -226,6 +226,8 @@ Every field is optional:
 
 An output has no navigation index, so a builder that returns `nav` fails the build when it is used as an output.
 
+When the top level items of a tree are each browsed on their own, like the packages of the packages builder, set `split` in `nav`. The tree's index then lists its top level items without their children, each with the path of its first page, and the children of an item are written to an index of its own, `<id>/index.json` in the tree's folder.
+
 ### Collections
 
 A collection is a set of source files that are documented the same way. Builders return them, and a docs config has none.

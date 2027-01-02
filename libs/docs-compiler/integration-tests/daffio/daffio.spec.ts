@@ -75,6 +75,6 @@ describe('the docs of daff.io', () => {
 
     // the problems and the unclassified files are listed when the test fails
     expect({ problems: check.problems, unclassified: check.unclassified }).toEqual({ problems: [], unclassified: []});
-    expect(Object.keys(check.counts).sort()).toEqual(['api-doc', 'api-nav-list', 'nav-index', 'page', 'routes', 'search-entry']);
+    expect(Object.keys(check.counts).sort()).toEqual(['api-doc', 'api-nav-list', 'nav-index', 'nav-list', 'page', 'routes', 'search-entry']);
   }, 180_000);
 });
